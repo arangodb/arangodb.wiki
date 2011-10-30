@@ -1,0 +1,4 @@
+= Test =
+
+Welcome to the AvocadoDB wiki!
+
