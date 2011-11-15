@@ -2,6 +2,10 @@
 
 Welcome to the AvocadoDB wiki!
 
+  Das ist Verbatim
+
+*Bold* and ''Italic''
+
 == Headline 2 ==
 
 === Headline 3 ===
