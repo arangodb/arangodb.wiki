@@ -4,4 +4,4 @@ h1. Avocado
 | Cell 1 | Cell 2 | Cell 3 |
 | Cell 1 | Cell 2 | Cell 3 |
 
-"Rest Interface":RestInterface
+"Rest Interface":wiki/RestInterface
