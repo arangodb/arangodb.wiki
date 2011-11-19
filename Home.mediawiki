@@ -1,13 +1,3 @@
-= Test =
+= AvocadoDB =
 
-Welcome to the AvocadoDB wiki!
-
-  Das ist Verbatim
-
-Hallo '''Bold''' and ''Italic''
-
-== Headline 2 ==
-
-=== Headline 3 ===
-
-==== Headline 4 ====
+* [[RestInterface]]
