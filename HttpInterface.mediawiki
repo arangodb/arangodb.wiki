@@ -9,6 +9,7 @@ Actions are small JavaScript functions which are used to compute the result of a
 The following functions can be used to build the result-set.<br>
 '''<tt>all()</tt>'''
 <br>Selects all documents of a collection and returns a cursor.<br>
+<blockquote>
  avocado> db.five.save({ doc : 1 })
  "5961858:7207042"
  avocado> db.five.save({ doc : 2 });
@@ -26,6 +27,7 @@ The following functions can be used to build the result-set.<br>
  { "doc" : 3, "_id" : "5961858:7338114" }
  { "doc" : 1, "_id" : "5961858:7207042" }
  { "doc" : 5, "_id" : "5961858:7469186" }
+</blockquote>
  
  <br>
 '''<tt>distance()</tt>'''
