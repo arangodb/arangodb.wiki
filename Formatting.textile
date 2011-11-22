@@ -1,8 +1,10 @@
 Test
 
 bq. a
-bq. a
-bq. b
-bq. c
+ a
+ b
+ c
+ 
+ d
 
 Test
