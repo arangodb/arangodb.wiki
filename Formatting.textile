@@ -4,7 +4,7 @@ bq. a
  a
  b
  c
- 
- d
+bq. 
+bq. d
 
 Test
