@@ -152,7 +152,7 @@ The `document` operator finds a document given it's identifier. It returns the e
 
 The next `near` operator will use the specific geo-spatial index.
 
-<b>geo(<em>location</em>, <em>geoJson</em>)</b>
+<b>geo(<em>location</em>, `true`)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 

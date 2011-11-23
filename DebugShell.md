@@ -398,7 +398,7 @@ If you have more then one geo-spatial index, you can use the `geo` operator to s
 
 The next `near` operator will use the specific geo-spatial index.
 
-<b>geo(<em>location</em>, <em>geoJson</em>)</b>
+<b>geo(<em>location</em>, `true`)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
@@ -577,7 +577,7 @@ The `count` operator counts the number of document in the result set and returns
 
 
 
-<b>count(true)</b>
+<b>count(`true`)</b>
 
 If the result set was limited by the `limit` operator or documents were skiped using the `skip` operator, the `count` operator with argument `true` will use the number of elements in the final result set - after applying `limit` and `skip`.
 
