@@ -1,15 +1,20 @@
-\n    \n    
-= Debug Shell =
-\n    \nThe debug shell provides a fluent interface to access the database directly together with a set of support function.<br>A fluent interface is implemented by using method chaining to relay the instruction context of a subsequent call. The AvocadoDB provides the following methods:<br>\n
+# Debug Shell 
+
+    
+The debug shell provides a fluent interface to access the database directly together with a set of support function.<br>A fluent interface is implemented by using method chaining to relay the instruction context of a subsequent call. The AvocadoDB provides the following methods:<br>
+
 *selection by example
 *[[dc/d0e/DebugShell_1GeoFI|geo coordinates]]
 *field selection (aka projection)
 *sorting
 *cursors
-*pagination of the result-set\n
-\n
-== First Steps ==
-\nFor instance, in order to select all elements of a collection "examples", one can use the "all()" operator.<br>
+*pagination of the result-set
+
+
+
+## First Steps 
+
+For instance, in order to select all elements of a collection "examples", one can use the "all()" operator.<br>
 
     avocado> db.examples.save( { name : "Meier", first_name : "Hugo", age : 30 } );
     avocado> db.examples.save( { name : "Meier", first_name : "Egon", age : 40 } );
@@ -51,13 +56,18 @@
     2: { "age" : 6, "name" : "Name6", "first_name" : "Yes", "_id" : "9496015:11388789" }
 
 
-\n
-\n
-== Geo Coordinates ==
-\nThe AvocadoDB allows to selects documents based on geographic coordinates. In order for this to work a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbours that is a magnitude faster than a simple R* index.<br>In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like "[ -10, +30 ]" (latitude first, followed by longitude) or an object like "{ lon: -10, lat: +30 }". In order to find all documents within a given radius around a coordinate use the [[dc/d0e/DebugShell_1WithinFI|within()]] operator. In order to find all documents near a given document use the [[dc/d0e/DebugShell_1NearFI|near()]] operator.<br>It is possible to define more than one geo-spatial index per collection. In this case you must give a hint which of indexes should be used in a query.
-\n
-=== Create a Geo-Spatial Index ===
-\n<br>
+
+
+
+
+## Geo Coordinates 
+
+The AvocadoDB allows to selects documents based on geographic coordinates. In order for this to work a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbours that is a magnitude faster than a simple R* index.<br>In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like "[ -10, +30 ]" (latitude first, followed by longitude) or an object like "{ lon: -10, lat: +30 }". In order to find all documents within a given radius around a coordinate use the [[dc/d0e/DebugShell_1WithinFI|within()]] operator. In order to find all documents near a given document use the [[dc/d0e/DebugShell_1NearFI|near()]] operator.<br>It is possible to define more than one geo-spatial index per collection. In this case you must give a hint which of indexes should be used in a query.
+
+
+### Create a Geo-Spatial Index 
+
+<br>
 '''<tt>ensureGeoIndex( ''location'' )</tt>'''
 <br>Creates a geo-spatial index on all documents using  ''location''  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.<br>In case that the index was successfully created, the index indetifier is returned.<br>
 
@@ -122,11 +132,15 @@
       "_id" : "48956356:74843076" }
     ...more results...
 
- \n
-\n
-\n
-=== The Near Operator ===
-\n<br>
+ 
+
+
+
+
+
+### The Near Operator 
+
+<br>
 '''<tt>near( ''latitiude'' ,  ''longitude'' )</tt>'''
 <br>This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is sorted according to the distance, with the nearest document coming first.<br>
 
@@ -207,15 +221,22 @@
     { "name" : "10_0", "loc" : [ 10, 0 ], "_id" : "144958:27265656", "distance" : 1111949.2664455874 }
     { "name" : "0_10", "loc" : [ 0, 10 ], "_id" : "144958:24906360", "distance" : 1111949.2664455874 }
 
-<br>If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index. \n
-\n
-\n
-=== The Within Operator ===
-\n
-\n
-\n
-=== The Geo Operator ===
-\n<br>
+<br>If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index. 
+
+
+
+
+
+### The Within Operator 
+
+
+
+
+
+
+### The Geo Operator 
+
+<br>
 '''<tt>geo( ''location'' )</tt>'''
 <br>The next <tt>near</tt> operator will use the specific geo-spatial index.<br>
 '''<tt>geo( ''location'' ,  ''geoJson'' )</tt>'''
@@ -254,12 +275,17 @@
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
 
- \n
-\n
-\n
-\n
-== The Limit Operator ==
-\nIf, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 documents. In this case, you can the "limit()" operator. This operators works like LIMIT in MySQL, it specifies a maximal number of documents to return.<br>
+ 
+
+
+
+
+
+
+
+## The Limit Operator 
+
+If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 documents. In this case, you can the "limit()" operator. This operators works like LIMIT in MySQL, it specifies a maximal number of documents to return.<br>
 
     > db.examples.limit(5);
     { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
@@ -279,10 +305,13 @@
     { "age" : 25, "name" : "Name25", "first_name" : "Yes", "_id" : "9496015:12633973" }
 
 
-\n
-\n
-== The Skip Operator ==
-\n"skip" used together with "limit" can be used to implement pagination. The "skip" operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use "skip(n * 10).limit(10)" to access the n.th page.<br>
+
+
+
+
+## The Skip Operator 
+
+"skip" used together with "limit" can be used to implement pagination. The "skip" operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use "skip(n * 10).limit(10)" to access the n.th page.<br>
 
     > n = 0; db.examples.skip(n * 5).limit(5);
     { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
@@ -306,10 +335,13 @@
     { "age" : 7, "name" : "Name7", "first_name" : "Yes", "_id" : "9496015:11454325" }
 
 
-\n
-\n
-== The Count Operator ==
-\nIf you are implementation pagination, then you need the total amount of documents a query returned. "count()" just does this. It returns the total amount of documents regardless of any "limit()" and "skip()" operator used before the "count()". If you really want these to be taken into account, use "count(true)".<br>
+
+
+
+
+## The Count Operator 
+
+If you are implementation pagination, then you need the total amount of documents a query returned. "count()" just does this. It returns the total amount of documents regardless of any "limit()" and "skip()" operator used before the "count()". If you really want these to be taken into account, use "count(true)".<br>
 
     > db.examples.skip(10).limit(2).count();
     33
@@ -318,10 +350,13 @@
     2
 
 
-\n
-\n
-== The Explain Operator ==
-\n<br>
+
+
+
+
+## The Explain Operator 
+
+<br>
 '''<tt>explain()</tt>'''
 <br>In order to optimise queries you need to know how the storage engine executed that type of query. You can use the <tt>explain</tt> operator to see how a query was executed.<br>
 
@@ -373,10 +408,10 @@
       }
     }
 
-<br>The <tt>explain</tt> operator returns an object with the following attributes.<br>\n
+<br>The <tt>explain</tt> operator returns an object with the following attributes.<br>
+
 *cursor: describes how the result set was computed.
 *scannedIndexEntries: how many index entries were scanned
 *scannedDocuments: how many documents were scanned
 *matchedDocuments: the sum of all matched documents in each step
-*runtime: the runtime in seconds \n\n 
-\n    \n
+*runtime: the runtime in seconds
