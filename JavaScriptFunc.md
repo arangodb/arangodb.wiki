@@ -121,7 +121,9 @@ Drops the index. If the index does not exists, then `false` is returned. If the 
  
 
 
- `<b>ensureGeoIndex(<em>location</em>)</b>`
+
+
+<b>ensureGeoIndex(<em>location</em>)</b>
 
 Creates a geo-spatial index on all documents using <em>location</em> as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
@@ -197,7 +199,9 @@ In case that the index was successfully created, the index indetifier is returne
  
 
 
- `<b>getIndexes()</b>`
+
+
+<b>getIndexes()</b>
 
 Returns a list of all indexes defined for the collection.
 
@@ -239,7 +243,9 @@ Selects all documents of a collection and returns a cursor.
  
 
 
- `<b>distance()</b>`
+
+
+<b>distance()</b>
 
 Aguments the result-set of a `near` or `within` query with the distance between the document and the given point. The distance is returned in an attribute `_distance`. This is the distance in meters.
 
@@ -299,7 +305,9 @@ Same as above, with the exception, that the distance is returned in an attribute
  
 
 
- `<b>document(<em>document-identifier</em>)</b>`
+
+
+<b>document(<em>document-identifier</em>)</b>
 
 The `document` operator finds a document given it's identifier. It returns the empty result set or a result set containing the document with document identifier <em>document-identifier</em>.
 
@@ -310,7 +318,9 @@ The `document` operator finds a document given it's identifier. It returns the e
  
 
 
- `<b>geo(<em>location</em>)</b>`
+
+
+<b>geo(<em>location</em>)</b>
 
 The next `near` operator will use the specific geo-spatial index.
 
@@ -357,7 +367,9 @@ Assume you have a location stored as list in the attribute `home` and a destinat
  
 
 
- `<b>limit(<em>number</em>)</b>`
+
+
+<b>limit(<em>number</em>)</b>
 
 Limits a result to the first <em>number</em> documents. Specifying a limit of `0` returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of `-n`, this will return the last `n` documents instead.
 
@@ -378,7 +390,9 @@ Limits a result to the first <em>number</em> documents. Specifying a limit of `0
  
 
 
- `<b>near(<em>latitiude</em>, <em>longitude</em>)</b>`
+
+
+<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
 
 This will find at most 100 documents near the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted according to the distance, with the nearest document coming first.
 
@@ -470,14 +484,18 @@ This will return the first <em>count</em> documents together with their distance
 If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
- `<b>select()</b>`
+
+
+<b>select()</b>
 
 The "select" operator finds all documents which match a given example.
 
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING 
 
 
- `<b>skip(<em>number</em>)</b>`
+
+
+<b>skip(<em>number</em>)</b>
 
 Skips the first <em>number</em> documents.
 
@@ -495,7 +513,9 @@ Skips the first <em>number</em> documents.
  
 
 
- `<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>`
+
+
+<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
 
 This will find all documents with in a given radius around the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is unsorted.
 
@@ -593,7 +613,9 @@ If the result set was limited by the `limit` operator or documents were skiped u
  
 
 
- `<b>explain()</b>`
+
+
+<b>explain()</b>
 
 In order to optimise queries you need to know how the storage engine executed that type of query. You can use the `explain` operator to see how a query was executed.
 
@@ -657,7 +679,9 @@ The `explain` operator returns an object with the following attributes.
 
 
 
- `<b>hasNext()</b>`
+
+
+<b>hasNext()</b>
 
 The `hasNext` operator returns `true`, if the cursor still has documents. In this case the next document can be accessed using the `next` operator, which will advance the cursor.
 
@@ -668,7 +692,9 @@ The `hasNext` operator returns `true`, if the cursor still has documents. In thi
  
 
 
- `<b>next()</b>`
+
+
+<b>next()</b>
 
 If the `hasNext` operator returns `true`, if the cursor still has documents. In this case the next document can be accessed using the `next` operator, which will advance the cursor.
 
@@ -679,7 +705,9 @@ If the `hasNext` operator returns `true`, if the cursor still has documents. In 
  
 
 
- `<b>show()</b>`
+
+
+<b>show()</b>
 
 Shows the representation of the query.
 
@@ -699,7 +727,9 @@ Converts a string representation of a JSON object into a JavaScript object.
  
 
 
- `<b>logLevel()</b>`
+
+
+<b>logLevel()</b>
 
 Returns the current log-level as string.
 
@@ -725,7 +755,9 @@ Changes the current log-level. Valid log-level are:
  
 
 
- `<b>output(string1, string2, string3, ...)</b>`
+
+
+<b>output(string1, string2, string3, ...)</b>
 
 Outputs the arguments to standard output.
 
@@ -735,7 +767,9 @@ Outputs the arguments to standard output.
  
 
 
- `<b>print(arg1, arg2, arg3, ...)</b>`
+
+
+<b>print(arg1, arg2, arg3, ...)</b>
 
 Prints the arguments. If an argument is an object having a function print, then this function is called. Otherwise `toJson` is used. After each argument a newline is printed.
 
@@ -757,11 +791,15 @@ Prints the arguments. If an argument is an object having a function print, then 
  
 
 
- [processCsvFile](group__V8Shell_1ga81b1ef9b7fceb805a76d6e4f30c83e48) 
 
- [processJsonFile](group__V8Shell_1ga779697ff830c273619a4f19e829937f5) 
 
- <b>`time()`</b>
+
+
+
+
+
+
+<b>`time()`</b>
 
 Returns the current time in seconds.
 
