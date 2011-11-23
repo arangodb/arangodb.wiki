@@ -107,7 +107,7 @@ It is possible to define more than one geo-spatial index per collection. In this
 
 ### Create a Geo-Spatial Index 
 
-##### ensureGeoIndex(<em>location</em>)
+<b>ensureGeoIndex(<em>location</em>)</b>
 
 Creates a geo-spatial index on all documents using <em>location</em> as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
@@ -143,13 +143,13 @@ In case that the index was successfully created, the index indetifier is returne
 
 
 
-##### ensureGeoIndex(<em>location</em>, <em>geojson</em>)
+<b>ensureGeoIndex(<em>location</em>, <em>geojson</em>)</b>
 
 As above. If <em>geoJson</em> is true, than the order within the list is longitude followed by latitiude. This corresponds to the format described in
 
 http://geojson.org/geojson-spec.html#positions
 
-##### ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)
+<b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em> and <em>longitude</em> as paths the latitiude and the longitude. The value of the attribute <em>latitiude</em> and of the attribute <em>longitude</em> must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
 
@@ -198,7 +198,7 @@ In case that the index was successfully created, the index indetifier is returne
 
 ### The Near Operator 
 
-##### near(<em>latitiude</em>, <em>longitude</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
 
 This will find at most 100 documents near the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted according to the distance, with the nearest document coming first.
 
@@ -234,7 +234,7 @@ This will find at most 100 documents near the coordinate (<em>latitiude</em>, <e
 
 If you need the distance as well, then you can use
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance()
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -251,7 +251,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -268,11 +268,11 @@ This will add an attribute <em>name</em> to all documents returned, which contai
 
 
 
-##### near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)</b>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em> can be more than 100. To get less or more than 100 documents with distances, use
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)</b>
 
 This will return the first <em>count</em> documents together with their distances in meters.
 
@@ -318,15 +318,15 @@ If you have more then one geo-spatial index, you can use the `geo` operator to s
 
 ### The Geo Operator 
 
-##### geo(<em>location</em>)
+<b>geo(<em>location</em>)</b>
 
 The next `near` operator will use the specific geo-spatial index.
 
-##### geo(<em>location</em>, <em>geoJson</em>)
+<b>geo(<em>location</em>, <em>geoJson</em>)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
-##### geo(<em>latitiude</em>, <em>longitude</em>)
+<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
@@ -466,7 +466,7 @@ If you are implementation pagination, then you need the total amount of document
 
 ## The Explain Operator 
 
-##### explain()
+<b>explain()</b>
 
 In order to optimise queries you need to know how the storage engine executed that type of query. You can use the `explain` operator to see how a query was executed.
 

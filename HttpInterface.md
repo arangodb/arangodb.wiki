@@ -41,7 +41,7 @@ You can then use the rest interface to extract the documents.
 
 The following functions can be used to build the result-set.
 
-##### all()
+<b>all()</b>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -104,7 +104,7 @@ Aguments the result-set of a `near` or `within` query with the distance of the d
 
 
 
-##### distance(<em>name</em>)
+<b>distance(<em>name</em>)</b>
 
 Same as above, with the exception, that the distance is returned in an attribute called <em>name</em>.
 
@@ -152,11 +152,11 @@ The `document` operator finds a document given it's identifier. It returns the e
 
 The next `near` operator will use the specific geo-spatial index.
 
-##### geo(<em>location</em>, <em>geoJson</em>)
+<b>geo(<em>location</em>, <em>geoJson</em>)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
-##### geo(<em>latitiude</em>, <em>longitude</em>)
+<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
@@ -258,7 +258,7 @@ This will find at most 100 documents near the coordinate (<em>latitiude</em>, <e
 
 If you need the distance as well, then you can use
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance()
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -275,7 +275,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -292,11 +292,11 @@ This will add an attribute <em>name</em> to all documents returned, which contai
 
 
 
-##### near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)</b>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em> can be more than 100. To get less or more than 100 documents with distances, use
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)</b>
 
 This will return the first <em>count</em> documents together with their distances in meters.
 
@@ -391,7 +391,7 @@ This will find all documents with in a given radius around the coordinate (<em>l
 
 If you need the distance as well, then you can use
 
-##### within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()
+<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -408,7 +408,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-##### within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)
+<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
 
