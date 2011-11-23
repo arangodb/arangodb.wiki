@@ -74,7 +74,7 @@ This will select all documents and prints the first 20 documents. If there are m
 
 
 
-In the above examples `db.examples.all` defines a query. Printing that query, executes the query and returns a cursor to the result set. The first 20 documents are printed and the query (resp. cursor) is assigned to the variable `it`.
+In the above examples `db.examples.all()` defines a query. Printing that query, executes the query and returns a cursor to the result set. The first 20 documents are printed and the query (resp. cursor) is assigned to the variable `it`.
 
 A cursor can also be queried using `hasNext` and `next`. Calling either of these functions also executes the query, turning it into a cursor.
 
@@ -107,9 +107,9 @@ It is possible to define more than one geo-spatial index per collection. In this
 
 ### Create a Geo-Spatial Index 
 
-<b>`ensureGeoIndex( ''location'' )`</b>
+##### ensureGeoIndex(<em>location</em>)
 
-Creates a geo-spatial index on all documents using  ''location''  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
+Creates a geo-spatial index on all documents using <em>location</em> as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
 In case that the index was successfully created, the index indetifier is returned.
 
@@ -143,15 +143,15 @@ In case that the index was successfully created, the index indetifier is returne
 
 
 
-<b>`ensureGeoIndex( ''location'' ,  ''geojson'' )`</b>
+##### ensureGeoIndex(<em>location</em>, <em>geojson</em>)
 
-As above. If  ''geoJson''  is true, than the order within the list is longitude followed by latitiude. This corresponds to the format described in
+As above. If <em>geoJson</em> is true, than the order within the list is longitude followed by latitiude. This corresponds to the format described in
 
 http://geojson.org/geojson-spec.html#positions
 
-<b>`ensureGeoIndex( ''latitiude'' ,  ''longitude'' )`</b>
+##### ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)
 
-Creates a geo-spatial index on all documents using  ''latitiude''  and  ''longitude''  as paths the latitiude and the longitude. The value of the attribute  ''latitiude''  and of the attribute  ''longitude''  must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
+Creates a geo-spatial index on all documents using <em>latitiude</em> and <em>longitude</em> as paths the latitiude and the longitude. The value of the attribute <em>latitiude</em> and of the attribute <em>longitude</em> must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
 
 In case that the index was successfully created, the index indetifier is returned.
 
@@ -198,9 +198,9 @@ In case that the index was successfully created, the index indetifier is returne
 
 ### The Near Operator 
 
-<b>`near( ''latitiude'' ,  ''longitude'' )`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>)
 
-This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is sorted according to the distance, with the nearest document coming first.
+This will find at most 100 documents near the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted according to the distance, with the nearest document coming first.
 
 
 
@@ -234,7 +234,7 @@ This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''lo
 
 If you need the distance as well, then you can use
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).distance()`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).distance()
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -251,9 +251,9 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)
 
-This will add an attribute  ''name''  to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -268,13 +268,13 @@ This will add an attribute  ''name''  to all documents returned, which contains 
 
 
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)
 
-Limits the result to  ''count''  documents. Note that  ''count''  can be more than 100. To get less or more than 100 documents with distances, use
+Limits the result to <em>count</em> documents. Note that <em>count</em> can be more than 100. To get less or more than 100 documents with distances, use
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)
 
-This will return the first  ''count''  documents together with their distances in meters.
+This will return the first <em>count</em> documents together with their distances in meters.
 
 
 
@@ -318,15 +318,15 @@ If you have more then one geo-spatial index, you can use the `geo` operator to s
 
 ### The Geo Operator 
 
-<b>`geo( ''location'' )`</b>
+##### geo(<em>location</em>)
 
 The next `near` operator will use the specific geo-spatial index.
 
-<b>`geo( ''location'' ,  ''geoJson'' )`</b>
+##### geo(<em>location</em>, <em>geoJson</em>)
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
-<b>`geo( ''latitiude'' ,  ''longitude'' )`</b>
+##### geo(<em>latitiude</em>, <em>longitude</em>)
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
@@ -466,7 +466,7 @@ If you are implementation pagination, then you need the total amount of document
 
 ## The Explain Operator 
 
-<b>`explain()`</b>
+##### explain()
 
 In order to optimise queries you need to know how the storage engine executed that type of query. You can use the `explain` operator to see how a query was executed.
 

@@ -8,21 +8,21 @@ The AvocadoDB has a REST interface for accessing the resources. It provides a li
 
 ## Actions 
 
-Actions are small JavaScript functions which are used to compute the result of a request. Normally, the function will use the request parameter  ''collection''  to locate a collection, compute the result and return this result as JSON object.
+Actions are small JavaScript functions which are used to compute the result of a request. Normally, the function will use the request parameter <em>collection</em> to locate a collection, compute the result and return this result as JSON object.
 
 An action is defined using the function `defineAction`. You need to provide a path, a function, and a description of the parameters.
 
 
 
 
-This will define a new action accessible under `/_action/pagination`, with three parameters  ''collection'' ,  ''blocksize'' , and  ''page'' . The action function is called with two parameters  ''req''  and  ''res'' . The variable  ''req''  contains the request parameters. The result is stored in the variable  ''res'' .
+This will define a new action accessible under `/_action/pagination`, with three parameters <em>collection</em>, <em>blocksize</em>, and <em>page</em>. The action function is called with two parameters <em>req</em> and <em>res</em>. The variable <em>req</em> contains the request parameters. The result is stored in the variable <em>res</em>.
 
-The function `queryResult` is predefined. It expects three parameters, the request, the response, and a result set. The function `queryResult` uses the parameters  ''blocksize''  and  ''page''  to paginate the result.
-
-
+The function `queryResult` is predefined. It expects three parameters, the request, the response, and a result set. The function `queryResult` uses the parameters <em>blocksize</em> and <em>page</em> to paginate the result.
 
 
-The result contains the  ''total''  number of documents, the number of documents returned in  ''count'' , the  ''offset'' , the  ''blocksize'' , the current  ''page'' , and the  ''documents'' .
+
+
+The result contains the <em>total</em> number of documents, the number of documents returned in <em>count</em>, the <em>offset</em>, the <em>blocksize</em>, the current <em>page</em>, and the <em>documents</em>.
 
 There is an alternative function `queryReferences`, which will only return the document references, not the whole document.
 
@@ -41,7 +41,7 @@ You can then use the rest interface to extract the documents.
 
 The following functions can be used to build the result-set.
 
-<b>`all()`</b>
+##### all()
 
 Selects all documents of a collection and returns a cursor.
 
@@ -68,7 +68,7 @@ Selects all documents of a collection and returns a cursor.
  
 
 
- <b>`distance()`</b>
+ `<b>distance()</b>`
 
 Aguments the result-set of a `near` or `within` query with the distance of the document to the given point. The distance is returned in an attribute `_distance`. This is the distance in meters.
 
@@ -104,9 +104,9 @@ Aguments the result-set of a `near` or `within` query with the distance of the d
 
 
 
-<b>`distance( ''name'' )`</b>
+##### distance(<em>name</em>)
 
-Same as above, with the exception, that the distance is returned in an attribute called  ''name'' .
+Same as above, with the exception, that the distance is returned in an attribute called <em>name</em>.
 
 
 
@@ -134,9 +134,9 @@ Same as above, with the exception, that the distance is returned in an attribute
  
 
 
- <b>`document( ''document-identifier'' )`</b>
+ `<b>document(<em>document-identifier</em>)</b>`
 
-The `document` operator finds a document given it's identifier. It returns the empty result set or a result set containing the document with document identifier  ''document-identifier'' .
+The `document` operator finds a document given it's identifier. It returns the empty result set or a result set containing the document with document identifier <em>document-identifier</em>.
 
 
 
@@ -148,15 +148,15 @@ The `document` operator finds a document given it's identifier. It returns the e
  
 
 
- <b>`geo( ''location'' )`</b>
+ `<b>geo(<em>location</em>)</b>`
 
 The next `near` operator will use the specific geo-spatial index.
 
-<b>`geo( ''location'' ,  ''geoJson'' )`</b>
+##### geo(<em>location</em>, <em>geoJson</em>)
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
-<b>`geo( ''latitiude'' ,  ''longitude'' )`</b>
+##### geo(<em>latitiude</em>, <em>longitude</em>)
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
@@ -198,9 +198,9 @@ Assume you have a location stored as list in the attribute `home` and a destinat
  
 
 
- <b>`limit( ''number'' )`</b>
+ `<b>limit(<em>number</em>)</b>`
 
-Limits a result to the first  ''number''  documents. If  ''number''  is negative, the result set is limited to the last - ''number''  documents.
+Limits a result to the first <em>number</em> documents. If <em>number</em> is negative, the result set is limited to the last -<em>number</em> documents.
 
 
 
@@ -222,9 +222,9 @@ Limits a result to the first  ''number''  documents. If  ''number''  is negative
  
 
 
- <b>`near( ''latitiude'' ,  ''longitude'' )`</b>
+ `<b>near(<em>latitiude</em>, <em>longitude</em>)</b>`
 
-This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is sorted according to the distance, with the nearest document coming first.
+This will find at most 100 documents near the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted according to the distance, with the nearest document coming first.
 
 
 
@@ -258,7 +258,7 @@ This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''lo
 
 If you need the distance as well, then you can use
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).distance()`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).distance()
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -275,9 +275,9 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)
 
-This will add an attribute  ''name''  to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -292,13 +292,13 @@ This will add an attribute  ''name''  to all documents returned, which contains 
 
 
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)
 
-Limits the result to  ''count''  documents. Note that  ''count''  can be more than 100. To get less or more than 100 documents with distances, use
+Limits the result to <em>count</em> documents. Note that <em>count</em> can be more than 100. To get less or more than 100 documents with distances, use
 
-<b>`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`</b>
+##### near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)
 
-This will return the first  ''count''  documents together with their distances in meters.
+This will return the first <em>count</em> documents together with their distances in meters.
 
 
 
@@ -326,16 +326,16 @@ This will return the first  ''count''  documents together with their distances i
 If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
- <b>`select()`</b>
+ `<b>select()</b>`
 
 The "select" operator finds all documents which match a given example.
 
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING 
 
 
- <b>`skip( ''number'' )`</b>
+ `<b>skip(<em>number</em>)</b>`
 
-Skips the first  ''number''  documents.
+Skips the first <em>number</em> documents.
 
 
 
@@ -354,9 +354,9 @@ Skips the first  ''number''  documents.
  
 
 
- <b>`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' )`</b>
+ `<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>`
 
-This will find all documents with in a given radius around the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is unsorted.
+This will find all documents with in a given radius around the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is unsorted.
 
 
 
@@ -391,7 +391,7 @@ This will find all documents with in a given radius around the coordinate ( ''la
 
 If you need the distance as well, then you can use
 
-<b>`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance()`</b>
+##### within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -408,9 +408,9 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-<b>`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance( ''name'' )`</b>
+##### within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)
 
-This will add an attribute  ''name''  to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -467,9 +467,9 @@ Each resource has an identifier, which allows to access the given resource.
 
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An identifier for the revision is returned in the "ETag" field. If you modify a document, you can use the "ETag" field to detect conflicts.
 
-<b>`POST /_document/ ''collection-identifier'' `</b>
+<b>`POST /_document/<em>collection-identifier</em>`</b>
 
-Creates a new document in the collection identified by the  ''collection-identifier'' . A JSON representation of the document must be passed in the body of the POST request. If the document was created, then a HTTP 201 is returned and the "Location" header contains the path to the newly created document. The "ETag" contains the revision of the newly created document.
+Creates a new document in the collection identified by the <em>collection-identifier</em>. A JSON representation of the document must be passed in the body of the POST request. If the document was created, then a HTTP 201 is returned and the "Location" header contains the path to the newly created document. The "ETag" contains the revision of the newly created document.
 
 
 
@@ -486,7 +486,7 @@ Creates a new document in the collection identified by the  ''collection-identif
 
 
 
-If the  ''collection-identifier''  is unknown, then a HTTP 404 is returned.
+If the <em>collection-identifier</em> is unknown, then a HTTP 404 is returned.
 
 
 
@@ -520,9 +520,9 @@ If the body does not contain a valid JSON representation of an document, then a 
 
 
 
-<b>`POST /_document/ ''collection-name'' `</b>
+<b>`POST /_document/<em>collection-name</em>`</b>
 
-Creates a new document in the collection named  ''collection-name'' .
+Creates a new document in the collection named <em>collection-name</em>.
 
 
 
@@ -542,9 +542,9 @@ Creates a new document in the collection named  ''collection-name'' .
 
 
 
-<b>`GET /_document/ ''document-reference'' `</b>
+<b>`GET /_document/<em>document-reference</em>`</b>
 
-Returns the document referenced by  ''document-reference'' . If the document exists, then a HTTP 200 is returned and the JSON representation of the document is the body of the response.
+Returns the document referenced by <em>document-reference</em>. If the document exists, then a HTTP 200 is returned and the JSON representation of the document is the body of the response.
 
 
 
@@ -589,9 +589,9 @@ If the document-reference points to a non-existing document, then a HTTP 404 is 
 
 
 
-<b>`PUT /_document/ ''document-reference'' `</b>
+<b>`PUT /_document/<em>document-reference</em>`</b>
 
-Updates the document referenced by  ''document-reference'' . If the document exists and could be updated, then a HTTP 201 is returned and the "ETag" header contains the new revision of the document.
+Updates the document referenced by <em>document-reference</em>. If the document exists and could be updated, then a HTTP 201 is returned and the "ETag" header contains the new revision of the document.
 
 
 
@@ -671,9 +671,9 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
 
 
 
-<b>`PUT /_document/ ''document-reference'' ?policy= ''policy'' `</b>
+<b>`PUT /_document/<em>document-reference</em>?policy=<em>policy</em>`</b>
 
-As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last write will win.
+As before, if <em>policy</em> is `error`. If <em>pocily</em> is `last`, then the last write will win.
 
 
 
@@ -708,7 +708,7 @@ As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last 
 
 
 
-<b>`PUT /_document/ ''document-reference'' ?_rev= ''etag'' `</b>
+<b>`PUT /_document/<em>document-reference</em>?_rev=<em>etag</em>`</b>
 
 You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
 
@@ -740,9 +740,9 @@ You can also supply the etag using the parameter "_rev" instead of an "ETag" hea
 
 
 
-<b>`DELETE /_document/ ''document-reference'' `</b>
+<b>`DELETE /_document/<em>document-reference</em>`</b>
 
-Deletes the document referenced by  ''document-reference'' . If the document exists and could be deleted, then a HTTP 204 is returned.
+Deletes the document referenced by <em>document-reference</em>. If the document exists and could be deleted, then a HTTP 204 is returned.
 
 
 
@@ -806,10 +806,10 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
 
 
 
-<b>`DELETE /_document/ ''document-reference'' ?policy= ''policy'' `</b>
+<b>`DELETE /_document/<em>document-reference</em>?policy=<em>policy</em>`</b>
 
-As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last write will win.
+As before, if <em>policy</em> is `error`. If <em>pocily</em> is `last`, then the last write will win.
 
-<b>`DELETE /_document/ ''document-reference'' ?_rev= ''etag'' `</b>
+<b>`DELETE /_document/<em>document-reference</em>?_rev=<em>etag</em>`</b>
 
 You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
