@@ -9,7 +9,7 @@ A fluent interface is implemented by using method chaining to relay the instruct
 * selection by example
 
 
-* [geo coordinates](dc/d0e/DebugShell_1GeoFI)
+* geo coordinates
 
 
 * field selection (aka projection)
