@@ -2,7 +2,7 @@
 
 ## Database Selection
 
-[db.<database>](group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d)
+[db](group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d).<em>database</em>
 
 ## Database Functions
 
@@ -62,7 +62,9 @@ Deletes a document with a given document identifier. If the document does not ex
  
 
 
- `<b>replace(<em>document-identifier</em>, <em>document</em>)</b>`
+
+
+<b>replace(<em>document-identifier</em>, <em>document</em>)</b>
 
 Replaces an existing document. The <em>document-identifier</em> must point to a document in the current collection. This document is than replaced with the value given as second argument and the <em>document-identifier</em> is returned.
 
@@ -80,7 +82,9 @@ Replaces an existing document. The <em>document-identifier</em> must point to a 
  
 
 
- `<b>save(<em>document</em>)</b>`
+
+
+<b>save(<em>document</em>)</b>
 
 Saves a new document and returns the document-identifier.
 
