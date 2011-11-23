@@ -74,7 +74,7 @@ This will select all documents and prints the first 20 documents. If there are m
 
 
 
-In the above examples `db.examples.all()` defines a query. Printing that query, executes the query and returns a cursor to the result set. The first 20 documents are printed and the query (resp. cursor) is assigned to the variable `it`.
+In the above examples `db.examples.all` defines a query. Printing that query, executes the query and returns a cursor to the result set. The first 20 documents are printed and the query (resp. cursor) is assigned to the variable `it`.
 
 A cursor can also be queried using `hasNext` and `next`. Calling either of these functions also executes the query, turning it into a cursor.
 
@@ -98,7 +98,7 @@ A cursor can also be queried using `hasNext` and `next`. Calling either of these
 
 The AvocadoDB allows to selects documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbours that is a magnitude faster than a simple R* index.
 
-In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like `[ -10, +30 ]` (latitude first, followed by longitude) or an object like `{ lon: -10, lat: +30 }`. In order to find all documents within a given radius around a coordinate use the [within](dc/d0e/DebugShell_1WithinFI) operator. In order to find all documents near a given document use the [near](dc/d0e/DebugShell_1NearFI) operator.
+In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like `[ -10, +30 ]` (latitude first, followed by longitude) or an object like `{ lon: -10, lat: +30 }`. In order to find all documents within a given radius around a coordinate use the `within` operator. In order to find all documents near a given document use the `near` operator.
 
 It is possible to define more than one geo-spatial index per collection. In this case you must give a hint which of indexes should be used in a query.
 
@@ -107,7 +107,7 @@ It is possible to define more than one geo-spatial index per collection. In this
 
 ### Create a Geo-Spatial Index 
 
-`<b>ensureGeoIndex(<it>location</it>)</b>`
+<b>`ensureGeoIndex( ''location'' )`</b>
 
 Creates a geo-spatial index on all documents using  ''location''  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
@@ -253,7 +253,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 <b>`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`</b>
 
-This will add an attribute `name` to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute  ''name''  to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 

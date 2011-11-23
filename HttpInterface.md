@@ -200,7 +200,7 @@ Assume you have a location stored as list in the attribute `home` and a destinat
 
  <b>`limit( ''number'' )`</b>
 
-Limits a result to the first  ''number''  documents. If  ''number''  is negative, the result set is limited to the last  ''-number''  documents.
+Limits a result to the first  ''number''  documents. If  ''number''  is negative, the result set is limited to the last - ''number''  documents.
 
 
 
@@ -277,7 +277,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 <b>`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`</b>
 
-This will add an attribute `name` to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute  ''name''  to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
