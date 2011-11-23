@@ -34,7 +34,7 @@ A complete list of the available JavaScript functions can be found [here](d3/db6
 
 ## First Steps 
 
-For instance, in order to select all elements of a collection "examples", one can use the <tt>all</tt> operator.
+For instance, in order to select all elements of a collection "examples", one can use the `all` operator.
 
 
 
@@ -108,7 +108,7 @@ It is possible to define more than one geo-spatial index per collection. In this
 ### Create a Geo-Spatial Index 
 
 
-'''<tt>ensureGeoIndex( ''location'' )</tt>'''
+'''`ensureGeoIndex( ''location'' )`'''
 
 
 Creates a geo-spatial index on all documents using  ''location''  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
@@ -146,7 +146,7 @@ In case that the index was successfully created, the index indetifier is returne
 
 
 
-'''<tt>ensureGeoIndex( ''location'' ,  ''geojson'' )</tt>'''
+'''`ensureGeoIndex( ''location'' ,  ''geojson'' )`'''
 
 
 As above. If  ''geoJson''  is true, than the order within the list is longitude followed by latitiude. This corresponds to the format described in
@@ -154,7 +154,7 @@ As above. If  ''geoJson''  is true, than the order within the list is longitude 
 http://geojson.org/geojson-spec.html#positions
 
 
-'''<tt>ensureGeoIndex( ''latitiude'' ,  ''longitude'' )</tt>'''
+'''`ensureGeoIndex( ''latitiude'' ,  ''longitude'' )`'''
 
 
 Creates a geo-spatial index on all documents using  ''latitiude''  and  ''longitude''  as paths the latitiude and the longitude. The value of the attribute  ''latitiude''  and of the attribute  ''longitude''  must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
@@ -205,7 +205,7 @@ In case that the index was successfully created, the index indetifier is returne
 ### The Near Operator 
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' )`'''
 
 
 This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is sorted according to the distance, with the nearest document coming first.
@@ -243,10 +243,10 @@ This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''lo
 If you need the distance as well, then you can use
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).distance()</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).distance()`'''
 
 
-This will add an attribute <tt>_distance</tt> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -262,10 +262,10 @@ This will add an attribute <tt>_distance</tt> to all documents returned, which c
 
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`'''
 
 
-This will add an attribute <tt>name</tt> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `name` to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -281,13 +281,13 @@ This will add an attribute <tt>name</tt> to all documents returned, which contai
 
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`'''
 
 
 Limits the result to  ''count''  documents. Note that  ''count''  can be more than 100. To get less or more than 100 documents with distances, use
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`'''
 
 
 This will return the first  ''count''  documents together with their distances in meters.
@@ -315,7 +315,7 @@ This will return the first  ''count''  documents together with their distances i
 
 
 
-If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index. 
+If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
 
@@ -335,24 +335,24 @@ If you have more then one geo-spatial index, you can use the <tt>geo</tt> operat
 ### The Geo Operator 
 
 
-'''<tt>geo( ''location'' )</tt>'''
+'''`geo( ''location'' )`'''
 
 
-The next <tt>near</tt> operator will use the specific geo-spatial index.
+The next `near` operator will use the specific geo-spatial index.
 
 
-'''<tt>geo( ''location'' ,  ''geoJson'' )</tt>'''
+'''`geo( ''location'' ,  ''geoJson'' )`'''
 
 
-The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
+The next `near` or `within` operator will use the specific geo-spatial index.
 
 
-'''<tt>geo( ''latitiude'' ,  ''longitude'' )</tt>'''
+'''`geo( ''latitiude'' ,  ''longitude'' )`'''
 
 
-The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
+The next `near` or `within` operator will use the specific geo-spatial index.
 
-Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the <tt>geo</tt> operator to select, which coordinates to use in a near query.
+Assume you have a location stored as list in the attribute `home` and a destination stored in the attribute `work`. Than you can use the `geo` operator to select, which coordinates to use in a near query.
 
 
 
@@ -489,10 +489,10 @@ If you are implementation pagination, then you need the total amount of document
 ## The Explain Operator 
 
 
-'''<tt>explain()</tt>'''
+'''`explain()`'''
 
 
-In order to optimise queries you need to know how the storage engine executed that type of query. You can use the <tt>explain</tt> operator to see how a query was executed.
+In order to optimise queries you need to know how the storage engine executed that type of query. You can use the `explain` operator to see how a query was executed.
 
 
 
@@ -546,7 +546,7 @@ In order to optimise queries you need to know how the storage engine executed th
 
 
 
-The <tt>explain</tt> operator returns an object with the following attributes.
+The `explain` operator returns an object with the following attributes.
 
 
 * cursor: describes how the result set was computed.

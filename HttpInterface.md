@@ -10,21 +10,21 @@ The AvocadoDB has a REST interface for accessing the resources. It provides a li
 
 Actions are small JavaScript functions which are used to compute the result of a request. Normally, the function will use the request parameter  ''collection''  to locate a collection, compute the result and return this result as JSON object.
 
-An action is defined using the function <tt>defineAction</tt>. You need to provide a path, a function, and a description of the parameters.
+An action is defined using the function `defineAction`. You need to provide a path, a function, and a description of the parameters.
 
 
 
 
-This will define a new action accessible under <tt>/_action/pagination</tt>, with three parameters  ''collection'' ,  ''blocksize'' , and  ''page'' . The action function is called with two parameters  ''req''  and  ''res'' . The variable  ''req''  contains the request parameters. The result is stored in the variable  ''res'' .
+This will define a new action accessible under `/_action/pagination`, with three parameters  ''collection'' ,  ''blocksize'' , and  ''page'' . The action function is called with two parameters  ''req''  and  ''res'' . The variable  ''req''  contains the request parameters. The result is stored in the variable  ''res'' .
 
-The function <tt>queryResult</tt> is predefined. It expects three parameters, the request, the response, and a result set. The function <tt>queryResult</tt> uses the parameters  ''blocksize''  and  ''page''  to paginate the result.
+The function `queryResult` is predefined. It expects three parameters, the request, the response, and a result set. The function `queryResult` uses the parameters  ''blocksize''  and  ''page''  to paginate the result.
 
 
 
 
 The result contains the  ''total''  number of documents, the number of documents returned in  ''count'' , the  ''offset'' , the  ''blocksize'' , the current  ''page'' , and the  ''documents'' .
 
-There is an alternative function <tt>queryReferences</tt>, which will only return the document references, not the whole document.
+There is an alternative function `queryReferences`, which will only return the document references, not the whole document.
 
 
 
@@ -42,7 +42,7 @@ You can then use the rest interface to extract the documents.
 The following functions can be used to build the result-set.
 
 
-'''<tt>all()</tt>'''
+'''`all()`'''
 
 
 Selects all documents of a collection and returns a cursor.
@@ -71,10 +71,10 @@ Selects all documents of a collection and returns a cursor.
 
 
  
-'''<tt>distance()</tt>'''
+'''`distance()`'''
 
 
-Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with the distance of the document to the given point. The distance is returned in an attribute <tt>_distance</tt>. This is the distance in meters.
+Aguments the result-set of a `near` or `within` query with the distance of the document to the given point. The distance is returned in an attribute `_distance`. This is the distance in meters.
 
 
 
@@ -109,7 +109,7 @@ Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with the dis
 
 
 
-'''<tt>distance( ''name'' )</tt>'''
+'''`distance( ''name'' )`'''
 
 
 Same as above, with the exception, that the distance is returned in an attribute called  ''name'' .
@@ -141,10 +141,10 @@ Same as above, with the exception, that the distance is returned in an attribute
 
 
  
-'''<tt>document( ''document-identifier'' )</tt>'''
+'''`document( ''document-identifier'' )`'''
 
 
-The <tt>document</tt> operator finds a document given it's identifier. It returns the empty result set or a result set containing the document with document identifier  ''document-identifier'' .
+The `document` operator finds a document given it's identifier. It returns the empty result set or a result set containing the document with document identifier  ''document-identifier'' .
 
 
 
@@ -157,24 +157,24 @@ The <tt>document</tt> operator finds a document given it's identifier. It return
 
 
  
-'''<tt>geo( ''location'' )</tt>'''
+'''`geo( ''location'' )`'''
 
 
-The next <tt>near</tt> operator will use the specific geo-spatial index.
+The next `near` operator will use the specific geo-spatial index.
 
 
-'''<tt>geo( ''location'' ,  ''geoJson'' )</tt>'''
+'''`geo( ''location'' ,  ''geoJson'' )`'''
 
 
-The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
+The next `near` or `within` operator will use the specific geo-spatial index.
 
 
-'''<tt>geo( ''latitiude'' ,  ''longitude'' )</tt>'''
+'''`geo( ''latitiude'' ,  ''longitude'' )`'''
 
 
-The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
+The next `near` or `within` operator will use the specific geo-spatial index.
 
-Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the <tt>geo</tt> operator to select, which coordinates to use in a near query.
+Assume you have a location stored as list in the attribute `home` and a destination stored in the attribute `work`. Than you can use the `geo` operator to select, which coordinates to use in a near query.
 
 
 
@@ -213,7 +213,7 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
 
 
  
-'''<tt>limit( ''number'' )</tt>'''
+'''`limit( ''number'' )`'''
 
 
 Limits a result to the first  ''number''  documents. If  ''number''  is negative, the result set is limited to the last  ''-number''  documents.
@@ -239,7 +239,7 @@ Limits a result to the first  ''number''  documents. If  ''number''  is negative
 
 
  
-'''<tt>near( ''latitiude'' ,  ''longitude'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' )`'''
 
 
 This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is sorted according to the distance, with the nearest document coming first.
@@ -277,10 +277,10 @@ This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''lo
 If you need the distance as well, then you can use
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).distance()</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).distance()`'''
 
 
-This will add an attribute <tt>_distance</tt> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -296,10 +296,10 @@ This will add an attribute <tt>_distance</tt> to all documents returned, which c
 
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`'''
 
 
-This will add an attribute <tt>name</tt> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `name` to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -315,13 +315,13 @@ This will add an attribute <tt>name</tt> to all documents returned, which contai
 
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`'''
 
 
 Limits the result to  ''count''  documents. Note that  ''count''  can be more than 100. To get less or more than 100 documents with distances, use
 
 
-'''<tt>near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )</tt>'''
+'''`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`'''
 
 
 This will return the first  ''count''  documents together with their distances in meters.
@@ -349,11 +349,11 @@ This will return the first  ''count''  documents together with their distances i
 
 
 
-If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index. 
+If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
  
-'''<tt>select()</tt>'''
+'''`select()`'''
 
 
 The "select" operator finds all documents which match a given example.
@@ -362,7 +362,7 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIII
 
 
  
-'''<tt>skip( ''number'' )</tt>'''
+'''`skip( ''number'' )`'''
 
 
 Skips the first  ''number''  documents.
@@ -385,7 +385,7 @@ Skips the first  ''number''  documents.
 
 
  
-'''<tt>within( ''latitiude'' ,  ''longitude'' ,  ''radius'' )</tt>'''
+'''`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' )`'''
 
 
 This will find all documents with in a given radius around the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is unsorted.
@@ -424,10 +424,10 @@ This will find all documents with in a given radius around the coordinate ( ''la
 If you need the distance as well, then you can use
 
 
-'''<tt>within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance()</tt>'''
+'''`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance()`'''
 
 
-This will add an attribute <tt>_distance</tt> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
 
 
@@ -443,7 +443,7 @@ This will add an attribute <tt>_distance</tt> to all documents returned, which c
 
 
 
-'''<tt>within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance( ''name'' )</tt>'''
+'''`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance( ''name'' )`'''
 
 
 This will add an attribute  ''name''  to all documents returned, which contains the distance of the given point and the document in meter.
@@ -461,7 +461,7 @@ This will add an attribute  ''name''  to all documents returned, which contains 
 
 
 
-If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index. 
+If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
 
@@ -504,7 +504,7 @@ Each resource has an identifier, which allows to access the given resource.
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An identifier for the revision is returned in the "ETag" field. If you modify a document, you can use the "ETag" field to detect conflicts.
 
 
-'''<tt>POST /_document/ ''collection-identifier'' </tt>'''
+'''`POST /_document/ ''collection-identifier'' `'''
 
 
 Creates a new document in the collection identified by the  ''collection-identifier'' . A JSON representation of the document must be passed in the body of the POST request. If the document was created, then a HTTP 201 is returned and the "Location" header contains the path to the newly created document. The "ETag" contains the revision of the newly created document.
@@ -559,7 +559,7 @@ If the body does not contain a valid JSON representation of an document, then a 
 
 
 
-'''<tt>POST /_document/ ''collection-name'' </tt>'''
+'''`POST /_document/ ''collection-name'' `'''
 
 
 Creates a new document in the collection named  ''collection-name'' .
@@ -583,7 +583,7 @@ Creates a new document in the collection named  ''collection-name'' .
 
 
 
-'''<tt>GET /_document/ ''document-reference'' </tt>'''
+'''`GET /_document/ ''document-reference'' `'''
 
 
 Returns the document referenced by  ''document-reference'' . If the document exists, then a HTTP 200 is returned and the JSON representation of the document is the body of the response.
@@ -632,7 +632,7 @@ If the document-reference points to a non-existing document, then a HTTP 404 is 
 
 
 
-'''<tt>PUT /_document/ ''document-reference'' </tt>'''
+'''`PUT /_document/ ''document-reference'' `'''
 
 
 Updates the document referenced by  ''document-reference'' . If the document exists and could be updated, then a HTTP 201 is returned and the "ETag" header contains the new revision of the document.
@@ -716,10 +716,10 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
 
 
 
-'''<tt>PUT /_document/ ''document-reference'' ?policy= ''policy'' </tt>'''
+'''`PUT /_document/ ''document-reference'' ?policy= ''policy'' `'''
 
 
-As before, if  ''policy''  is <tt>error</tt>. If  ''pocily''  is <tt>last</tt>, then the last write will win.
+As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last write will win.
 
 
 
@@ -755,7 +755,7 @@ As before, if  ''policy''  is <tt>error</tt>. If  ''pocily''  is <tt>last</tt>, 
 
 
 
-'''<tt>PUT /_document/ ''document-reference'' ?_rev= ''etag'' </tt>'''
+'''`PUT /_document/ ''document-reference'' ?_rev= ''etag'' `'''
 
 
 You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
@@ -789,7 +789,7 @@ You can also supply the etag using the parameter "_rev" instead of an "ETag" hea
 
 
 
-'''<tt>DELETE /_document/ ''document-reference'' </tt>'''
+'''`DELETE /_document/ ''document-reference'' `'''
 
 
 Deletes the document referenced by  ''document-reference'' . If the document exists and could be deleted, then a HTTP 204 is returned.
@@ -857,13 +857,13 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
 
 
 
-'''<tt>DELETE /_document/ ''document-reference'' ?policy= ''policy'' </tt>'''
+'''`DELETE /_document/ ''document-reference'' ?policy= ''policy'' `'''
 
 
-As before, if  ''policy''  is <tt>error</tt>. If  ''pocily''  is <tt>last</tt>, then the last write will win.
+As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last write will win.
 
 
-'''<tt>DELETE /_document/ ''document-reference'' ?_rev= ''etag'' </tt>'''
+'''`DELETE /_document/ ''document-reference'' ?_rev= ''etag'' `'''
 
 
 You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
