@@ -4,12 +4,12 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 
 <b>--log.file <em>filename</em></b>
 
-This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that, if the file named by <em>filename</em> does not exist, it will be created. However, if the file already exists, output is appended to the file. Use `+` to log to standard error. Use `""` to disable logging to file. 
+This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that, if the file named by <em>filename</em> does not exist, it will be created. However, if the file already exists, output is appended to the file. Use `+` to log to standard error. Use `-` to log to standard output. Use `""` to disable logging to file. 
 
 
 
 
-<b>--log.file <em>severity</em></b>
+<b>--log.severity <em>severity</em></b>
 
 This parameter provides a set of standard log severities which can be used. The current arguments accepted are:
 
@@ -129,5 +129,64 @@ when this command line option is set.
 
 
 
-## Mascine Readable Logging
+## Maschine Readable Logging
+
+<b>--log.application <em>name</em></b>
+
+Specifies the <em>name</em> of the application which should be logged if this item of information is to be logged. 
+
+
+
+
+<b>--log.facility <em>name</em></b>
+
+Specifies the name of the server instance which should be logged if this item of information is to be logged. 
+
+
+
+
+<b>--log.format <em>format</em></b>
+
+If the log output is machine (or machine readable), then this parameter allows you to configure the format of the output. The following placeholders are available:
+
+* A the application name
+* C the category which caused the output (e.g. FATAL, ERROR, WARNING etc.)
+* E extras
+* F facility
+* H the host name to log
+* K task
+* M message identifier
+* P peg
+* S severity
+* T date/time stamp
+* U measure unit
+* V measure value
+* Z date/time stamp in GMT (zulu)
+* f source code module
+* l source code line
+* m source code method
+* p pid
+* s pthread identifier
+* t tid
+* u user identifier
+* x the actual text
+
+
+
+The default format is
+
+`Z;1;S;C;H;p-t;F;A;f;m;K;f:l;x;P;u;V;U;E` 
+
+
+ 
+
+
+
+
+<b>--log.hostname <em>name</em></b>
+
+Specifies the <em>name</em> of the operating environment (the "hostname") which should be logged if this item of information is to be logged. Note that there is no default hostname. 
+
+
+ 
 
