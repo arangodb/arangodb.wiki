@@ -2,6 +2,22 @@
 
 There are two different kinds of logs. Human-readable logs and machine-readable logs. The human-readable logs are used to provide an administration with information about the server. The machine-readable logs are used to provide statistics about executed requests and timings about computation steps.
 
+<b>--log.file <em>filename</em></b>
+
+This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that, if the file named by <em>filename</em> does not exist, it will be created. However, if the file already exists, output is appended to the file. Use `+` to log to standard error. Use `""` to disable logging to file. 
+
+
+
+
+<b>--log.syslog <em>arg</em></b>
+
+If this option is set, then in addition to output being directed to the standard output (or to a specified file, in the case that the command line log.file option was set), log output is also sent to the system logging facility. The <em>arg</em> is the system log facility to use. See syslog for further details. 
+
+
+
+
+## Human Readable Logging
+
 <b>--log.level <em>level</em></b>
 
 Allows the user to choose the level of information which is logged by the server. The argument <em>level</em> is specified as a string and can be one of the values listed below. Note that, fatal errors, that is, errors which cause the server to terminate, are always logged irrespective of the log level assigned by the user.
@@ -63,5 +79,36 @@ For example,
 Note that, setting the log level to trace will also result in all errors, warnings, status information, and debug information to be logged as well. 
 
 
- 
+
+
+<b>--log.line-number</b>
+
+Normally, if an human readable fatal, error, warning or info message is logged, no information about the file and line number is provided. The file and line number is only logged for debug and trace message. This option can be use to always log these pieces of information. 
+
+
+
+
+<b>--log.prefix <em>prefix</em></b>
+
+This option is used specify an prefix to logged text. 
+
+
+
+
+<b>--log.thread</b>
+
+Whenever log output is generated, the process ID is written as part of the log information. Setting this option appends the thread id of the calling thread to the process id. For example,
+
+`2010-09-20T13:04:01Z [19355] INFO SimpleVOC ready for business` `2010-09-20T13:04:01Z [19355] INFO VOC version 1.6.1 (6734:6766)`
+
+when no thread is logged and
+
+`2010-09-20T13:04:17Z [19371-18446744072487317056] INFO SimpleVOC ready for business` `2010-09-20T13:04:17Z [19371-18446744072487317056] INFO VOC version 1.6.1 (6734:6766)`
+
+when this command line option is set. 
+
+
+
+
+## Mascine Readable Logging
 
