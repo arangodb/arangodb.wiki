@@ -478,20 +478,20 @@ If you have more then one geo-spatial index, you can use the <tt>geo</tt> operat
 Each resource has an identifier, which allows to access the given resource.
 
 
-
-*collection: A collection can be referenced using the collection identifier or the collection name.
-
-
-*document: A document can be referenced using the collection identifier and the document identifier. Alternativly you can use a document reference which is a string of the form "collection-identifier:document-identifier".
+* collection: A collection can be referenced using the collection identifier or the collection name.
 
 
-*index: An index can be referenced using the index identifier.
+* document: A document can be referenced using the collection identifier and the document identifier. Alternativly you can use a document reference which is a string of the form "collection-identifier:document-identifier".
 
 
-*revision: Each document has a unique document identifier. However, it is possible to update documents. In this case the document identifier stays the same. Each new revision of such a document gets a new revision number.
+* index: An index can be referenced using the index identifier.
 
 
-*etag: A revision of a document has an etag.
+* revision: Each document has a unique document identifier. However, it is possible to update documents. In this case the document identifier stays the same. Each new revision of such a document gets a new revision number.
+
+
+* etag: A revision of a document has an etag.
+
 
 
 

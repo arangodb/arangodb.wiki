@@ -6,23 +6,23 @@ The debug shell provides a fluent interface to access the database directly toge
 A fluent interface is implemented by using method chaining to relay the instruction context of a subsequent call. The AvocadoDB provides the following methods:
 
 
-
-*selection by example
-
-
-*[[dc/d0e/DebugShell_1GeoFI|geo coordinates]]
+* selection by example
 
 
-*field selection (aka projection)
+* [[dc/d0e/DebugShell_1GeoFI|geo coordinates]]
 
 
-*sorting
+* field selection (aka projection)
 
 
-*cursors
+* sorting
 
 
-*pagination of the result-set
+* cursors
+
+
+* pagination of the result-set
+
 
 
 
@@ -547,17 +547,16 @@ In order to optimise queries you need to know how the storage engine executed th
 The <tt>explain</tt> operator returns an object with the following attributes.
 
 
-
-*cursor: describes how the result set was computed.
-
-
-*scannedIndexEntries: how many index entries were scanned
+* cursor: describes how the result set was computed.
 
 
-*scannedDocuments: how many documents were scanned
+* scannedIndexEntries: how many index entries were scanned
 
 
-*matchedDocuments: the sum of all matched documents in each step
+* scannedDocuments: how many documents were scanned
 
 
-*runtime: the runtime in seconds
+* matchedDocuments: the sum of all matched documents in each step
+
+
+* runtime: the runtime in seconds
