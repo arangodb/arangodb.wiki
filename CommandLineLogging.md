@@ -9,6 +9,25 @@ This option allows the user to specify the name of a file to which information i
 
 
 
+<b>--log.file <em>severity</em></b>
+
+This parameter provides a set of standard log severities which can be used. The current arguments accepted are:
+
+* exception
+* technical
+* functional
+* development
+* human
+* all (human and non-human)
+* non-human (exception, technical, functional, and development)
+
+
+
+The default is all. 
+
+
+
+
 <b>--log.syslog <em>arg</em></b>
 
 If this option is set, then in addition to output being directed to the standard output (or to a specified file, in the case that the command line log.file option was set), log output is also sent to the system logging facility. The <em>arg</em> is the system log facility to use. See syslog for further details. 
