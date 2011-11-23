@@ -1,17 +1,12 @@
-# Lightweight HTTP Interface 
+# Lightweight HTTP Interface
 
-    
 The AvocadoDB has a REST interface for accessing the resources. It provides a lightweight HTTP interface to execute actions.
 
-
-
-
-## Actions 
+## Actions
 
 Actions are small JavaScript functions which are used to compute the result of a request. Normally, the function will use the request parameter <em>collection</em> to locate a collection, compute the result and return this result as JSON object.
 
 An action is defined using the function `defineAction`. You need to provide a path, a function, and a description of the parameters.
-
 
 
 
@@ -21,11 +16,9 @@ The function `queryResult` is predefined. It expects three parameters, the reque
 
 
 
-
 The result contains the <em>total</em> number of documents, the number of documents returned in <em>count</em>, the <em>offset</em>, the <em>blocksize</em>, the current <em>page</em>, and the <em>documents</em>.
 
 There is an alternative function `queryReferences`, which will only return the document references, not the whole document.
-
 
 
 
@@ -33,19 +26,13 @@ You can then use the rest interface to extract the documents.
 
 
 
-
-
-
-
-### Query Building Functions 
+### Query Building Functions
 
 The following functions can be used to build the result-set.
 
 <b>all()</b>
 
 Selects all documents of a collection and returns a cursor.
-
-
 
     avocado> db.five.save({ doc : 1 })
     "5961858:7207042"
@@ -64,15 +51,12 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 3, "_id" : "5961858:7338114" }
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
-
  
 
 
  `<b>distance()</b>`
 
 Aguments the result-set of a `near` or `within` query with the distance between the document and the given point. The distance is returned in an attribute `_distance`. This is the distance in meters.
-
-
 
     avocado> db.geo.ensureGeoIndex("loc");
     162534834
@@ -103,12 +87,9 @@ Aguments the result-set of a `near` or `within` query with the distance between 
     ...more results...
 
 
-
 <b>distance(<em>name</em>)</b>
 
 Same as above, with the exception, that the distance is returned in an attribute called <em>name</em>.
-
-
 
     avocado> db.geo.near(0,0).distance("name");
     { "name" : "0_0",
@@ -130,7 +111,6 @@ Same as above, with the exception, that the distance is returned in an attribute
       "_id" : "144958:22284920",
       "name" : 2476171.4106209576 }
     ...more results...
-
  
 
 
@@ -138,13 +118,10 @@ Same as above, with the exception, that the distance is returned in an attribute
 
 The `document` operator finds a document given it's identifier. It returns the empty result set or a result set containing the document with document identifier <em>document-identifier</em>.
 
-
-
     avocado> var x = db.examples.all().next();
     
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
-
  
 
 
@@ -161,8 +138,6 @@ The next `near` or `within` operator will use the specific geo-spatial index.
 The next `near` or `within` operator will use the specific geo-spatial index.
 
 Assume you have a location stored as list in the attribute `home` and a destination stored in the attribute `work`. Than you can use the `geo` operator to select, which coordinates to use in a near query.
-
-
 
     avocado> db.complex.drop()
     true
@@ -194,15 +169,12 @@ Assume you have a location stored as list in the attribute `home` and a destinat
     { "name" : "Name_-10_-170", "home" : [ -10, -170 ], "work" : [ 10, 170 ], "_id" : "..." }
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
-
  
 
 
  `<b>limit(<em>number</em>)</b>`
 
 Limits a result to the first <em>number</em> documents. Specifying a limit of `0` returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of `-n`, this will return the last `n` documents instead.
-
-
 
     avocado> db.five.all();
     { "doc" : 2, "_id" : "5961858:7272578" }
@@ -218,15 +190,12 @@ Limits a result to the first <em>number</em> documents. Specifying a limit of `0
     avocado> db.five.all().limit(-2);
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
-
  
 
 
  `<b>near(<em>latitiude</em>, <em>longitude</em>)</b>`
 
 This will find at most 100 documents near the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted according to the distance, with the nearest document coming first.
-
-
 
     avocado> db.geo.drop();
     true
@@ -255,14 +224,11 @@ This will find at most 100 documents near the coordinate (<em>latitiude</em>, <e
     100
 
 
-
 If you need the distance as well, then you can use
 
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance between the given point and the document in meter.
-
-
 
     avocado> db.geo.near(0,0).distance();
     { "name" : "0_0", "loc" : [ 0, 0 ], "_id" : "144958:24840824", "_distance" : 0 }
@@ -274,12 +240,9 @@ This will add an attribute `_distance` to all documents returned, which contains
     ...more results...
 
 
-
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
-
-
 
     avocado> db.geo.near(0,0).distance("my_distance");
     { "name" : "0_0", "loc" : [ 0, 0 ], "_id" : "144958:24840824", "my_distance" : 0 }
@@ -291,7 +254,6 @@ This will add an attribute <em>name</em> to all documents returned, which contai
     ...more results...
 
 
-
 <b>near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)</b>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em> can be more than 100. To get less or more than 100 documents with distances, use
@@ -299,8 +261,6 @@ Limits the result to <em>count</em> documents. Note that <em>count</em> can be m
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)</b>
 
 This will return the first <em>count</em> documents together with their distances in meters.
-
-
 
     avocado> db.geo.near(0,0).limit(5);
     { "name" : "0_0", "loc" : [ 0, 0 ], "_id" : "144958:24840824" }
@@ -322,7 +282,6 @@ This will return the first <em>count</em> documents together with their distance
     { "name" : "0_10", "loc" : [ 0, 10 ], "_id" : "144958:24906360", "distance" : 1111949.2664455874 }
 
 
-
 If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
@@ -337,8 +296,6 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIII
 
 Skips the first <em>number</em> documents.
 
-
-
     avocado> db.five.all();
     { "doc" : 2, "_id" : "5961858:7272578" }
     { "doc" : 4, "_id" : "5961858:7403650" }
@@ -350,15 +307,12 @@ Skips the first <em>number</em> documents.
     { "doc" : 3, "_id" : "5961858:7338114" }
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
-
  
 
 
  `<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>`
 
 This will find all documents with in a given radius around the coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list is unsorted.
-
-
 
     avocado> db.geo.drop();
     true
@@ -388,14 +342,11 @@ This will find all documents with in a given radius around the coordinate (<em>l
     69
 
 
-
 If you need the distance as well, then you can use
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance between the given point and the document in meter.
-
-
 
     avocado> db.geo.within(0,0,5 * 1000 * 1000).distance();
     { "name" : "Name0-0", "loc" : [ 0, 0 ], "_id" : "162972:24607900", "_distance" : 0 }
@@ -407,12 +358,9 @@ This will add an attribute `_distance` to all documents returned, which contains
     ...more results...
 
 
-
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
-
-
 
     avocado> db.geo.within(0,0,5 * 1000 * 1000).distance("my_distance");
     { "name" : "Name0-0", "loc" : [ 0, 0 ], "_id" : "162972:24607900", "my_distance" : 0 }
@@ -424,54 +372,30 @@ This will add an attribute <em>name</em> to all documents returned, which contai
     ...more results...
 
 
-
 If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
 
 
-
-
-
-
-
-
-
-## REST Interface 
+## REST Interface
 
 Each resource has an identifier, which allows to access the given resource.
 
-
 * collection: A collection can be referenced using the collection identifier or the collection name.
-
-
 * document: A document can be referenced using the collection identifier and the document identifier. Alternativly you can use a document reference which is a string of the form "collection-identifier:document-identifier".
-
-
 * index: An index can be referenced using the index identifier.
-
-
 * revision: Each document has a unique document identifier. However, it is possible to update documents. In this case the document identifier stays the same. Each new revision of such a document gets a new revision number.
-
-
 * etag: A revision of a document has an etag.
 
 
 
-
-
-
-
-
-### CRUD for Documents 
+### CRUD for Documents
 
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An identifier for the revision is returned in the "ETag" field. If you modify a document, you can use the "ETag" field to detect conflicts.
 
 <b>`POST /_document/<em>collection-identifier</em>`</b>
 
 Creates a new document in the collection identified by the <em>collection-identifier</em>. A JSON representation of the document must be passed in the body of the POST request. If the document was created, then a HTTP 201 is returned and the "Location" header contains the path to the newly created document. The "ETag" contains the revision of the newly created document.
-
-
 
     > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/9496015
     { "Hallo" : "World" }
@@ -485,10 +409,7 @@ Creates a new document in the collection identified by the <em>collection-identi
     content-length: 0
 
 
-
 If the <em>collection-identifier</em> is unknown, then a HTTP 404 is returned.
-
-
 
     > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/9496016
     { "Hallo" : "World" }
@@ -502,10 +423,7 @@ If the <em>collection-identifier</em> is unknown, then a HTTP 404 is returned.
     { "error" : true, "message" : "collection /_collection/9496016 not found", "code" : 404}
 
 
-
 If the body does not contain a valid JSON representation of an document, then a HTTP 400 is returned.
-
-
 
     > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/9496015
     { Hallo }
@@ -519,12 +437,9 @@ If the body does not contain a valid JSON representation of an document, then a 
     { "error" : true, "message" : "expecting attribute name", "code" : 400}
 
 
-
 <b>`POST /_document/<em>collection-name</em>`</b>
 
 Creates a new document in the collection named <em>collection-name</em>.
-
-
 
     > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/examples
     { "Hallo" : "World" }
@@ -536,7 +451,6 @@ Creates a new document in the collection named <em>collection-name</em>.
     etag: "13389200"
     location: /_document/9496015:13389200
     content-length: 0
-
  
 
 
@@ -545,8 +459,6 @@ Creates a new document in the collection named <em>collection-name</em>.
 <b>`GET /_document/<em>document-reference</em>`</b>
 
 Returns the document referenced by <em>document-reference</em>. If the document exists, then a HTTP 200 is returned and the JSON representation of the document is the body of the response.
-
-
 
     > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/examples
     { "Hallo" : "World" }
@@ -570,10 +482,7 @@ Returns the document referenced by <em>document-reference</em>. If the document 
     {"Hallo":"World","_id":"9496015:13658604"}
 
 
-
 If the document-reference points to a non-existing document, then a HTTP 404 is returned and the body contains an error document.
-
-
 
     > curl --dump - http://localhost:8529/_document/145168:2176785
     HTTP/1.1 404 Not Found
@@ -583,7 +492,6 @@ If the document-reference points to a non-existing document, then a HTTP 404 is 
     content-length: 94
     
     { "error" : true, "message" : "document /_document/145168:2176785 not found", "code" : 404}
-
  
 
 
@@ -592,8 +500,6 @@ If the document-reference points to a non-existing document, then a HTTP 404 is 
 <b>`PUT /_document/<em>document-reference</em>`</b>
 
 Updates the document referenced by <em>document-reference</em>. If the document exists and could be updated, then a HTTP 201 is returned and the "ETag" header contains the new revision of the document.
-
-
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_document/9496015:13658604
     { "Hallo" : "You" }
@@ -616,10 +522,7 @@ Updates the document referenced by <em>document-reference</em>. If the document 
     {"Hallo":"You","_id":"9496015:13658604"}
 
 
-
 If the document does not exists, then a HTTP 404 is returned.
-
-
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_document/9496015:13658605
     {}
@@ -633,10 +536,7 @@ If the document does not exists, then a HTTP 404 is returned.
     { "error" : true, "message" : "document /_document/9496015:13658605 not found", "code" : 404}
 
 
-
 If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a HTTP 409 conflict is returned and no update is performed.
-
-
 
     > curl -X GET --dump - http://localhost:8529/_document/9496015:13658604
     HTTP/1.1 200 OK
@@ -670,12 +570,9 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
 
-
 <b>`PUT /_document/<em>document-reference</em>?policy=<em>policy</em>`</b>
 
 As before, if <em>policy</em> is `error`. If <em>pocily</em> is `last`, then the last write will win.
-
-
 
     > curl -X GET --dump - http://localhost:8529/_document/9496015:13658604
     HTTP/1.1 200 OK
@@ -707,12 +604,9 @@ As before, if <em>policy</em> is `error`. If <em>pocily</em> is `last`, then the
     content-length: 0
 
 
-
 <b>`PUT /_document/<em>document-reference</em>?_rev=<em>etag</em>`</b>
 
 You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
-
-
 
     > curl -X GET --dump - http://localhost:8529/_document/9496015:13658604
     HTTP/1.1 200 OK
@@ -734,7 +628,6 @@ You can also supply the etag using the parameter "_rev" instead of an "ETag" hea
     content-length: 101
     
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
-
  
 
 
@@ -743,8 +636,6 @@ You can also supply the etag using the parameter "_rev" instead of an "ETag" hea
 <b>`DELETE /_document/<em>document-reference</em>`</b>
 
 Deletes the document referenced by <em>document-reference</em>. If the document exists and could be deleted, then a HTTP 204 is returned.
-
-
 
     > curl -X GET --dump - http://localhost:8529/_document/9496015:13658604
     HTTP/1.1 200 OK
@@ -765,10 +656,7 @@ Deletes the document referenced by <em>document-reference</em>. If the document 
     
 
 
-
 If the document does not exists, then a HTTP 404 is returned.
-
-
 
     > curl -X DELETE --dump - http://localhost:8529/_document/9496015:13658604
     HTTP/1.1 404 Not Found
@@ -780,10 +668,7 @@ If the document does not exists, then a HTTP 404 is returned.
     { "error" : true, "message" : "document /_document/9496015:13658604 not found", "code" : 404}
 
 
-
 If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a HTTP 409 conflict is returned and no delete is performed.
-
-
 
     > curl -X GET --dump - http://localhost:8529/_document/9496015:13658604
     HTTP/1.1 200 OK
@@ -805,11 +690,14 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
 
-
 <b>`DELETE /_document/<em>document-reference</em>?policy=<em>policy</em>`</b>
 
 As before, if <em>policy</em> is `error`. If <em>pocily</em> is `last`, then the last write will win.
 
 <b>`DELETE /_document/<em>document-reference</em>?_rev=<em>etag</em>`</b>
 
-You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
+You can also supply the etag using the parameter "_rev" instead of an "ETag" header. 
+
+
+ 
+
