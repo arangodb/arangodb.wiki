@@ -718,7 +718,7 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
 ## Global Functions
 
-{fromJson(<em>string</em>)}
+<b>fromJson(<em>string</em>)</b>
 
 Converts a string representation of a JSON object into a JavaScript object.
 
@@ -799,7 +799,7 @@ Prints the arguments. If an argument is an object having a function print, then 
 
 
 
-{time()}
+<b>time()</b>
 
 Returns the current time in seconds.
 
