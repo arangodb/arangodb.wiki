@@ -149,33 +149,33 @@ Specifies the name of the server instance which should be logged if this item of
 
 If the log output is machine (or machine readable), then this parameter allows you to configure the format of the output. The following placeholders are available:
 
-* `A` the application name
-* `C` the category which caused the output (e.g. FATAL, ERROR, WARNING etc.)
-* `E` extras
-* `F` facility
-* `H` the host name to log
-* `K` task
-* `M` message identifier
-* `P` peg
-* `S` severity
-* `T` date/time stamp
-* `U` measure unit
-* `V` measure value
-* `Z` date/time stamp in GMT (zulu)
-* `f` source code module
-* `l` source code line
-* `m` source code method
-* `p` pid
-* `s` pthread identifier
-* `t` tid
-* `u` user identifier
-* `x` the actual text
+* `%A` the application name
+* `%C` the category which caused the output (e.g. FATAL, ERROR, WARNING etc.)
+* `%E` extras
+* `%F` facility
+* `%H` the host name to log
+* `%K` task
+* `%M` message identifier
+* `%P` peg
+* `%S` severity
+* `%T` date/time stamp
+* `%U` measure unit
+* `%V` measure value
+* `%Z` date/time stamp in GMT (zulu)
+* `%f` source code module
+* `%l` source code line
+* `%m` source code method
+* `%p` pid
+* `%s` pthread identifier
+* `%t` tid
+* `%u` user identifier
+* `%x` the actual text
 
 
 
 The default format is
 
-`Z;1;S;C;H;p-t;F;A;f;m;K;f:l;x;P;u;V;U;E` 
+`%Z;1;%S;%C;%H;%p-%t;%F;%A;%f;%m;%K;%f:%l;%x;%P;%u;%V;%U;%E` 
 
 
  
