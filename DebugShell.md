@@ -455,7 +455,7 @@ Assume you have a location stored as list in the attribute `home` and a destinat
 
 ## The Limit Operator 
 
-If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 documents. In this case, you can the "limit()" operator. This operators works like LIMIT in MySQL, it specifies a maximal number of documents to return.
+If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 documents. In this case, you can the `limit` operator. This operators works like LIMIT in MySQL, it specifies a maximal number of documents to return.
 
 
 
@@ -468,7 +468,7 @@ If, for example, you display the result of a user search, then you are in genera
 
 
 
-Specifying a limit of "0" returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of -n, this will return the last n documents instead.
+Specifying a limit of `0` returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of `-n`, this will return the last `n` documents instead.
 
 
 
@@ -482,6 +482,32 @@ Specifying a limit of "0" returns no documents at all. If you do not need a limi
 
 
 
+<b>limit(<em>number</em>)</b>
+
+Limits a result to the first <em>number</em> documents. Specifying a limit of `0` returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of `-n`, this will return the last `n` documents instead.
+
+
+
+    avocado> db.five.all();
+    { "doc" : 2, "_id" : "5961858:7272578" }
+    { "doc" : 4, "_id" : "5961858:7403650" }
+    { "doc" : 3, "_id" : "5961858:7338114" }
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+    
+    avocado> db.five.all().limit(2);
+    { "doc" : 2, "_id" : "5961858:7272578" }
+    { "doc" : 4, "_id" : "5961858:7403650" }
+    
+    avocado> db.five.all().limit(-2);
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+
+ 
+
+
+
+
 
 
 
@@ -489,7 +515,7 @@ Specifying a limit of "0" returns no documents at all. If you do not need a limi
 
 ## The Skip Operator 
 
-"skip" used together with "limit" can be used to implement pagination. The "skip" operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use "skip(n * 10).limit(10)" to access the n.th page.
+`skip` used together with `limit` can be used to implement pagination. The `skip` operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use `skip(n * 10).limit(10)` to access the n.th page.
 
 
 
@@ -516,6 +542,29 @@ Specifying a limit of "0" returns no documents at all. If you do not need a limi
 
 
 
+<b>skip(<em>number</em>)</b>
+
+Skips the first <em>number</em> documents.
+
+
+
+    avocado> db.five.all();
+    { "doc" : 2, "_id" : "5961858:7272578" }
+    { "doc" : 4, "_id" : "5961858:7403650" }
+    { "doc" : 3, "_id" : "5961858:7338114" }
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+    
+    avocado> db.five.all().skip(2);
+    { "doc" : 3, "_id" : "5961858:7338114" }
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+
+ 
+
+
+
+
 
 
 
@@ -523,15 +572,40 @@ Specifying a limit of "0" returns no documents at all. If you do not need a limi
 
 ## The Count Operator 
 
-If you are implementation pagination, then you need the total amount of documents a query returned. "count()" just does this. It returns the total amount of documents regardless of any "limit()" and "skip()" operator used before the "count()". If you really want these to be taken into account, use "count(true)".
+<b>count()</b>
+
+The `count` operator counts the number of document in the result set and returns that number. The `count` operator ignores any limits and returns the total number of documents found.
 
 
 
-    > db.examples.skip(10).limit(2).count();
-    33
+    avocado> db.five.all().count();
+    5
     
-    > db.examples.skip(10).limit(2).count(true);
-    2
+    avocado> var cursor = db.five.all();
+    
+    avocado> cursor.next();
+    { "doc" : 2, "_id" : "5961858:7272578" }
+    
+    avocado> cursor.count();
+    5
+
+
+
+<b>count(true)</b>
+
+If the result set was limited by the `limit` operator or documents were skiped using the `skip` operator, the `count` operator with argument `true` will use the number of elements in the final result set - after applying `limit` and `skip`.
+
+
+
+    avocado> cursor.count();
+    5
+    avocado> db.five.limit(1).count();
+    5
+    avocado> db.five.limit(1).count(true);
+    1
+
+ 
+
 
 
 

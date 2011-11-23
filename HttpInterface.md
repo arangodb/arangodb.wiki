@@ -200,7 +200,7 @@ Assume you have a location stored as list in the attribute `home` and a destinat
 
  `<b>limit(<em>number</em>)</b>`
 
-Limits a result to the first <em>number</em> documents. If <em>number</em> is negative, the result set is limited to the last -<em>number</em> documents.
+Limits a result to the first <em>number</em> documents. Specifying a limit of `0` returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of `-n`, this will return the last `n` documents instead.
 
 
 
