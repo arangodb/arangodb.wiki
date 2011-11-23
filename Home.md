@@ -1,5 +1,5 @@
 # Avocado
 
-* [Starting the AvocadoDB](StartStop)
-* [Lightweight HTTP Interface](HttpInterface)
-* [Debug Shell](DebugShell)
+* [Starting the AvocadoDB](wiki/StartStop)
+* [Lightweight HTTP Interface](wiki/HttpInterface)
+* [Debug Shell](wiki/DebugShell)
