@@ -468,20 +468,6 @@ If, for example, you display the result of a user search, then you are in genera
 
 
 
-Specifying a limit of `0` returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of `-n`, this will return the last `n` documents instead.
-
-
-
-    > db.examples.limit(5).limit(2);
-    { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
-    { "age" : 8, "name" : "Name8", "first_name" : "Yes", "_id" : "9496015:11519861" }
-    
-    > db.examples.limit(5).limit(-2);
-    { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "9496015:10733429" }
-    { "age" : 25, "name" : "Name25", "first_name" : "Yes", "_id" : "9496015:12633973" }
-
-
-
 <b>limit(<em>number</em>)</b>
 
 Limits a result to the first <em>number</em> documents. Specifying a limit of `0` returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of `-n`, this will return the last `n` documents instead.
