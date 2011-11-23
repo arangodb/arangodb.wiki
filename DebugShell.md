@@ -98,7 +98,7 @@ A cursor can also be queried using `hasNext` and `next`. Calling either of these
 
 The AvocadoDB allows to selects documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbours that is a magnitude faster than a simple R* index.
 
-In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like `[ -10, +30 ]` (latitude first, followed by longitude) or an object like `{ lon: -10, lat: +30 }`. In order to find all documents within a given radius around a coordinate use the [within__#5__ operator. In order to find all documents near a given document use the __#4__dc/d0e/DebugShell_1NearFI__#6__near](dc/d0e/DebugShell_1WithinFI) operator.
+In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like `[ -10, +30 ]` (latitude first, followed by longitude) or an object like `{ lon: -10, lat: +30 }`. In order to find all documents within a given radius around a coordinate use the [within](dc/d0e/DebugShell_1WithinFI) operator. In order to find all documents near a given document use the [near](dc/d0e/DebugShell_1NearFI) operator.
 
 It is possible to define more than one geo-spatial index per collection. In this case you must give a hint which of indexes should be used in a query.
 
