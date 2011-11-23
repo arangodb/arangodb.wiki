@@ -107,9 +107,7 @@ It is possible to define more than one geo-spatial index per collection. In this
 
 ### Create a Geo-Spatial Index 
 
-
-'''`ensureGeoIndex( ''location'' )`'''
-
+<b>`ensureGeoIndex( ''location'' )`</b>
 
 Creates a geo-spatial index on all documents using  ''location''  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
@@ -145,17 +143,13 @@ In case that the index was successfully created, the index indetifier is returne
 
 
 
-
-'''`ensureGeoIndex( ''location'' ,  ''geojson'' )`'''
-
+<b>`ensureGeoIndex( ''location'' ,  ''geojson'' )`</b>
 
 As above. If  ''geoJson''  is true, than the order within the list is longitude followed by latitiude. This corresponds to the format described in
 
 http://geojson.org/geojson-spec.html#positions
 
-
-'''`ensureGeoIndex( ''latitiude'' ,  ''longitude'' )`'''
-
+<b>`ensureGeoIndex( ''latitiude'' ,  ''longitude'' )`</b>
 
 Creates a geo-spatial index on all documents using  ''latitiude''  and  ''longitude''  as paths the latitiude and the longitude. The value of the attribute  ''latitiude''  and of the attribute  ''longitude''  must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
 
@@ -204,9 +198,7 @@ In case that the index was successfully created, the index indetifier is returne
 
 ### The Near Operator 
 
-
-'''`near( ''latitiude'' ,  ''longitude'' )`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' )`</b>
 
 This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is sorted according to the distance, with the nearest document coming first.
 
@@ -242,9 +234,7 @@ This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''lo
 
 If you need the distance as well, then you can use
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).distance()`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).distance()`</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -261,9 +251,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`</b>
 
 This will add an attribute `name` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -280,15 +268,11 @@ This will add an attribute `name` to all documents returned, which contains the 
 
 
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`</b>
 
 Limits the result to  ''count''  documents. Note that  ''count''  can be more than 100. To get less or more than 100 documents with distances, use
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`</b>
 
 This will return the first  ''count''  documents together with their distances in meters.
 
@@ -334,21 +318,15 @@ If you have more then one geo-spatial index, you can use the `geo` operator to s
 
 ### The Geo Operator 
 
-
-'''`geo( ''location'' )`'''
-
+<b>`geo( ''location'' )`</b>
 
 The next `near` operator will use the specific geo-spatial index.
 
-
-'''`geo( ''location'' ,  ''geoJson'' )`'''
-
+<b>`geo( ''location'' ,  ''geoJson'' )`</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
-
-'''`geo( ''latitiude'' ,  ''longitude'' )`'''
-
+<b>`geo( ''latitiude'' ,  ''longitude'' )`</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
@@ -488,9 +466,7 @@ If you are implementation pagination, then you need the total amount of document
 
 ## The Explain Operator 
 
-
-'''`explain()`'''
-
+<b>`explain()`</b>
 
 In order to optimise queries you need to know how the storage engine executed that type of query. You can use the `explain` operator to see how a query was executed.
 

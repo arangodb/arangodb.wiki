@@ -41,9 +41,7 @@ You can then use the rest interface to extract the documents.
 
 The following functions can be used to build the result-set.
 
-
-'''`all()`'''
-
+<b>`all()`</b>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -70,9 +68,7 @@ Selects all documents of a collection and returns a cursor.
  
 
 
- 
-'''`distance()`'''
-
+ <b>`distance()`</b>
 
 Aguments the result-set of a `near` or `within` query with the distance of the document to the given point. The distance is returned in an attribute `_distance`. This is the distance in meters.
 
@@ -108,9 +104,7 @@ Aguments the result-set of a `near` or `within` query with the distance of the d
 
 
 
-
-'''`distance( ''name'' )`'''
-
+<b>`distance( ''name'' )`</b>
 
 Same as above, with the exception, that the distance is returned in an attribute called  ''name'' .
 
@@ -140,9 +134,7 @@ Same as above, with the exception, that the distance is returned in an attribute
  
 
 
- 
-'''`document( ''document-identifier'' )`'''
-
+ <b>`document( ''document-identifier'' )`</b>
 
 The `document` operator finds a document given it's identifier. It returns the empty result set or a result set containing the document with document identifier  ''document-identifier'' .
 
@@ -156,21 +148,15 @@ The `document` operator finds a document given it's identifier. It returns the e
  
 
 
- 
-'''`geo( ''location'' )`'''
-
+ <b>`geo( ''location'' )`</b>
 
 The next `near` operator will use the specific geo-spatial index.
 
-
-'''`geo( ''location'' ,  ''geoJson'' )`'''
-
+<b>`geo( ''location'' ,  ''geoJson'' )`</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
-
-'''`geo( ''latitiude'' ,  ''longitude'' )`'''
-
+<b>`geo( ''latitiude'' ,  ''longitude'' )`</b>
 
 The next `near` or `within` operator will use the specific geo-spatial index.
 
@@ -212,9 +198,7 @@ Assume you have a location stored as list in the attribute `home` and a destinat
  
 
 
- 
-'''`limit( ''number'' )`'''
-
+ <b>`limit( ''number'' )`</b>
 
 Limits a result to the first  ''number''  documents. If  ''number''  is negative, the result set is limited to the last  ''-number''  documents.
 
@@ -238,9 +222,7 @@ Limits a result to the first  ''number''  documents. If  ''number''  is negative
  
 
 
- 
-'''`near( ''latitiude'' ,  ''longitude'' )`'''
-
+ <b>`near( ''latitiude'' ,  ''longitude'' )`</b>
 
 This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is sorted according to the distance, with the nearest document coming first.
 
@@ -276,9 +258,7 @@ This will find at most 100 documents near the coordinate ( ''latitiude'' ,  ''lo
 
 If you need the distance as well, then you can use
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).distance()`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).distance()`</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -295,9 +275,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).distance( ''name'' )`</b>
 
 This will add an attribute `name` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -314,15 +292,11 @@ This will add an attribute `name` to all documents returned, which contains the 
 
 
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).limit( ''count'' )`</b>
 
 Limits the result to  ''count''  documents. Note that  ''count''  can be more than 100. To get less or more than 100 documents with distances, use
 
-
-'''`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`'''
-
+<b>`near( ''latitiude'' ,  ''longitude'' ).distance().limit( ''count'' )`</b>
 
 This will return the first  ''count''  documents together with their distances in meters.
 
@@ -352,18 +326,14 @@ This will return the first  ''count''  documents together with their distances i
 If you have more then one geo-spatial index, you can use the `geo` operator to select a particular index. 
 
 
- 
-'''`select()`'''
-
+ <b>`select()`</b>
 
 The "select" operator finds all documents which match a given example.
 
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING 
 
 
- 
-'''`skip( ''number'' )`'''
-
+ <b>`skip( ''number'' )`</b>
 
 Skips the first  ''number''  documents.
 
@@ -384,9 +354,7 @@ Skips the first  ''number''  documents.
  
 
 
- 
-'''`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' )`'''
-
+ <b>`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' )`</b>
 
 This will find all documents with in a given radius around the coordinate ( ''latitiude'' ,  ''longitude'' ). The returned list is unsorted.
 
@@ -423,9 +391,7 @@ This will find all documents with in a given radius around the coordinate ( ''la
 
 If you need the distance as well, then you can use
 
-
-'''`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance()`'''
-
+<b>`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance()`</b>
 
 This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -442,9 +408,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 
 
-
-'''`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance( ''name'' )`'''
-
+<b>`within( ''latitiude'' ,  ''longitude'' ,  ''radius'' ).distance( ''name'' )`</b>
 
 This will add an attribute  ''name''  to all documents returned, which contains the distance of the given point and the document in meter.
 
@@ -503,9 +467,7 @@ Each resource has an identifier, which allows to access the given resource.
 
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An identifier for the revision is returned in the "ETag" field. If you modify a document, you can use the "ETag" field to detect conflicts.
 
-
-'''`POST /_document/ ''collection-identifier'' `'''
-
+<b>`POST /_document/ ''collection-identifier'' `</b>
 
 Creates a new document in the collection identified by the  ''collection-identifier'' . A JSON representation of the document must be passed in the body of the POST request. If the document was created, then a HTTP 201 is returned and the "Location" header contains the path to the newly created document. The "ETag" contains the revision of the newly created document.
 
@@ -558,9 +520,7 @@ If the body does not contain a valid JSON representation of an document, then a 
 
 
 
-
-'''`POST /_document/ ''collection-name'' `'''
-
+<b>`POST /_document/ ''collection-name'' `</b>
 
 Creates a new document in the collection named  ''collection-name'' .
 
@@ -582,9 +542,7 @@ Creates a new document in the collection named  ''collection-name'' .
 
 
 
-
-'''`GET /_document/ ''document-reference'' `'''
-
+<b>`GET /_document/ ''document-reference'' `</b>
 
 Returns the document referenced by  ''document-reference'' . If the document exists, then a HTTP 200 is returned and the JSON representation of the document is the body of the response.
 
@@ -631,9 +589,7 @@ If the document-reference points to a non-existing document, then a HTTP 404 is 
 
 
 
-
-'''`PUT /_document/ ''document-reference'' `'''
-
+<b>`PUT /_document/ ''document-reference'' `</b>
 
 Updates the document referenced by  ''document-reference'' . If the document exists and could be updated, then a HTTP 201 is returned and the "ETag" header contains the new revision of the document.
 
@@ -715,9 +671,7 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
 
 
 
-
-'''`PUT /_document/ ''document-reference'' ?policy= ''policy'' `'''
-
+<b>`PUT /_document/ ''document-reference'' ?policy= ''policy'' `</b>
 
 As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last write will win.
 
@@ -754,9 +708,7 @@ As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last 
 
 
 
-
-'''`PUT /_document/ ''document-reference'' ?_rev= ''etag'' `'''
-
+<b>`PUT /_document/ ''document-reference'' ?_rev= ''etag'' `</b>
 
 You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
 
@@ -788,9 +740,7 @@ You can also supply the etag using the parameter "_rev" instead of an "ETag" hea
 
 
 
-
-'''`DELETE /_document/ ''document-reference'' `'''
-
+<b>`DELETE /_document/ ''document-reference'' `</b>
 
 Deletes the document referenced by  ''document-reference'' . If the document exists and could be deleted, then a HTTP 204 is returned.
 
@@ -856,14 +806,10 @@ If an etag is supplied in the "ETag" field, then the AvocadoDB checks that the r
 
 
 
-
-'''`DELETE /_document/ ''document-reference'' ?policy= ''policy'' `'''
-
+<b>`DELETE /_document/ ''document-reference'' ?policy= ''policy'' `</b>
 
 As before, if  ''policy''  is `error`. If  ''pocily''  is `last`, then the last write will win.
 
-
-'''`DELETE /_document/ ''document-reference'' ?_rev= ''etag'' `'''
-
+<b>`DELETE /_document/ ''document-reference'' ?_rev= ''etag'' `</b>
 
 You can also supply the etag using the parameter "_rev" instead of an "ETag" header.
