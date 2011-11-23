@@ -737,7 +737,7 @@ Returns the current log-level as string.
     "info"
 
 
-<b>logLevel(level)</b>
+<b>logLevel(<em>level</em>)</b>
 
 Changes the current log-level. Valid log-level are:
 
@@ -757,7 +757,7 @@ Changes the current log-level. Valid log-level are:
 
 
 
-<b>output(string1, string2, string3, ...)</b>
+<b>output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b>
 
 Outputs the arguments to standard output.
 
@@ -768,7 +768,7 @@ Outputs the arguments to standard output.
 
 
 
-<b>print(arg1, arg2, arg3, ...)</b>
+<b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
 
 Prints the arguments. If an argument is an object having a function print, then this function is called. Otherwise `toJson` is used. After each argument a newline is printed.
 
