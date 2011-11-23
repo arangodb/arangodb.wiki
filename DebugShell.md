@@ -143,9 +143,9 @@ In case that the index was successfully created, the index indetifier is returne
 
 
 
-<b>ensureGeoIndex(<em>location</em>, <em>geojson</em>)</b>
+<b>ensureGeoIndex(<em>location</em>, `true`)</b>
 
-As above. If <em>geoJson</em> is true, than the order within the list is longitude followed by latitiude. This corresponds to the format described in
+As above which the exception, that the order within the list is longitude followed by latitiude. This corresponds to the format described in
 
 http://geojson.org/geojson-spec.html#positions
 
