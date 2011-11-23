@@ -13,7 +13,7 @@ A fluent interface is implemented by using method chaining to relay the instruct
 
 
 
-A complete list of the available JavaScript functions can be found [here](JavaScriptFuncIndex).
+A complete list of the available JavaScript functions can be found [here](JavaScriptFunc).
 
 ## First Steps
 
