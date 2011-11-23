@@ -107,7 +107,7 @@ It is possible to define more than one geo-spatial index per collection. In this
 
 ### Create a Geo-Spatial Index 
 
-<b>`ensureGeoIndex( ''location'' )`</b>
+`<b>ensureGeoIndex(<it>location</it>)</b>`
 
 Creates a geo-spatial index on all documents using  ''location''  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitiude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
