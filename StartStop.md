@@ -1,10 +1,15 @@
 # Starting and stopping
 
-The AvocadoDB has two mode of operations: as server, where it will answer to HTTP request, see [Lightweight HTTP Interface](HttpInterface), and a debug shell, where you can access the database directly, see [Debug Shell](DebugShell).
+The AvocadoDB has two mode of operations: as server, where it will
+answer to HTTP request, see [Lightweight HTTP Interface](HttpInterface),
+and a debug shell, where you can access the database directly, see
+[Debug Shell](DebugShell).
 
 The following main command-line options are available.
 
 <b>--log.level <em>level</em></b>
 
-Allows the user to choose the level of information which is logged by the server. The arg is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see [here](CommandLineLogging). 
-
+Allows the user to choose the level of information which is logged by
+the server. The arg is specified as a string and can be one of the
+following values: fatal, error, warning, info, debug, trace. For more
+information see [here](CommandLineLogging).
