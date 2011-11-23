@@ -236,7 +236,7 @@ If you need the distance as well, then you can use
 
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
 
-This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `_distance` to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -253,7 +253,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)</b>
 
-This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -350,7 +350,7 @@ If you need the distance as well, then you can use
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()</b>
 
-This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `_distance` to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -367,7 +367,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)</b>
 
-This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 

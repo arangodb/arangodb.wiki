@@ -70,7 +70,7 @@ Selects all documents of a collection and returns a cursor.
 
  `<b>distance()</b>`
 
-Aguments the result-set of a `near` or `within` query with the distance of the document to the given point. The distance is returned in an attribute `_distance`. This is the distance in meters.
+Aguments the result-set of a `near` or `within` query with the distance between the document and the given point. The distance is returned in an attribute `_distance`. This is the distance in meters.
 
 
 
@@ -260,7 +260,7 @@ If you need the distance as well, then you can use
 
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
 
-This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `_distance` to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -277,7 +277,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)</b>
 
-This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -393,7 +393,7 @@ If you need the distance as well, then you can use
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()</b>
 
-This will add an attribute `_distance` to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute `_distance` to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -410,7 +410,7 @@ This will add an attribute `_distance` to all documents returned, which contains
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)</b>
 
-This will add an attribute <em>name</em> to all documents returned, which contains the distance of the given point and the document in meter.
+This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
