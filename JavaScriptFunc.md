@@ -781,6 +781,23 @@ each argument a newline is printed.
     { "Hallo" : "World" }
     World
 
+<b>processCsvFile(<em>filename</em>, <em>callback</em>)</b>
+
+Processes a CSV file. The <em>callback</em> function is called for line
+in the file. The seperator is `,` and the quote is `"`.
+
+<b>processCsvFile(<em>filename</em>, <em>callback</em>,
+<em>options</em>)</b>
+
+Processes a CSV file. The <em>callback</em> function is called for line
+in the file. The <em>options</em> must be an object. The value of
+`seperator` set the seperator character and `quote` the quote character.
+
+<b>processJsonFile(<em>filename</em>, <em>callback</em>)</b>
+
+Processes a JSON file. The file must contain the JSON objects each on
+its own line. The <em>callback</em> function is called for each object.
+
 <b>time()</b>
 
 Returns the current time in seconds.

@@ -205,7 +205,7 @@ distances in meters.
 If you have more then one geo-spatial index, you can use the `geo`
 operator to select a particular index.
 
-### The Within Operator
+## The Within Operator
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
 
@@ -276,7 +276,7 @@ meter.
 If you have more then one geo-spatial index, you can use the `geo`
 operator to select a particular index.
 
-### The Geo Operator
+## The Geo Operator
 
 <b>geo(<em>location</em>)</b>
 
