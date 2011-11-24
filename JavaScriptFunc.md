@@ -786,7 +786,7 @@ each argument a newline is printed.
 Processes a CSV file. The <em>callback</em> function is called for line
 in the file. The seperator is `,` and the quote is `"`.
 
-Take the input file `csv.txt`
+Create the input file `csv.txt`
 
     hallo;world;1;2;false
     hugo;egon;one;two;1
@@ -809,6 +809,17 @@ character.
 
 Processes a JSON file. The file must contain the JSON objects each on
 its own line. The <em>callback</em> function is called for each object.
+
+Create the input file `json.txt`
+
+    { "a" : 1, "b" : false }
+    { "a" : 2, "c" : true }
+
+If you use `processJsonFile` on this file, you get
+
+    avocado> processJsonFile("json.txt", function(line, pos) { output(pos, ":", toJson(line), "\\n"); });
+    0:{ "a" : 1, "b" : false }
+    1:{ "a" : 2, "c" : true }
 
 <b>time()</b>
 
