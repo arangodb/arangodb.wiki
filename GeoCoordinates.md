@@ -18,6 +18,8 @@ query.
 
 ## Create a Geo-Spatial Index
 
+First create an index.
+
 <b>`ensureGeoIndex(<em>location</em>)`</b>
 
 Creates a geo-spatial index on all documents using <em>location</em> as
