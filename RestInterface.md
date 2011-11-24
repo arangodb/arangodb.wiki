@@ -16,5 +16,7 @@ resource.
     a new revision number.
 -   etag: A revision of a document has an etag.
 
-Next steps:\* learn more about the [REST interface for
-documents](CRUDDocument)
+Next steps:
+
+-   learn more about the [REST interface for documents](CRUDDocument)
+
