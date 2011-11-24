@@ -306,7 +306,8 @@ performed.
 As before, if <em>policy</em> is `error`. If <em>policy</em> is `last`,
 then the last write will win.
 
-<b>DELETE /\_document/<em>document-reference</em>?=<em>etag</em></b>
+<b>DELETE /\_document/<em>document-reference</em>?
+\_rev=<em>etag</em></b>
 
 You can also supply the etag using the parameter "\_rev" instead of an
 "ETag" header.
