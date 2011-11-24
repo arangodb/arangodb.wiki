@@ -117,5 +117,5 @@ Next steps:
 
 -   learn about [geo coordinates](GeoCoordinates)
 -   learn about [pagination](Pagination)
--   look the [functions](JavaScriptFunc)
+-   look at all the [functions](JavaScriptFunc)
 

@@ -6,7 +6,7 @@
 
 ## Database Functions
 
-<b>`parameter()`</b>
+<b>parameter()</b>
 
 Returns the collection parameter.
 
@@ -18,7 +18,7 @@ Returns the collection parameter.
      "journalSize" : 134217728 
     }
 
-<b>`parameter(<em>parameter-array</em>)`</b>
+<b>parameter(<em>parameter-array</em>)</b>
 
 Changes the collection parameter.
 
@@ -32,7 +32,7 @@ Changes the collection parameter.
 
 ### Database Document Functions
 
-<b>`delete(<em>document-identifier</em>)`</b>
+<b>delete(<em>document-identifier</em>)</b>
 
 Deletes a document with a given document identifier. If the document
 does not exists, then `false` is returned. If the document existed and
@@ -58,7 +58,7 @@ an error.
     db.examples.delete("emil");
                 ^
 
-<b>`replace(<em>document-identifier</em>, <em>document</em>)`</b>
+<b>replace(<em>document-identifier</em>, <em>document</em>)</b>
 
 Replaces an existing document. The <em>document-identifier</em> must
 point to a document in the current collection. This document is than
@@ -77,7 +77,7 @@ replaced with the value given as second argument and the
     avocado> db.examples.document(id);
     { "Hallo" : "You", "_id" : "148759:5437094" }
 
-<b>`save(<em>document</em>)`</b>
+<b>save(<em>document</em>)</b>
 
 Saves a new document and returns the document-identifier.
 
@@ -89,7 +89,7 @@ Saves a new document and returns the document-identifier.
 
 ### Database Index Functions
 
-<b>`dropIndex(<em>index-identifier</em>)`</b>
+<b>dropIndex(<em>index-identifier</em>)</b>
 
 Drops the index. If the index does not exists, then `false` is returned.
 If the index existed and was dropped, then `true` is returned.
@@ -109,7 +109,7 @@ If the index existed and was dropped, then `true` is returned.
     avocado> db.examples.dropIndex(4545321);
     false
 
-<b>`ensureGeoIndex(<em>location</em>)`</b>
+<b>ensureGeoIndex(<em>location</em>)</b>
 
 Creates a geo-spatial index on all documents using <em>location</em> as
 path to the coordinates. The value of the attribute must be a list with
@@ -147,13 +147,13 @@ returned.
     avocado> db.geo.near(0,0).count();
     100
 
-<b>`ensureGeoIndex(<em>location</em>,`true`)`</b>
+<b>ensureGeoIndex(<em>location</em>, `true`)</b>
 
 As above which the exception, that the order within the list is
 longitude followed by latitiude. This corresponds to the format
 described in
 
-<b>`ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)`</b>
+<b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em>
 and <em>longitude</em> as paths the latitiude and the longitude. The
@@ -193,7 +193,7 @@ returned.
       "_id" : "48956356:74843076" }
     ...more results...
 
-<b>`getIndexes()`</b>
+<b>getIndexes()</b>
 
 Returns a list of all indexes defined for the collection.
 
@@ -207,7 +207,7 @@ Returns a list of all indexes defined for the collection.
 
 ### Query Building Functions
 
-<b>`all()`</b>
+<b>all()</b>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -229,7 +229,7 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>`distance()`</b>
+<b>distance()</b>
 
 Aguments the result-set of a `near` or `within` query with the distance
 between the document and the given point. The distance is returned in an
@@ -263,7 +263,7 @@ attribute `_distance`. This is the distance in meters.
       "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>`distance(<em>name</em>)`</b>
+<b>distance(<em>name</em>)</b>
 
 Same as above, with the exception, that the distance is returned in an
 attribute called <em>name</em>.
@@ -289,7 +289,7 @@ attribute called <em>name</em>.
       "name" : 2476171.4106209576 }
     ...more results...
 
-<b>`document(<em>document-identifier</em>)`</b>
+<b>document(<em>document-identifier</em>)</b>
 
 The `document` operator finds a document given it's identifier. It
 returns the empty result set or a result set containing the document
@@ -300,16 +300,16 @@ with document identifier <em>document-identifier</em>.
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-<b>`geo(<em>location</em>)`</b>
+<b>geo(<em>location</em>)</b>
 
 The next `near` operator will use the specific geo-spatial index.
 
-<b>`geo(<em>location</em>,`true`)`</b>
+<b>geo(<em>location</em>, `true`)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial
 index.
 
-<b>`geo(<em>latitiude</em>, <em>longitude</em>)`</b>
+<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
 
 The next `near` or `within` operator will use the specific geo-spatial
 index.
@@ -349,7 +349,7 @@ operator to select, which coordinates to use in a near query.
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
 
-<b>`limit(<em>number</em>)`</b>
+<b>limit(<em>number</em>)</b>
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of `0` returns no documents at all. If you do not need a limit,
@@ -371,7 +371,7 @@ just do not add the limit operator. If you specifiy a negtive limit of
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>`near(<em>latitiude</em>, <em>longitude</em>)`</b>
+<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -405,7 +405,7 @@ according to the distance, with the nearest document coming first.
 
 If you need the distance as well, then you can use
 
-<b>`near(<em>latitiude</em>, <em>longitude</em>).distance()`</b>
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
 
 This will add an attribute `_distance` to all documents returned, which
 contains the distance between the given point and the document in meter.
@@ -419,7 +419,8 @@ contains the distance between the given point and the document in meter.
     { "name" : "-10_-20", "loc" : [ -10, -20 ], "_id" : "144958:22284920", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>`near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)`</b>
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -434,13 +435,15 @@ meter.
     { "name" : "-20_-10", "loc" : [ -20, -10 ], "_id" : "144958:19925624", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>`near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)`</b>
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).limit(<em>count</em>)</b>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em>
 can be more than 100. To get less or more than 100 documents with
 distances, use
 
-<b>`near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)`</b>
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).distance().limit(<em>count</em>)</b>
 
 This will return the first <em>count</em> documents together with their
 distances in meters.
@@ -467,7 +470,7 @@ distances in meters.
 If you have more then one geo-spatial index, you can use the `geo`
 operator to select a particular index.
 
-<b>`select()`</b>
+<b>select()</b>
 
 The "select" operator finds all documents which match a given example.
 
@@ -511,7 +514,7 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
-<b>`skip(<em>number</em>)`</b>
+<b>skip(<em>number</em>)</b>
 
 Skips the first <em>number</em> documents.
 
@@ -527,7 +530,7 @@ Skips the first <em>number</em> documents.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>`within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)`</b>
+<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
@@ -562,7 +565,8 @@ is unsorted.
 
 If you need the distance as well, then you can use
 
-<b>`within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()`</b>
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance()</b>
 
 This will add an attribute `_distance` to all documents returned, which
 contains the distance between the given point and the document in meter.
@@ -576,7 +580,8 @@ contains the distance between the given point and the document in meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>`within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)`</b>
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -596,7 +601,7 @@ operator to select a particular index.
 
 ### Query Execution Functions
 
-<b>`count()`</b>
+<b>count()</b>
 
 The `count` operator counts the number of document in the result set and
 returns that number. The `count` operator ignores any limits and returns
@@ -613,7 +618,7 @@ the total number of documents found.
     avocado> cursor.count();
     5
 
-<b>`count(`true`)`</b>
+<b>count(`true`)</b>
 
 If the result set was limited by the `limit` operator or documents were
 skiped using the `skip` operator, the `count` operator with argument
@@ -627,7 +632,7 @@ applying `limit` and `skip`.
     avocado> db.five.limit(1).count(true);
     1
 
-<b>`explain()`</b>
+<b>explain()</b>
 
 In order to optimise queries you need to know how the storage engine
 executed that type of query. You can use the `explain` operator to see
@@ -689,7 +694,7 @@ The `explain` operator returns an object with the following attributes.
 -   matchedDocuments: the sum of all matched documents in each step
 -   runtime: the runtime in seconds
 
-<b>`hasNext()`</b>
+<b>hasNext()</b>
 
 The `hasNext` operator returns `true`, if the cursor still has
 documents. In this case the next document can be accessed using the
@@ -700,7 +705,7 @@ documents. In this case the next document can be accessed using the
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-<b>`next()`</b>
+<b>next()</b>
 
 If the `hasNext` operator returns `true`, if the cursor still has
 documents. In this case the next document can be accessed using the
@@ -711,7 +716,7 @@ documents. In this case the next document can be accessed using the
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-<b>`show()`</b>
+<b>show()</b>
 
 Shows the representation of the query.
 
@@ -719,7 +724,7 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
 ## Global Functions
 
-<b>`fromJson(<em>string</em>)`</b>
+<b>fromJson(<em>string</em>)</b>
 
 Converts a string representation of a JSON object into a JavaScript
 object.
@@ -727,14 +732,14 @@ object.
     avocado> fromJson("{ \\"a\\" : true, \\"b\\" : [ 1, 2, 3 ] }");
     { "a" : true, "b" : [ 1, 2, 3 ] }
 
-<b>`logLevel()`</b>
+<b>logLevel()</b>
 
 Returns the current log-level as string.
 
     avocado> logLevel();
     "info"
 
-<b>`logLevel(<em>level</em>)`</b>
+<b>logLevel(<em>level</em>)</b>
 
 Changes the current log-level. Valid log-level are:
 
@@ -747,14 +752,14 @@ Changes the current log-level. Valid log-level are:
 
     avocado\> logLevel("debug"); "debug"
 
-<b>`output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)`</b>
+<b>output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b>
 
 Outputs the arguments to standard output.
 
     avocado> output("Hallo", " ", "World", "\\n");
     Hallo World
 
-<b>`print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)`</b>
+<b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
 
 Prints the arguments. If an argument is an object having a function
 print, then this function is called. Otherwise `toJson` is used. After
@@ -776,7 +781,7 @@ each argument a newline is printed.
     { "Hallo" : "World" }
     World
 
-<b>`time()`</b>
+<b>time()</b>
 
 Returns the current time in seconds.
 

@@ -15,7 +15,7 @@ documents to return.
     { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "9496015:10733429" }
     { "age" : 25, "name" : "Name25", "first_name" : "Yes", "_id" : "9496015:12633973" }
 
-<b>`limit(<em>number</em>)`</b>
+<b>limit(<em>number</em>)</b>
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of `0` returns no documents at all. If you do not need a limit,
@@ -65,7 +65,7 @@ create result pages with 10 result documents per page, you can use
     { "age" : 1, "name" : "Name1", "first_name" : "Yes", "_id" : "9496015:11061109" }
     { "age" : 7, "name" : "Name7", "first_name" : "Yes", "_id" : "9496015:11454325" }
 
-<b>`skip(<em>number</em>)`</b>
+<b>skip(<em>number</em>)</b>
 
 Skips the first <em>number</em> documents.
 
