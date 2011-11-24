@@ -19,17 +19,62 @@ A complete list of the available JavaScript functions can be found
 
 ## First Steps
 
-For instance, in order to select all elements of a collection
-"examples", one can use the `all` operator.
+All documents are stored in collections. All collections are stored in a
+database.
 
-    avocado> db.examples.save( { name : "Meier", first_name : "Hugo", age : 30 } );
-    avocado> db.examples.save( { name : "Meier", first_name : "Egon", age : 40 } );
-    avocado> db.examples.save( { name : "Meier", first_name : "Alfred", age : 40 } );
+    avocado> db;
+    [vocbase at "/var/lib/avocado"]
 
-    > db.examples.all();
-    { "age" : 40, "name" : "Meier", "first_name" : "Egon", "_id" : "9496015:10798965" }
-    { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "9496015:10733429" }
-    { "age" : 40, "name" : "Meier", "first_name" : "Alfred", "_id" : "9496015:10864501" }
+Printing the `db` variable will show you the location, where the
+datafiles of the collections are stored by default.
+
+Creating a collection is simple. It will automatically be created when
+accessing the members of the `db`.
+
+    avocado> db.names;
+    [new born collection "names"]
+
+If the collections does not exists, it is called a new-born. No file has
+been created so far. If you access the collection, then the directory
+and corresponding files will be created.
+
+    avocado> db.names.count();
+    0
+
+    avocado> db.names;
+    [collection "names"]
+
+If you restart the server and access the collection again, it will no
+show as "unloaded".
+
+    avocado> db.names;
+    [unloaded collection "names"]
+
+    avocado> db.names.count();
+    0
+
+    avocado> db.names;
+    [collection "names"]
+
+In order to create new documents in a collection, use the {save}
+operator.
+
+    avocado> db.names.save( { name : "Meier", first_name : "Hugo", age : 30 } );
+    "144723:1935857"
+
+    avocado> db.names.save( { name : "Meier", first_name : "Egon", age : 29 } );
+    "144723:2001393"
+
+    avocado> db.names.save( { name : "Meier", first_name : "Meier", age : 51 } );
+    "144723:2066929"
+
+In order to select all elements of a collection, one can use the `all`
+operator.
+
+    avocado> db.names.all();
+    { "age" : 29, "name" : "Meier", "first_name" : "Egon", "_id" : "144723:2001393" }
+    { "age" : 51, "name" : "Meier", "first_name" : "Meier", "_id" : "144723:2066929" }
+    { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "144723:1935857" }
 
 This will select all documents and prints the first 20 documents. If
 there are more than 20 documents, then `...more results...` is printed
@@ -59,8 +104,7 @@ query, executes the query and returns a cursor to the result set. The
 first 20 documents are printed and the query (resp. cursor) is assigned
 to the variable `it`.
 
-A cursor can also be queried using `hasNext` and `next`. Calling either
-of these functions also executes the query, turning it into a cursor.
+A query can also be executed using `hasNext` and `next`.
 
     avoado> var cursor = db.examples.limit(3);
 
