@@ -116,3 +116,8 @@ You can then use the rest interface to extract the documents.
       "name" : "Name2",
       "_id" : "9496015:11126645"
     }
+
+Next steps:
+
+-   learn about [query building functions](ActionsQueryBuilding)
+
