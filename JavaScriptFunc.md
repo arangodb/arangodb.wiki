@@ -786,12 +786,24 @@ each argument a newline is printed.
 Processes a CSV file. The <em>callback</em> function is called for line
 in the file. The seperator is `,` and the quote is `"`.
 
+Take the input file `csv.txt`
+
+    hallo;world;1;2;false
+    hugo;egon;one;two;1
+
+If you use `processCsvFile` on this file, you get
+
+    avocado> processCsvFile("csv.txt", function(line, pos) { output(pos, ": ", line, "\\n"); });
+    0: hallo;world;1;2;false
+    1: hugo;egon;one;two;1
+
 <b>processCsvFile(<em>filename</em>, <em>callback</em>,
 <em>options</em>)</b>
 
 Processes a CSV file. The <em>callback</em> function is called for line
-in the file. The <em>options</em> must be an object. The value of
-`seperator` set the seperator character and `quote` the quote character.
+in the file. The <em>options</em> argument must be an object. The value
+of `seperator` sets the seperator character and `quote` the quote
+character.
 
 <b>processJsonFile(<em>filename</em>, <em>callback</em>)</b>
 
