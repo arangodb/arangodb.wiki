@@ -133,7 +133,7 @@ query.
 
 ### Create a Geo-Spatial Index
 
-<b>ensureGeoIndex(<em>location</em>)</b>
+<b>`ensureGeoIndex(<em>location</em>)`</b>
 
 Creates a geo-spatial index on all documents using <em>location</em> as
 path to the coordinates. The value of the attribute must be a list with
@@ -171,13 +171,13 @@ returned.
     avocado> db.geo.near(0,0).count();
     100
 
-<b>ensureGeoIndex(<em>location</em>, `true`)</b>
+<b>`ensureGeoIndex(<em>location</em>,`true`)`</b>
 
 As above which the exception, that the order within the list is
 longitude followed by latitiude. This corresponds to the format
 described in
 
-<b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
+<b>`ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)`</b>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em>
 and <em>longitude</em> as paths the latitiude and the longitude. The
@@ -219,7 +219,7 @@ returned.
 
 ### The Near Operator
 
-<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
+<b>`near(<em>latitiude</em>, <em>longitude</em>)`</b>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -253,7 +253,7 @@ according to the distance, with the nearest document coming first.
 
 If you need the distance as well, then you can use
 
-<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
+<b>`near(<em>latitiude</em>, <em>longitude</em>).distance()`</b>
 
 This will add an attribute `_distance` to all documents returned, which
 contains the distance between the given point and the document in meter.
@@ -267,8 +267,7 @@ contains the distance between the given point and the document in meter.
     { "name" : "-10_-20", "loc" : [ -10, -20 ], "_id" : "144958:22284920", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).distance(<em>name</em>)</b>
+<b>`near(<em>latitiude</em>, <em>longitude</em>).distance(<em>name</em>)`</b>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -283,15 +282,13 @@ meter.
     { "name" : "-20_-10", "loc" : [ -20, -10 ], "_id" : "144958:19925624", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).limit(<em>count</em>)</b>
+<b>`near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)`</b>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em>
 can be more than 100. To get less or more than 100 documents with
 distances, use
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).distance().limit(<em>count</em>)</b>
+<b>`near(<em>latitiude</em>, <em>longitude</em>).distance().limit(<em>count</em>)`</b>
 
 This will return the first <em>count</em> documents together with their
 distances in meters.
@@ -320,7 +317,7 @@ operator to select a particular index.
 
 ### The Within Operator
 
-<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
+<b>`within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)`</b>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
@@ -355,8 +352,7 @@ is unsorted.
 
 If you need the distance as well, then you can use
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance()</b>
+<b>`within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance()`</b>
 
 This will add an attribute `_distance` to all documents returned, which
 contains the distance between the given point and the document in meter.
@@ -370,8 +366,7 @@ contains the distance between the given point and the document in meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance(<em>name</em>)</b>
+<b>`within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)`</b>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -391,16 +386,16 @@ operator to select a particular index.
 
 ### The Geo Operator
 
-<b>geo(<em>location</em>)</b>
+<b>`geo(<em>location</em>)`</b>
 
 The next `near` operator will use the specific geo-spatial index.
 
-<b>geo(<em>location</em>, `true`)</b>
+<b>`geo(<em>location</em>,`true`)`</b>
 
 The next `near` or `within` operator will use the specific geo-spatial
 index.
 
-<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
+<b>`geo(<em>latitiude</em>, <em>longitude</em>)`</b>
 
 The next `near` or `within` operator will use the specific geo-spatial
 index.
@@ -455,7 +450,7 @@ documents to return.
     { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "9496015:10733429" }
     { "age" : 25, "name" : "Name25", "first_name" : "Yes", "_id" : "9496015:12633973" }
 
-<b>limit(<em>number</em>)</b>
+<b>`limit(<em>number</em>)`</b>
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of `0` returns no documents at all. If you do not need a limit,
@@ -505,7 +500,7 @@ create result pages with 10 result documents per page, you can use
     { "age" : 1, "name" : "Name1", "first_name" : "Yes", "_id" : "9496015:11061109" }
     { "age" : 7, "name" : "Name7", "first_name" : "Yes", "_id" : "9496015:11454325" }
 
-<b>skip(<em>number</em>)</b>
+<b>`skip(<em>number</em>)`</b>
 
 Skips the first <em>number</em> documents.
 
@@ -523,7 +518,7 @@ Skips the first <em>number</em> documents.
 
 ## The Count Operator
 
-<b>count()</b>
+<b>`count()`</b>
 
 The `count` operator counts the number of document in the result set and
 returns that number. The `count` operator ignores any limits and returns
@@ -540,7 +535,7 @@ the total number of documents found.
     avocado> cursor.count();
     5
 
-<b>count(`true`)</b>
+<b>`count(`true`)`</b>
 
 If the result set was limited by the `limit` operator or documents were
 skiped using the `skip` operator, the `count` operator with argument
@@ -556,7 +551,7 @@ applying `limit` and `skip`.
 
 ## The Explain Operator
 
-<b>explain()</b>
+<b>`explain()`</b>
 
 In order to optimise queries you need to know how the storage engine
 executed that type of query. You can use the `explain` operator to see
