@@ -817,9 +817,9 @@ Create the input file `json.txt`
 
 If you use `processJsonFile` on this file, you get
 
-    avocado> processJsonFile("json.txt", function(line, pos) { output(pos, ":", toJson(line), "\\n"); });
-    0:{ "a" : 1, "b" : false }
-    1:{ "a" : 2, "c" : true }
+    avocado> processJsonFile("json.txt", function(line, pos) { output(pos, ": ", toJson(line), "\\n"); });
+    0: { "a" : 1, "b" : false }
+    1: { "a" : 2, "c" : true }
 
 <b>time()</b>
 
