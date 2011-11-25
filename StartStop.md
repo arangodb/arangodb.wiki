@@ -13,3 +13,8 @@ Allows the user to choose the level of information which is logged by
 the server. The arg is specified as a string and can be one of the
 following values: fatal, error, warning, info, debug, trace. For more
 information see [here](CommandLineLogging).
+
+<b>--database.directory <em>directory</em></b>
+
+The directory containing the collections and data-files. Defaults to
+`/var/lib/avocado`.
