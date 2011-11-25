@@ -781,6 +781,46 @@ each argument a newline is printed.
     { "Hallo" : "World" }
     World
 
+<b>processCsvFile(<em>filename</em>, <em>callback</em>)</b>
+
+Processes a CSV file. The <em>callback</em> function is called for line
+in the file. The seperator is `,` and the quote is `"`.
+
+Create the input file `csv.txt`
+
+    hallo;world;1;2;false
+    hugo;egon;one;two;1
+
+If you use `processCsvFile` on this file, you get
+
+    avocado> processCsvFile("csv.txt", function(line, pos) { output(pos, ": ", line, "\\n"); });
+    0: hallo;world;1;2;false
+    1: hugo;egon;one;two;1
+
+<b>processCsvFile(<em>filename</em>, <em>callback</em>,
+<em>options</em>)</b>
+
+Processes a CSV file. The <em>callback</em> function is called for line
+in the file. The <em>options</em> argument must be an object. The value
+of `seperator` sets the seperator character and `quote` the quote
+character.
+
+<b>processJsonFile(<em>filename</em>, <em>callback</em>)</b>
+
+Processes a JSON file. The file must contain the JSON objects each on
+its own line. The <em>callback</em> function is called for each object.
+
+Create the input file `json.txt`
+
+    { "a" : 1, "b" : false }
+    { "a" : 2, "c" : true }
+
+If you use `processJsonFile` on this file, you get
+
+    avocado> processJsonFile("json.txt", function(line, pos) { output(pos, ": ", toJson(line), "\\n"); });
+    0: { "a" : 1, "b" : false }
+    1: { "a" : 2, "c" : true }
+
 <b>time()</b>
 
 Returns the current time in seconds.
