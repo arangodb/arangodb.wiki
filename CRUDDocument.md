@@ -5,7 +5,7 @@ mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An
 identifier for the revision is returned in the "ETag" field. If you
 modify a document, you can use the "ETag" field to detect conflicts.
 
-<b>POST /\_document/<em>collection-identifier</em></b>
+{POST /\_document/<em>collection-identifier</em>}
 
 Creates a new document in the collection identified by the
 <em>collection-identifier</em>. A JSON representation of the document
@@ -53,7 +53,7 @@ then a `HTTP 400` is returned.
 
     { "error" : true, "message" : "expecting attribute name", "code" : 400}
 
-<b>POST /\_document/<em>collection-name</em></b>
+{POST /\_document/<em>collection-name</em>}
 
 Creates a new document in the collection named <em>collection-name</em>.
 
@@ -68,7 +68,7 @@ Creates a new document in the collection named <em>collection-name</em>.
     location: /_document/9496015:13389200
     content-length: 0
 
-<b>GET /\_document/<em>document-reference</em></b>
+{GET /\_document/<em>document-reference</em>}
 
 Returns the document referenced by <em>document-reference</em>. If the
 document exists, then a `HTTP 200` is returned and the JSON
@@ -107,7 +107,7 @@ If the document-reference points to a non-existing document, then a
 
     { "error" : true, "message" : "document /_document/145168:2176785 not found", "code" : 404}
 
-<b>PUT /\_document/<em>document-reference</em></b>
+{PUT /\_document/<em>document-reference</em>}
 
 Updates the document referenced by <em>document-reference</em>. If the
 document exists and could be updated, then a `HTTP 201` is returned and
@@ -182,8 +182,7 @@ performed.
 
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
-<b>PUT
-/\_document/<em>document-reference</em>?policy=<em>policy</em></b>
+{PUT /\_document/<em>document-reference</em>?policy=<em>policy</em>}
 
 As before, if <em>policy</em> is `error`. If <em>policy</em> is `last`,
 then the last write will win.
@@ -217,7 +216,7 @@ then the last write will win.
     etag: "14384917"
     content-length: 0
 
-<b>PUT /*document/<em>document-reference</em>?*rev=<em>etag</em></b>
+{PUT /*document/<em>document-reference</em>?*rev=<em>etag</em>}
 
 You can also supply the etag using the parameter "\_rev" instead of an
 "ETag" header.
@@ -243,7 +242,7 @@ You can also supply the etag using the parameter "\_rev" instead of an
 
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
-<b>DELETE /\_document/<em>document-reference</em></b>
+{DELETE /\_document/<em>document-reference</em>}
 
 Deletes the document referenced by <em>document-reference</em>. If the
 document exists and could be deleted, then a `HTTP 204` is returned.
@@ -300,14 +299,12 @@ performed.
 
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
-<b>DELETE
-/\_document/<em>document-reference</em>?policy=<em>policy</em></b>
+{DELETE /\_document/<em>document-reference</em>?policy=<em>policy</em>}
 
 As before, if <em>policy</em> is `error`. If <em>policy</em> is `last`,
 then the last write will win.
 
-<b>DELETE /\_document/<em>document-reference</em>?
-\_rev=<em>etag</em></b>
+{DELETE /\_document/<em>document-reference</em>? \_rev=<em>etag</em>}
 
 You can also supply the etag using the parameter "\_rev" instead of an
 "ETag" header.
