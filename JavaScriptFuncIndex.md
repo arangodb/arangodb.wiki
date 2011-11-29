@@ -4,6 +4,8 @@
 
 -   [db](group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d).<em>database</em>
 
+-   [edges](group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d).<em>database</em>
+
 ## Database Functions
 
 -   [parameter](group__VocBase_1ga68aa032c3c46184bd815606cf6348254)
@@ -13,6 +15,7 @@
 -   [delete](group__VocBase_1ga9541fcdb5473de3912d12ab162c55ff8)
 -   [replace](group__VocBase_1ga5cc382fd390aefc80c2bdd505ea04981)
 -   [save](group__VocBase_1ga49182395e0fe72f2ee7194ab36df988b)
+-   [save](group__VocBase_1gae6b5c12d6ba2f740f2afd760fc6e8033) for edges
 
 ### Database Index Functions
 
@@ -40,6 +43,7 @@
 -   [explain](group__VocBase_1gad8516784bb8e7413c3142676e8e1edb5)
 -   [hasNext](group__VocBase_1ga9fdf711b9768adad7c6dc0bd31797a5a)
 -   [next](group__VocBase_1gace29319d3f2271aa7e041d95fd2a1583)
+-   [nextRef](group__VocBase_1ga06261d1cd9e0456ecee3ff645bccfad8)
 -   [show](group__VocBase_1gaf2d1b762f980d3a664f943ebcdd8cb35)
 
 ## Global Functions

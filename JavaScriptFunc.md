@@ -87,6 +87,17 @@ Saves a new document and returns the document-identifier.
     avocado> db.examples.document(id);
     { "Hallo" : "World", "_id" : "148759:5437094" }
 
+<b>save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
+
+Saves a new edge and returns the document-identifier. <em>from</em> and
+<em>to</em> must be documents or document references.
+
+    avocado> id = db.examples.save({ Hallo : "World" });
+    "148759:5437094"
+
+    avocado> db.examples.document(id);
+    { "Hallo" : "World", "_id" : "148759:5437094" }
+
 ### Database Index Functions
 
 <b>dropIndex(<em>index-identifier</em>)</b>
@@ -710,6 +721,17 @@ documents. In this case the next document can be accessed using the
 If the `hasNext` operator returns `true`, if the cursor still has
 documents. In this case the next document can be accessed using the
 `next` operator, which will advance the cursor.
+
+    avocado> var x = db.examples.all().next();
+
+    avocado> db.examples.document(x._id);
+    { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
+
+<b>nextRef()</b>
+
+If the `hasNext` operator returns `true`, if the cursor still has
+documents. In this case the next document reference can be accessed
+using the `nextRef` operator, which will advance the cursor.
 
     avocado> var x = db.examples.all().next();
 
