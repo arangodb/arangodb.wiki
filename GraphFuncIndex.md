@@ -106,8 +106,8 @@ Returns the identifier of the <em>vertex</em>.
 
 <b><em>vertex</em>.getInEdges(<em>label</em>, ...)</b>
 
-Returns a list of inbound edges of the <em>vertex</em> with a given
-label.
+Returns a list of inbound edges of the <em>vertex</em> with given
+label(s).
 
     avocado> g = new Graph("vertices", "edges");
 
@@ -134,8 +134,8 @@ label.
 
 <b><em>vertex</em>.getOutEdges(<em>label</em>, ...)</b>
 
-Returns a list of outbound edges of the <em>vertex</em> with a given
-label.
+Returns a list of outbound edges of the <em>vertex</em> with given
+label(s).
 
     avocado> g = new Graph("vertices", "edges");
 
