@@ -12,6 +12,13 @@
 -   Vertex.setProperty
 -   Vertex.edges
 -   Vertex.properties
+-   Edge.getId
+-   Edge.getInVertex
+-   Edge.getLabel
+-   Edge.getOutVertex
+-   Edge.getProperty
+-   Edge.getPropertyKeys
+-   Edge.setProperty
 
 ## Graph
 
@@ -245,3 +252,142 @@ Returns all properties and their values of a <em>vertex</em>
 
     avocado> v.properties();
     { name : "Hugo" }
+
+## Edge
+
+<b><em>edge</em>.getId()</b>
+
+Returns the identifier of the <em>edge</em>.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex({ name : "Hugo" });
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v2 = g.addVertex({ name : "Emil" });
+    Vertex(<graph>, "153246:2310673")
+
+    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    Edge(<graph>, "3999653:5570857")
+
+    avocade> e.getId();
+    "3999653:5570857"
+
+<b><em>edge</em>.getInVertex()</b>
+
+Returns the vertex at the head of the <em>edge</em>.
+
+    avocado> g = new Graph("vertices", "edges");
+
+    avocado> v1 = g.addVertex({ name : "Hugo" });
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v2 = g.addVertex({ name : "Emil" }); 
+    Vertex(<graph>, "153246:2310673")
+
+    avocado> e1 = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    Edge(<graph>, "3999653:7360858")
+
+    avocado> e1.getInVertex();
+    Vertex(<graph>, "153246:2310673")
+
+<b><em>edge</em>.getLabel()</b>
+
+Returns the label of the <em>edge</em>.
+
+    avocado> g = new Graph("vertices", "edges");
+
+    avocado> v1 = g.addVertex({ name : "Hugo" });
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v2 = g.addVertex({ name : "Emil" }); 
+    Vertex(<graph>, "153246:2310673")
+
+    avocado> e1 = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    Edge(<graph>, "3999653:7360858")
+
+    avocado> e1.getLabel();
+    "knows"
+
+<b><em>edge</em>.getOutVertex()</b>
+
+Returns the vertex at the tail of the <em>edge</em>.
+
+    avocado> g = new Graph("vertices", "edges");
+
+    avocado> v1 = g.addVertex({ name : "Hugo" });
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v2 = g.addVertex({ name : "Emil" }); 
+    Vertex(<graph>, "153246:2310673")
+
+    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    Edge(<graph>, "3999653:7360858")
+
+    avocado> e.getOutVertex();
+    Vertex(<graph>, "153246:2310672")
+
+<b><em>edge</em>.getProperty(<em>name</em>)</b>
+
+Returns the property <em>name</em> an <em>edge</em>.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex({ name : "Hugo" });
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v2 = g.addVertex({ name : "Emil" });
+    Vertex(<graph>, "153246:2310673")
+
+    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    Edge(<graph>, "3999653:5570857")
+
+    avocade> e.getProperty("weight");
+    10
+
+<b><em>vertex</em>.getPropertyKeys()</b>
+
+Returns all propety names a <em>vertex</em>.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v = g.addVertex({ name : "Hugo" });
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v.getPropertyKeys();
+    [ "name" ]
+
+    avocado> v.setProperty("email", "hugo@hugo.de");
+    "hugo@hugo.de"
+
+    avocado> v.getPropertyKeys();
+    [ "name", "email" ]
+
+<b><em>edge</em>.setProperty(<em>name</em>, <em>value</em>)</b>
+
+Changes or sets the property <em>name</em> an <em>edges</em> to
+<em>value</em>.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex({ name : "Hugo" });
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v2 = g.addVertex({ name : "Emil" });
+    Vertex(<graph>, "153246:2310673")
+
+    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    Edge(<graph>, "3999653:5570857")
+
+    avocade> e.getProperty("weight");
+    10
+
+    avocade> e.setProperty("weight", 20);
+    20
+
+    avocade> e.getProperty("weight");
+    20
