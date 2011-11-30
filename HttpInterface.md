@@ -2,7 +2,8 @@
 
 The AvocadoDB has a REST interface for accessing the resources. It
 provides a lightweight HTTP interface to execute actions. Actions are
-small JavaScript functions which encapsulate business logic.
+small JavaScript functions which encapsulate business logic. Actions are
+accessible via HTTP.
 
 Next steps:
 
