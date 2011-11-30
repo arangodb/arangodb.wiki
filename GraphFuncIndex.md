@@ -1,5 +1,11 @@
 # Index of Graph Functions
 
+-   Graph constructor
+-   Graph.addEdge
+-   Graph.addVertex
+
+## Graph
+
 <b>Graph(<em>vertices</em>, <em>edges</em>)</b>
 
 Constructs a new graph object using the collection <em>vertices</em> for
