@@ -1,11 +1,19 @@
 # Index of Graph Functions
 
+* a
+* * a
+* * * a
+
+
 -   Graph constructor
         -   Graph.addEdge
+
 -   Graph.addVertex
-- -   Vertex constructor
+-        -   Vertex constructor
+
 -   Vertex.getId
--   Vertex.getInEdges
+        -        -   Vertex.getInEdges
+
 -   Vertex.getOutEdges
 -   Vertex.getProperty
 -   Vertex.getPropertyKeys
