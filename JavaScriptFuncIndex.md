@@ -3,43 +3,44 @@
 ## Database Selection
 
 <ul><li>
-[db](group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d).<em>database</em>
+<a href="group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d">db</a>.<em>database</em>
 </li></ul>
 
 
 <ul><li>
-[edges](group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d).<em>database</em>
+<a href="group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d">edges</a>.<em>database</em>
 </li></ul>
 
 
 ## Database Functions
 
 <ul><li>
-[parameter](group__VocBase_1ga68aa032c3c46184bd815606cf6348254)
+<a href="group__VocBase_1ga68aa032c3c46184bd815606cf6348254">parameter</a>
 </li></ul>
 
 
 ### Database Document Functions
 
 <ul><li>
-[delete](group__VocBase_1ga9541fcdb5473de3912d12ab162c55ff8)
+<a href="group__VocBase_1ga9541fcdb5473de3912d12ab162c55ff8">delete</a>
 </li><li>
-[replace](group__VocBase_1ga5cc382fd390aefc80c2bdd505ea04981)
+<a href="group__VocBase_1ga5cc382fd390aefc80c2bdd505ea04981">replace</a>
 </li><li>
-[save](group__VocBase_1ga49182395e0fe72f2ee7194ab36df988b)
+<a href="group__VocBase_1ga49182395e0fe72f2ee7194ab36df988b">save</a>
 </li><li>
-[save](group__VocBase_1gae6b5c12d6ba2f740f2afd760fc6e8033) for edges
+<a href="group__VocBase_1gae6b5c12d6ba2f740f2afd760fc6e8033">save</a>
+for edges
 </li></ul>
 
 
 ### Database Index Functions
 
 <ul><li>
-[dropIndex](group__VocBase_1ga62107a126cab29f3aca56020d71940cc)
+<a href="group__VocBase_1ga62107a126cab29f3aca56020d71940cc">dropIndex</a>
 </li><li>
-[ensureGeoIndex](group__VocBase_1gacde597293cdda25e973fae6447f0a4bb)
+<a href="group__VocBase_1gacde597293cdda25e973fae6447f0a4bb">ensureGeoIndex</a>
 </li><li>
-[getIndexes](group__VocBase_1gad021ece734c554af172d6defc88aa6cb)
+<a href="group__VocBase_1gad021ece734c554af172d6defc88aa6cb">getIndexes</a>
 </li></ul>
 
 
@@ -48,61 +49,61 @@
 ### Query Building Functions
 
 <ul><li>
-[all](group__VocBase_1gaf75ec626c832ac0200e57265dc97693d)
+<a href="group__VocBase_1gaf75ec626c832ac0200e57265dc97693d">all</a>
 </li><li>
-[distance](group__VocBase_1ga9d282d383d5d3dc257b8234efb79d376)
+<a href="group__VocBase_1ga9d282d383d5d3dc257b8234efb79d376">distance</a>
 </li><li>
-[document](group__VocBase_1ga02b5b34e5856b6b38181db5b4fccb4e6)
+<a href="group__VocBase_1ga02b5b34e5856b6b38181db5b4fccb4e6">document</a>
 </li><li>
-[geo](group__VocBase_1gaea0fc025fead36af75a31f7a181fd197)
+<a href="group__VocBase_1gaea0fc025fead36af75a31f7a181fd197">geo</a>
 </li><li>
-[limit](group__VocBase_1ga29d48d734e29b755c027293862464df5)
+<a href="group__VocBase_1ga29d48d734e29b755c027293862464df5">limit</a>
 </li><li>
-[near](group__VocBase_1ga8ca7f24a8ce28fe3e35e5ee08b4af6b6)
+<a href="group__VocBase_1ga8ca7f24a8ce28fe3e35e5ee08b4af6b6">near</a>
 </li><li>
-[select](group__VocBase_1gae406ec9b9ee13af64eb73f3bb1ccaeed)
+<a href="group__VocBase_1gae406ec9b9ee13af64eb73f3bb1ccaeed">select</a>
 </li><li>
-[skip](group__VocBase_1ga5229cf9d2d13ae5250302e3de3c54ed8)
+<a href="group__VocBase_1ga5229cf9d2d13ae5250302e3de3c54ed8">skip</a>
 </li><li>
-[within](group__VocBase_1ga0f937dd1d71eb14731f2a45ff7ae44b8)
+<a href="group__VocBase_1ga0f937dd1d71eb14731f2a45ff7ae44b8">within</a>
 </li></ul>
 
 
 ### Query Execution Functions
 
 <ul><li>
-[count](group__VocBase_1ga668888950caf23f74aaecdbfcc36725b)
+<a href="group__VocBase_1ga668888950caf23f74aaecdbfcc36725b">count</a>
 </li><li>
-[explain](group__VocBase_1gad8516784bb8e7413c3142676e8e1edb5)
+<a href="group__VocBase_1gad8516784bb8e7413c3142676e8e1edb5">explain</a>
 </li><li>
-[hasNext](group__VocBase_1ga9fdf711b9768adad7c6dc0bd31797a5a)
+<a href="group__VocBase_1ga9fdf711b9768adad7c6dc0bd31797a5a">hasNext</a>
 </li><li>
-[next](group__VocBase_1gace29319d3f2271aa7e041d95fd2a1583)
+<a href="group__VocBase_1gace29319d3f2271aa7e041d95fd2a1583">next</a>
 </li><li>
-[nextRef](group__VocBase_1ga06261d1cd9e0456ecee3ff645bccfad8)
+<a href="group__VocBase_1ga06261d1cd9e0456ecee3ff645bccfad8">nextRef</a>
 </li><li>
-[show](group__VocBase_1gaf2d1b762f980d3a664f943ebcdd8cb35)
+<a href="group__VocBase_1gaf2d1b762f980d3a664f943ebcdd8cb35">show</a>
 </li></ul>
 
 
 ## Global Functions
 
 <ul><li>
-[fromJson](group__V8Utils_1ga6ceb983702ae63bdcf980eef4b90a81b)
+<a href="group__V8Utils_1ga6ceb983702ae63bdcf980eef4b90a81b">fromJson</a>
 </li><li>
-[toJson](group__V8Json_1ga991d511c6657ebd2cdf111cc7800f6ab)
+<a href="group__V8Json_1ga991d511c6657ebd2cdf111cc7800f6ab">toJson</a>
 </li><li>
-[logLevel](group__V8Shell_1gab402931d22ab82094f0196511687468a)
+<a href="group__V8Shell_1gab402931d22ab82094f0196511687468a">logLevel</a>
 </li><li>
-[output](group__V8Shell_1ga87eda506c83b07929b4e014cda71d5c6)
+<a href="group__V8Shell_1ga87eda506c83b07929b4e014cda71d5c6">output</a>
 </li><li>
-[print](group__V8Shell_1gacbcc84db0eaa4e11b86374584f8c72c1)
+<a href="group__V8Shell_1gacbcc84db0eaa4e11b86374584f8c72c1">print</a>
 </li><li>
-[processCsvFile](group__V8Shell_1ga81b1ef9b7fceb805a76d6e4f30c83e48)
+<a href="group__V8Shell_1ga81b1ef9b7fceb805a76d6e4f30c83e48">processCsvFile</a>
 </li><li>
-[processJsonFile](group__V8Shell_1ga779697ff830c273619a4f19e829937f5)
+<a href="group__V8Shell_1ga779697ff830c273619a4f19e829937f5">processJsonFile</a>
 </li><li>
-[time](group__V8Utils_1ga1d2c0b5608f8373228ce6416722119df)
+<a href="group__V8Utils_1ga1d2c0b5608f8373228ce6416722119df">time</a>
 </li></ul>
 
 

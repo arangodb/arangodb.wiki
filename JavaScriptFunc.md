@@ -2,7 +2,7 @@
 
 ## Database Selection
 
-[db](group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d).<em>database</em>
+<a href="group__VocBase_1ga60b56e15398204693dc5ac3f674ac13d">db</a>.<em>database</em>
 
 ## Database Functions
 

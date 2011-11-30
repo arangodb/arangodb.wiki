@@ -28,7 +28,7 @@ geo coordinates
 
 
 A complete list of the available JavaScript functions can be found
-[here](JavaScriptFunc).
+<a href="JavaScriptFunc">here</a>.
 
 ## First Steps
 
@@ -129,11 +129,11 @@ A query can also be executed using `hasNext` and `next`.
 Next steps:
 
 <ul><li>
-learn about [geo coordinates](GeoCoordinates)
+learn about <a href="GeoCoordinates">geo coordinates</a>
 </li><li>
-learn about [pagination](Pagination)
+learn about <a href="Pagination">pagination</a>
 </li><li>
-look at all the [functions](JavaScriptFunc)
+look at all the <a href="JavaScriptFunc">functions</a>
 </li></ul>
 
 

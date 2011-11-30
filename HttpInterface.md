@@ -7,16 +7,17 @@ small JavaScript functions which encapsulate business logic.
 Next steps:
 
 <ul><li>
-learn more about the [REST interface](RestInterface)
+learn more about the <a href="RestInterface">REST interface</a>
 </li><li>
-learn more about the [REST interface for documents](CRUDDocument)
+learn more about the <a href="CRUDDocument">REST interface for
+documents</a>
 </li></ul>
 
 
 Advanced Topis:
 
 <ul><li>
-learn more about [actions](Actions)
+learn more about <a href="Actions">actions</a>
 </li></ul>
 
 

@@ -26,7 +26,8 @@ etag: A revision of a document has an etag.
 Next steps:
 
 <ul><li>
-learn more about the [REST interface for documents](CRUDDocument)
+learn more about the <a href="CRUDDocument">REST interface for
+documents</a>
 </li></ul>
 
 

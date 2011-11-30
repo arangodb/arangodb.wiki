@@ -1,4 +1,4 @@
-# Actions
+# First Steps with Actions
 
 Actions are small JavaScript functions which are used to compute the
 result of a request. Normally, the function will use the request
@@ -120,7 +120,7 @@ You can then use the rest interface to extract the documents.
 Next steps:
 
 <ul><li>
-learn about [query building functions](ActionsQueryBuilding)
+learn about <a href="ActionsQueryBuilding">query building functions</a>
 </li></ul>
 
 
