@@ -10,7 +10,7 @@
   <ol>
     <li>Graphs, Vertices, and Edges</li>
     <ol>
-      <li><a href="wiki/GraphFuncIndex">Function Index</a></li>
+      <li><a href="GraphFuncIndex">Function Index</a></li>
     </ol>
   </ol>
 </ol>
