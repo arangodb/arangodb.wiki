@@ -7,10 +7,10 @@ small JavaScript functions which encapsulate business logic.
 Next steps:
 
 <ul><li>
-learn more about the <a href="RestInterface">REST interface</a>
+learn more about the <a href="RestInterface">REST Interface</a>
 </li><li>
-learn more about the <a href="CRUDDocument">REST interface for
-documents</a>
+learn more about the <a href="CRUDDocument">REST Interface for
+Documents</a>
 </li></ul>
 
 
