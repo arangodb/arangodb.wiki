@@ -1,9 +1,15 @@
 # Index of Graph Functions
 
 * a
- * * a
+ * a
 * b
- * * a
+ * a
+* c
+ * a
+ * b
+ * d
+  * e
+  * f
 
 
 -   Graph constructor
