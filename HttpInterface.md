@@ -18,7 +18,7 @@ Documents</a>
 Advanced Topis:
 
 <ul><li>
-learn more about <a href="Actions">actions</a>
+learn more about <a href="Actions">Actions</a>
 </li></ul>
 
 
