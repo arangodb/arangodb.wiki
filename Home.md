@@ -22,6 +22,6 @@
   </ol>
   <li>Command Line Options</li>
   <ol>
-   <li><a href="GraphFuncIndex">Command Line Options for Logging</a></li>
+   <li><a href="CommandLineLogging">Command Line Options for Logging</a></li>
   </ol>
 </ol>
