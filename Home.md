@@ -9,8 +9,6 @@
   <li>Advanced Topics</li>
   <ol>
     <li>Graphs, Vertices, and Edges</li>
-    <li>
-[Function Index](wiki/GraphFuncIndex)
-    </li>
+    <li><a href="wiki/GraphFuncIndex">Function Index</a></li>
   </ol>
 </ol>
