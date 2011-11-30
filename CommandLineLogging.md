@@ -191,7 +191,7 @@ etc.)
 </li><li>
 `%M` message identifier
 </li><li>
-`%P` peg
+<tt>%P</tt> peg
 </li><li>
 `%S` severity
 </li><li>
