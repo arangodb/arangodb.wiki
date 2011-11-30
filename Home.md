@@ -20,4 +20,8 @@
   <ol>
    <li><a href="GraphFuncIndex">Function Index</a></li>
   </ol>
+  <li>Command Line Options</li>
+  <ol>
+   <li><a href="GraphFuncIndex">Command Line Options for Logging</a></li>
+  </ol>
 </ol>
