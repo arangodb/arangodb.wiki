@@ -2,7 +2,8 @@
 
 * a
  * * a
-  * * * a
+* b
+ * * a
 
 
 -   Graph constructor
