@@ -3,6 +3,7 @@
 * [Starting the AvocadoDB](wiki/StartStop)
 * [Lightweight HTTP Interface](wiki/HttpInterface)
 * [Debug Shell](wiki/AvocadoScript)
+* [Function Index](wiki/GraphFuncIndex)
 
 <ol>
   <li>Advanced Topics</li>
