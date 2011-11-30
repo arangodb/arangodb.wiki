@@ -9,6 +9,9 @@
 <li>Advanced Topics</li>
 <ol>
 <li><a href="HttpInterface">Lightweight HTTP Interface</a></li>
+<ol>
+<li><a href="RestInterface">REST Interface</a></li>
+<li><a href="CRUDDocument">REST Interface for Documents</a></li>
 </ol>
 <ol>
 <li>Actions</li>
