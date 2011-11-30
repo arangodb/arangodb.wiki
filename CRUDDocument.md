@@ -1,4 +1,4 @@
-# CRUD for Documents
+# REST Interface for Documents
 
 The basic operations (create, read, update, delete) for documents are
 mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An
