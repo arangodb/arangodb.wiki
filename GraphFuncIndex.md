@@ -1,4 +1,4 @@
-# Index Of Functions For Graphs
+# Index of Graph Functions
 
 <b>Graph(<em>vertices</em>, <em>edges</em>)</b>
 
@@ -30,7 +30,7 @@ and returns the edge object.
     Edge(<graph>, "3999653:5570857")
 
 <b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>,
-FA{data})</b>
+<em>data</em>)</b>
 
 Creates a new edge and returns the edge object. The edge contains the
 properties defined in <em>data</em>.
