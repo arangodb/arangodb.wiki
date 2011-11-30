@@ -1,9 +1,9 @@
 # Index of Graph Functions
 
 -   Graph constructor
--   Graph.addEdge
+        -   Graph.addEdge
 -   Graph.addVertex
--   Vertex constructor
+- -   Vertex constructor
 -   Vertex.getId
 -   Vertex.getInEdges
 -   Vertex.getOutEdges
