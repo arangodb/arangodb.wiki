@@ -49,6 +49,7 @@
 ## Global Functions
 
 -   [fromJson](group__V8Utils_1ga6ceb983702ae63bdcf980eef4b90a81b)
+-   [toJson](group__V8Json_1ga991d511c6657ebd2cdf111cc7800f6ab)
 -   [logLevel](group__V8Shell_1gab402931d22ab82094f0196511687468a)
 -   [output](group__V8Shell_1ga87eda506c83b07929b4e014cda71d5c6)
 -   [print](group__V8Shell_1gacbcc84db0eaa4e11b86374584f8c72c1)

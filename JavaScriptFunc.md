@@ -754,6 +754,11 @@ object.
     avocado> fromJson("{ \\"a\\" : true, \\"b\\" : [ 1, 2, 3 ] }");
     { "a" : true, "b" : [ 1, 2, 3 ] }
 
+<b>toJson(<em>object</em>, <em>useNewLine</em>)</b>
+
+The representation of a JSON object as string. If <em>useNewLine</em> is
+true, then new-lines are used to format the output in a nice way.
+
 <b>logLevel()</b>
 
 Returns the current log-level as string.

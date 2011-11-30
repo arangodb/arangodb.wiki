@@ -2,18 +2,20 @@
 
 All the actions and transactions are programmed in JavaScript. The
 AvocadoDB provides a fluent interface in JavaScript to access the
-database directly together with a set of support function.
-
-A fluent interface is implemented by using method chaining to relay the
+database directly together with a set of support function. A fluent
+interface is implemented by using method chaining to relay the
 instruction context of a subsequent call. The AvocadoDB defines the
 following methods:
 
 -   selection by example
--   geo coordinates
 -   field selection (aka projection)
 -   sorting
 -   cursors
 -   pagination of the result-set
+
+Advanced topics are
+
+-   geo coordinates
 
 A complete list of the available JavaScript functions can be found
 [here](JavaScriptFunc).
