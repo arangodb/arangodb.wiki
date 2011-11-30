@@ -1,8 +1,8 @@
 # Index of Graph Functions
 
 * a
-* * a
-* * * a
+ * * a
+  * * * a
 
 
 -   Graph constructor
