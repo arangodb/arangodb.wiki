@@ -1,17 +1,17 @@
 # Index of Graph Functions
 
-<ul><li>
+<ol><li>
 Graph
-<ul><li>
+<ol><li>
 Graph constructor
 </li><li>
 Graph.addEdge
 </li><li>
 Graph.addVertex
-</li></ul>
+</li></ol>
 </li><li>
 Vertex
-<ul><li>
+<ol><li>
 Vertex.getId
 </li><li>
 Vertex.getInEdges
@@ -27,10 +27,10 @@ Vertex.setProperty
 Vertex.edges
 </li><li>
 Vertex.properties
-</li></ul>
+</li></ol>
 </li><li>
 Edge
-<ul><li>
+<ol><li>
 Edge.getId
 </li><li>
 Edge.getInVertex
@@ -44,8 +44,8 @@ Edge.getProperty
 Edge.getPropertyKeys
 </li><li>
 Edge.setProperty
-</li></ul>
-</li></ul>
+</li></ol>
+</li></ol>
 
 
 ## Graph
