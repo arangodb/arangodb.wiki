@@ -6,17 +6,17 @@ administration with information about the server. The machine-readable
 logs are used to provide statistics about executed requests and timings
 about computation steps.
 
-<b>--log.file <em>filename</em></b>
+<tt><b>--log.file <em>filename</em></b></tt>
 
 This option allows the user to specify the name of a file to which
 information is logged. By default, if no log file is specified, the
 standard output is used. Note that, if the file named by
 <em>filename</em> does not exist, it will be created. However, if the
-file already exists, output is appended to the file. Use `+` to log to
-standard error. Use `-` to log to standard output. Use `""` to disable
-logging to file.
+file already exists, output is appended to the file. Use <tt>+</tt> to
+log to standard error. Use <tt>-</tt> to log to standard output. Use
+<tt>""</tt> to disable logging to file.
 
-<b>--log.severity <em>severity</em></b>
+<tt><b>--log.severity <em>severity</em></b></tt>
 
 This parameter provides a set of standard log severities which can be
 used. The current arguments accepted are:
@@ -40,7 +40,7 @@ non-human (exception, technical, functional, and development)
 
 The default is all.
 
-<b>--log.syslog <em>arg</em></b>
+<tt><b>--log.syslog <em>arg</em></b></tt>
 
 If this option is set, then in addition to output being directed to the
 standard output (or to a specified file, in the case that the command
@@ -50,7 +50,7 @@ See syslog for further details.
 
 ## Human Readable Logging
 
-<b>--log.level <em>level</em></b>
+<tt><b>--log.level <em>level</em></b></tt>
 
 Allows the user to choose the level of information which is logged by
 the server. The argument <em>level</em> is specified as a string and can
@@ -68,7 +68,8 @@ which the server has been coded. Fatal errors may also indicate a
 problem with the platform on which the server is running. Fatal errors
 always cause the server to terminate. For example,
 
-`2010-09-20T07:32:12Z [4742] FATAL a http server has already been created`
+<tt>2010-09-20T07:32:12Z [4742] FATAL a http server has already been
+created</tt>
 
 <ul><li>
 error: Logs errors which the server has encountered.
@@ -78,7 +79,8 @@ error: Logs errors which the server has encountered.
 These errors may not necessarily result in the termination of the
 server. For example,
 
-`2010-09-17T13:10:22Z [13967] ERROR strange log level 'errors', going to 'warning'`
+<tt>2010-09-17T13:10:22Z [13967] ERROR strange log level 'errors', going
+to 'warning'</tt>
 
 <ul><li>
 warning: Provides information on errors encountered by the server, which
@@ -88,7 +90,8 @@ are not necessarily detrimental to it's continued operation.
 
 For example,
 
-`2010-09-20T08:15:26Z [5533] WARNING got corrupted HTTP request 'POS?'`
+<tt>2010-09-20T08:15:26Z [5533] WARNING got corrupted HTTP request
+'POS?'</tt>
 
 Note that, setting the log level to warning will also result in all
 errors to be logged as well.
@@ -100,7 +103,7 @@ info: Logs information about the status of the server.
 
 For example,
 
-`2010-09-20T07:40:38Z [4998] INFO SimpleVOC ready for business`
+<tt>2010-09-20T07:40:38Z [4998] INFO SimpleVOC ready for business</tt>
 
 Note that, setting the log level to info will also result in all errors
 and warnings to be logged as well.
@@ -113,7 +116,7 @@ debug: Logs all errors, all warnings and debug information.
 Debug log information is generally useful to find out the state of the
 server in the case of an error. For example,
 
-`2010-09-17T13:02:53Z [13783] DEBUG opened port 7000 for any`
+<tt>2010-09-17T13:02:53Z [13783] DEBUG opened port 7000 for any</tt>
 
 Note that, setting the log level to debug will also result in all
 errors, warnings and server status information to be logged as well.
@@ -126,106 +129,107 @@ trace problems encountered with using the server.
 
 For example,
 
-`2010-09-20T08:23:12Z [5687] TRACE trying to open port 8000`
+<tt>2010-09-20T08:23:12Z [5687] TRACE trying to open port 8000</tt>
 
 Note that, setting the log level to trace will also result in all
 errors, warnings, status information, and debug information to be logged
 as well.
 
-<b>--log.line-number</b>
+<tt><b>--log.line-number</b></tt>
 
 Normally, if an human readable fatal, error, warning or info message is
 logged, no information about the file and line number is provided. The
 file and line number is only logged for debug and trace message. This
 option can be use to always log these pieces of information.
 
-<b>--log.prefix <em>prefix</em></b>
+<tt><b>--log.prefix <em>prefix</em></b></tt>
 
 This option is used specify an prefix to logged text.
 
-<b>--log.thread</b>
+<tt><b>--log.thread</b></tt>
 
 Whenever log output is generated, the process ID is written as part of
 the log information. Setting this option appends the thread id of the
 calling thread to the process id. For example,
 
-`2010-09-20T13:04:01Z [19355] INFO ready for business`
+<tt>2010-09-20T13:04:01Z [19355] INFO ready for business</tt>
 
 when no thread is logged and
 
-`2010-09-20T13:04:17Z [19371-18446744072487317056] ready for business`
+<tt>2010-09-20T13:04:17Z [19371-18446744072487317056] ready for
+business</tt>
 
 when this command line option is set.
 
 ## Maschine Readable Logging
 
-<b>--log.application <em>name</em></b>
+<tt><b>--log.application <em>name</em></b></tt>
 
 Specifies the <em>name</em> of the application which should be logged if
 this item of information is to be logged.
 
-<b>--log.facility <em>name</em></b>
+<tt><b>--log.facility <em>name</em></b></tt>
 
 Specifies the name of the server instance which should be logged if this
 item of information is to be logged.
 
-<b>--log.format <em>format</em></b>
+<tt><b>--log.format <em>format</em></b></tt>
 
 If the log output is machine (or machine readable), then this parameter
 allows you to configure the format of the output. The following
 placeholders are available:
 
 <ul><li>
-`%A` the application name
+<tt>%A</tt> the application name
 </li><li>
-`%C` the category which caused the output (e.g. FATAL, ERROR, WARNING
-etc.)
+<tt>%C</tt> the category which caused the output (e.g. FATAL, ERROR,
+WARNING etc.)
 </li><li>
-`%E` extras
+<tt>%E</tt> extras
 </li><li>
-`%F` facility
+<tt>%F</tt> facility
 </li><li>
-`%H` the host name to log
+<tt>%H</tt> the host name to log
 </li><li>
-`%K` task
+<tt>%K</tt> task
 </li><li>
-`%M` message identifier
+<tt>%M</tt> message identifier
 </li><li>
-`%P` peg
+<tt>%P</tt> peg
 </li><li>
-`%S` severity
+<tt>%S</tt> severity
 </li><li>
-`%T` date/time stamp
+<tt>%T</tt> date/time stamp
 </li><li>
-`%U` measure unit
+<tt>%U</tt> measure unit
 </li><li>
-`%V` measure value
+<tt>%V</tt> measure value
 </li><li>
-`%Z` date/time stamp in GMT (zulu)
+<tt>%Z</tt> date/time stamp in GMT (zulu)
 </li><li>
-`%f` source code module
+<tt>%f</tt> source code module
 </li><li>
-`%l` source code line
+<tt>%l</tt> source code line
 </li><li>
-`%m` source code method
+<tt>%m</tt> source code method
 </li><li>
-`%p` pid
+<tt>%p</tt> pid
 </li><li>
-`%s` pthread identifier
+<tt>%s</tt> pthread identifier
 </li><li>
-`%t` tid
+<tt>%t</tt> tid
 </li><li>
-`%u` user identifier
+<tt>%u</tt> user identifier
 </li><li>
-`%x` the actual text
+<tt>%x</tt> the actual text
 </li></ul>
 
 
 The default format is
 
-`%Z;1;%S;%C;%H;%p-%t;%F;%A;%f;%m;%K;%f:%l;%x;%P;%u;%V;%U;%E`
+<tt>%Z;1;%S;%C;%H;%p-%t;%F;%A;%f;%m;%K;%f:%l;%x;%P;%u;%V;%U;%E</tt>
 
-<b>--log.hostname <em>name</em></b>
+<tt><b>--log.hostname <em>name</em></b></tt>
 
 Specifies the <em>name</em> of the operating environment (the
 "hostname") which should be logged if this item of information is to be

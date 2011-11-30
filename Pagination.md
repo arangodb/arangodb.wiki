@@ -4,9 +4,9 @@
 
 If, for example, you display the result of a user search, then you are
 in general not interested in the completed result set, but only the
-first 10 documents. In this case, you can the `limit` operator. This
-operators works like LIMIT in MySQL, it specifies a maximal number of
-documents to return.
+first 10 documents. In this case, you can the <tt>limit</tt> operator.
+This operators works like LIMIT in MySQL, it specifies a maximal number
+of documents to return.
 
     > db.examples.limit(5);
     { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
@@ -15,12 +15,13 @@ documents to return.
     { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "9496015:10733429" }
     { "age" : 25, "name" : "Name25", "first_name" : "Yes", "_id" : "9496015:12633973" }
 
-<b>limit(<em>number</em>)</b>
+<tt><b>limit(<em>number</em>)</b></tt>
 
 Limits a result to the first <em>number</em> documents. Specifying a
-limit of `0` returns no documents at all. If you do not need a limit,
-just do not add the limit operator. If you specifiy a negtive limit of
-`-n`, this will return the last `n` documents instead.
+limit of <tt>0</tt> returns no documents at all. If you do not need a
+limit, just do not add the limit operator. If you specifiy a negtive
+limit of <tt>-n</tt>, this will return the last <tt>n</tt> documents
+instead.
 
     avocado> db.five.all();
     { "doc" : 2, "_id" : "5961858:7272578" }
@@ -39,10 +40,10 @@ just do not add the limit operator. If you specifiy a negtive limit of
 
 ## The Skip Operator
 
-`skip` used together with `limit` can be used to implement pagination.
-The `skip` operator skips over the first n documents. So, in order to
-create result pages with 10 result documents per page, you can use
-`skip(n * 10).limit(10)` to access the n.th page.
+<tt>skip</tt> used together with <tt>limit</tt> can be used to implement
+pagination. The <tt>skip</tt> operator skips over the first n documents.
+So, in order to create result pages with 10 result documents per page,
+you can use <tt>skip(n \* 10).limit(10)</tt> to access the n.th page.
 
     > n = 0; db.examples.skip(n * 5).limit(5);
     { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
@@ -65,7 +66,7 @@ create result pages with 10 result documents per page, you can use
     { "age" : 1, "name" : "Name1", "first_name" : "Yes", "_id" : "9496015:11061109" }
     { "age" : 7, "name" : "Name7", "first_name" : "Yes", "_id" : "9496015:11454325" }
 
-<b>skip(<em>number</em>)</b>
+<tt><b>skip(<em>number</em>)</b></tt>
 
 Skips the first <em>number</em> documents.
 

@@ -38,11 +38,11 @@ database.
     avocado> db;
     [vocbase at "/var/lib/avocado"]
 
-Printing the `db` variable will show you the location, where the
+Printing the <tt>db</tt> variable will show you the location, where the
 datafiles of the collections are stored by default.
 
 Creating a collection is simple. It will automatically be created when
-accessing the members of the `db`.
+accessing the members of the <tt>db</tt>.
 
     avocado> db.names;
     [new born collection "names"]
@@ -69,7 +69,7 @@ show as "unloaded".
     avocado> db.names;
     [collection "names"]
 
-In order to create new documents in a collection, use the `save`
+In order to create new documents in a collection, use the <tt>save</tt>
 operator.
 
     avocado> db.names.save( { name : "Meier", first_name : "Hugo", age : 30 } );
@@ -81,8 +81,8 @@ operator.
     avocado> db.names.save( { name : "Meier", first_name : "Meier", age : 51 } );
     "144723:2066929"
 
-In order to select all elements of a collection, one can use the `all`
-operator.
+In order to select all elements of a collection, one can use the
+<tt>all</tt> operator.
 
     avocado> db.names.all();
     { "age" : 29, "name" : "Meier", "first_name" : "Egon", "_id" : "144723:2001393" }
@@ -90,8 +90,9 @@ operator.
     { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "144723:1935857" }
 
 This will select all documents and prints the first 20 documents. If
-there are more than 20 documents, then `...more results...` is printed
-and you can use the variable `it` to access the next 20 document.
+there are more than 20 documents, then <tt>...more results...</tt> is
+printed and you can use the variable <tt>it</tt> to access the next 20
+document.
 
     avocado> for (i = 0;  i < 30;  ++i) { db.examples.save({ name : "Name" + i, first_name : "Yes", age : i }) }
 
@@ -112,12 +113,12 @@ and you can use the variable `it` to access the next 20 document.
     { "age" : 13, "name" : "Name13", "first_name" : "Yes", "_id" : "9496015:11847541" }
     { "age" : 4, "name" : "Name4", "first_name" : "Yes", "_id" : "9496015:11257717" }
 
-In the above examples `db.examples.all()` defines a query. Printing that
-query, executes the query and returns a cursor to the result set. The
-first 20 documents are printed and the query (resp. cursor) is assigned
-to the variable `it`.
+In the above examples <tt>db.examples.all()</tt> defines a query.
+Printing that query, executes the query and returns a cursor to the
+result set. The first 20 documents are printed and the query (resp.
+cursor) is assigned to the variable <tt>it</tt>.
 
-A query can also be executed using `hasNext` and `next`.
+A query can also be executed using <tt>hasNext</tt> and <tt>next</tt>.
 
     avoado> var cursor = db.examples.limit(3);
 

@@ -6,11 +6,11 @@ defined. This index will use a very elaborate algorithm to lookup
 neighbours that is a magnitude faster than a simple R\* index.
 
 In general a geo coordinate is a pair of latitude and longitude. This
-can either be an list with two elements like `[ -10, +30 ]` (latitude
-first, followed by longitude) or an object like
-`{ lon: -10, lat: +30 }`. In order to find all documents within a given
-radius around a coordinate use the `within` operator. In order to find
-all documents near a given document use the `near` operator.
+can either be an list with two elements like <tt>[ -10, +30 ]</tt>
+(latitude first, followed by longitude) or an object like <tt>{ lon:
+-10, lat: +30 }</tt>. In order to find all documents within a given
+radius around a coordinate use the <tt>within</tt> operator. In order to
+find all documents near a given document use the <tt>near</tt> operator.
 
 It is possible to define more than one geo-spatial index per collection.
 In this case you must give a hint which of indexes should be used in a
@@ -20,7 +20,7 @@ query.
 
 First create an index.
 
-<b>ensureGeoIndex(<em>location</em>)</b>
+<tt><b>ensureGeoIndex(<em>location</em>)</b></tt>
 
 Creates a geo-spatial index on all documents using <em>location</em> as
 path to the coordinates. The value of the attribute must be a list with
@@ -58,13 +58,13 @@ returned.
     avocado> db.geo.near(0,0).count();
     100
 
-<b>ensureGeoIndex(<em>location</em>, `true`)</b>
+<tt><b>ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b></tt>
 
 As above which the exception, that the order within the list is
 longitude followed by latitiude. This corresponds to the format
 described in
 
-<b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
+<tt><b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b></tt>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em>
 and <em>longitude</em> as paths the latitiude and the longitude. The
@@ -106,7 +106,7 @@ returned.
 
 ## The Near Operator
 
-<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
+<tt><b>near(<em>latitiude</em>, <em>longitude</em>)</b></tt>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -140,10 +140,11 @@ according to the distance, with the nearest document coming first.
 
 If you need the distance as well, then you can use
 
-<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
+<tt><b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b></tt>
 
-This will add an attribute `_distance` to all documents returned, which
-contains the distance between the given point and the document in meter.
+This will add an attribute <tt>\_distance</tt> to all documents
+returned, which contains the distance between the given point and the
+document in meter.
 
     avocado> db.geo.near(0,0).distance();
     { "name" : "0_0", "loc" : [ 0, 0 ], "_id" : "144958:24840824", "_distance" : 0 }
@@ -154,8 +155,8 @@ contains the distance between the given point and the document in meter.
     { "name" : "-10_-20", "loc" : [ -10, -20 ], "_id" : "144958:22284920", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).distance(<em>name</em>)</b>
+<tt><b>near(<em>latitiude</em>,
+<em>longitude</em>).distance(<em>name</em>)</b></tt>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -170,15 +171,15 @@ meter.
     { "name" : "-20_-10", "loc" : [ -20, -10 ], "_id" : "144958:19925624", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).limit(<em>count</em>)</b>
+<tt><b>near(<em>latitiude</em>,
+<em>longitude</em>).limit(<em>count</em>)</b></tt>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em>
 can be more than 100. To get less or more than 100 documents with
 distances, use
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).distance().limit(<em>count</em>)</b>
+<tt><b>near(<em>latitiude</em>,
+<em>longitude</em>).distance().limit(<em>count</em>)</b></tt>
 
 This will return the first <em>count</em> documents together with their
 distances in meters.
@@ -202,12 +203,13 @@ distances in meters.
     { "name" : "10_0", "loc" : [ 10, 0 ], "_id" : "144958:27265656", "distance" : 1111949.2664455874 }
     { "name" : "0_10", "loc" : [ 0, 10 ], "_id" : "144958:24906360", "distance" : 1111949.2664455874 }
 
-If you have more then one geo-spatial index, you can use the `geo`
-operator to select a particular index.
+If you have more then one geo-spatial index, you can use the
+<tt>geo</tt> operator to select a particular index.
 
 ## The Within Operator
 
-<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
+<tt><b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>)</b></tt>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
@@ -242,11 +244,12 @@ is unsorted.
 
 If you need the distance as well, then you can use
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance()</b>
+<tt><b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance()</b></tt>
 
-This will add an attribute `_distance` to all documents returned, which
-contains the distance between the given point and the document in meter.
+This will add an attribute <tt>\_distance</tt> to all documents
+returned, which contains the distance between the given point and the
+document in meter.
 
     avocado> db.geo.within(0,0,5 * 1000 * 1000).distance();
     { "name" : "Name0-0", "loc" : [ 0, 0 ], "_id" : "162972:24607900", "_distance" : 0 }
@@ -257,8 +260,8 @@ contains the distance between the given point and the document in meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance(<em>name</em>)</b>
+<tt><b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance(<em>name</em>)</b></tt>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -273,28 +276,29 @@ meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-If you have more then one geo-spatial index, you can use the `geo`
-operator to select a particular index.
+If you have more then one geo-spatial index, you can use the
+<tt>geo</tt> operator to select a particular index.
 
 ## The Geo Operator
 
-<b>geo(<em>location</em>)</b>
+<tt><b>geo(<em>location</em>)</b></tt>
 
-The next `near` operator will use the specific geo-spatial index.
+The next <tt>near</tt> operator will use the specific geo-spatial index.
 
-<b>geo(<em>location</em>, `true`)</b>
+<tt><b>geo(<em>location</em>, <tt>true</tt>)</b></tt>
 
-The next `near` or `within` operator will use the specific geo-spatial
-index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific
+geo-spatial index.
 
-<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
+<tt><b>geo(<em>latitiude</em>, <em>longitude</em>)</b></tt>
 
-The next `near` or `within` operator will use the specific geo-spatial
-index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific
+geo-spatial index.
 
-Assume you have a location stored as list in the attribute `home` and a
-destination stored in the attribute `work`. Than you can use the `geo`
-operator to select, which coordinates to use in a near query.
+Assume you have a location stored as list in the attribute <tt>home</tt>
+and a destination stored in the attribute <tt>work</tt>. Than you can
+use the <tt>geo</tt> operator to select, which coordinates to use in a
+near query.
 
     avocado> db.complex.drop()
     true

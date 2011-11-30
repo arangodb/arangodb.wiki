@@ -6,7 +6,7 @@
 
 ## Database Functions
 
-<b>parameter()</b>
+<tt><b>parameter()</b></tt>
 
 Returns the collection parameter.
 
@@ -18,7 +18,7 @@ Returns the collection parameter.
      "journalSize" : 134217728 
     }
 
-<b>parameter(<em>parameter-array</em>)</b>
+<tt><b>parameter(<em>parameter-array</em>)</b></tt>
 
 Changes the collection parameter.
 
@@ -32,12 +32,12 @@ Changes the collection parameter.
 
 ### Database Document Functions
 
-<b>delete(<em>document-identifier</em>)</b>
+<tt><b>delete(<em>document-identifier</em>)</b></tt>
 
 Deletes a document with a given document identifier. If the document
-does not exists, then `false` is returned. If the document existed and
-was deleted, then `true` is returned. An exception is thrown in case of
-an error.
+does not exists, then <tt>false</tt> is returned. If the document
+existed and was deleted, then <tt>true</tt> is returned. An exception is
+thrown in case of an error.
 
     eavocado> id = db.examples.save({ hallo : "world" });
     "148759:4083274"
@@ -58,7 +58,7 @@ an error.
     db.examples.delete("emil");
                 ^
 
-<b>replace(<em>document-identifier</em>, <em>document</em>)</b>
+<tt><b>replace(<em>document-identifier</em>, <em>document</em>)</b></tt>
 
 Replaces an existing document. The <em>document-identifier</em> must
 point to a document in the current collection. This document is than
@@ -77,7 +77,7 @@ replaced with the value given as second argument and the
     avocado> db.examples.document(id);
     { "Hallo" : "You", "_id" : "148759:5437094" }
 
-<b>save(<em>document</em>)</b>
+<tt><b>save(<em>document</em>)</b></tt>
 
 Saves a new document and returns the document-identifier.
 
@@ -87,7 +87,7 @@ Saves a new document and returns the document-identifier.
     avocado> db.examples.document(id);
     { "Hallo" : "World", "_id" : "148759:5437094" }
 
-<b>save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
+<tt><b>save(<em>from</em>, <em>to</em>, <em>document</em>)</b></tt>
 
 Saves a new edge and returns the document-identifier. <em>from</em> and
 <em>to</em> must be documents or document references.
@@ -100,10 +100,11 @@ Saves a new edge and returns the document-identifier. <em>from</em> and
 
 ### Database Index Functions
 
-<b>dropIndex(<em>index-identifier</em>)</b>
+<tt><b>dropIndex(<em>index-identifier</em>)</b></tt>
 
-Drops the index. If the index does not exists, then `false` is returned.
-If the index existed and was dropped, then `true` is returned.
+Drops the index. If the index does not exists, then <tt>false</tt> is
+returned. If the index existed and was dropped, then <tt>true</tt> is
+returned.
 
     avocado> db.examples.ensureGeoIndex("location");
     4545321
@@ -120,7 +121,7 @@ If the index existed and was dropped, then `true` is returned.
     avocado> db.examples.dropIndex(4545321);
     false
 
-<b>ensureGeoIndex(<em>location</em>)</b>
+<tt><b>ensureGeoIndex(<em>location</em>)</b></tt>
 
 Creates a geo-spatial index on all documents using <em>location</em> as
 path to the coordinates. The value of the attribute must be a list with
@@ -158,13 +159,13 @@ returned.
     avocado> db.geo.near(0,0).count();
     100
 
-<b>ensureGeoIndex(<em>location</em>, `true`)</b>
+<tt><b>ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b></tt>
 
 As above which the exception, that the order within the list is
 longitude followed by latitiude. This corresponds to the format
 described in
 
-<b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
+<tt><b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b></tt>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em>
 and <em>longitude</em> as paths the latitiude and the longitude. The
@@ -204,7 +205,7 @@ returned.
       "_id" : "48956356:74843076" }
     ...more results...
 
-<b>getIndexes()</b>
+<tt><b>getIndexes()</b></tt>
 
 Returns a list of all indexes defined for the collection.
 
@@ -218,7 +219,7 @@ Returns a list of all indexes defined for the collection.
 
 ### Query Building Functions
 
-<b>all()</b>
+<tt><b>all()</b></tt>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -240,11 +241,12 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>distance()</b>
+<tt><b>distance()</b></tt>
 
-Aguments the result-set of a `near` or `within` query with the distance
-between the document and the given point. The distance is returned in an
-attribute `_distance`. This is the distance in meters.
+Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with
+the distance between the document and the given point. The distance is
+returned in an attribute <tt>\_distance</tt>. This is the distance in
+meters.
 
     avocado> db.geo.ensureGeoIndex("loc");
     162534834
@@ -274,7 +276,7 @@ attribute `_distance`. This is the distance in meters.
       "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>distance(<em>name</em>)</b>
+<tt><b>distance(<em>name</em>)</b></tt>
 
 Same as above, with the exception, that the distance is returned in an
 attribute called <em>name</em>.
@@ -300,10 +302,10 @@ attribute called <em>name</em>.
       "name" : 2476171.4106209576 }
     ...more results...
 
-<b>document(<em>document-identifier</em>)</b>
+<tt><b>document(<em>document-identifier</em>)</b></tt>
 
-The `document` operator finds a document given it's identifier. It
-returns the empty result set or a result set containing the document
+The <tt>document</tt> operator finds a document given it's identifier.
+It returns the empty result set or a result set containing the document
 with document identifier <em>document-identifier</em>.
 
     avocado> var x = db.examples.all().next();
@@ -311,23 +313,24 @@ with document identifier <em>document-identifier</em>.
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-<b>geo(<em>location</em>)</b>
+<tt><b>geo(<em>location</em>)</b></tt>
 
-The next `near` operator will use the specific geo-spatial index.
+The next <tt>near</tt> operator will use the specific geo-spatial index.
 
-<b>geo(<em>location</em>, `true`)</b>
+<tt><b>geo(<em>location</em>, <tt>true</tt>)</b></tt>
 
-The next `near` or `within` operator will use the specific geo-spatial
-index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific
+geo-spatial index.
 
-<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
+<tt><b>geo(<em>latitiude</em>, <em>longitude</em>)</b></tt>
 
-The next `near` or `within` operator will use the specific geo-spatial
-index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific
+geo-spatial index.
 
-Assume you have a location stored as list in the attribute `home` and a
-destination stored in the attribute `work`. Than you can use the `geo`
-operator to select, which coordinates to use in a near query.
+Assume you have a location stored as list in the attribute <tt>home</tt>
+and a destination stored in the attribute <tt>work</tt>. Than you can
+use the <tt>geo</tt> operator to select, which coordinates to use in a
+near query.
 
     avocado> db.complex.drop()
     true
@@ -360,12 +363,13 @@ operator to select, which coordinates to use in a near query.
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
 
-<b>limit(<em>number</em>)</b>
+<tt><b>limit(<em>number</em>)</b></tt>
 
 Limits a result to the first <em>number</em> documents. Specifying a
-limit of `0` returns no documents at all. If you do not need a limit,
-just do not add the limit operator. If you specifiy a negtive limit of
-`-n`, this will return the last `n` documents instead.
+limit of <tt>0</tt> returns no documents at all. If you do not need a
+limit, just do not add the limit operator. If you specifiy a negtive
+limit of <tt>-n</tt>, this will return the last <tt>n</tt> documents
+instead.
 
     avocado> db.five.all();
     { "doc" : 2, "_id" : "5961858:7272578" }
@@ -382,7 +386,7 @@ just do not add the limit operator. If you specifiy a negtive limit of
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
+<tt><b>near(<em>latitiude</em>, <em>longitude</em>)</b></tt>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -416,10 +420,11 @@ according to the distance, with the nearest document coming first.
 
 If you need the distance as well, then you can use
 
-<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
+<tt><b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b></tt>
 
-This will add an attribute `_distance` to all documents returned, which
-contains the distance between the given point and the document in meter.
+This will add an attribute <tt>\_distance</tt> to all documents
+returned, which contains the distance between the given point and the
+document in meter.
 
     avocado> db.geo.near(0,0).distance();
     { "name" : "0_0", "loc" : [ 0, 0 ], "_id" : "144958:24840824", "_distance" : 0 }
@@ -430,8 +435,8 @@ contains the distance between the given point and the document in meter.
     { "name" : "-10_-20", "loc" : [ -10, -20 ], "_id" : "144958:22284920", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).distance(<em>name</em>)</b>
+<tt><b>near(<em>latitiude</em>,
+<em>longitude</em>).distance(<em>name</em>)</b></tt>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -446,15 +451,15 @@ meter.
     { "name" : "-20_-10", "loc" : [ -20, -10 ], "_id" : "144958:19925624", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).limit(<em>count</em>)</b>
+<tt><b>near(<em>latitiude</em>,
+<em>longitude</em>).limit(<em>count</em>)</b></tt>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em>
 can be more than 100. To get less or more than 100 documents with
 distances, use
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).distance().limit(<em>count</em>)</b>
+<tt><b>near(<em>latitiude</em>,
+<em>longitude</em>).distance().limit(<em>count</em>)</b></tt>
 
 This will return the first <em>count</em> documents together with their
 distances in meters.
@@ -478,10 +483,10 @@ distances in meters.
     { "name" : "10_0", "loc" : [ 10, 0 ], "_id" : "144958:27265656", "distance" : 1111949.2664455874 }
     { "name" : "0_10", "loc" : [ 0, 10 ], "_id" : "144958:24906360", "distance" : 1111949.2664455874 }
 
-If you have more then one geo-spatial index, you can use the `geo`
-operator to select a particular index.
+If you have more then one geo-spatial index, you can use the
+<tt>geo</tt> operator to select a particular index.
 
-<b>select()</b>
+<tt><b>select()</b></tt>
 
 The "select" operator finds all documents which match a given example.
 
@@ -525,7 +530,7 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
-<b>skip(<em>number</em>)</b>
+<tt><b>skip(<em>number</em>)</b></tt>
 
 Skips the first <em>number</em> documents.
 
@@ -541,7 +546,8 @@ Skips the first <em>number</em> documents.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
+<tt><b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>)</b></tt>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
@@ -576,11 +582,12 @@ is unsorted.
 
 If you need the distance as well, then you can use
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance()</b>
+<tt><b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance()</b></tt>
 
-This will add an attribute `_distance` to all documents returned, which
-contains the distance between the given point and the document in meter.
+This will add an attribute <tt>\_distance</tt> to all documents
+returned, which contains the distance between the given point and the
+document in meter.
 
     avocado> db.geo.within(0,0,5 * 1000 * 1000).distance();
     { "name" : "Name0-0", "loc" : [ 0, 0 ], "_id" : "162972:24607900", "_distance" : 0 }
@@ -591,8 +598,8 @@ contains the distance between the given point and the document in meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "_distance" : 2476171.4106209576 }
     ...more results...
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance(<em>name</em>)</b>
+<tt><b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance(<em>name</em>)</b></tt>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -607,16 +614,16 @@ meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-If you have more then one geo-spatial index, you can use the `geo`
-operator to select a particular index.
+If you have more then one geo-spatial index, you can use the
+<tt>geo</tt> operator to select a particular index.
 
 ### Query Execution Functions
 
-<b>count()</b>
+<tt><b>count()</b></tt>
 
-The `count` operator counts the number of document in the result set and
-returns that number. The `count` operator ignores any limits and returns
-the total number of documents found.
+The <tt>count</tt> operator counts the number of document in the result
+set and returns that number. The <tt>count</tt> operator ignores any
+limits and returns the total number of documents found.
 
     avocado> db.five.all().count();
     5
@@ -629,12 +636,13 @@ the total number of documents found.
     avocado> cursor.count();
     5
 
-<b>count(`true`)</b>
+<tt><b>count(<tt>true</tt>)</b></tt>
 
-If the result set was limited by the `limit` operator or documents were
-skiped using the `skip` operator, the `count` operator with argument
-`true` will use the number of elements in the final result set - after
-applying `limit` and `skip`.
+If the result set was limited by the <tt>limit</tt> operator or
+documents were skiped using the <tt>skip</tt> operator, the
+<tt>count</tt> operator with argument <tt>true</tt> will use the number
+of elements in the final result set - after applying <tt>limit</tt> and
+<tt>skip</tt>.
 
     avocado> cursor.count();
     5
@@ -643,11 +651,11 @@ applying `limit` and `skip`.
     avocado> db.five.limit(1).count(true);
     1
 
-<b>explain()</b>
+<tt><b>explain()</b></tt>
 
 In order to optimise queries you need to know how the storage engine
-executed that type of query. You can use the `explain` operator to see
-how a query was executed.
+executed that type of query. You can use the <tt>explain</tt> operator
+to see how a query was executed.
 
     > toJson(db.examples.all().explain(), true);
     {
@@ -697,7 +705,8 @@ how a query was executed.
       }
     }
 
-The `explain` operator returns an object with the following attributes.
+The <tt>explain</tt> operator returns an object with the following
+attributes.
 
 <ul><li>
 cursor: describes how the result set was computed.
@@ -715,40 +724,41 @@ runtime: the runtime in seconds
 
 
 
-<b>hasNext()</b>
+<tt><b>hasNext()</b></tt>
 
-The `hasNext` operator returns `true`, if the cursor still has
-documents. In this case the next document can be accessed using the
-`next` operator, which will advance the cursor.
-
-    avocado> var x = db.examples.all().next();
-
-    avocado> db.examples.document(x._id);
-    { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
-
-<b>next()</b>
-
-If the `hasNext` operator returns `true`, if the cursor still has
-documents. In this case the next document can be accessed using the
-`next` operator, which will advance the cursor.
+The <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor still
+has documents. In this case the next document can be accessed using the
+<tt>next</tt> operator, which will advance the cursor.
 
     avocado> var x = db.examples.all().next();
 
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-<b>nextRef()</b>
+<tt><b>next()</b></tt>
 
-If the `hasNext` operator returns `true`, if the cursor still has
-documents. In this case the next document reference can be accessed
-using the `nextRef` operator, which will advance the cursor.
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
+still has documents. In this case the next document can be accessed
+using the <tt>next</tt> operator, which will advance the cursor.
 
     avocado> var x = db.examples.all().next();
 
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-<b>show()</b>
+<tt><b>nextRef()</b></tt>
+
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
+still has documents. In this case the next document reference can be
+accessed using the <tt>nextRef</tt> operator, which will advance the
+cursor.
+
+    avocado> var x = db.examples.all().next();
+
+    avocado> db.examples.document(x._id);
+    { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
+
+<tt><b>show()</b></tt>
 
 Shows the representation of the query.
 
@@ -756,7 +766,7 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
 ## Global Functions
 
-<b>fromJson(<em>string</em>)</b>
+<tt><b>fromJson(<em>string</em>)</b></tt>
 
 Converts a string representation of a JSON object into a JavaScript
 object.
@@ -764,19 +774,19 @@ object.
     avocado> fromJson("{ \\"a\\" : true, \\"b\\" : [ 1, 2, 3 ] }");
     { "a" : true, "b" : [ 1, 2, 3 ] }
 
-<b>toJson(<em>object</em>, <em>useNewLine</em>)</b>
+<tt><b>toJson(<em>object</em>, <em>useNewLine</em>)</b></tt>
 
 The representation of a JSON object as string. If <em>useNewLine</em> is
 true, then new-lines are used to format the output in a nice way.
 
-<b>logLevel()</b>
+<tt><b>logLevel()</b></tt>
 
 Returns the current log-level as string.
 
     avocado> logLevel();
     "info"
 
-<b>logLevel(<em>level</em>)</b>
+<tt><b>logLevel(<em>level</em>)</b></tt>
 
 Changes the current log-level. Valid log-level are:
 
@@ -798,18 +808,19 @@ trace
     avocado> logLevel("debug");
     "debug"
 
-<b>output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b>
+<tt><b>output(<em>string1</em>, <em>string2</em>, <em>string3</em>,
+...)</b></tt>
 
 Outputs the arguments to standard output.
 
     avocado> output("Hallo", " ", "World", "\\n");
     Hallo World
 
-<b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
+<tt><b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b></tt>
 
 Prints the arguments. If an argument is an object having a function
-print, then this function is called. Otherwise `toJson` is used. After
-each argument a newline is printed.
+print, then this function is called. Otherwise <tt>toJson</tt> is used.
+After each argument a newline is printed.
 
     avocado> var a = { "Hallo" : "World" };
 
@@ -827,47 +838,47 @@ each argument a newline is printed.
     { "Hallo" : "World" }
     World
 
-<b>processCsvFile(<em>filename</em>, <em>callback</em>)</b>
+<tt><b>processCsvFile(<em>filename</em>, <em>callback</em>)</b></tt>
 
 Processes a CSV file. The <em>callback</em> function is called for line
-in the file. The seperator is `,` and the quote is `"`.
+in the file. The seperator is <tt>,</tt> and the quote is <tt>"</tt>.
 
-Create the input file `csv.txt`
+Create the input file <tt>csv.txt</tt>
 
     hallo;world;1;2;false
     hugo;egon;one;two;1
 
-If you use `processCsvFile` on this file, you get
+If you use <tt>processCsvFile</tt> on this file, you get
 
     avocado> processCsvFile("csv.txt", function(line, pos) { output(pos, ": ", line, "\\n"); });
     0: hallo;world;1;2;false
     1: hugo;egon;one;two;1
 
-<b>processCsvFile(<em>filename</em>, <em>callback</em>,
-<em>options</em>)</b>
+<tt><b>processCsvFile(<em>filename</em>, <em>callback</em>,
+<em>options</em>)</b></tt>
 
 Processes a CSV file. The <em>callback</em> function is called for line
 in the file. The <em>options</em> argument must be an object. The value
-of `seperator` sets the seperator character and `quote` the quote
-character.
+of <tt>seperator</tt> sets the seperator character and <tt>quote</tt>
+the quote character.
 
-<b>processJsonFile(<em>filename</em>, <em>callback</em>)</b>
+<tt><b>processJsonFile(<em>filename</em>, <em>callback</em>)</b></tt>
 
 Processes a JSON file. The file must contain the JSON objects each on
 its own line. The <em>callback</em> function is called for each object.
 
-Create the input file `json.txt`
+Create the input file <tt>json.txt</tt>
 
     { "a" : 1, "b" : false }
     { "a" : 2, "c" : true }
 
-If you use `processJsonFile` on this file, you get
+If you use <tt>processJsonFile</tt> on this file, you get
 
     avocado> processJsonFile("json.txt", function(line, pos) { output(pos, ": ", toJson(line), "\\n"); });
     0: { "a" : 1, "b" : false }
     1: { "a" : 2, "c" : true }
 
-<b>time()</b>
+<tt><b>time()</b></tt>
 
 Returns the current time in seconds.
 

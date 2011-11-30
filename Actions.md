@@ -5,8 +5,8 @@ result of a request. Normally, the function will use the request
 parameter <em>collection</em> to locate a collection, compute the result
 and return this result as JSON object.
 
-An action is defined using the function `defineAction`. You need to
-provide a path, a function, and a description of the parameters.
+An action is defined using the function <tt>defineAction</tt>. You need
+to provide a path, a function, and a description of the parameters.
 
     defineAction("pagination",
       function (req, res) {
@@ -23,16 +23,17 @@ provide a path, a function, and a description of the parameters.
        }
     );
 
-This will define a new action accessible under `/_action/pagination`,
-with three parameters <em>collection</em>, <em>blocksize</em>, and
-<em>page</em>. The action function is called with two parameters
-<em>req</em> and <em>res</em>. The variable <em>req</em> contains the
-request parameters. The result is stored in the variable <em>res</em>.
+This will define a new action accessible under
+<tt>/\_action/pagination</tt>, with three parameters
+<em>collection</em>, <em>blocksize</em>, and <em>page</em>. The action
+function is called with two parameters <em>req</em> and <em>res</em>.
+The variable <em>req</em> contains the request parameters. The result is
+stored in the variable <em>res</em>.
 
-The function `queryResult` is predefined. It expects three parameters,
-the request, the response, and a result set. The function `queryResult`
-uses the parameters <em>blocksize</em> and <em>page</em> to paginate the
-result.
+The function <tt>queryResult</tt> is predefined. It expects three
+parameters, the request, the response, and a result set. The function
+<tt>queryResult</tt> uses the parameters <em>blocksize</em> and
+<em>page</em> to paginate the result.
 
     > curl -X GET --dump - \'http://localhost:8529/_action/pagination?collection=examples&blocksize=5\'
     HTTP/1.1 200 OK
@@ -61,8 +62,8 @@ of documents returned in <em>count</em>, the <em>offset</em>, the
 <em>blocksize</em>, the current <em>page</em>, and the
 <em>documents</em>.
 
-There is an alternative function `queryReferences`, which will only
-return the document references, not the whole document.
+There is an alternative function <tt>queryReferences</tt>, which will
+only return the document references, not the whole document.
 
     defineAction("pagination/id",
       function (req, res) {
