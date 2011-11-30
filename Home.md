@@ -8,6 +8,7 @@
 <ol>
   <li>Advanced Topics</li>
   <ol>
+    <li>Actions</li>
     <li>Graphs, Vertices, and Edges</li>
     <ol>
       <li><a href="GraphFuncIndex">Function Index</a></li>
