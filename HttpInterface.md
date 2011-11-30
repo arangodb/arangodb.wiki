@@ -6,10 +6,20 @@ small JavaScript functions which encapsulate business logic.
 
 Next steps:
 
--   learn more about the [REST interface](RestInterface)
--   learn more about the [REST interface for documents](CRUDDocument)
+<ul><li>
+learn more about the [REST interface](RestInterface)
+</li><li>
+learn more about the [REST interface for documents](CRUDDocument)
+</li></ul>
+
 
 Advanced Topis:
 
--   learn more about [actions](Actions)
+<ul><li>
+learn more about [actions](Actions)
+</li></ul>
+
+
+
+
 

@@ -21,13 +21,22 @@ logging to file.
 This parameter provides a set of standard log severities which can be
 used. The current arguments accepted are:
 
--   exception
--   technical
--   functional
--   development
--   human
--   all (human and non-human)
--   non-human (exception, technical, functional, and development)
+<ul><li>
+exception
+</li><li>
+technical
+</li><li>
+functional
+</li><li>
+development
+</li><li>
+human
+</li><li>
+all (human and non-human)
+</li><li>
+non-human (exception, technical, functional, and development)
+</li></ul>
+
 
 The default is all.
 
@@ -49,7 +58,10 @@ be one of the values listed below. Note that, fatal errors, that is,
 errors which cause the server to terminate, are always logged
 irrespective of the log level assigned by the user.
 
--   fatal: Logs errors which cause the server to terminate.
+<ul><li>
+fatal: Logs errors which cause the server to terminate.
+</li></ul>
+
 
 Fatal errors generally indicate some inconsistency with the manner in
 which the server has been coded. Fatal errors may also indicate a
@@ -58,15 +70,21 @@ always cause the server to terminate. For example,
 
 `2010-09-20T07:32:12Z [4742] FATAL a http server has already been created`
 
--   error: Logs errors which the server has encountered.
+<ul><li>
+error: Logs errors which the server has encountered.
+</li></ul>
+
 
 These errors may not necessarily result in the termination of the
 server. For example,
 
 `2010-09-17T13:10:22Z [13967] ERROR strange log level 'errors', going to 'warning'`
 
--   warning: Provides information on errors encountered by the server,
-    which are not necessarily detrimental to it's continued operation.
+<ul><li>
+warning: Provides information on errors encountered by the server, which
+are not necessarily detrimental to it's continued operation.
+</li></ul>
+
 
 For example,
 
@@ -75,7 +93,10 @@ For example,
 Note that, setting the log level to warning will also result in all
 errors to be logged as well.
 
--   info: Logs information about the status of the server.
+<ul><li>
+info: Logs information about the status of the server.
+</li></ul>
+
 
 For example,
 
@@ -84,7 +105,10 @@ For example,
 Note that, setting the log level to info will also result in all errors
 and warnings to be logged as well.
 
--   debug: Logs all errors, all warnings and debug information.
+<ul><li>
+debug: Logs all errors, all warnings and debug information.
+</li></ul>
+
 
 Debug log information is generally useful to find out the state of the
 server in the case of an error. For example,
@@ -94,8 +118,11 @@ server in the case of an error. For example,
 Note that, setting the log level to debug will also result in all
 errors, warnings and server status information to be logged as well.
 
--   trace: As the name suggests, logs information which may be useful to
-    trace problems encountered with using the server.
+<ul><li>
+trace: As the name suggests, logs information which may be useful to
+trace problems encountered with using the server.
+</li></ul>
+
 
 For example,
 
@@ -148,28 +175,51 @@ If the log output is machine (or machine readable), then this parameter
 allows you to configure the format of the output. The following
 placeholders are available:
 
--   `%A` the application name
--   `%C` the category which caused the output (e.g. FATAL, ERROR,
-    WARNING etc.)
--   `%E` extras
--   `%F` facility
--   `%H` the host name to log
--   `%K` task
--   `%M` message identifier
--   `%P` peg
--   `%S` severity
--   `%T` date/time stamp
--   `%U` measure unit
--   `%V` measure value
--   `%Z` date/time stamp in GMT (zulu)
--   `%f` source code module
--   `%l` source code line
--   `%m` source code method
--   `%p` pid
--   `%s` pthread identifier
--   `%t` tid
--   `%u` user identifier
--   `%x` the actual text
+<ul><li>
+`%A` the application name
+</li><li>
+`%C` the category which caused the output (e.g. FATAL, ERROR, WARNING
+etc.)
+</li><li>
+`%E` extras
+</li><li>
+`%F` facility
+</li><li>
+`%H` the host name to log
+</li><li>
+`%K` task
+</li><li>
+`%M` message identifier
+</li><li>
+`%P` peg
+</li><li>
+`%S` severity
+</li><li>
+`%T` date/time stamp
+</li><li>
+`%U` measure unit
+</li><li>
+`%V` measure value
+</li><li>
+`%Z` date/time stamp in GMT (zulu)
+</li><li>
+`%f` source code module
+</li><li>
+`%l` source code line
+</li><li>
+`%m` source code method
+</li><li>
+`%p` pid
+</li><li>
+`%s` pthread identifier
+</li><li>
+`%t` tid
+</li><li>
+`%u` user identifier
+</li><li>
+`%x` the actual text
+</li></ul>
+
 
 The default format is
 

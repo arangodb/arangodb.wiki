@@ -1,24 +1,52 @@
 # Index of Graph Functions
 
--   Graph constructor
--   Graph.addEdge
--   Graph.addVertex
--   Vertex constructor
--   Vertex.getId
--   Vertex.getInEdges
--   Vertex.getOutEdges
--   Vertex.getProperty
--   Vertex.getPropertyKeys
--   Vertex.setProperty
--   Vertex.edges
--   Vertex.properties
--   Edge.getId
--   Edge.getInVertex
--   Edge.getLabel
--   Edge.getOutVertex
--   Edge.getProperty
--   Edge.getPropertyKeys
--   Edge.setProperty
+<ul><li>
+Graph
+<ul><li>
+Graph constructor
+</li><li>
+Graph.addEdge
+</li><li>
+Graph.addVertex
+</li></ul>
+</li><li>
+Vertex
+<ul><li>
+Vertex.getId
+</li><li>
+Vertex.getInEdges
+</li><li>
+Vertex.getOutEdges
+</li><li>
+Vertex.getProperty
+</li><li>
+Vertex.getPropertyKeys
+</li><li>
+Vertex.setProperty
+</li><li>
+Vertex.edges
+</li><li>
+Vertex.properties
+</li></ul>
+</li><li>
+Edge
+<ul><li>
+Edge.getId
+</li><li>
+Edge.getInVertex
+</li><li>
+Edge.getLabel
+</li><li>
+Edge.getOutVertex
+</li><li>
+Edge.getProperty
+</li><li>
+Edge.getPropertyKeys
+</li><li>
+Edge.setProperty
+</li></ul>
+</li></ul>
+
 
 ## Graph
 

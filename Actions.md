@@ -119,5 +119,11 @@ You can then use the rest interface to extract the documents.
 
 Next steps:
 
--   learn about [query building functions](ActionsQueryBuilding)
+<ul><li>
+learn about [query building functions](ActionsQueryBuilding)
+</li></ul>
+
+
+
+
 

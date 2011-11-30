@@ -699,11 +699,21 @@ how a query was executed.
 
 The `explain` operator returns an object with the following attributes.
 
--   cursor: describes how the result set was computed.
--   scannedIndexEntries: how many index entries were scanned
--   scannedDocuments: how many documents were scanned
--   matchedDocuments: the sum of all matched documents in each step
--   runtime: the runtime in seconds
+<ul><li>
+cursor: describes how the result set was computed.
+</li><li>
+scannedIndexEntries: how many index entries were scanned
+</li><li>
+scannedDocuments: how many documents were scanned
+</li><li>
+matchedDocuments: the sum of all matched documents in each step
+</li><li>
+runtime: the runtime in seconds
+</li></ul>
+
+
+
+
 
 <b>hasNext()</b>
 
@@ -770,14 +780,23 @@ Returns the current log-level as string.
 
 Changes the current log-level. Valid log-level are:
 
--   fatal
--   error
--   warning
--   info
--   debug
--   trace
+<ul><li>
+fatal
+</li><li>
+error
+</li><li>
+warning
+</li><li>
+info
+</li><li>
+debug
+</li><li>
+trace
+</li></ul>
 
-    avocado\> logLevel("debug"); "debug"
+
+    avocado> logLevel("debug");
+    "debug"
 
 <b>output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b>
 

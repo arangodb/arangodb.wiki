@@ -7,15 +7,25 @@ interface is implemented by using method chaining to relay the
 instruction context of a subsequent call. The AvocadoDB defines the
 following methods:
 
--   selection by example
--   field selection (aka projection)
--   sorting
--   cursors
--   pagination of the result-set
+<ul><li>
+selection by example
+</li><li>
+field selection (aka projection)
+</li><li>
+sorting
+</li><li>
+cursors
+</li><li>
+pagination of the result-set
+</li></ul>
+
 
 Advanced topics are
 
--   geo coordinates
+<ul><li>
+geo coordinates
+</li></ul>
+
 
 A complete list of the available JavaScript functions can be found
 [here](JavaScriptFunc).
@@ -118,7 +128,15 @@ A query can also be executed using `hasNext` and `next`.
 
 Next steps:
 
--   learn about [geo coordinates](GeoCoordinates)
--   learn about [pagination](Pagination)
--   look at all the [functions](JavaScriptFunc)
+<ul><li>
+learn about [geo coordinates](GeoCoordinates)
+</li><li>
+learn about [pagination](Pagination)
+</li><li>
+look at all the [functions](JavaScriptFunc)
+</li></ul>
+
+
+
+
 
