@@ -8,7 +8,7 @@
 <ol>
 <li>Advanced Topics</li>
 <ol>
-<li>Lightweight HTTP Interface</li>
+<li><a href="HttpInterface">Lightweight HTTP Interface</a></li>
 </ol>
 <ol>
 <li>Actions</li>
