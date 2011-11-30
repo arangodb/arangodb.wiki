@@ -7,6 +7,7 @@
 <ol>
   <li>Advanced Topics</li>
   <ol>
-    <li>a</li>
+    <li>Graphs, Vertices, and Edges</li>
+    <li>[Function Index](wiki/GraphFuncIndex)
   </ol>
 </ol>
