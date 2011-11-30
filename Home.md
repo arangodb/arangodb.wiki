@@ -8,6 +8,9 @@
 <ol>
 <li>Advanced Topics</li>
 <ol>
+<li>Lightweight HTTP Interface</li>
+</ol>
+<ol>
 <li>Actions</li>
 <ol>
 <li><a href="Actions">First Steps with Actions</a></li>
