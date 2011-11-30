@@ -69,7 +69,7 @@ properties defined in <em>data</em>.
     avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
     Edge(<graph>, "3999653:5570857")
 
-    avocade> e.getProperty(e, "weight");
+    avocado> e.getProperty(e, "weight");
     10
 
 <b><em>graph</em>.addVertex()</b>
@@ -271,7 +271,7 @@ Returns the identifier of the <em>edge</em>.
     avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
     Edge(<graph>, "3999653:5570857")
 
-    avocade> e.getId();
+    avocado> e.getId();
     "3999653:5570857"
 
 <b><em>edge</em>.getInVertex()</b>
@@ -344,7 +344,7 @@ Returns the property <em>name</em> an <em>edge</em>.
     avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
     Edge(<graph>, "3999653:5570857")
 
-    avocade> e.getProperty("weight");
+    avocado> e.getProperty("weight");
     10
 
 <b><em>vertex</em>.getPropertyKeys()</b>
@@ -383,11 +383,11 @@ Changes or sets the property <em>name</em> an <em>edges</em> to
     avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
     Edge(<graph>, "3999653:5570857")
 
-    avocade> e.getProperty("weight");
+    avocado> e.getProperty("weight");
     10
 
-    avocade> e.setProperty("weight", 20);
+    avocado> e.setProperty("weight", 20);
     20
 
-    avocade> e.getProperty("weight");
+    avocado> e.getProperty("weight");
     20
