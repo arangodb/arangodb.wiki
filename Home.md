@@ -1,9 +1,12 @@
 # Avocado
 
-* [Starting the AvocadoDB](StartStop)
 * [Debug Shell](AvocadoScript)
 
 <ol>
+ <li>Basics</li>
+ <ol>
+   <li><a href="StartStop">Starting the AvocadoDB</a></li>
+ </ol>
  <li>Advanced Topics</li>
  <ol>
   <li><a href="HttpInterface">Lightweight HTTP Interface</a></li>
