@@ -1,4 +1,4 @@
-# Starting and stopping
+# Starting and Stopping the AvocadoDB
 
 The AvocadoDB has two mode of operations: as server, where it will
 answer to HTTP request, see <a href="HttpInterface">Lightweight HTTP
@@ -24,3 +24,14 @@ Allows the user to choose the level of information which is logged by
 the server. The arg is specified as a string and can be one of the
 following values: fatal, error, warning, info, debug, trace. For more
 information see <a href="CommandLineLogging">here</a>.
+
+## Starting and Stopping the AvocadoDB
+
+    > ./avocado --database.directory /tmp/vocbase --shell --log.level error
+    AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
+
+    avocado> 1 + 2;
+    3
+
+    avocado> db.geo.count();
+    703
