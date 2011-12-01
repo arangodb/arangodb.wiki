@@ -1,5 +1,13 @@
 # Command-Line Options for Logging
 
+There are two different kinds of logs. Human-readable logs and
+machine-readable logs. The human-readable logs are used to provide an
+administration with information about the server. The machine-readable
+logs are used to provide statistics about executed requests and timings
+about computation steps.
+
+<hr>
+
 <ol><li>
 General Logging Options
 <ol><li>
@@ -35,15 +43,7 @@ log.hostname
 
 
 
-<hr>
 
-
-
-There are two different kinds of logs. Human-readable logs and
-machine-readable logs. The human-readable logs are used to provide an
-administration with information about the server. The machine-readable
-logs are used to provide statistics about executed requests and timings
-about computation steps.
 
 ## General Logging Options
 
