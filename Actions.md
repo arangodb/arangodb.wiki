@@ -123,7 +123,7 @@ Next steps:
 <ul><li>
 learn more about <a href="DefineAction">Defining an Action</a>
 </li><li>
-learn about <a href="ActionsQueryBuilding">query building functions</a>
+learn about <a href="ActionsQueryBuilding">Query Building Functions</a>
 </li></ul>
 
 
