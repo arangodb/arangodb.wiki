@@ -1,49 +1,35 @@
 # Command-Line Options for Logging
 
 <ol><li>
-Graph
+General Options
 <ol><li>
-Graph constructor
+log.file
 </li><li>
-Graph.addEdge
+log.severity
 </li><li>
-Graph.addVertex
+log.syslog
 </li></ol>
 </li><li>
-Vertex
+Human Logging
 <ol><li>
-Vertex.getId
+log.level
 </li><li>
-Vertex.getInEdges
+log.line-number
 </li><li>
-Vertex.getOutEdges
+log.prefix
 </li><li>
-Vertex.getProperty
-</li><li>
-Vertex.getPropertyKeys
-</li><li>
-Vertex.setProperty
-</li><li>
-Vertex.edges
-</li><li>
-Vertex.properties
+log.thread
 </li></ol>
 </li><li>
-Edge
+Machine Readable Logging
 <ol><li>
-Edge.getId
+log.application
 </li><li>
-Edge.getInVertex
+log.facility
 </li><li>
-Edge.getLabel
+log.format
 </li><li>
-Edge.getOutVertex
-</li><li>
-Edge.getProperty
-</li><li>
-Edge.getPropertyKeys
-</li><li>
-Edge.setProperty
+log.hostname
 </li></ol>
 </li></ol>
 
