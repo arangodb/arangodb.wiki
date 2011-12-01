@@ -17,6 +17,7 @@
   <li>Actions</li>
   <ol>
    <li><a href="Actions">First Steps</a></li>
+   <li><a href="DefineAction">Defining an Action</a></li>
    <li><a href="ActionsQueryBuilding">Query Building Functions</a></li>
   </ol>
   <li>Graphs, Vertices, and Edges</li>
