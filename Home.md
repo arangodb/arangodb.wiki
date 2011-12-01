@@ -2,7 +2,6 @@
 
 * [Starting the AvocadoDB](StartStop)
 * [Debug Shell](AvocadoScript)
-* [Function Index](GraphFuncIndex)
 
 <ol>
  <li>Advanced Topics</li>
