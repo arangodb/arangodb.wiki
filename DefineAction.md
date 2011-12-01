@@ -22,7 +22,8 @@ The callback must define the <em>response</em>.
 </li></ul>
 
 
-<em>callback</em>(<em>request</em>, <em>response</em>, <em>options</em>)
+<tt><b>defineAction</b></tt>(<em>request</em>, <em>response</em>,
+<em>options</em>)
 
 Normally the paramaters are passed to the callback as strings. You can
 use the <em>options</em>, to force a converstion of the parameter to
