@@ -6,7 +6,8 @@
 
 ## Database Functions
 
-##### parameter()
+<b>parameter()</b>
+<hr>
 
 Returns the collection parameter.
 
@@ -18,7 +19,8 @@ Returns the collection parameter.
      "journalSize" : 134217728 
     }
 
-##### parameter(<em>parameter-array</em>)
+<b>parameter(<em>parameter-array</em>)</b>
+<hr>
 
 Changes the collection parameter.
 
@@ -32,7 +34,8 @@ Changes the collection parameter.
 
 ### Database Document Functions
 
-##### delete(<em>document-identifier</em>)
+<b>delete(<em>document-identifier</em>)</b>
+<hr>
 
 Deletes a document with a given document identifier. If the document
 does not exists, then <tt>false</tt> is returned. If the document
@@ -58,7 +61,8 @@ thrown in case of an error.
     db.examples.delete("emil");
                 ^
 
-##### replace(<em>document-identifier</em>, <em>document</em>)
+<b>replace(<em>document-identifier</em>, <em>document</em>)</b>
+<hr>
 
 Replaces an existing document. The <em>document-identifier</em> must
 point to a document in the current collection. This document is than
@@ -77,7 +81,8 @@ replaced with the value given as second argument and the
     avocado> db.examples.document(id);
     { "Hallo" : "You", "_id" : "148759:5437094" }
 
-##### save(<em>document</em>)
+<b>save(<em>document</em>)</b>
+<hr>
 
 Saves a new document and returns the document-identifier.
 
@@ -87,7 +92,8 @@ Saves a new document and returns the document-identifier.
     avocado> db.examples.document(id);
     { "Hallo" : "World", "_id" : "148759:5437094" }
 
-##### save(<em>from</em>, <em>to</em>, <em>document</em>)
+<b>save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
+<hr>
 
 Saves a new edge and returns the document-identifier. <em>from</em> and
 <em>to</em> must be documents or document references.
@@ -100,7 +106,8 @@ Saves a new edge and returns the document-identifier. <em>from</em> and
 
 ### Database Index Functions
 
-##### dropIndex(<em>index-identifier</em>)
+<b>dropIndex(<em>index-identifier</em>)</b>
+<hr>
 
 Drops the index. If the index does not exists, then <tt>false</tt> is
 returned. If the index existed and was dropped, then <tt>true</tt> is
@@ -121,7 +128,8 @@ returned.
     avocado> db.examples.dropIndex(4545321);
     false
 
-##### ensureGeoIndex(<em>location</em>)
+<b>ensureGeoIndex(<em>location</em>)</b>
+<hr>
 
 Creates a geo-spatial index on all documents using <em>location</em> as
 path to the coordinates. The value of the attribute must be a list with
@@ -159,13 +167,15 @@ returned.
     avocado> db.geo.near(0,0).count();
     100
 
-##### ensureGeoIndex(<em>location</em>, <tt>true</tt>)
+<b>ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b>
+<hr>
 
 As above which the exception, that the order within the list is
 longitude followed by latitiude. This corresponds to the format
 described in
 
-##### ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)
+<b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
+<hr>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em>
 and <em>longitude</em> as paths the latitiude and the longitude. The
@@ -205,7 +215,8 @@ returned.
       "_id" : "48956356:74843076" }
     ...more results...
 
-##### getIndexes()
+<b>getIndexes()</b>
+<hr>
 
 Returns a list of all indexes defined for the collection.
 
@@ -219,7 +230,8 @@ Returns a list of all indexes defined for the collection.
 
 ### Query Building Functions
 
-##### all()
+<b>all()</b>
+<hr>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -241,7 +253,8 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-##### distance()
+<b>distance()</b>
+<hr>
 
 Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with
 the distance between the document and the given point. The distance is
@@ -276,7 +289,8 @@ meters.
       "_distance" : 2476171.4106209576 }
     ...more results...
 
-##### distance(<em>name</em>)
+<b>distance(<em>name</em>)</b>
+<hr>
 
 Same as above, with the exception, that the distance is returned in an
 attribute called <em>name</em>.
@@ -302,7 +316,8 @@ attribute called <em>name</em>.
       "name" : 2476171.4106209576 }
     ...more results...
 
-##### document(<em>document-identifier</em>)
+<b>document(<em>document-identifier</em>)</b>
+<hr>
 
 The <tt>document</tt> operator finds a document given it's identifier.
 It returns the empty result set or a result set containing the document
@@ -313,16 +328,19 @@ with document identifier <em>document-identifier</em>.
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-##### geo(<em>location</em>)
+<b>geo(<em>location</em>)</b>
+<hr>
 
 The next <tt>near</tt> operator will use the specific geo-spatial index.
 
-##### geo(<em>location</em>, <tt>true</tt>)
+<b>geo(<em>location</em>, <tt>true</tt>)</b>
+<hr>
 
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
 
-##### geo(<em>latitiude</em>, <em>longitude</em>)
+<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
+<hr>
 
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
@@ -363,7 +381,8 @@ near query.
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
 
-##### limit(<em>number</em>)
+<b>limit(<em>number</em>)</b>
+<hr>
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of <tt>0</tt> returns no documents at all. If you do not need a
@@ -386,7 +405,8 @@ instead.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-##### near(<em>latitiude</em>, <em>longitude</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
+<hr>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -420,7 +440,8 @@ according to the distance, with the nearest document coming first.
 
 If you need the distance as well, then you can use
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance()
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
+<hr>
 
 This will add an attribute <tt>\_distance</tt> to all documents
 returned, which contains the distance between the given point and the
@@ -435,8 +456,9 @@ document in meter.
     { "name" : "-10_-20", "loc" : [ -10, -20 ], "_id" : "144958:22284920", "_distance" : 2476171.4106209576 }
     ...more results...
 
-##### near(<em>latitiude</em>,
-<em>longitude</em>).distance(<em>name</em>)
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).distance(<em>name</em>)</b>
+<hr>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -451,14 +473,17 @@ meter.
     { "name" : "-20_-10", "loc" : [ -20, -10 ], "_id" : "144958:19925624", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-##### near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).limit(<em>count</em>)</b>
+<hr>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em>
 can be more than 100. To get less or more than 100 documents with
 distances, use
 
-##### near(<em>latitiude</em>,
-<em>longitude</em>).distance().limit(<em>count</em>)
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).distance().limit(<em>count</em>)</b>
+<hr>
 
 This will return the first <em>count</em> documents together with their
 distances in meters.
@@ -485,7 +510,8 @@ distances in meters.
 If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
 
-##### select()
+<b>select()</b>
+<hr>
 
 The "select" operator finds all documents which match a given example.
 
@@ -529,7 +555,8 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
-##### skip(<em>number</em>)
+<b>skip(<em>number</em>)</b>
+<hr>
 
 Skips the first <em>number</em> documents.
 
@@ -545,7 +572,8 @@ Skips the first <em>number</em> documents.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-##### within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)
+<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
+<hr>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
@@ -580,8 +608,9 @@ is unsorted.
 
 If you need the distance as well, then you can use
 
-##### within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance()
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance()</b>
+<hr>
 
 This will add an attribute <tt>\_distance</tt> to all documents
 returned, which contains the distance between the given point and the
@@ -596,8 +625,9 @@ document in meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "_distance" : 2476171.4106209576 }
     ...more results...
 
-##### within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance(<em>name</em>)
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance(<em>name</em>)</b>
+<hr>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -617,7 +647,8 @@ If you have more then one geo-spatial index, you can use the
 
 ### Query Execution Functions
 
-##### count()
+<b>count()</b>
+<hr>
 
 The <tt>count</tt> operator counts the number of document in the result
 set and returns that number. The <tt>count</tt> operator ignores any
@@ -634,7 +665,8 @@ limits and returns the total number of documents found.
     avocado> cursor.count();
     5
 
-##### count(<tt>true</tt>)
+<b>count(<tt>true</tt>)</b>
+<hr>
 
 If the result set was limited by the <tt>limit</tt> operator or
 documents were skiped using the <tt>skip</tt> operator, the
@@ -649,7 +681,8 @@ of elements in the final result set - after applying <tt>limit</tt> and
     avocado> db.five.limit(1).count(true);
     1
 
-##### explain()
+<b>explain()</b>
+<hr>
 
 In order to optimise queries you need to know how the storage engine
 executed that type of query. You can use the <tt>explain</tt> operator
@@ -722,7 +755,8 @@ runtime: the runtime in seconds
 
 
 
-##### hasNext()
+<b>hasNext()</b>
+<hr>
 
 The <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor still
 has documents. In this case the next document can be accessed using the
@@ -733,7 +767,8 @@ has documents. In this case the next document can be accessed using the
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-##### next()
+<b>next()</b>
+<hr>
 
 If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
 still has documents. In this case the next document can be accessed
@@ -744,7 +779,8 @@ using the <tt>next</tt> operator, which will advance the cursor.
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-##### nextRef()
+<b>nextRef()</b>
+<hr>
 
 If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
 still has documents. In this case the next document reference can be
@@ -756,7 +792,8 @@ cursor.
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-##### show()
+<b>show()</b>
+<hr>
 
 Shows the representation of the query.
 
@@ -764,7 +801,8 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
 ## Global Functions
 
-##### fromJson(<em>string</em>)
+<b>fromJson(<em>string</em>)</b>
+<hr>
 
 Converts a string representation of a JSON object into a JavaScript
 object.
@@ -772,19 +810,22 @@ object.
     avocado> fromJson("{ \\"a\\" : true, \\"b\\" : [ 1, 2, 3 ] }");
     { "a" : true, "b" : [ 1, 2, 3 ] }
 
-##### toJson(<em>object</em>, <em>useNewLine</em>)
+<b>toJson(<em>object</em>, <em>useNewLine</em>)</b>
+<hr>
 
 The representation of a JSON object as string. If <em>useNewLine</em> is
 true, then new-lines are used to format the output in a nice way.
 
-##### logLevel()
+<b>logLevel()</b>
+<hr>
 
 Returns the current log-level as string.
 
     avocado> logLevel();
     "info"
 
-##### logLevel(<em>level</em>)
+<b>logLevel(<em>level</em>)</b>
+<hr>
 
 Changes the current log-level. Valid log-level are:
 
@@ -806,14 +847,16 @@ trace
     avocado> logLevel("debug");
     "debug"
 
-##### output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)
+<b>output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b>
+<hr>
 
 Outputs the arguments to standard output.
 
     avocado> output("Hallo", " ", "World", "\\n");
     Hallo World
 
-##### print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)
+<b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
+<hr>
 
 Prints the arguments. If an argument is an object having a function
 print, then this function is called. Otherwise <tt>toJson</tt> is used.
@@ -835,7 +878,8 @@ After each argument a newline is printed.
     { "Hallo" : "World" }
     World
 
-##### processCsvFile(<em>filename</em>, <em>callback</em>)
+<b>processCsvFile(<em>filename</em>, <em>callback</em>)</b>
+<hr>
 
 Processes a CSV file. The <em>callback</em> function is called for line
 in the file. The seperator is <tt>,</tt> and the quote is <tt>"</tt>.
@@ -851,15 +895,17 @@ If you use <tt>processCsvFile</tt> on this file, you get
     0: hallo;world;1;2;false
     1: hugo;egon;one;two;1
 
-##### processCsvFile(<em>filename</em>, <em>callback</em>,
-<em>options</em>)
+<b>processCsvFile(<em>filename</em>, <em>callback</em>,
+<em>options</em>)</b>
+<hr>
 
 Processes a CSV file. The <em>callback</em> function is called for line
 in the file. The <em>options</em> argument must be an object. The value
 of <tt>seperator</tt> sets the seperator character and <tt>quote</tt>
 the quote character.
 
-##### processJsonFile(<em>filename</em>, <em>callback</em>)
+<b>processJsonFile(<em>filename</em>, <em>callback</em>)</b>
+<hr>
 
 Processes a JSON file. The file must contain the JSON objects each on
 its own line. The <em>callback</em> function is called for each object.
@@ -875,7 +921,8 @@ If you use <tt>processJsonFile</tt> on this file, you get
     0: { "a" : 1, "b" : false }
     1: { "a" : 2, "c" : true }
 
-##### time()
+<b>time()</b>
+<hr>
 
 Returns the current time in seconds.
 

@@ -2,7 +2,8 @@
 
 The following functions can be used to build the result-set.
 
-##### all()
+<b>all()</b>
+<hr>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -24,7 +25,8 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-##### distance()
+<b>distance()</b>
+<hr>
 
 Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with
 the distance between the document and the given point. The distance is
@@ -59,7 +61,8 @@ meters.
       "_distance" : 2476171.4106209576 }
     ...more results...
 
-##### distance(<em>name</em>)
+<b>distance(<em>name</em>)</b>
+<hr>
 
 Same as above, with the exception, that the distance is returned in an
 attribute called <em>name</em>.
@@ -85,7 +88,8 @@ attribute called <em>name</em>.
       "name" : 2476171.4106209576 }
     ...more results...
 
-##### document(<em>document-identifier</em>)
+<b>document(<em>document-identifier</em>)</b>
+<hr>
 
 The <tt>document</tt> operator finds a document given it's identifier.
 It returns the empty result set or a result set containing the document
@@ -96,16 +100,19 @@ with document identifier <em>document-identifier</em>.
     avocado> db.examples.document(x._id);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-##### geo(<em>location</em>)
+<b>geo(<em>location</em>)</b>
+<hr>
 
 The next <tt>near</tt> operator will use the specific geo-spatial index.
 
-##### geo(<em>location</em>, <tt>true</tt>)
+<b>geo(<em>location</em>, <tt>true</tt>)</b>
+<hr>
 
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
 
-##### geo(<em>latitiude</em>, <em>longitude</em>)
+<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
+<hr>
 
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
@@ -146,7 +153,8 @@ near query.
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
 
-##### limit(<em>number</em>)
+<b>limit(<em>number</em>)</b>
+<hr>
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of <tt>0</tt> returns no documents at all. If you do not need a
@@ -169,7 +177,8 @@ instead.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-##### near(<em>latitiude</em>, <em>longitude</em>)
+<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
+<hr>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -203,7 +212,8 @@ according to the distance, with the nearest document coming first.
 
 If you need the distance as well, then you can use
 
-##### near(<em>latitiude</em>, <em>longitude</em>).distance()
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
+<hr>
 
 This will add an attribute <tt>\_distance</tt> to all documents
 returned, which contains the distance between the given point and the
@@ -218,8 +228,9 @@ document in meter.
     { "name" : "-10_-20", "loc" : [ -10, -20 ], "_id" : "144958:22284920", "_distance" : 2476171.4106209576 }
     ...more results...
 
-##### near(<em>latitiude</em>,
-<em>longitude</em>).distance(<em>name</em>)
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).distance(<em>name</em>)</b>
+<hr>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -234,14 +245,17 @@ meter.
     { "name" : "-20_-10", "loc" : [ -20, -10 ], "_id" : "144958:19925624", "my_distance" : 2476171.4106209576 }
     ...more results...
 
-##### near(<em>latitiude</em>, <em>longitude</em>).limit(<em>count</em>)
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).limit(<em>count</em>)</b>
+<hr>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em>
 can be more than 100. To get less or more than 100 documents with
 distances, use
 
-##### near(<em>latitiude</em>,
-<em>longitude</em>).distance().limit(<em>count</em>)
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).distance().limit(<em>count</em>)</b>
+<hr>
 
 This will return the first <em>count</em> documents together with their
 distances in meters.
@@ -268,7 +282,8 @@ distances in meters.
 If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
 
-##### select()
+<b>select()</b>
+<hr>
 
 The "select" operator finds all documents which match a given example.
 
@@ -312,7 +327,8 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
-##### skip(<em>number</em>)
+<b>skip(<em>number</em>)</b>
+<hr>
 
 Skips the first <em>number</em> documents.
 
@@ -328,7 +344,8 @@ Skips the first <em>number</em> documents.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-##### within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)
+<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
+<hr>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
@@ -363,8 +380,9 @@ is unsorted.
 
 If you need the distance as well, then you can use
 
-##### within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance()
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance()</b>
+<hr>
 
 This will add an attribute <tt>\_distance</tt> to all documents
 returned, which contains the distance between the given point and the
@@ -379,8 +397,9 @@ document in meter.
     { "name" : "Name20--10", "loc" : [ 20, -10 ], "_id" : "162972:29392028", "_distance" : 2476171.4106209576 }
     ...more results...
 
-##### within(<em>latitiude</em>, <em>longitude</em>,
-<em>radius</em>).distance(<em>name</em>)
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance(<em>name</em>)</b>
+<hr>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
