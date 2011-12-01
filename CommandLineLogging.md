@@ -7,7 +7,6 @@ logs are used to provide statistics about executed requests and timings
 about computation steps.
 
 <b>--log.file <em>filename</em></b>
-<hr>
 
 This option allows the user to specify the name of a file to which
 information is logged. By default, if no log file is specified, the
@@ -18,7 +17,6 @@ log to standard error. Use <tt>-</tt> to log to standard output. Use
 <tt>""</tt> to disable logging to file.
 
 <b>--log.severity <em>severity</em></b>
-<hr>
 
 This parameter provides a set of standard log severities which can be
 used. The current arguments accepted are:
@@ -43,7 +41,6 @@ non-human (exception, technical, functional, and development)
 The default is all.
 
 <b>--log.syslog <em>arg</em></b>
-<hr>
 
 If this option is set, then in addition to output being directed to the
 standard output (or to a specified file, in the case that the command
@@ -54,7 +51,6 @@ See syslog for further details.
 ## Human Readable Logging
 
 <b>--log.level <em>level</em></b>
-<hr>
 
 Allows the user to choose the level of information which is logged by
 the server. The argument <em>level</em> is specified as a string and can
@@ -140,7 +136,6 @@ errors, warnings, status information, and debug information to be logged
 as well.
 
 <b>--log.line-number</b>
-<hr>
 
 Normally, if an human readable fatal, error, warning or info message is
 logged, no information about the file and line number is provided. The
@@ -148,12 +143,10 @@ file and line number is only logged for debug and trace message. This
 option can be use to always log these pieces of information.
 
 <b>--log.prefix <em>prefix</em></b>
-<hr>
 
 This option is used specify an prefix to logged text.
 
 <b>--log.thread</b>
-<hr>
 
 Whenever log output is generated, the process ID is written as part of
 the log information. Setting this option appends the thread id of the
@@ -171,19 +164,16 @@ when this command line option is set.
 ## Maschine Readable Logging
 
 <b>--log.application <em>name</em></b>
-<hr>
 
 Specifies the <em>name</em> of the application which should be logged if
 this item of information is to be logged.
 
 <b>--log.facility <em>name</em></b>
-<hr>
 
 Specifies the name of the server instance which should be logged if this
 item of information is to be logged.
 
 <b>--log.format <em>format</em></b>
-<hr>
 
 If the log output is machine (or machine readable), then this parameter
 allows you to configure the format of the output. The following
@@ -240,7 +230,6 @@ The default format is
 <tt>%Z;1;%S;%C;%H;%p-%t;%F;%A;%f;%m;%K;%f:%l;%x;%P;%u;%V;%U;%E</tt>
 
 <b>--log.hostname <em>name</em></b>
-<hr>
 
 Specifies the <em>name</em> of the operating environment (the
 "hostname") which should be logged if this item of information is to be

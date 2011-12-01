@@ -54,7 +54,6 @@ Edge.setProperty
 ## Graph
 
 <b>Graph(<em>vertices</em>, <em>edges</em>)</b>
-<hr>
 
 Constructs a new graph object using the collection <em>vertices</em> for
 all vertices and the collection <em>edges</em> for all edges.
@@ -67,7 +66,6 @@ all vertices and the collection <em>edges</em> for all edges.
     Graph("vertices", "edges")
 
 <b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>)</b>
-<hr>
 
 Creates a new edge from <em>out</em> to <em>in</em> with <em>label</em>
 and returns the edge object.
@@ -86,7 +84,6 @@ and returns the edge object.
 
 <b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>,
 <em>data</em>)</b>
-<hr>
 
 Creates a new edge and returns the edge object. The edge contains the
 properties defined in <em>data</em>.
@@ -107,7 +104,6 @@ properties defined in <em>data</em>.
     10
 
 <b><em>graph</em>.addVertex()</b>
-<hr>
 
 Creates a new vertex and returns the vertex object.
 
@@ -118,7 +114,6 @@ Creates a new vertex and returns the vertex object.
     Vertex(<graph>, "153246:1824463")
 
 <b><em>graph</em>.addVertex(<em>data</em>)</b>
-<hr>
 
 Creates a new vertex and returns the vertex object. The vertex contains
 the properties defined in <em>data</em>.
@@ -135,7 +130,6 @@ the properties defined in <em>data</em>.
 ## Vertex
 
 <b><em>vertex</em>.getId()</b>
-<hr>
 
 Returns the identifier of the <em>vertex</em>.
 
@@ -149,7 +143,6 @@ Returns the identifier of the <em>vertex</em>.
     "153246:2310672"
 
 <b><em>vertex</em>.getInEdges(<em>label</em>, ...)</b>
-<hr>
 
 Returns a list of inbound edges of the <em>vertex</em> with given
 label(s).
@@ -178,7 +171,6 @@ label(s).
     [ Edge(<graph>, "3999653:7426394") ]
 
 <b><em>vertex</em>.getOutEdges(<em>label</em>, ...)</b>
-<hr>
 
 Returns a list of outbound edges of the <em>vertex</em> with given
 label(s).
@@ -207,7 +199,6 @@ label(s).
     [ Edge(<graph>, "3999653:7426394") ]
 
 <b><em>vertex</em>.getProperty(<em>name</em>)</b>
-<hr>
 
 Returns the property <em>name</em> a <em>vertex</em>.
 
@@ -221,7 +212,6 @@ Returns the property <em>name</em> a <em>vertex</em>.
     "Hugo"
 
 <b><em>vertex</em>.getPropertyKeys()</b>
-<hr>
 
 Returns all propety names a <em>vertex</em>.
 
@@ -241,7 +231,6 @@ Returns all propety names a <em>vertex</em>.
     [ "name", "email" ]
 
 <b><em>vertex</em>.setProperty(<em>name</em>, <em>value</em>)</b>
-<hr>
 
 Changes or sets the property <em>name</em> a <em>vertex</em> to
 <em>value</em>.
@@ -262,7 +251,6 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to
     "Emil"
 
 <b><em>vertex</em>.edges()</b>
-<hr>
 
 Returns a list of in- or outbound edges of the <em>vertex</em>.
 
@@ -284,7 +272,6 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
     [  Edge(<graph>, "3999653:7197720") ]
 
 <b><em>vertex</em>.properties()</b>
-<hr>
 
 Returns all properties and their values of a <em>vertex</em>
 
@@ -300,7 +287,6 @@ Returns all properties and their values of a <em>vertex</em>
 ## Edge
 
 <b><em>edge</em>.getId()</b>
-<hr>
 
 Returns the identifier of the <em>edge</em>.
 
@@ -320,7 +306,6 @@ Returns the identifier of the <em>edge</em>.
     "3999653:5570857"
 
 <b><em>edge</em>.getInVertex()</b>
-<hr>
 
 Returns the vertex at the head of the <em>edge</em>.
 
@@ -339,7 +324,6 @@ Returns the vertex at the head of the <em>edge</em>.
     Vertex(<graph>, "153246:2310673")
 
 <b><em>edge</em>.getLabel()</b>
-<hr>
 
 Returns the label of the <em>edge</em>.
 
@@ -358,7 +342,6 @@ Returns the label of the <em>edge</em>.
     "knows"
 
 <b><em>edge</em>.getOutVertex()</b>
-<hr>
 
 Returns the vertex at the tail of the <em>edge</em>.
 
@@ -377,7 +360,6 @@ Returns the vertex at the tail of the <em>edge</em>.
     Vertex(<graph>, "153246:2310672")
 
 <b><em>edge</em>.getProperty(<em>name</em>)</b>
-<hr>
 
 Returns the property <em>name</em> an <em>edge</em>.
 
@@ -397,7 +379,6 @@ Returns the property <em>name</em> an <em>edge</em>.
     10
 
 <b><em>vertex</em>.getPropertyKeys()</b>
-<hr>
 
 Returns all propety names a <em>vertex</em>.
 
@@ -417,7 +398,6 @@ Returns all propety names a <em>vertex</em>.
     [ "name", "email" ]
 
 <b><em>edge</em>.setProperty(<em>name</em>, <em>value</em>)</b>
-<hr>
 
 Changes or sets the property <em>name</em> an <em>edges</em> to
 <em>value</em>.

@@ -7,7 +7,6 @@
 ## Database Functions
 
 <b>parameter()</b>
-<hr>
 
 Returns the collection parameter.
 
@@ -20,7 +19,6 @@ Returns the collection parameter.
     }
 
 <b>parameter(<em>parameter-array</em>)</b>
-<hr>
 
 Changes the collection parameter.
 
@@ -35,7 +33,6 @@ Changes the collection parameter.
 ### Database Document Functions
 
 <b>delete(<em>document-identifier</em>)</b>
-<hr>
 
 Deletes a document with a given document identifier. If the document
 does not exists, then <tt>false</tt> is returned. If the document
@@ -62,7 +59,6 @@ thrown in case of an error.
                 ^
 
 <b>replace(<em>document-identifier</em>, <em>document</em>)</b>
-<hr>
 
 Replaces an existing document. The <em>document-identifier</em> must
 point to a document in the current collection. This document is than
@@ -82,7 +78,6 @@ replaced with the value given as second argument and the
     { "Hallo" : "You", "_id" : "148759:5437094" }
 
 <b>save(<em>document</em>)</b>
-<hr>
 
 Saves a new document and returns the document-identifier.
 
@@ -93,7 +88,6 @@ Saves a new document and returns the document-identifier.
     { "Hallo" : "World", "_id" : "148759:5437094" }
 
 <b>save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
-<hr>
 
 Saves a new edge and returns the document-identifier. <em>from</em> and
 <em>to</em> must be documents or document references.
@@ -107,7 +101,6 @@ Saves a new edge and returns the document-identifier. <em>from</em> and
 ### Database Index Functions
 
 <b>dropIndex(<em>index-identifier</em>)</b>
-<hr>
 
 Drops the index. If the index does not exists, then <tt>false</tt> is
 returned. If the index existed and was dropped, then <tt>true</tt> is
@@ -129,7 +122,6 @@ returned.
     false
 
 <b>ensureGeoIndex(<em>location</em>)</b>
-<hr>
 
 Creates a geo-spatial index on all documents using <em>location</em> as
 path to the coordinates. The value of the attribute must be a list with
@@ -168,14 +160,12 @@ returned.
     100
 
 <b>ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b>
-<hr>
 
 As above which the exception, that the order within the list is
 longitude followed by latitiude. This corresponds to the format
 described in
 
 <b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
-<hr>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em>
 and <em>longitude</em> as paths the latitiude and the longitude. The
@@ -216,7 +206,6 @@ returned.
     ...more results...
 
 <b>getIndexes()</b>
-<hr>
 
 Returns a list of all indexes defined for the collection.
 
@@ -231,7 +220,6 @@ Returns a list of all indexes defined for the collection.
 ### Query Building Functions
 
 <b>all()</b>
-<hr>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -254,7 +242,6 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 5, "_id" : "5961858:7469186" }
 
 <b>distance()</b>
-<hr>
 
 Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with
 the distance between the document and the given point. The distance is
@@ -290,7 +277,6 @@ meters.
     ...more results...
 
 <b>distance(<em>name</em>)</b>
-<hr>
 
 Same as above, with the exception, that the distance is returned in an
 attribute called <em>name</em>.
@@ -317,7 +303,6 @@ attribute called <em>name</em>.
     ...more results...
 
 <b>document(<em>document-identifier</em>)</b>
-<hr>
 
 The <tt>document</tt> operator finds a document given it's identifier.
 It returns the empty result set or a result set containing the document
@@ -329,18 +314,15 @@ with document identifier <em>document-identifier</em>.
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>geo(<em>location</em>)</b>
-<hr>
 
 The next <tt>near</tt> operator will use the specific geo-spatial index.
 
 <b>geo(<em>location</em>, <tt>true</tt>)</b>
-<hr>
 
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
 
 <b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
-<hr>
 
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
@@ -382,7 +364,6 @@ near query.
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
 
 <b>limit(<em>number</em>)</b>
-<hr>
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of <tt>0</tt> returns no documents at all. If you do not need a
@@ -406,7 +387,6 @@ instead.
     { "doc" : 5, "_id" : "5961858:7469186" }
 
 <b>near(<em>latitiude</em>, <em>longitude</em>)</b>
-<hr>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -441,7 +421,6 @@ according to the distance, with the nearest document coming first.
 If you need the distance as well, then you can use
 
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
-<hr>
 
 This will add an attribute <tt>\_distance</tt> to all documents
 returned, which contains the distance between the given point and the
@@ -458,7 +437,6 @@ document in meter.
 
 <b>near(<em>latitiude</em>,
 <em>longitude</em>).distance(<em>name</em>)</b>
-<hr>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -475,7 +453,6 @@ meter.
 
 <b>near(<em>latitiude</em>,
 <em>longitude</em>).limit(<em>count</em>)</b>
-<hr>
 
 Limits the result to <em>count</em> documents. Note that <em>count</em>
 can be more than 100. To get less or more than 100 documents with
@@ -483,7 +460,6 @@ distances, use
 
 <b>near(<em>latitiude</em>,
 <em>longitude</em>).distance().limit(<em>count</em>)</b>
-<hr>
 
 This will return the first <em>count</em> documents together with their
 distances in meters.
@@ -511,7 +487,6 @@ If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
 
 <b>select()</b>
-<hr>
 
 The "select" operator finds all documents which match a given example.
 
@@ -556,7 +531,6 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
 <b>skip(<em>number</em>)</b>
-<hr>
 
 Skips the first <em>number</em> documents.
 
@@ -573,7 +547,6 @@ Skips the first <em>number</em> documents.
     { "doc" : 5, "_id" : "5961858:7469186" }
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
-<hr>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
@@ -610,7 +583,6 @@ If you need the distance as well, then you can use
 
 <b>within(<em>latitiude</em>, <em>longitude</em>,
 <em>radius</em>).distance()</b>
-<hr>
 
 This will add an attribute <tt>\_distance</tt> to all documents
 returned, which contains the distance between the given point and the
@@ -627,7 +599,6 @@ document in meter.
 
 <b>within(<em>latitiude</em>, <em>longitude</em>,
 <em>radius</em>).distance(<em>name</em>)</b>
-<hr>
 
 This will add an attribute <em>name</em> to all documents returned,
 which contains the distance between the given point and the document in
@@ -648,7 +619,6 @@ If you have more then one geo-spatial index, you can use the
 ### Query Execution Functions
 
 <b>count()</b>
-<hr>
 
 The <tt>count</tt> operator counts the number of document in the result
 set and returns that number. The <tt>count</tt> operator ignores any
@@ -666,7 +636,6 @@ limits and returns the total number of documents found.
     5
 
 <b>count(<tt>true</tt>)</b>
-<hr>
 
 If the result set was limited by the <tt>limit</tt> operator or
 documents were skiped using the <tt>skip</tt> operator, the
@@ -682,7 +651,6 @@ of elements in the final result set - after applying <tt>limit</tt> and
     1
 
 <b>explain()</b>
-<hr>
 
 In order to optimise queries you need to know how the storage engine
 executed that type of query. You can use the <tt>explain</tt> operator
@@ -756,7 +724,6 @@ runtime: the runtime in seconds
 
 
 <b>hasNext()</b>
-<hr>
 
 The <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor still
 has documents. In this case the next document can be accessed using the
@@ -768,7 +735,6 @@ has documents. In this case the next document can be accessed using the
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>next()</b>
-<hr>
 
 If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
 still has documents. In this case the next document can be accessed
@@ -780,7 +746,6 @@ using the <tt>next</tt> operator, which will advance the cursor.
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>nextRef()</b>
-<hr>
 
 If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
 still has documents. In this case the next document reference can be
@@ -793,7 +758,6 @@ cursor.
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>show()</b>
-<hr>
 
 Shows the representation of the query.
 
@@ -802,7 +766,6 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 ## Global Functions
 
 <b>fromJson(<em>string</em>)</b>
-<hr>
 
 Converts a string representation of a JSON object into a JavaScript
 object.
@@ -811,13 +774,11 @@ object.
     { "a" : true, "b" : [ 1, 2, 3 ] }
 
 <b>toJson(<em>object</em>, <em>useNewLine</em>)</b>
-<hr>
 
 The representation of a JSON object as string. If <em>useNewLine</em> is
 true, then new-lines are used to format the output in a nice way.
 
 <b>logLevel()</b>
-<hr>
 
 Returns the current log-level as string.
 
@@ -825,7 +786,6 @@ Returns the current log-level as string.
     "info"
 
 <b>logLevel(<em>level</em>)</b>
-<hr>
 
 Changes the current log-level. Valid log-level are:
 
@@ -848,7 +808,6 @@ trace
     "debug"
 
 <b>output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b>
-<hr>
 
 Outputs the arguments to standard output.
 
@@ -856,7 +815,6 @@ Outputs the arguments to standard output.
     Hallo World
 
 <b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
-<hr>
 
 Prints the arguments. If an argument is an object having a function
 print, then this function is called. Otherwise <tt>toJson</tt> is used.
@@ -879,7 +837,6 @@ After each argument a newline is printed.
     World
 
 <b>processCsvFile(<em>filename</em>, <em>callback</em>)</b>
-<hr>
 
 Processes a CSV file. The <em>callback</em> function is called for line
 in the file. The seperator is <tt>,</tt> and the quote is <tt>"</tt>.
@@ -897,7 +854,6 @@ If you use <tt>processCsvFile</tt> on this file, you get
 
 <b>processCsvFile(<em>filename</em>, <em>callback</em>,
 <em>options</em>)</b>
-<hr>
 
 Processes a CSV file. The <em>callback</em> function is called for line
 in the file. The <em>options</em> argument must be an object. The value
@@ -905,7 +861,6 @@ of <tt>seperator</tt> sets the seperator character and <tt>quote</tt>
 the quote character.
 
 <b>processJsonFile(<em>filename</em>, <em>callback</em>)</b>
-<hr>
 
 Processes a JSON file. The file must contain the JSON objects each on
 its own line. The <em>callback</em> function is called for each object.
@@ -922,7 +877,6 @@ If you use <tt>processJsonFile</tt> on this file, you get
     1: { "a" : 2, "c" : true }
 
 <b>time()</b>
-<hr>
 
 Returns the current time in seconds.
 
