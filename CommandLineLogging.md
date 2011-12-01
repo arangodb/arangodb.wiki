@@ -1,5 +1,56 @@
 # Command-Line Options for Logging
 
+<ol><li>
+Graph
+<ol><li>
+Graph constructor
+</li><li>
+Graph.addEdge
+</li><li>
+Graph.addVertex
+</li></ol>
+</li><li>
+Vertex
+<ol><li>
+Vertex.getId
+</li><li>
+Vertex.getInEdges
+</li><li>
+Vertex.getOutEdges
+</li><li>
+Vertex.getProperty
+</li><li>
+Vertex.getPropertyKeys
+</li><li>
+Vertex.setProperty
+</li><li>
+Vertex.edges
+</li><li>
+Vertex.properties
+</li></ol>
+</li><li>
+Edge
+<ol><li>
+Edge.getId
+</li><li>
+Edge.getInVertex
+</li><li>
+Edge.getLabel
+</li><li>
+Edge.getOutVertex
+</li><li>
+Edge.getProperty
+</li><li>
+Edge.getPropertyKeys
+</li><li>
+Edge.setProperty
+</li></ol>
+</li></ol>
+
+
+
+
+
 There are two different kinds of logs. Human-readable logs and
 machine-readable logs. The human-readable logs are used to provide an
 administration with information about the server. The machine-readable
