@@ -35,6 +35,8 @@ log.hostname
 
 
 
+<hr>
+
 
 
 There are two different kinds of logs. Human-readable logs and
