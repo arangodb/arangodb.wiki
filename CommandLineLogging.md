@@ -1,7 +1,7 @@
 # Command-Line Options for Logging
 
 <ol><li>
-General Options
+General Logging Options
 <ol><li>
 log.file
 </li><li>
@@ -10,7 +10,7 @@ log.severity
 log.syslog
 </li></ol>
 </li><li>
-Human Logging
+Human Readable Logging
 <ol><li>
 log.level
 </li><li>
@@ -44,6 +44,8 @@ machine-readable logs. The human-readable logs are used to provide an
 administration with information about the server. The machine-readable
 logs are used to provide statistics about executed requests and timings
 about computation steps.
+
+## General Logging Options
 
 <b>--log.file <em>filename</em></b>
 
