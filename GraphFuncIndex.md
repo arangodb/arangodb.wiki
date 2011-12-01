@@ -53,7 +53,7 @@ Edge.setProperty
 
 ## Graph
 
-<tt><b>Graph(<em>vertices</em>, <em>edges</em>)</b></tt>
+##### Graph(<em>vertices</em>, <em>edges</em>)
 
 Constructs a new graph object using the collection <em>vertices</em> for
 all vertices and the collection <em>edges</em> for all edges.
@@ -65,8 +65,7 @@ all vertices and the collection <em>edges</em> for all edges.
     avocado> new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-<tt><b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>,
-<em>label</em>)</b></tt>
+##### <em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>)
 
 Creates a new edge from <em>out</em> to <em>in</em> with <em>label</em>
 and returns the edge object.
@@ -83,8 +82,8 @@ and returns the edge object.
     avocado> e = g.addEdge(v1, v2, "knows");
     Edge(<graph>, "3999653:5570857")
 
-<tt><b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>,
-<em>data</em>)</b></tt>
+##### <em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>,
+<em>data</em>)
 
 Creates a new edge and returns the edge object. The edge contains the
 properties defined in <em>data</em>.
@@ -104,7 +103,7 @@ properties defined in <em>data</em>.
     avocado> e.getProperty(e, "weight");
     10
 
-<tt><b><em>graph</em>.addVertex()</b></tt>
+##### <em>graph</em>.addVertex()
 
 Creates a new vertex and returns the vertex object.
 
@@ -114,7 +113,7 @@ Creates a new vertex and returns the vertex object.
     avocado> v = g.addVertex();
     Vertex(<graph>, "153246:1824463")
 
-<tt><b><em>graph</em>.addVertex(<em>data</em>)</b></tt>
+##### <em>graph</em>.addVertex(<em>data</em>)
 
 Creates a new vertex and returns the vertex object. The vertex contains
 the properties defined in <em>data</em>.
@@ -130,7 +129,7 @@ the properties defined in <em>data</em>.
 
 ## Vertex
 
-<tt><b><em>vertex</em>.getId()</b></tt>
+##### <em>vertex</em>.getId()
 
 Returns the identifier of the <em>vertex</em>.
 
@@ -143,7 +142,7 @@ Returns the identifier of the <em>vertex</em>.
     avocado> v.getId();
     "153246:2310672"
 
-<tt><b><em>vertex</em>.getInEdges(<em>label</em>, ...)</b></tt>
+##### <em>vertex</em>.getInEdges(<em>label</em>, ...)
 
 Returns a list of inbound edges of the <em>vertex</em> with given
 label(s).
@@ -171,7 +170,7 @@ label(s).
     avocado> v2.getInEdges("hates");
     [ Edge(<graph>, "3999653:7426394") ]
 
-<tt><b><em>vertex</em>.getOutEdges(<em>label</em>, ...)</b></tt>
+##### <em>vertex</em>.getOutEdges(<em>label</em>, ...)
 
 Returns a list of outbound edges of the <em>vertex</em> with given
 label(s).
@@ -199,7 +198,7 @@ label(s).
     avocado> v1.getOutEdges(\'hates\');
     [ Edge(<graph>, "3999653:7426394") ]
 
-<tt><b><em>vertex</em>.getProperty(<em>name</em>)</b></tt>
+##### <em>vertex</em>.getProperty(<em>name</em>)
 
 Returns the property <em>name</em> a <em>vertex</em>.
 
@@ -212,7 +211,7 @@ Returns the property <em>name</em> a <em>vertex</em>.
     avocado> v.getProperty("name");
     "Hugo"
 
-<tt><b><em>vertex</em>.getPropertyKeys()</b></tt>
+##### <em>vertex</em>.getPropertyKeys()
 
 Returns all propety names a <em>vertex</em>.
 
@@ -231,8 +230,7 @@ Returns all propety names a <em>vertex</em>.
     avocado> v.getPropertyKeys();
     [ "name", "email" ]
 
-<tt><b><em>vertex</em>.setProperty(<em>name</em>,
-<em>value</em>)</b></tt>
+##### <em>vertex</em>.setProperty(<em>name</em>, <em>value</em>)
 
 Changes or sets the property <em>name</em> a <em>vertex</em> to
 <em>value</em>.
@@ -252,7 +250,7 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to
     avocado> v.getProperty("name");
     "Emil"
 
-<tt><b><em>vertex</em>.edges()</b></tt>
+##### <em>vertex</em>.edges()
 
 Returns a list of in- or outbound edges of the <em>vertex</em>.
 
@@ -273,7 +271,7 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
     avocado> v2.edges();
     [  Edge(<graph>, "3999653:7197720") ]
 
-<tt><b><em>vertex</em>.properties()</b></tt>
+##### <em>vertex</em>.properties()
 
 Returns all properties and their values of a <em>vertex</em>
 
@@ -288,7 +286,7 @@ Returns all properties and their values of a <em>vertex</em>
 
 ## Edge
 
-<tt><b><em>edge</em>.getId()</b></tt>
+##### <em>edge</em>.getId()
 
 Returns the identifier of the <em>edge</em>.
 
@@ -307,7 +305,7 @@ Returns the identifier of the <em>edge</em>.
     avocado> e.getId();
     "3999653:5570857"
 
-<tt><b><em>edge</em>.getInVertex()</b></tt>
+##### <em>edge</em>.getInVertex()
 
 Returns the vertex at the head of the <em>edge</em>.
 
@@ -325,7 +323,7 @@ Returns the vertex at the head of the <em>edge</em>.
     avocado> e1.getInVertex();
     Vertex(<graph>, "153246:2310673")
 
-<tt><b><em>edge</em>.getLabel()</b></tt>
+##### <em>edge</em>.getLabel()
 
 Returns the label of the <em>edge</em>.
 
@@ -343,7 +341,7 @@ Returns the label of the <em>edge</em>.
     avocado> e1.getLabel();
     "knows"
 
-<tt><b><em>edge</em>.getOutVertex()</b></tt>
+##### <em>edge</em>.getOutVertex()
 
 Returns the vertex at the tail of the <em>edge</em>.
 
@@ -361,7 +359,7 @@ Returns the vertex at the tail of the <em>edge</em>.
     avocado> e.getOutVertex();
     Vertex(<graph>, "153246:2310672")
 
-<tt><b><em>edge</em>.getProperty(<em>name</em>)</b></tt>
+##### <em>edge</em>.getProperty(<em>name</em>)
 
 Returns the property <em>name</em> an <em>edge</em>.
 
@@ -380,7 +378,7 @@ Returns the property <em>name</em> an <em>edge</em>.
     avocado> e.getProperty("weight");
     10
 
-<tt><b><em>vertex</em>.getPropertyKeys()</b></tt>
+##### <em>vertex</em>.getPropertyKeys()
 
 Returns all propety names a <em>vertex</em>.
 
@@ -399,7 +397,7 @@ Returns all propety names a <em>vertex</em>.
     avocado> v.getPropertyKeys();
     [ "name", "email" ]
 
-<tt><b><em>edge</em>.setProperty(<em>name</em>, <em>value</em>)</b></tt>
+##### <em>edge</em>.setProperty(<em>name</em>, <em>value</em>)
 
 Changes or sets the property <em>name</em> an <em>edges</em> to
 <em>value</em>.

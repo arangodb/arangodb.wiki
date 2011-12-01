@@ -9,16 +9,16 @@ available in actions and transactions, see
 
 The following main command-line options are available.
 
-<tt><b>--database.directory <em>directory</em></b></tt>
+##### --database.directory <em>directory</em>
 
 The directory containing the collections and data-files. Defaults to
 <tt>/var/lib/avocado</tt>.
 
-<tt><b>--shell</b></tt>
+##### --shell
 
 Opens a debug shell instead of starting the HTTP server.
 
-<tt><b>--log.level <em>level</em></b></tt>
+##### --log.level <em>level</em>
 
 Allows the user to choose the level of information which is logged by
 the server. The arg is specified as a string and can be one of the

@@ -15,7 +15,7 @@ of documents to return.
     { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "9496015:10733429" }
     { "age" : 25, "name" : "Name25", "first_name" : "Yes", "_id" : "9496015:12633973" }
 
-<tt><b>limit(<em>number</em>)</b></tt>
+##### limit(<em>number</em>)
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of <tt>0</tt> returns no documents at all. If you do not need a
@@ -66,7 +66,7 @@ you can use <tt>skip(n \* 10).limit(10)</tt> to access the n.th page.
     { "age" : 1, "name" : "Name1", "first_name" : "Yes", "_id" : "9496015:11061109" }
     { "age" : 7, "name" : "Name7", "first_name" : "Yes", "_id" : "9496015:11454325" }
 
-<tt><b>skip(<em>number</em>)</b></tt>
+##### skip(<em>number</em>)
 
 Skips the first <em>number</em> documents.
 
