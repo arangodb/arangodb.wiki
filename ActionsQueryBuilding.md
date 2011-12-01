@@ -2,6 +2,34 @@
 
 The following functions can be used to build the result-set.
 
+<hr>
+
+<ol><li>
+all
+</li><li>
+distance
+</li><li>
+document
+</li><li>
+geo
+</li><li>
+limit
+</li><li>
+near
+</li><li>
+select
+</li><li>
+skip
+</li><li>
+within
+</li></ol>
+
+
+
+<hr>
+
+
+
 <b>all()</b>
 
 Selects all documents of a collection and returns a cursor.
