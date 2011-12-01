@@ -121,6 +121,8 @@ You can then use the rest interface to extract the documents.
 Next steps:
 
 <ul><li>
+learn more about <a href="DefineAction">Defining an Action</a>
+</li><li>
 learn about <a href="ActionsQueryBuilding">query building functions</a>
 </li></ul>
 
