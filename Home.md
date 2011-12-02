@@ -1,31 +1,31 @@
 # Avocado
 
-* [Debug Shell](AvocadoScript)
+My colleagues and I started developing a document-store, which focuses on durability of the data taking advantage of new technologies like SSD, support for graph and geo algorithms needed in social networks, ease of use for the developer and minimal effort to operate for the administrator. 
 
 <ol>
  <li>Basics</li>
  <ol>
-   <li><a href="StartStop">Starting the AvocadoDB</a></li>
+   <li><a href="wiki/StartStop">Starting the AvocadoDB</a></li>
  </ol>
  <li>Advanced Topics</li>
  <ol>
-  <li><a href="HttpInterface">Lightweight HTTP Interface</a></li>
+  <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
-   <li><a href="RestInterface">REST Interface</a></li>
-   <li><a href="CRUDDocument">REST Interface for Documents</a></li>
+   <li><a href="wiki/RestInterface">REST Interface</a></li>
+   <li><a href="wiki/CRUDDocument">REST Interface for Documents</a></li>
   </ol>
   <li>Actions</li>
   <ol>
-   <li><a href="Actions">First Steps</a></li>
-   <li><a href="DefineAction">Defining an Action</a></li>
-   <li><a href="ActionsQueryBuilding">Query Building Functions</a></li>
+   <li><a href="wiki/Actions">First Steps</a></li>
+   <li><a href="wiki/DefineAction">Defining an Action</a></li>
+   <li><a href="wiki/ActionsQueryBuilding">Query Building Functions</a></li>
   </ol>
   <li>Graphs, Vertices, and Edges</li>
   <ol>
-   <li><a href="GraphFuncIndex">Function Index</a></li>
+   <li><a href="wiki/GraphFuncIndex">Function Index</a></li>
   </ol>
   <li>Command Line Options</li>
   <ol>
-   <li><a href="CommandLineLogging">Command Line Options for Logging</a></li>
+   <li><a href="wiki/CommandLineLogging">Command Line Options for Logging</a></li>
   </ol>
 </ol>
