@@ -24,7 +24,7 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <ol>
    <li><a href="wiki/GraphFuncIndex">Function Index</a></li>
   </ol>
-  <li>Command Line Options</li>
+  <li><a href="wiki/CommandLine">Command Line Options</a></li>
   <ol>
    <li><a href="wiki/CommandLineLogging">Command Line Options for Logging</a></li>
   </ol>
