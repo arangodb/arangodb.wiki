@@ -771,9 +771,17 @@ The representation of a JSON object as string. <tt>toJson</tt> is an
 alias for <tt>JSON.stringify</tt> used with the following replacer.
 <em>space</em> is passed as third argument to <tt>JSON.stringify</tt>.
 
-If <em>object</em> is an object and contains a method <tt>toJson</tt>,
-then instead of stringifying the object directly, the result of the
-<tt>toJson</tt> call is stringified.
+The replacer works as follows: If <em>object</em> is an object and
+contains a method <tt>toJson</tt>, then instead of stringifying the
+object directly, the result of the <tt>toJson</tt> call is stringified.
+
+    avocado> var a = { "hallo" : "you" };
+    avocado> a.toJson = function() { return { "World" : this.hallo }; };
+    function () { return { "World" : this.hallo }; }
+    avocado> toJson(a);
+    "{\\"World\\":\\"you\\"}"
+    avocado> toJson({ a : a, b : 1 });
+    "{\\"a\\":{\\"World\\":\\"you\\"},\\"b\\":1}"
 
 <b>logLevel()</b>
 
