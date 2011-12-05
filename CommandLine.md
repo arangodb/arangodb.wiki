@@ -112,7 +112,8 @@ with the option scheduler.backend. An integer is returned (which is
 platform dependent) which indicates available backends on your platform.
 See libev for further details and for the meaning of the integer
 returned. This describes the allowed integers for
-<tt>scheduler.backend</tt>, see here for details.
+<tt>scheduler.backend</tt>, see <a href="CommandLineScheduler">here</a>
+for details.
 
 <b>--supervisor</b>
 
@@ -151,6 +152,9 @@ Next steps:
 
 <ul><li>
 <a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>
+</li><li>
+<a href="CommandLineScheduler">Command-Line Options for
+Communication</a>
 </li><li>
 <a href="CommandLineLogging">Command-Line Options for Logging</a>
 </li><li>
