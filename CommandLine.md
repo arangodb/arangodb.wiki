@@ -85,6 +85,19 @@ files (such as recovery files).
 
 This parameter is related to the parameter uid.
 
+<b>--help</b>
+
+<b>-h</b>
+
+Prints a list of the most common options available and then exits. In
+order to see all options use --help-all.
+
+<b>--version</b>
+
+<b>-v</b>
+
+Prints the version of the server and exits.
+
 Next steps:
 
 <ul><li>
