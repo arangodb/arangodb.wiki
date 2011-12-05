@@ -765,18 +765,15 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
 ## Global Functions
 
-<b>fromJson(<em>string</em>)</b>
+<b>toJson(<em>object</em>, <em>space</em>)</b>
 
-Converts a string representation of a JSON object into a JavaScript
-object.
+The representation of a JSON object as string. <tt>toJson</tt> is an
+alias for <tt>JSON.stringify</tt> used with the following replacer.
+<em>space</em> is passed as third argument to <tt>JSON.stringify</tt>.
 
-    avocado> fromJson("{ \\"a\\" : true, \\"b\\" : [ 1, 2, 3 ] }");
-    { "a" : true, "b" : [ 1, 2, 3 ] }
-
-<b>toJson(<em>object</em>, <em>useNewLine</em>)</b>
-
-The representation of a JSON object as string. If <em>useNewLine</em> is
-true, then new-lines are used to format the output in a nice way.
+If <em>object</em> is an object and contains a method <tt>toJson</tt>,
+then instead of stringifying the object directly, the result of the
+<tt>toJson</tt> call is stringified.
 
 <b>logLevel()</b>
 

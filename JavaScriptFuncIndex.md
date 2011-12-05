@@ -89,9 +89,7 @@ for edges
 ## Global Functions
 
 <ul><li>
-<a href="group__V8Utils_1ga6ceb983702ae63bdcf980eef4b90a81b">fromJson</a>
-</li><li>
-<a href="group__V8Json_1ga991d511c6657ebd2cdf111cc7800f6ab">toJson</a>
+<a href="group__V8Json_1ga1b5b1baca9dc5937e2fd5fbcee79a6ff">toJson</a>
 </li><li>
 <a href="group__V8Shell_1gab402931d22ab82094f0196511687468a">logLevel</a>
 </li><li>
