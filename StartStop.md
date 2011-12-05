@@ -67,7 +67,7 @@ alternative version available for use in configuration files, see
 <b>-h</b>
 
 Prints a list of the most common options available and then exits. In
-order to see all options use --help-all.
+order to see all options use <tt>--help-all</tt>.
 
 <b>--log <em>level</em></b>
 

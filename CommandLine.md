@@ -102,7 +102,7 @@ This parameter is related to the parameter uid.
 <b>-h</b>
 
 Prints a list of the most common options available and then exits. In
-order to see all options use --help-all.
+order to see all options use <tt>--help-all</tt>.
 
 <b>--show-io-backends</b>
 
