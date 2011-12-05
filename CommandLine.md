@@ -2,6 +2,18 @@
 
 <ol><li>
 configuration
+</li><li>
+daemon
+</li><li>
+gid
+</li><li>
+help
+</li><li>
+pid-file
+</li><li>
+uid
+</li><li>
+version
 </li></ol>
 
 
@@ -92,24 +104,6 @@ This parameter is related to the parameter uid.
 Prints a list of the most common options available and then exits. In
 order to see all options use --help-all.
 
-<b>--random.generator <em>arg</em></b>
-
-The argument is an integer (1,2,3 or 4) which sets the manner in which
-random numbers are generated. The default method (3) is to use the a
-non-blocking random (or pseudorandom) number generator supplied by the
-operating system. Specifying an argument of 2, uses a blocking random
-(or pseudorandom) number generator. Specifying an argument 1 sets a
-pseudorandom number generator using an implication of the Mersenne
-Twister MT19937 algorithm. Algorithm 4 is a combination of the blocking
-random number generator and the Mersenne Twister.
-
-<b>--random.no-seed</b>
-
-By default, the random generator is seeded. Setting this option causes
-the random number generator not to be seeded. (Seeding the random number
-generator only occurs if the generator is set to Mersenne, refer to
-random.generator for details.)
-
 <b>--supervisor</b>
 
 Executes the server in supervisor mode. In the event that the server
@@ -147,6 +141,8 @@ Next steps:
 <a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>
 </li><li>
 <a href="CommandLineLogging">Command-Line Options for Logging</a>
+</li><li>
+<a href="CommandLineLogging">Command-Line Options for Random Numbers</a>
 </li></ul>
 
 
