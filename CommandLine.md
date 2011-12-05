@@ -92,6 +92,49 @@ This parameter is related to the parameter uid.
 Prints a list of the most common options available and then exits. In
 order to see all options use --help-all.
 
+<b>--random.generator <em>arg</em></b>
+
+The argument is an integer (1,2,3 or 4) which sets the manner in which
+random numbers are generated. The default method (3) is to use the a
+non-blocking random (or pseudorandom) number generator supplied by the
+operating system. Specifying an argument of 2, uses a blocking random
+(or pseudorandom) number generator. Specifying an argument 1 sets a
+pseudorandom number generator using an implication of the Mersenne
+Twister MT19937 algorithm. Algorithm 4 is a combination of the blocking
+random number generator and the Mersenne Twister.
+
+<b>--random.no-seed</b>
+
+By default, the random generator is seeded. Setting this option causes
+the random number generator not to be seeded. (Seeding the random number
+generator only occurs if the generator is set to Mersenne, refer to
+random.generator for details.)
+
+<b>--supervisor</b>
+
+Executes the server in supervisor mode. In the event that the server
+unexpectedly terminates due to an internal error, the supervisor will
+automatically restart the server. Setting this flag automatically
+implies that the server will run as a daemon. Note that, as with the
+daemon flag, this flag requires that the pid-file parameter will set.
+
+<b>--uid <em>uid</em></b>
+
+The name (identity) of the user the server will run as. If this
+parameter is not specified, the server will not attempt to change its
+UID, so that the UID used by the server will be the same as the UID of
+the user who started the server. If this parameter is specified, then
+the server will change its UID after opening ports and reading
+configuration files, but before accepting connections or opening other
+files (such as recovery files). This is useful when the server must be
+started with raised privileges (in certain environments) but security
+considerations require that these privileges be dropped once the server
+has started work.
+
+Observe that this parameter cannot be used to bypass operating system
+security. In general, this parameter (and its corresponding relative
+gid) can lower privileges but not raise them.
+
 <b>--version</b>
 
 <b>-v</b>
