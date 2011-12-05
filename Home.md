@@ -27,6 +27,7 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <li><a href="wiki/CommandLine">Command Line Options</a></li>
   <ol>
    <li><a href="wiki/CommandLineAvocado">Command Line Options for the AvocadoDB</a></li>
+   <li><a href="wiki/CommandLineScheduler">Command-Line Options for Communication</a></li>
    <li><a href="wiki/CommandLineLogging">Command Line Options for Logging</a></li>
    <li><a href="wiki/CommandLineRandom">Command Line Options for Random Numbers</a></li>
   </ol>
