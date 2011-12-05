@@ -142,7 +142,7 @@ Next steps:
 </li><li>
 <a href="CommandLineLogging">Command-Line Options for Logging</a>
 </li><li>
-<a href="CommandLineLogging">Command-Line Options for Random Numbers</a>
+<a href="CommandLineRandom">Command-Line Options for Random Numbers</a>
 </li></ul>
 
 
