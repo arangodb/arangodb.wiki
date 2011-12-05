@@ -308,9 +308,7 @@ The <tt>document</tt> operator finds a document given it's identifier.
 It returns the empty result set or a result set containing the document
 with document identifier <em>document-identifier</em>.
 
-    avocado> var x = db.examples.all().next();
-
-    avocado> db.examples.document(x._id);
+    avocado> db.examples.all().next();
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>geo(<em>location</em>)</b>
@@ -742,9 +740,7 @@ If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
 still has documents. In this case the next document can be accessed
 using the <tt>next</tt> operator, which will advance the cursor.
 
-    avocado> var x = db.examples.all().next();
-
-    avocado> db.examples.document(x._id);
+    avocado> db.examples.all().next();
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>nextRef()</b>
