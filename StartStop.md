@@ -27,8 +27,8 @@ Frequently Used Options
 ## Starting the Debug Shell
 
 The following command starts a debug shell. See below for a list of
-frequently used options, see <a href="CommandLine">Command-Line
-Options</a> here for a complete list.
+frequently used options, see <a href="CommandLine">here</a> for a
+complete list.
 
     > ./avocado --shell --log error /tmp/vocbase
     AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
@@ -43,6 +43,12 @@ Options</a> here for a complete list.
 
 The following command starts the AvocadoDB in server mode. You will be
 able to access the server using HTTP request on port 8529.
+
+    > ./avocado /tmp/vocbase --port 8888 /tmp/vocbase
+    2011-12-05T09:58:31Z  [2690] INFO AvocadoDB (version 1 (9711) is ready for business
+    2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8888
+    2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
+    2011-12-05T09:58:31Z  [2690] INFO Have Fun!
 
 ## Frequently Used Options
 
