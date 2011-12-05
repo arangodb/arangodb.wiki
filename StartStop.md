@@ -13,9 +13,9 @@ independent from the mode of operation.
 <hr>
 
 <ol><li>
-Frequently Used Options
-</li><li>
 Starting the Debug Shell
+</li><li>
+Frequently Used Options
 </li></ol>
 
 
@@ -23,6 +23,10 @@ Starting the Debug Shell
 
 
 ## Starting the Debug Shell
+
+The following command starts a debug shell. See below for a list of
+frequently used options, see for a <a href="CommandLine">complete
+list</a>.
 
     > ./avocado --shell --log error /tmp/vocbase
     AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
