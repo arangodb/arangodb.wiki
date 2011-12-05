@@ -42,11 +42,13 @@ complete list.
 ## Starting the HTTP Server
 
 The following command starts the AvocadoDB in server mode. You will be
-able to access the server using HTTP request on port 8529.
+able to access the server using HTTP request on port 8529. See below for
+a list of frequently used options, see <a href="CommandLine">here</a>
+for a complete list.
 
-    > ./avocado /tmp/vocbase --port 8888 /tmp/vocbase
+    > ./avocado /tmp/vocbase --port 8528 /tmp/vocbase
     2011-12-05T09:58:31Z  [2690] INFO AvocadoDB (version 1 (9711) is ready for business
-    2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8888
+    2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
     2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
     2011-12-05T09:58:31Z  [2690] INFO Have Fun!
 
