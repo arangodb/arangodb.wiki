@@ -1,8 +1,6 @@
-# Command-Line Options for AvocadoDB
+# Command-Line Options for the AvocadoDB
 
-<ol><li>
-<a href="CommandLineLogging">Command-Line Options for Logging</a>
-</li></ol>
+<ol><li></li></ol>
 
 
 

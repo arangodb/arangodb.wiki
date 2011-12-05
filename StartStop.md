@@ -22,6 +22,17 @@ Starting the Debug Shell
 
 
 
+## Starting the Debug Shell
+
+    > ./avocado --shell --log error /tmp/vocbase
+    AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
+
+    avocado> 1 + 2;
+    3
+
+    avocado> db.geo.count();
+    703
+
 ## Frequently Used Options
 
 The following main command-line options are available.
@@ -30,11 +41,11 @@ The following main command-line options are available.
 
 Opens a debug shell instead of starting the HTTP server.
 
-<b>avocado <em>database-directory</em></b>
+<b><em>database-directory</em></b>
 
 Uses the <em>database-directory</em> as base directory. There is an
 alternative version available for use in configuration files, see
-<a href="CommandLineAvocado">Command-Line Options for AvocadoDB</a>.
+<a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>.
 
 <b>--log <em>level</em></b>
 
@@ -42,14 +53,3 @@ Allows the user to choose the level of information which is logged by
 the server. The arg is specified as a string and can be one of the
 following values: fatal, error, warning, info, debug, trace. For more
 information see <a href="CommandLineLogging">here</a>.
-
-## Starting the Debug Shell
-
-    > ./avocado --database.directory /tmp/vocbase --shell --log.level error
-    AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
-
-    avocado> 1 + 2;
-    3
-
-    avocado> db.geo.count();
-    703
