@@ -104,6 +104,16 @@ This parameter is related to the parameter uid.
 Prints a list of the most common options available and then exits. In
 order to see all options use --help-all.
 
+<b>--show-io-backends</b>
+
+If this option is specified, then the server will list available
+backends and exit. This option is useful only when used in conjunction
+with the option scheduler.backend. An integer is returned (which is
+platform dependent) which indicates available backends on your platform.
+See libev for further details and for the meaning of the integer
+returned. This describes the allowed integers for
+<tt>scheduler.backend</tt>, see here for details.
+
 <b>--supervisor</b>
 
 Executes the server in supervisor mode. In the event that the server
