@@ -28,5 +28,6 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <ol>
    <li><a href="wiki/CommandLineAvocado">Command Line Options for the AvocadoDB</a></li>
    <li><a href="wiki/CommandLineLogging">Command Line Options for Logging</a></li>
+   <li><a href="wiki/CommandLineRandom">Command Line Options for Random Numbers</a></li>
   </ol>
 </ol>
