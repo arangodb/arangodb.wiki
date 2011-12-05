@@ -729,10 +729,12 @@ The <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor still
 has documents. In this case the next document can be accessed using the
 <tt>next</tt> operator, which will advance the cursor.
 
-    avocado> var x = db.examples.all().next();
+    avoado> var cursor = db.examples.limit(3);
 
-    avocado> db.examples.document(x._id);
-    { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
+    avoado> for (var i = 0;  cursor.hasNext();  ++i) { print(i + ": " + toJson(cursor.next())); }
+    0: { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
+    1: { "age" : 8, "name" : "Name8", "first_name" : "Yes", "_id" : "9496015:11519861" }
+    2: { "age" : 6, "name" : "Name6", "first_name" : "Yes", "_id" : "9496015:11388789" }
 
 <b>next()</b>
 
@@ -752,9 +754,9 @@ still has documents. In this case the next document reference can be
 accessed using the <tt>nextRef</tt> operator, which will advance the
 cursor.
 
-    avocado> var x = db.examples.all().next();
+    avocado> var x = db.examples.all().nextRef();
 
-    avocado> db.examples.document(x._id);
+    avocado> db.examples.document(x);
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>show()</b>
