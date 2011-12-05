@@ -135,6 +135,8 @@ gid) can lower privileges but not raise them.
 
 Prints the version of the server and exits.
 
+<hr>
+
 Next steps:
 
 <ul><li>
