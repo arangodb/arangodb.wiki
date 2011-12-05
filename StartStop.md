@@ -26,16 +26,17 @@ Starting the Debug Shell
 
 The following main command-line options are available.
 
-<b>--database.directory <em>directory</em></b>
-
-The directory containing the collections and data-files. Defaults to
-<tt>/var/lib/avocado</tt>.
-
 <b>--shell</b>
 
 Opens a debug shell instead of starting the HTTP server.
 
-<b>--log.level <em>level</em></b>
+<b>avocado <em>database-directory</em></b>
+
+Uses the <em>database-directory</em> as base directory. There is an
+alternative version available for use in configuration files, see
+<a href="CommandLineAvocado">Command-Line Options for AvocadoDB</a>.
+
+<b>--log <em>level</em></b>
 
 Allows the user to choose the level of information which is logged by
 the server. The arg is specified as a string and can be one of the

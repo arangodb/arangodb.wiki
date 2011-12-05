@@ -91,13 +91,15 @@ See syslog for further details.
 
 ## Human Readable Logging
 
-<b>--log.level <em>level</em></b>
+<b>--log.level <em>level</em></b></tt> <tt><b>--log <em>level</em></b>
 
 Allows the user to choose the level of information which is logged by
 the server. The argument <em>level</em> is specified as a string and can
 be one of the values listed below. Note that, fatal errors, that is,
 errors which cause the server to terminate, are always logged
-irrespective of the log level assigned by the user.
+irrespective of the log level assigned by the user. The variant
+<tt>log.level</tt> can be used in configuration files, the variant
+<tt>log</tt> for command line options.
 
 <ul><li>
 fatal: Logs errors which cause the server to terminate.
