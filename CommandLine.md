@@ -1,14 +1,10 @@
 # Command-Line Options
 
 <ol><li>
-<a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>
-</li><li>
-<a href="CommandLineLogging">Command-Line Options for Logging</a>
+configuration
 </li></ol>
 
 
-
-<hr>
 
 
 
@@ -69,3 +65,7 @@ or
 
 when starting up the server. Note that, the word <tt>none</tt> is
 case-insensitive.
+
+Next Steps: <a href="CommandLineAvocado">Command-Line Options for the
+AvocadoDB</a> <a href="CommandLineLogging">Command-Line Options for
+Logging</a>
