@@ -91,7 +91,9 @@ See syslog for further details.
 
 ## Human Readable Logging
 
-<b>--log.level <em>level</em></b></tt> <tt><b>--log <em>level</em></b>
+<b>--log.level <em>level</em></b>
+
+<b>--log <em>level</em></b>
 
 Allows the user to choose the level of information which is logged by
 the server. The argument <em>level</em> is specified as a string and can

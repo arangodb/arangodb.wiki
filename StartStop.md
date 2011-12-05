@@ -15,6 +15,8 @@ independent from the mode of operation.
 <ol><li>
 Starting the Debug Shell
 </li><li>
+Starting the HTTP Server
+</li><li>
 Frequently Used Options
 </li></ol>
 
@@ -37,6 +39,11 @@ list</a>.
     avocado> db.geo.count();
     703
 
+## Starting the Debug Shell
+
+The following command starts the AvocadoDB in server mode. You will be
+able to access the server using HTTP request on port 8529.
+
 ## Frequently Used Options
 
 The following main command-line options are available.
@@ -49,7 +56,7 @@ Opens a debug shell instead of starting the HTTP server.
 
 Uses the <em>database-directory</em> as base directory. There is an
 alternative version available for use in configuration files, see
-<a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>.
+<a href="CommandLineAvocado">here</a>.
 
 <b>--log <em>level</em></b>
 
