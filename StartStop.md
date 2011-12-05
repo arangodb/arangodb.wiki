@@ -56,15 +56,18 @@ for a complete list.
 
 The following main command-line options are available.
 
-<b>--shell</b>
-
-Opens a debug shell instead of starting the HTTP server.
-
 <b><em>database-directory</em></b>
 
 Uses the <em>database-directory</em> as base directory. There is an
 alternative version available for use in configuration files, see
 <a href="CommandLineAvocado">here</a>.
+
+<b>--help</b>
+
+<b>-h</b>
+
+Prints a list of the most common options available and then exits. In
+order to see all options use --help-all.
 
 <b>--log <em>level</em></b>
 
@@ -73,9 +76,21 @@ the server. The arg is specified as a string and can be one of the
 following values: fatal, error, warning, info, debug, trace. For more
 information see <a href="CommandLineLogging">here</a>.
 
-<b>--help</b>
+<b>--server.http-port <em>port</em></b>
 
-<b>-h</b>
+Specifies the <em>port</em> for HTTP requests by clients. This will bind
+to any address available.
 
-Prints a list of the most common options available and then exits. In
-order to see all options use --help-all.
+<b>--server.http-port <em>address</em>:<em>port</em></b>
+
+Specifies the <em>port</em> for HTTP requests by clients. This will bind
+to the given <em>address</em>, which can be a numeric value like
+192.168.1.1 or a name.
+
+<b>--port <em>port</em></b>
+
+This variant can be used as command line options.
+
+<b>--shell</b>
+
+Opens a debug shell instead of starting the HTTP server.
