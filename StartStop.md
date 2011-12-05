@@ -72,3 +72,16 @@ Allows the user to choose the level of information which is logged by
 the server. The arg is specified as a string and can be one of the
 following values: fatal, error, warning, info, debug, trace. For more
 information see <a href="CommandLineLogging">here</a>.
+
+<b>--help</b>
+
+<b>-h</b>
+
+Prints a list of the most common options available and then exits. In
+order to see all options use --help-all.
+
+<b>--version</b>
+
+<b>-v</b>
+
+Prints the version of the server and exits.

@@ -66,6 +66,25 @@ or
 when starting up the server. Note that, the word <tt>none</tt> is
 case-insensitive.
 
+<b>--daemon</b>
+
+Runs the server as a daemon (as a background process). This parameter
+can only be set if the pid (process id) file is specified. That is,
+unless a value to the parameter pid-file is given, then the server will
+report an error and exit.
+
+<b>--gid <em>gid</em></b>
+
+The name (identity) of the group the server will run as. If this
+parameter is not specified, then the server will not attempt to change
+its GID, so that the GID the server runs as will be the primary group of
+the user who started the server. If this parameter is specified, then
+the server will change its GID after opening ports and reading
+configuration files, but before accepting connections or opening other
+files (such as recovery files).
+
+This parameter is related to the parameter uid.
+
 Next steps:
 
 <ul><li>
