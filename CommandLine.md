@@ -104,6 +104,12 @@ This parameter is related to the parameter uid.
 Prints a list of the most common options available and then exits. In
 order to see all options use <tt>--help-all</tt>.
 
+<b>--pid-file <em>filename</em></b>
+
+The name of the process ID file to use when running the server as a
+daemon. This parameter must be specified if either the flag
+<tt>daemon</tt> or <tt>supervisor</tt> is set.
+
 <b>--show-io-backends</b>
 
 If this option is specified, then the server will list available
