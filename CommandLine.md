@@ -17,16 +17,16 @@ configuration
 Specifies the name of the configuration file to use.
 
 If this command is not passed to the server, then by default, the server
-will attempt to first locate a file named
-\~/.<em>SERVER</em>/<em>SERVER</em>.conf in the user's home directory,
-where <em>SERVER</em> is the name of the corresponding server.
+will attempt to first locate a file named <tt>\~/SERVER/SERVER.conf</tt>
+in the user's home directory, where <em>SERVER</em> is the name of the
+corresponding server.
 
 If no such file is found, the server will proceed to look for a file
-./<em>SERVER</em>/<em>SERVER</em>.conf in the system configuration
-directory. The default installation specifies the system configuration
-directory as /etc. Therefore, in case that no configuration file is
-found in the user's home directory, the server will proceed to look for
-a file named /etc/<em>SERVER</em>.conf.
+<tt>/etc/SERVER.conf</tt> in the system configuration directory. The
+default installation specifies the system configuration directory as
+/etc. Therefore, in case that no configuration file is found in the
+user's home directory, the server will proceed to look for a file named
+<tt>/etc/SERVER.conf</tt>.
 
 Only command line options with a value should be set within the
 configuration file. Command line options which act as flags should be
