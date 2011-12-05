@@ -85,7 +85,7 @@ to any address available.
 
 Specifies the <em>port</em> for HTTP requests by clients. This will bind
 to the given <em>address</em>, which can be a numeric value like
-192.168.1.1 or a name.
+<tt>192.168.1.1</tt> or a name.
 
 <b>--port <em>port</em></b>
 
