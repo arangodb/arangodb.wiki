@@ -1,9 +1,9 @@
 # Command-Line Options for Communication
 
 <ol><li>
-random.generator
+scheduler.backend
 </li><li>
-random.no-seed
+scheduler.threads
 </li></ol>
 
 
