@@ -14,6 +14,8 @@ server.http-port
 
 
 
+## General Options
+
 <b>--database.directory <em>directory</em></b>
 
 The directory containing the collections and data-files. Defaults to
