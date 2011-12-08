@@ -64,6 +64,8 @@ As above which the exception, that the order within the list is
 longitude followed by latitiude. This corresponds to the format
 described in
 
+[http://geojson.org/geojson-spec.html\#positions](http://geojson.org/geojson-spec.html#positions)
+
 <b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
 
 Creates a geo-spatial index on all documents using <em>latitiude</em>
