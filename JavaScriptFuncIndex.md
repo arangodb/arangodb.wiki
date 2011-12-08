@@ -89,15 +89,21 @@ for edges
 ## Global Functions
 
 <ul><li>
+<a href="group__V8Utils_1gacc78e44266b46baa43a21c89afb7735a">execute</a>
+</li><li>
+<a href="group__V8Utils_1ga961b19a9c7fbdec4bc57fa79f3279e80">load</a>
+</li><li>
 <a href="group__V8Shell_1gab402931d22ab82094f0196511687468a">logLevel</a>
 </li><li>
 <a href="group__V8Shell_1ga87eda506c83b07929b4e014cda71d5c6">output</a>
 </li><li>
-<a href="group__V8Shell_1gacbcc84db0eaa4e11b86374584f8c72c1">print</a>
+<a href="group__V8Shell_1gada2a39a835e87c9fcea129dd325c8817">print</a>
 </li><li>
 <a href="group__V8Shell_1ga81b1ef9b7fceb805a76d6e4f30c83e48">processCsvFile</a>
 </li><li>
 <a href="group__V8Shell_1ga779697ff830c273619a4f19e829937f5">processJsonFile</a>
+</li><li>
+<a href="group__V8Utils_1ga669555a598b9632aa4ab89a289819802">read</a>
 </li><li>
 <a href="group__V8Utils_1ga1d2c0b5608f8373228ce6416722119df">time</a>
 </li></ul>

@@ -763,6 +763,17 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
 ## Global Functions
 
+<b>execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b>
+
+Executes the <em>script</em> with the <em>sandbox</em> as context.
+Global variables assigned inside the <em>script</em>, will be visible in
+the <em>sandbox</em> object after execution. The <em>filename</em> is
+used for displaying error messages.
+
+<b>load(<em>filename</em>)</b>
+
+Reads in a files and executes the contents in the current context.
+
 <b>logLevel()</b>
 
 Returns the current log-level as string.
@@ -801,15 +812,17 @@ Outputs the arguments to standard output.
 
 <b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
 
+Only available in shell mode.
+
 Prints the arguments. If an argument is an object having a function
-print, then this function is called. Otherwise <tt>toJson</tt> is used.
-After each argument a newline is printed.
+<tt>PRINT</tt>, then this function is called. Otherwise <tt>toJson</tt>
+is used. A final newline is printed
 
     avocado> var a = { "Hallo" : "World" };
 
     avocado> var b = { "Hallo" : "World" };
-    avocado> b.print = function(x) { output(x.Hallo); };
-    function (x) { output(x.Hallo); }
+    avocado> b.PRINT = function() { output(this.Hallo); };
+    function () { output(this.Hallo); }
 
     avocado> print(a);
     { "Hallo" : "World" }
@@ -818,8 +831,7 @@ After each argument a newline is printed.
     World
 
     avocado> print(a, b);
-    { "Hallo" : "World" }
-    World
+    { "Hallo" : "World" }World
 
 <b>processCsvFile(<em>filename</em>, <em>callback</em>)</b>
 
@@ -860,6 +872,10 @@ If you use <tt>processJsonFile</tt> on this file, you get
     avocado> processJsonFile("json.txt", function(line, pos) { output(pos, ": ", toJson(line), "\\n"); });
     0: { "a" : 1, "b" : false }
     1: { "a" : 2, "c" : true }
+
+<b>read(<em>filename</em>)</b>
+
+Reads in a files and returns the content as string.
 
 <b>time()</b>
 
