@@ -19,6 +19,10 @@ Within the context you can use the global variable <tt>exports</tt> in
 order to export variables and functions. This variable is returned by
 <tt>require</tt>.
 
+Assume that your module file is <tt>test1.js</tt> and contains
+
+Then you can use require to load the file and access the exports.
+
 ## Internal Functions
 
 The following functions are used internally to implement the module
