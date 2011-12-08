@@ -21,7 +21,29 @@ order to export variables and functions. This variable is returned by
 
 Assume that your module file is <tt>test1.js</tt> and contains
 
+    exports.func1 = function() {
+      print("1");
+    };
+
+    exports.const1 = 1;
+
 Then you can use require to load the file and access the exports.
+
+    > ./avocado --shell --startup.search-path "/tmp/path1;/tmp/path2" /tmp/vocbase
+    AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9727)]
+
+    avocado> require("test1");
+    { func1 : function () {
+              print("1");
+    }, const1 : 1 }
+
+    avocado> var test1 = require("test1");
+
+    avocado> test1.const1;
+    1
+
+    avocado> test1.func1();
+    1
 
 ## Internal Functions
 
