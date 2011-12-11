@@ -4,8 +4,7 @@ The AvocadoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules)
 compatible module concept. You can use the function <tt>require</tt> in
 order to load a module. <tt>require</tt> returns the exported variables
 and functions of the module. You can use the option
-<tt>startup.search-path</tt> to specify the location of the JavaScript
-files.
+{startup.modules-path} to specify the location of the JavaScript files.
 
 ## Modules
 
@@ -29,13 +28,8 @@ Assume that your module file is <tt>test1.js</tt> and contains
 
 Then you can use require to load the file and access the exports.
 
-    > ./avocado --shell --startup.search-path "/tmp/path1;/tmp/path2" /tmp/vocbase
+    > ./avocado --shell --startup.modules-path "/tmp/path1;/tmp/path2" /tmp/vocbase
     AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9727)]
-
-    avocado> require("test1");
-    { func1 : function () {
-              print("1");
-    }, const1 : 1 }
 
     avocado> var test1 = require("test1");
 

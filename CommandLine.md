@@ -47,17 +47,10 @@ entered on the command line when starting the server.
 White space is ignored. Each option is specified on a separate line in
 the form
 
-    key = value 
-
 Alternatively, a header section can be specified and options pertaining
 to that section can be specified in a shorter form
 
-    [log] 
-    level = trace
-
 rather than specifying
-
-    log.level = trace 
 
 Comments can be placed in the configuration file, only if the line
 begins with one or more hash symbols (\#).
@@ -69,11 +62,7 @@ setting when it appears in a configuration file. If the user wishes to
 completely ignore configuration files without necessarily deleting the
 file (or files), then add the command line option
 
-    -c none 
-
 or
-
-    --configuration none 
 
 when starting up the server. Note that, the word <tt>none</tt> is
 case-insensitive.
@@ -103,12 +92,6 @@ This parameter is related to the parameter uid.
 
 Prints a list of the most common options available and then exits. In
 order to see all options use <tt>--help-all</tt>.
-
-<b>--pid-file <em>filename</em></b>
-
-The name of the process ID file to use when running the server as a
-daemon. This parameter must be specified if either the flag
-<tt>daemon</tt> or <tt>supervisor</tt> is set.
 
 <b>--show-io-backends</b>
 
