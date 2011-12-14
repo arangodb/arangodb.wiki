@@ -124,6 +124,9 @@ Next steps:
 learn more about <a href="DefineAction">Defining an Action</a>
 </li><li>
 learn about <a href="ActionsQueryBuilding">Query Building Functions</a>
+</li><li>
+learn more about <a href="DefineSystemAction">Defining a System
+Action</a>
 </li></ul>
 
 

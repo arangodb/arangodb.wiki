@@ -4,7 +4,8 @@ The AvocadoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules)
 compatible module concept. You can use the function <tt>require</tt> in
 order to load a module. <tt>require</tt> returns the exported variables
 and functions of the module. You can use the option
-{startup.modules-path} to specify the location of the JavaScript files.
+<tt>startup.modules-path</tt> to specify the location of the JavaScript
+files.
 
 ## Modules
 

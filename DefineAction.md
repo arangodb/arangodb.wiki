@@ -2,7 +2,7 @@
 
 <b>defineAction(<em>name</em>, <em>callback</em>)</b>
 
-Defines an action named <em>name</em>, which might contain slahes. The
+Defines an action named <em>name</em>, which might contain slashes. The
 action can be accessed using the path <tt>/\_action/name</tt>. The
 callback function is executed as soon as a request is received.
 
@@ -30,6 +30,8 @@ use the <em>options</em>, to force a converstion of the parameter to
 
 <ul><li>
 <tt>"collection"</tt>
+</li><li>
+<tt>"collection-identifier"</tt>
 </li><li>
 <tt>"number"</tt>
 </li><li>
