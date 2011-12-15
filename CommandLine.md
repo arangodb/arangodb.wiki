@@ -47,10 +47,17 @@ entered on the command line when starting the server.
 White space is ignored. Each option is specified on a separate line in
 the form
 
+    key = value 
+
 Alternatively, a header section can be specified and options pertaining
 to that section can be specified in a shorter form
 
+    [log] 
+    level = trace
+
 rather than specifying
+
+    log.level = trace 
 
 Comments can be placed in the configuration file, only if the line
 begins with one or more hash symbols (\#).
@@ -62,7 +69,11 @@ setting when it appears in a configuration file. If the user wishes to
 completely ignore configuration files without necessarily deleting the
 file (or files), then add the command line option
 
+    -c none 
+
 or
+
+    --configuration none 
 
 when starting up the server. Note that, the word <tt>none</tt> is
 case-insensitive.

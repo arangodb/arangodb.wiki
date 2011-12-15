@@ -18,7 +18,7 @@ following entries.
 <ul><li>
 name: The name of the collection.
 </li><li>
-status: The status of the collection. 1 = new born, 2 = unknown, 3 =
+status: The status of the collection. 1 = new born, 2 = unloaded, 3 =
 loaded, 4 = corrupted.
 </li></ul>
 
