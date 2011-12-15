@@ -14,6 +14,10 @@ Vertex
 <ol><li>
 Vertex.edges
 </li><li>
+Vertex.addInEdge
+</li><li>
+Vertex.addOutEdge
+</li><li>
 Vertex.getId
 </li><li>
 Vertex.getInEdges
@@ -161,6 +165,125 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
 
     avocado> v2.edges();
     [  Edge(<graph>, "3999653:7197720") ]
+
+<b><em>vertex</em>.addInEdge(<em>peer</em>, <em>label</em>)</b>
+
+Creates a new edge from <em>peer</em> to <em>vertex</em> with given
+label and returns the edge object.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "153246:8777591")
+
+    avocado> v3 = g.addVertex();
+    Vertex(<graph>, "153246:8843127")
+
+    avocado> v1.addInEdge(v2, "knows");
+    Edge(<graph>, "3999653:8908663")
+
+    avocado> v1.getInEdges();
+    [ Edge(<graph>, "3999653:8908663") ]
+
+    avocado> v1.addOutEdge(v3, "knows");
+    Edge(<graph>, "3999653:8974199")
+
+    avocado> v1.getOutEdges();
+    [ Edge(<graph>, "3999653:8974199") ]
+
+<b><em>vertex</em>.addInEdge(<em>peer</em>, <em>label</em>,
+<em>data</em>)</b>
+
+Creates a new edge from <em>peer</em> to <em>vertex</em> with given
+label and properties defined in <em>data</em>. Returns the edge object.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "153246:8777591")
+
+    avocado> v3 = g.addVertex();
+    Vertex(<graph>, "153246:8843127")
+
+    avocado> v1.addInEdge(v2, "knows", { data : 1 });
+    Edge(<graph>, "3999653:8908663")
+
+    avocado> v1.getInEdges();
+    [ Edge(<graph>, "3999653:8908663") ]
+
+    avocado> v1.addOutEdge(v3, "knows", { data : 1 });
+    Edge(<graph>, "3999653:8974199")
+
+    avocado> v1.getOutEdges();
+    [ Edge(<graph>, "3999653:8974199") ]
+
+<b><em>vertex</em>.addOutEdge(<em>peer</em>, <em>label</em>)</b>
+
+Creates a new edge from <em>vertex</em> to <em>peer</em> with given
+<em>label</em> and returns the edge object.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "153246:8777591")
+
+    avocado> v3 = g.addVertex();
+    Vertex(<graph>, "153246:8843127")
+
+    avocado> v1.addInEdge(v2, "knows");
+    Edge(<graph>, "3999653:8908663")
+
+    avocado> v1.getInEdges();
+    [ Edge(<graph>, "3999653:8908663") ]
+
+    avocado> v1.addOutEdge(v3, "knows");
+    Edge(<graph>, "3999653:8974199")
+
+    avocado> v1.getOutEdges();
+    [ Edge(<graph>, "3999653:8974199") ]
+
+<b><em>vertex</em>.addOutEdge(<em>peer</em>, <em>label</em>,
+<em>data</em>)</b>
+
+Creates a new edge from <em>vertex</em> to <em>peer</em> with given
+<em>label</em> and properties defined in <em>data</em>. Returns the edge
+object.
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "153246:8777591")
+
+    avocado> v3 = g.addVertex();
+    Vertex(<graph>, "153246:8843127")
+
+    avocado> v1.addInEdge(v2, "knows", { data : 1 });
+    Edge(<graph>, "3999653:8908663")
+
+    avocado> v1.getInEdges();
+    [ Edge(<graph>, "3999653:8908663") ]
+
+    avocado> v1.addOutEdge(v3, "knows", { data : 1 });
+    Edge(<graph>, "3999653:8974199")
+
+    avocado> v1.getOutEdges();
+    [ Edge(<graph>, "3999653:8974199") ]
 
 <b><em>vertex</em>.getId()</b>
 
