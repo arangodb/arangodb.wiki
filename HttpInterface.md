@@ -7,18 +7,21 @@ accessible via HTTP.
 
 Next steps:
 
+Learn more about
+
 <ul><li>
-learn more about the <a href="RestInterface">REST Interface</a>
+the <a href="RestInterface">REST Interface</a>
 </li><li>
-learn more about the <a href="RestDocument">REST Interface for
-Documents</a>
+the <a href="RestDocument">REST Interface for Documents</a>
 </li></ul>
 
 
 Advanced Topics:
 
+Learn more about
+
 <ul><li>
-learn more about <a href="Actions">First Steps with Actions</a>
+<a href="Actions">First Steps with Actions</a>
 </li></ul>
 
 
