@@ -38,6 +38,9 @@ Then you can use require to load the file and access the exports.
     avocado> test1.func1();
     1
 
+<tt>require</tt> follows the specification
+[Modules/1.1.1](http://wiki.commonjs.org/wiki/Modules/1.1.1).
+
 ## Internal Functions
 
 The following functions are used internally to implement the module
