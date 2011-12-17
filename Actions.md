@@ -5,8 +5,14 @@ result of a request. Normally, the function will use the request
 parameter <em>collection</em> to locate a collection, compute the result
 and return this result as JSON object.
 
-An action is defined using the function <tt>defineAction</tt>. You need
-to provide a path, a function, and a description of the parameters.
+Actions are defined in JaveScript files living in a directory called
+\_ACTIONS under the database directory. The files must exists when the
+server is started. You can use the <tt>action.directory</tt> to use a
+different directory during startup.
+
+Inside these files an action is defined using the function
+<tt>defineAction</tt>. You need to provide a path, a function, and a
+description of the parameters.
 
     defineAction("pagination",
       function (req, res) {
@@ -26,8 +32,8 @@ to provide a path, a function, and a description of the parameters.
 This will define a new action accessible under
 <tt>/_action/pagination</tt>, with three parameters
 <em>collection</em>, <em>blocksize</em>, and <em>page</em>. The action
-function is called with two parameters <em>req</em> and <em>res</em>.
-The variable <em>req</em> contains the request parameters. The result is
+function is called with two parameters <tt>req</tt> and <tt>res</tt>.
+The variable <tt>req</tt> contains the request parameters. The result is
 stored in the variable <em>res</em>.
 
 The function <tt>queryResult</tt> is predefined. It expects three
@@ -57,10 +63,10 @@ parameters, the request, the response, and a result set. The function
       ]
     }
 
-The result contains the <em>total</em> number of documents, the number
-of documents returned in <em>count</em>, the <em>offset</em>, the
-<em>blocksize</em>, the current <em>page</em>, and the
-<em>documents</em>.
+The result contains the <tt>total</tt> number of documents, the number
+of documents is returned in <tt>count</tt>, it also contains the
+<em>offset</em>, the <em>blocksize</em>, the current <em>page</em>, and
+the <em>documents</em>.
 
 There is an alternative function <tt>queryReferences</tt>, which will
 only return the document references, not the whole document.
@@ -118,15 +124,14 @@ You can then use the rest interface to extract the documents.
       "_id" : "9496015:11126645"
     }
 
-Next steps:
+Next steps: learn more about
 
 <ul><li>
-learn more about <a href="DefineAction">Defining an Action</a>
+<a href="DefineAction">Defining an Action</a>
 </li><li>
-learn about <a href="ActionsQueryBuilding">Query Building Functions</a>
+<a href="ActionsQueryBuilding">Query Building Functions for Actions</a>
 </li><li>
-learn more about <a href="DefineSystemAction">Defining a System
-Action</a>
+<a href="DefineSystemAction">Defining a System Action</a>
 </li></ul>
 
 

@@ -5,23 +5,23 @@ The following functions can be used to build the result-set.
 <hr>
 
 <ol><li>
-all
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingAll">all</a>
 </li><li>
-distance
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingDistance">distance</a>
 </li><li>
-document
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingDocument">document</a>
 </li><li>
-geo
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingGeo">geo</a>
 </li><li>
-limit
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingLimit">limit</a>
 </li><li>
-near
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingNear">near</a>
 </li><li>
-select
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingSelect">select</a>
 </li><li>
-skip
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingSkip">skip</a>
 </li><li>
-within
+<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingWithin">within</a>
 </li></ol>
 
 
@@ -30,7 +30,7 @@ within
 
 
 
-<b>all()</b>
+<a name="1ActionsQueryBuildingAll"></a> <b>all()</b>
 
 Selects all documents of a collection and returns a cursor.
 
@@ -52,7 +52,7 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>distance()</b>
+<a name="1ActionsQueryBuildingDistance"></a> <b>distance()</b>
 
 Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with
 the distance between the document and the given point. The distance is
@@ -113,6 +113,7 @@ attribute called <em>name</em>.
       "name" : 2476171.4106209576 }
     ...more results...
 
+<a name="1ActionsQueryBuildingDocument"></a>
 <b>document(<em>document-identifier</em>)</b>
 
 The <tt>document</tt> operator finds a document given it's identifier.
@@ -122,7 +123,7 @@ with document identifier <em>document-identifier</em>.
     avocado> db.examples.all().next();
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
-<b>geo(<em>location</em>)</b>
+<a name="1ActionsQueryBuildingGeo"></a> <b>geo(<em>location</em>)</b>
 
 The next <tt>near</tt> operator will use the specific geo-spatial index.
 
@@ -172,7 +173,7 @@ near query.
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
 
-<b>limit(<em>number</em>)</b>
+<a name="1ActionsQueryBuildingLimit"></a> <b>limit(<em>number</em>)</b>
 
 Limits a result to the first <em>number</em> documents. Specifying a
 limit of <tt>0</tt> returns no documents at all. If you do not need a
@@ -195,7 +196,8 @@ instead.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>near(<em>latitiude</em>, <em>longitude</em>)</b>
+<a name="1ActionsQueryBuildingNear"></a> <b>near(<em>latitiude</em>,
+<em>longitude</em>)</b>
 
 This will find at most 100 documents near the coordinate
 (<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
@@ -295,7 +297,7 @@ distances in meters.
 If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
 
-<b>select()</b>
+<a name="1ActionsQueryBuildingSelect"></a> <b>select()</b>
 
 The "select" operator finds all documents which match a given example.
 
@@ -339,7 +341,7 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
-<b>skip(<em>number</em>)</b>
+<a name="1ActionsQueryBuildingSkip"></a> <b>skip(<em>number</em>)</b>
 
 Skips the first <em>number</em> documents.
 
@@ -355,7 +357,8 @@ Skips the first <em>number</em> documents.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-<b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
+<a name="1ActionsQueryBuildingWithin"></a> <b>within(<em>latitiude</em>,
+<em>longitude</em>, <em>radius</em>)</b>
 
 This will find all documents with in a given radius around the
 coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
