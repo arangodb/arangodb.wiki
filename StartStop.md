@@ -76,9 +76,9 @@ order to see all options use <tt>--help-all</tt>.
 <b>--log <em>level</em></b>
 
 Allows the user to choose the level of information which is logged by
-the server. The arg is specified as a string and can be one of the
-following values: fatal, error, warning, info, debug, trace. For more
-information see <a href="CommandLineLogging">here</a>.
+the server. The <em>level</em> is specified as a string and can be one
+of the following values: fatal, error, warning, info, debug, trace. For
+more information see <a href="CommandLineLogging">here</a>.
 
 <b>--server.http-port <em>port</em></b>
 
