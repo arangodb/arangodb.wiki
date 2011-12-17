@@ -12,6 +12,8 @@
 
 
 
+<hr>
+
 
 
 The basic operations (create, read, update, delete) for documents are
