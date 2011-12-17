@@ -1,5 +1,12 @@
 # REST Interface for Documents
 
+The basic operations (create, read, update, delete) for documents are
+mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An
+identifier for the revision is returned in the "ETag" field. If you
+modify a document, you can use the "ETag" field to detect conflicts.
+
+<hr>
+
 <ol><li>
 <a href="RestDocument#wiki-1RestDocumentCreate">POST /_document</a>
 </li><li>
@@ -15,11 +22,6 @@
 <hr>
 
 
-
-The basic operations (create, read, update, delete) for documents are
-mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An
-identifier for the revision is returned in the "ETag" field. If you
-modify a document, you can use the "ETag" field to detect conflicts.
 
 <a name="1RestDocumentCreate"></a> <b>POST
 /_document/<em>collection-identifier</em></b>
