@@ -7,9 +7,11 @@
 <a href="HttpSystem#wiki-1HttpSystemCollectionLoad">GET
 /\_system/collection/load</a>
 </li><li>
-GET /\_system/collection/info
+<a href="HttpSystem#wiki-1HttpSystemCollectionInfo">GET
+/\_system/collection/info</a>
 </li><li>
-GET /\_system/collection/indexes
+<a href="HttpSystem#wiki-1HttpSystemCollectionIndexes">GET
+/\_system/collection/indexes</a>
 </li></ol>
 
 
@@ -68,7 +70,8 @@ loaded, 4 = corrupted.
 
 Loads a collection into memory.
 
-<b>GET /\_system/collection/info?collection=<em>identifier</em></b>
+<a name="1HttpSystemCollectionInfo"></a> <b>GET
+/\_system/collection/info?collection=<em>identifier</em></b>
 
 Returns information about a collection
 
@@ -86,3 +89,5 @@ Returns information about a collection
       "sizeAlive" : 1120, 
       "sizeDead" : 88, 
       "numberDeletion" : 1}}
+
+<a name="1HttpSystemCollectionIndexes"></a>
