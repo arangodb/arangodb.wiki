@@ -45,17 +45,17 @@ Then you can use require to load the file and access the exports.
 The following functions are used internally to implement the module
 loader.
 
-<b>execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b>
+<b>sys.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b>
 
 Executes the <em>script</em> with the <em>sandbox</em> as context.
 Global variables assigned inside the <em>script</em>, will be visible in
 the <em>sandbox</em> object after execution. The <em>filename</em> is
 used for displaying error messages.
 
-<b>load(<em>filename</em>)</b>
+<b>sys.load(<em>filename</em>)</b>
 
 Reads in a files and executes the contents in the current context.
 
-<b>read(<em>filename</em>)</b>
+<b>sys.read(<em>filename</em>)</b>
 
 Reads in a files and returns the content as string.

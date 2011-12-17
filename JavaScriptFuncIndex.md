@@ -93,9 +93,9 @@ for edges
 </li><li>
 <a href="group#wiki-#wiki-V8Utils#wiki-1ga961b19a9c7fbdec4bc57fa79f3279e80">load</a>
 </li><li>
-<a href="group#wiki-#wiki-V8Shell#wiki-1gab402931d22ab82094f0196511687468a">logLevel</a>
+<a href="group#wiki-#wiki-V8Utils#wiki-1gab402931d22ab82094f0196511687468a">logLevel</a>
 </li><li>
-<a href="group#wiki-#wiki-V8Shell#wiki-1ga87eda506c83b07929b4e014cda71d5c6">output</a>
+<a href="group#wiki-#wiki-V8Utils#wiki-1ga87eda506c83b07929b4e014cda71d5c6">output</a>
 </li><li>
 <a href="group#wiki-#wiki-V8Shell#wiki-1gada2a39a835e87c9fcea129dd325c8817">print</a>
 </li><li>
