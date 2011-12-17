@@ -13,6 +13,10 @@ My colleagues and I started developing a document-store, which focuses on durabi
     <li><a href="wiki/RestDocument">REST Interface for Documents</a></li>
    </ol>
   </ol>
+  <li>Vertices, Edges, and Graphs</li>
+  <ol>
+   <li><a href="wiki/GraphFuncIndex">Function Index</a></li>
+  </ol>
  </ol>
  <li>Advanced Topics</li>
  <ol>
@@ -32,10 +36,6 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
    <li><a href="wiki/HttpSystem">HTTP Interface for System Administration</a></li>
-  </ol>
-  <li>Graphs, Vertices, and Edges</li>
-  <ol>
-   <li><a href="wiki/GraphFuncIndex">Function Index</a></li>
   </ol>
   <li><a href="wiki/CommandLine">Command Line Options</a></li>
   <ol>
