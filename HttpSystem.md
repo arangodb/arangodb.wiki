@@ -1,5 +1,19 @@
 # HTTP Interface for System Administration
 
+<ol><li>
+/\_system/collections
+</li><li>
+/\_system/collection/load
+</li><li>
+/\_system/collection/info
+</li><li>
+/\_system/collection/indexes
+</li></ol>
+
+
+
+
+
 <b>GET /\_system/collections</b>
 
 Returns information about all collections of the database. The returned
