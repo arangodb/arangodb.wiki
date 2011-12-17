@@ -130,8 +130,6 @@ Next steps: learn more about
 <a href="DefineAction">Defining an Action</a>
 </li><li>
 <a href="ActionsQueryBuilding">Query Building Functions for Actions</a>
-</li><li>
-<a href="DefineSystemAction">Defining a System Action</a>
 </li></ul>
 
 
