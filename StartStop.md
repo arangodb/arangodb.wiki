@@ -3,8 +3,8 @@
 The AvocadoDB has two mode of operations: as server, where it will
 answer to HTTP request, see <a href="HttpInterface">Lightweight HTTP
 Interface</a>, and a debug shell, where you can access the database
-directly. Using the debug shell always you to issue all command normally
-available in actions and transactions, see
+directly. Using the debug shell allows you to issue all commands
+normally available in actions and transactions, see
 <a href="AvocadoScript">Avocado Script</a>.
 
 You should never start more than one server for the same database,
@@ -58,7 +58,7 @@ for a complete list.
 ## Frequently Used Options
 
 The following frequently command-line options are available. For a full
-list see <a href="CommandLine">here</a>.
+list of options see <a href="CommandLine">here</a>.
 
 <b><em>database-directory</em></b>
 
