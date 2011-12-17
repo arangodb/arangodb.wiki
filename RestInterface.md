@@ -23,11 +23,10 @@ etag: A revision of a document has an etag.
 </li></ul>
 
 
-Next steps:
+Next steps: learn more about
 
 <ul><li>
-learn more about the <a href="RestDocument">REST Interface for
-Documents</a>
+the <a href="RestDocument">REST Interface for Documents</a>
 </li></ul>
 
 
