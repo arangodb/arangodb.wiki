@@ -24,7 +24,7 @@ to provide a path, a function, and a description of the parameters.
     );
 
 This will define a new action accessible under
-<tt>/\_action/pagination</tt>, with three parameters
+<tt>/_action/pagination</tt>, with three parameters
 <em>collection</em>, <em>blocksize</em>, and <em>page</em>. The action
 function is called with two parameters <em>req</em> and <em>res</em>.
 The variable <em>req</em> contains the request parameters. The result is

@@ -8,4 +8,4 @@
 This functions works like <tt>defineAction</tt> but defines a system
 action instead of a user action. A system action is only available in
 the administration interface and the access path is
-<tt>/\_action/name</tt>.
+<tt>/_action/name</tt>.

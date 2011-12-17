@@ -3,7 +3,7 @@
 <b>defineAction(<em>name</em>, <em>callback</em>)</b>
 
 Defines an action named <em>name</em>, which might contain slashes. The
-action can be accessed using the path <tt>/\_action/name</tt>. The
+action can be accessed using the path <tt>/_action/name</tt>. The
 callback function is executed as soon as a request is received.
 
 <em>callback</em>(<em>request</em>, <em>response</em>)
