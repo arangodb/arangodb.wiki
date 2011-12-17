@@ -1,5 +1,9 @@
 # Module "internal"
 
+The following functions are used internally.
+
+<hr>
+
 <ol><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalExecute">internal.execute</a>
 </li><li>
@@ -21,8 +25,6 @@
 <hr>
 
 
-
-The following functions are used internally.
 
 <a name="1JSModuleInternalExecute"></a>
 <b>internal.execute(<em>script</em>, <em>sandbox</em>,
