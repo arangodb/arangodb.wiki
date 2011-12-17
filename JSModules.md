@@ -1,21 +1,21 @@
 # JavaScript Modules
 
-<ol><li>
-<a href="JSModules#wiki-1JSModulesRequire">require</a>
-</li></ol>
-
-
-
-<hr>
-
-
-
 The AvocadoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules)
 compatible module concept. You can use the function <tt>require</tt> in
 order to load a module. <tt>require</tt> returns the exported variables
 and functions of the module. You can use the option
 <tt>startup.modules-path</tt> to specify the location of the JavaScript
 files.
+
+<hr>
+
+<ol><li>
+<a href="JSModules#wiki-1JSModulesRequire">require</a>
+</li></ol>
+
+
+
+
 
 <a name="1JSModulesRequire"></a> <b>require(<em>path</em>)</b>
 
