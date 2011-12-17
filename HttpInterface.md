@@ -5,9 +5,7 @@ provides a lightweight HTTP interface to execute actions. Actions are
 small JavaScript functions which encapsulate business logic. Actions are
 accessible via HTTP.
 
-Next steps:
-
-Learn more about
+Next steps: learn more about
 
 <ul><li>
 the <a href="RestInterface">REST Interface</a>
@@ -16,9 +14,7 @@ the <a href="RestDocument">REST Interface for Documents</a>
 </li></ul>
 
 
-Advanced Topics:
-
-Learn more about
+Advanced Topics: learn more about
 
 <ul><li>
 <a href="Actions">First Steps with Actions</a>
