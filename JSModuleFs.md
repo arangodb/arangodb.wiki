@@ -1,5 +1,10 @@
 # Module "fs"
 
+The implementation follows the CommonJS specification
+[Filesystem/A/0](http://wiki.commonjs.org/wiki/Filesystem/A/0).
+
+<hr>
+
 <ol><li>
 <a href="JSModuleFs#wiki-1JSModuleFsExists">fs.exists</a>
 </li></ol>
