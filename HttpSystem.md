@@ -1,4 +1,4 @@
-# REST Interface for System Administration
+# HTTP Interface for System Administration
 
 <b>GET /\_system/collections</b>
 
