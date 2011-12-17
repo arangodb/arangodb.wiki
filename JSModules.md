@@ -9,8 +9,6 @@ files.
 
 ## Modules
 
-global require function
-
 <b>require(<em>path</em>)</b>
 
 <tt>require</tt> checks if the file specified by <em>path</em> has
