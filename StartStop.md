@@ -57,7 +57,8 @@ for a complete list.
 <a name="1StartStopOptions"></a>
 ## Frequently Used Options
 
-The following main command-line options are available.
+The following frequently command-line options are available. For a full
+list see <a href="CommandLine">here</a>.
 
 <b><em>database-directory</em></b>
 
