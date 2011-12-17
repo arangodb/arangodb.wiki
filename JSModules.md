@@ -5,9 +5,9 @@
 </li><li>
 <a href="JSModules#wiki-1JSModulesExecute">sys.execute</a>
 </li><li>
-<a href="JSModules#wiki-1JSModulesLoad">load</a>
+<a href="JSModules#wiki-1JSModulesLoad">sys.load</a>
 </li><li>
-<a href="JSModules#wiki-1JSModulesRead">read</a>
+<a href="JSModules#wiki-1JSModulesRead">sys.read</a>
 </li></ol>
 
 
