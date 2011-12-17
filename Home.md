@@ -6,10 +6,13 @@ My colleagues and I started developing a document-store, which focuses on durabi
  <li>Basics</li>
  <ol>
    <li><a href="wiki/StartStop">Starting the AvocadoDB</a></li>
-   <li><a href="wiki/JSModules">Working with CommonJS JavaScript Modules</a></li>
  </ol>
  <li>Advanced Topics</li>
  <ol>
+  <li>JavaScript</li>
+  <ol>
+   <li><a href="wiki/JSModules">Working with CommonJS JavaScript Modules</a></li>
+  </ol>
   <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
    <li><a href="wiki/RestInterface">REST Interface</a></li>
