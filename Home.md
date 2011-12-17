@@ -23,13 +23,13 @@ My colleagues and I started developing a document-store, which focuses on durabi
    <li><a href="wiki/JSModuleInternal">Module "internal"</a></li>
    <li><a href="wiki/JSModuleFs">Module "fs"</a></li>
   </ol>
-  <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <li>Actions</li>
   <ol>
    <li><a href="wiki/Actions">First Steps</a></li>
    <li><a href="wiki/DefineAction">Defining an Action</a></li>
    <li><a href="wiki/ActionsQueryBuilding">Query Building Functions</a></li>
   </ol>
+  <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
    <li><a href="wiki/HttpSystem">HTTP Interface for System Administration</a></li>
   </ol>
