@@ -1,6 +1,6 @@
 # Module "console"
 
-The implementation follows the specification
+The implementation follows the CommonJS specification
 [Console](http://wiki.commonjs.org/wiki/Console).
 
 <hr>
@@ -32,13 +32,13 @@ as debug message.
 String substitution patterns, which can be used in <em>format</em>.
 
 <ul><li>
-<tt>s</tt> string
+<tt>%s</tt> string
 </li><li>
-<tt>d</tt>, <tt>i</tt> integer
+<tt>%d</tt>, <tt>%i</tt> integer
 </li><li>
-<tt>f</tt> floating point number
+<tt>%f</tt> floating point number
 </li><li>
-<tt>o</tt> object hyperlink
+<tt>%o</tt> object hyperlink
 </li></ul>
 
 
