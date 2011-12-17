@@ -1,10 +1,11 @@
 # HTTP Interface for System Administration
 
 <ol><li>
-<a href="HttpSystem#1HttpSystemCollections">GET
+<a href="HttpSystem#wiki-1HttpSystemCollections">GET
 /\_system/collections</a>
 </li><li>
-GET /\_system/collection/load
+<a href="HttpSystem#wiki-1HttpSystemCollectionLoad">GET
+/\_system/collection/load</a>
 </li><li>
 GET /\_system/collection/info
 </li><li>
@@ -62,7 +63,8 @@ loaded, 4 = corrupted.
       }
     }
 
-<b>GET /\_system/collection/load?collection=<em>identifier</em></b>
+<a name="1HttpSystemCollectionLoad"></a> <b>GET
+/\_system/collection/load?collection=<em>identifier</em></b>
 
 Loads a collection into memory.
 

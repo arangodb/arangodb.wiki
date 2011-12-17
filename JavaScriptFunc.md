@@ -2,7 +2,7 @@
 
 ## Database Selection
 
-<a href="group##VocBase#1ga60b56e15398204693dc5ac3f674ac13d">db</a>.<em>database</em>
+<a href="group#wiki-#wiki-VocBase#wiki-1ga60b56e15398204693dc5ac3f674ac13d">db</a>.<em>database</em>
 
 ## Database Functions
 
