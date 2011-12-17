@@ -83,7 +83,7 @@ more information see <a href="CommandLineLogging">here</a>.
 <b>--server.http-port <em>port</em></b>
 
 Specifies the <em>port</em> for HTTP requests by clients. This will bind
-to any address available.
+to the localhost address.
 
 <b>--server.http-port <em>address</em>:<em>port</em></b>
 
