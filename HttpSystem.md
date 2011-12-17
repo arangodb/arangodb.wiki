@@ -1,20 +1,24 @@
 # HTTP Interface for System Administration
 
 <ol><li>
-/\_system/collections
+<a href="HttpSystem_1HttpSystemCollections">GET
+/\_system/collections</a>
 </li><li>
-/\_system/collection/load
+GET /\_system/collection/load
 </li><li>
-/\_system/collection/info
+GET /\_system/collection/info
 </li><li>
-/\_system/collection/indexes
+GET /\_system/collection/indexes
 </li></ol>
 
 
 
+<hr>
 
 
-<b>GET /\_system/collections</b>
+
+<a name="dd/de9/HttpSystem_1HttpSystemCollections"></a> <tt><b>GET
+/\_system/collections</b></tt>
 
 Returns information about all collections of the database. The returned
 array contains the following entries.
