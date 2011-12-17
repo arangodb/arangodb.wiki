@@ -13,11 +13,11 @@ independent from the mode of operation.
 <hr>
 
 <ol><li>
-Starting the Debug Shell
+<a href="StartStop#wiki-1StartStopDebug">Starting the Debug Shell</a>
 </li><li>
-Starting the HTTP Server
+<a href="StartStop#wiki-1StartStopHttp">Starting the HTTP Server</a>
 </li><li>
-Frequently Used Options
+<a href="StartStop#wiki-1StartStopOptions">Frequently Used Options</a>
 </li></ol>
 
 
