@@ -20,7 +20,8 @@ version
 
 
 
-<a name="1GeneralOptions"/> \#\# General Options
+<a name="1GeneralOptions"></a>
+## General Options
 
 <b>--configuration <em>filename</em></b>
 

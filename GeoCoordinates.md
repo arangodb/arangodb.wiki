@@ -16,7 +16,8 @@ It is possible to define more than one geo-spatial index per collection.
 In this case you must give a hint which of indexes should be used in a
 query.
 
-<a name="1EnsureGeoIndex"/> \#\# Create a Geo-Spatial Index
+<a name="1EnsureGeoIndex"></a>
+## Create a Geo-Spatial Index
 
 First create an index.
 
@@ -106,7 +107,8 @@ returned.
       "_id" : "48956356:74843076" }
     ...more results...
 
-<a name="1NearOperator"/> \#\# The Near Operator
+<a name="1NearOperator"></a>
+## The Near Operator
 
 <b>near(<em>latitiude</em>, <em>longitude</em>)</b>
 
@@ -208,7 +210,8 @@ distances in meters.
 If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
 
-<a name="1WithinOperator"/> \#\# The Within Operator
+<a name="1WithinOperator"></a>
+## The Within Operator
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
 
@@ -280,7 +283,8 @@ meter.
 If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
 
-<a name="1GeoOperator"/> \#\# The Geo Operator
+<a name="1GeoOperator"></a>
+## The Geo Operator
 
 <b>geo(<em>location</em>)</b>
 
