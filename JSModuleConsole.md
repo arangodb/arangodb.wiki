@@ -1,5 +1,10 @@
 # Module "console"
 
+The implementation follows the specification
+[Console](http://wiki.commonjs.org/wiki/Console).
+
+<hr>
+
 <ol><li>
 <a href="JSModuleConsole#wiki-1JSModuleConsoleDebug">console.debug</a>
 </li><li>
@@ -18,14 +23,27 @@
 
 
 
-The implementation follows the specification
-[Console](http://wiki.commonjs.org/wiki/Console).
-
 <a name="1JSModuleConsoleDebug"></a> <b>console.debug(<em>format</em>,
 <em>argument1</em>, ...)</b>
 
 Formats the arguments according to <em>format</em> and logs the result
 as debug message.
+
+String substitution patterns, which can be used in <em>format</em>.
+
+<ul><li>
+<tt>s</tt> string
+</li><li>
+<tt>d</tt>, <tt>i</tt> integer
+</li><li>
+<tt>f</tt> floating point number
+</li><li>
+<tt>o</tt> object hyperlink
+</li></ul>
+
+
+
+
 
 <a name="1JSModuleConsoleError"></a> <b>console.error(<em>format</em>,
 <em>argument1</em>, ...)</b>
