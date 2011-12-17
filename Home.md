@@ -11,7 +11,7 @@ My colleagues and I started developing a document-store, which focuses on durabi
  <ol>
   <li>JavaScript</li>
   <ol>
-   <li><a href="wiki/JSModules">Working with CommonJS JavaScript Modules</a></li>
+   <li><a href="wiki/JSModules">JavaScript Modules</a></li>
   </ol>
   <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
