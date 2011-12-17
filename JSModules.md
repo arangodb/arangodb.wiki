@@ -1,13 +1,19 @@
 # JavaScript Modules
 
 <ol><li>
+Modules
+<ol><li>
 <a href="JSModules#wiki-1JSModulesRequire">require</a>
+</li></ol>
 </li><li>
+Internal Functions
+<ol><li>
 <a href="JSModules#wiki-1JSModulesExecute">sys.execute</a>
 </li><li>
 <a href="JSModules#wiki-1JSModulesLoad">sys.load</a>
 </li><li>
 <a href="JSModules#wiki-1JSModulesRead">sys.read</a>
+</li></ol>
 </li></ol>
 
 
