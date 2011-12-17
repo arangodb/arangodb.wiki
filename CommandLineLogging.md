@@ -45,7 +45,7 @@ log.hostname
 
 
 
-<a name=1GeneralLogging/> \#\# General Logging Options
+<a name="1GeneralLogging"/> \#\# General Logging Options
 
 <b>--log.file <em>filename</em></b>
 
@@ -89,7 +89,7 @@ line log.file option was set), log output is also sent to the system
 logging facility. The <em>arg</em> is the system log facility to use.
 See syslog for further details.
 
-<a name=1HumanReadableLogging/> \#\# Human Readable Logging
+<a name="1HumanReadableLogging"/> \#\# Human Readable Logging
 
 <b>--log.level <em>level</em></b>
 
@@ -206,7 +206,7 @@ business</tt>
 
 when this command line option is set.
 
-<a name=1MaschineReadableLogging/> \#\# Maschine Readable Logging
+<a name="1MaschineReadableLogging"/> \#\# Maschine Readable Logging
 
 <b>--log.application <em>name</em></b>
 

@@ -1,6 +1,6 @@
 # JavaScript Function Index
 
-<a name=1JSFDatabaseSelection/> \#\# Database Selection
+<a name="1JSFDatabaseSelection"/> \#\# Database Selection
 
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga60b56e15398204693dc5ac3f674ac13d">db</a>.<em>database</em>
@@ -12,14 +12,14 @@
 </li></ul>
 
 
-<a name=1JSFDatabases/> \#\# Database Functions
+<a name="1JSFDatabases"/> \#\# Database Functions
 
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga68aa032c3c46184bd815606cf6348254">parameter</a>
 </li></ul>
 
 
-<a name=1JSFDocument/> \#\#\# Database Document Functions
+<a name="1JSFDocument"/> \#\#\# Database Document Functions
 
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga9541fcdb5473de3912d12ab162c55ff8">delete</a>
@@ -33,7 +33,7 @@ for edges
 </li></ul>
 
 
-<a name=1JSFIndex/> \#\#\# Database Index Functions
+<a name="1JSFIndex"/> \#\#\# Database Index Functions
 
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga62107a126cab29f3aca56020d71940cc">dropIndex</a>
@@ -44,9 +44,9 @@ for edges
 </li></ul>
 
 
-<a name=1JSFQueries/> \#\# Query Functions
+<a name="1JSFQueries"/> \#\# Query Functions
 
-<a name=1JSFQueryBuilding/> \#\#\# Query Building Functions
+<a name="1JSFQueryBuilding"/> \#\#\# Query Building Functions
 
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gaf75ec626c832ac0200e57265dc97693d">all</a>
@@ -69,7 +69,7 @@ for edges
 </li></ul>
 
 
-<a name=1JSFQueryExecuting/> \#\#\# Query Execution Functions
+<a name="1JSFQueryExecuting"/> \#\#\# Query Execution Functions
 
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga668888950caf23f74aaecdbfcc36725b">count</a>
@@ -86,7 +86,7 @@ for edges
 </li></ul>
 
 
-<a name=1JSFGlobal/> \#\# Global Functions
+<a name="1JSFGlobal"/> \#\# Global Functions
 
 <ul><li>
 <a href="group#wiki-#wiki-V8Utils#wiki-1gacc78e44266b46baa43a21c89afb7735a">execute</a>

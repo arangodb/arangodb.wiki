@@ -57,7 +57,7 @@ Edge.setProperty
 
 
 
-<a name=1Graph/> \#\# Graph
+<a name="1Graph"/> \#\# Graph
 
 <b>Graph(<em>vertices</em>, <em>edges</em>)</b>
 
@@ -153,7 +153,7 @@ Returns the vertex identified by <em>id</em> or undefined.
     avocado> v = g.addVertex();
     Vertex(<graph>, "153246:1824463")
 
-<a name=1Vertex/> \#\# Vertex
+<a name="1Vertex"/> \#\# Vertex
 
 <b><em>vertex</em>.edges()</b>
 
@@ -429,7 +429,7 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to
     avocado> v.getProperty("name");
     "Emil"
 
-<a name=1Edge/> \#\# Edge
+<a name="1Edge"/> \#\# Edge
 
 <b><em>edge</em>.getId()</b>
 

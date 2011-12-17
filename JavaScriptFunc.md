@@ -1,10 +1,10 @@
 # JavaScript Functions
 
-<a name=1JSFDatabaseSelection/> \#\# Database Selection
+<a name="1JSFDatabaseSelection"/> \#\# Database Selection
 
 <a href="group#wiki-#wiki-VocBase#wiki-1ga60b56e15398204693dc5ac3f674ac13d">db</a>.<em>database</em>
 
-<a name=1JSFDatabases/> \#\# Database Functions
+<a name="1JSFDatabases"/> \#\# Database Functions
 
 <b>parameter()</b>
 
@@ -30,7 +30,7 @@ Changes the collection parameter.
      "journalSize" : 134217728
     }
 
-<a name=1JSFDocument/> \#\#\# Database Document Functions
+<a name="1JSFDocument"/> \#\#\# Database Document Functions
 
 <b>delete(<em>document-identifier</em>)</b>
 
@@ -98,7 +98,7 @@ Saves a new edge and returns the document-identifier. <em>from</em> and
     avocado> db.examples.document(id);
     { "Hallo" : "World", "_id" : "148759:5437094" }
 
-<a name=1JSFIndex/> \#\#\# Database Index Functions
+<a name="1JSFIndex"/> \#\#\# Database Index Functions
 
 <b>dropIndex(<em>index-identifier</em>)</b>
 
@@ -217,9 +217,9 @@ Returns a list of all indexes defined for the collection.
      { "iid" : 4545321, "type" : "geo", "location" : "home" }
     ]
 
-<a name=1JSFQueries/> \#\# Query Functions
+<a name="1JSFQueries"/> \#\# Query Functions
 
-<a name=1JSFQueryBuilding/> \#\#\# Query Building Functions
+<a name="1JSFQueryBuilding"/> \#\#\# Query Building Functions
 
 <b>all()</b>
 
@@ -616,7 +616,7 @@ meter.
 If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
 
-<a name=1JSFQueryExecuting/> \#\#\# Query Execution Functions
+<a name="1JSFQueryExecuting"/> \#\#\# Query Execution Functions
 
 <b>count()</b>
 
@@ -763,7 +763,7 @@ Shows the representation of the query.
 
 MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 
-<a name=1JSFGlobal/> \#\# Global Functions
+<a name="1JSFGlobal"/> \#\# Global Functions
 
 <b>sys.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b>
 
