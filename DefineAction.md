@@ -62,23 +62,9 @@ wide directory.
 <hr>
 
 <ol><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingAll">all</a>
+<a href="DefineAction#wiki-1DefineActionDefineAction">defineAction</a>
 </li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingDistance">distance</a>
-</li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingDocument">document</a>
-</li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingGeo">geo</a>
-</li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingLimit">limit</a>
-</li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingNear">near</a>
-</li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingSelect">select</a>
-</li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingSkip">skip</a>
-</li><li>
-<a href="ActionsQueryBuilding#wiki-1ActionsQueryBuildingWithin">within</a>
+<a href="DefineAction#wiki-1DefineActionDefineSystemAction">defineSystemAction</a>
 </li></ol>
 
 
@@ -87,7 +73,8 @@ wide directory.
 
 
 
-<b>defineAction(<em>name</em>, <em>callback</em>)</b>
+<a name="1DefineActionDefineAction"></a> <b>defineAction(<em>name</em>,
+<em>callback</em>)</b>
 
 Defines an action named <em>name</em>, which might contain slashes. The
 action can be accessed using the path <tt>/_action/name</tt>. The
@@ -141,6 +128,7 @@ use the <em>options</em>, to force a converstion of the parameter to
        }
     );
 
+<a name="1DefineActionDefineSystemAction"></a>
 <b>defineSystemAction(<em>name</em>, <em>callback</em>)</b>
 
 <b>defineSystemAction(<em>request</em>, <em>response</em>,
