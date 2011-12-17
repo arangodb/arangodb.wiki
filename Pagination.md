@@ -1,6 +1,6 @@
 # Pagination
 
-## The Limit Operator
+<a name=1LimitOperator/> \#\# The Limit Operator
 
 If, for example, you display the result of a user search, then you are
 in general not interested in the completed result set, but only the
@@ -38,7 +38,7 @@ instead.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-## The Skip Operator
+<a name=1SkipOperator/> \#\# The Skip Operator
 
 <tt>skip</tt> used together with <tt>limit</tt> can be used to implement
 pagination. The <tt>skip</tt> operator skips over the first n documents.

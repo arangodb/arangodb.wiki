@@ -30,7 +30,7 @@ geo coordinates
 A complete list of the available JavaScript functions can be found
 <a href="JavaScriptFunc">here</a>.
 
-## First Steps
+<a name=1FirstStepsFI/> \#\# First Steps
 
 All documents are stored in collections. All collections are stored in a
 database.
