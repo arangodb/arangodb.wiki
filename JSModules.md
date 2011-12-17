@@ -1,5 +1,21 @@
 # JavaScript Modules
 
+<ol><li>
+<a href="JSModules#wiki-1JSModulesRequire">require</a>
+</li><li>
+<a href="JSModules#wiki-1JSModulesExecute">sys.execute</a>
+</li><li>
+<a href="JSModules#wiki-1JSModulesLoad">load</a>
+</li><li>
+<a href="JSModules#wiki-1JSModulesRead">read</a>
+</li></ol>
+
+
+
+<hr>
+
+
+
 The AvocadoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules)
 compatible module concept. You can use the function <tt>require</tt> in
 order to load a module. <tt>require</tt> returns the exported variables
