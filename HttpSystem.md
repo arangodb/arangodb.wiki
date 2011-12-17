@@ -17,7 +17,7 @@ GET /\_system/collection/indexes
 
 
 
-<a name="#1HttpSystemCollections"></a> <b>GET /\_system/collections</b>
+<a name="1HttpSystemCollections"></a> <b>GET /\_system/collections</b>
 
 Returns information about all collections of the database. The returned
 array contains the following entries.
