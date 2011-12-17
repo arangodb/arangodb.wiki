@@ -9,7 +9,7 @@ files.
 
 ## Modules
 
-<b>require(<em>path</em>)</b>
+<a name="1JSModulesRequire"></a> <b>require(<em>path</em>)</b>
 
 <tt>require</tt> checks if the file specified by <em>path</em> has
 already been loaded. If not, the content of the file is executed in a
@@ -46,17 +46,18 @@ Then you can use require to load the file and access the exports.
 The following functions are used internally to implement the module
 loader.
 
-<b>sys.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b>
+<a name="1JSModulesExecute"></a> <b>sys.execute(<em>script</em>,
+<em>sandbox</em>, <em>filename</em>)</b>
 
 Executes the <em>script</em> with the <em>sandbox</em> as context.
 Global variables assigned inside the <em>script</em>, will be visible in
 the <em>sandbox</em> object after execution. The <em>filename</em> is
 used for displaying error messages.
 
-<b>sys.load(<em>filename</em>)</b>
+<a name="1JSModulesLoad"></a> <b>sys.load(<em>filename</em>)</b>
 
 Reads in a files and executes the contents in the current context.
 
-<b>sys.read(<em>filename</em>)</b>
+<a name="1JSModulesRead"></a> <b>sys.read(<em>filename</em>)</b>
 
 Reads in a files and returns the content as string.
