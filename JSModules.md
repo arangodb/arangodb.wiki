@@ -1,19 +1,7 @@
 # JavaScript Modules
 
 <ol><li>
-Modules
-<ol><li>
 <a href="JSModules#wiki-1JSModulesRequire">require</a>
-</li></ol>
-</li><li>
-Internal Functions
-<ol><li>
-<a href="JSModules#wiki-1JSModulesExecute">sys.execute</a>
-</li><li>
-<a href="JSModules#wiki-1JSModulesLoad">sys.load</a>
-</li><li>
-<a href="JSModules#wiki-1JSModulesRead">sys.read</a>
-</li></ol>
 </li></ol>
 
 
@@ -28,8 +16,6 @@ order to load a module. <tt>require</tt> returns the exported variables
 and functions of the module. You can use the option
 <tt>startup.modules-path</tt> to specify the location of the JavaScript
 files.
-
-## Modules
 
 <a name="1JSModulesRequire"></a> <b>require(<em>path</em>)</b>
 
@@ -62,24 +48,3 @@ Then you can use require to load the file and access the exports.
 
 <tt>require</tt> follows the specification
 [Modules/1.1.1](http://wiki.commonjs.org/wiki/Modules/1.1.1).
-
-## Internal Functions
-
-The following functions are used internally to implement the module
-loader.
-
-<a name="1JSModulesExecute"></a> <b>sys.execute(<em>script</em>,
-<em>sandbox</em>, <em>filename</em>)</b>
-
-Executes the <em>script</em> with the <em>sandbox</em> as context.
-Global variables assigned inside the <em>script</em>, will be visible in
-the <em>sandbox</em> object after execution. The <em>filename</em> is
-used for displaying error messages.
-
-<a name="1JSModulesLoad"></a> <b>sys.load(<em>filename</em>)</b>
-
-Reads in a files and executes the contents in the current context.
-
-<a name="1JSModulesRead"></a> <b>sys.read(<em>filename</em>)</b>
-
-Reads in a files and returns the content as string.
