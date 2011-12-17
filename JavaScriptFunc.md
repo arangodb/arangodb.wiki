@@ -773,25 +773,26 @@ MISSIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIING
 <a name="1JSFGlobal"></a>
 ## Global Functions
 
-<b>sys.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b>
+<b>internal.execute(<em>script</em>, <em>sandbox</em>,
+<em>filename</em>)</b>
 
 Executes the <em>script</em> with the <em>sandbox</em> as context.
 Global variables assigned inside the <em>script</em>, will be visible in
 the <em>sandbox</em> object after execution. The <em>filename</em> is
 used for displaying error messages.
 
-<b>sys.load(<em>filename</em>)</b>
+<b>internal.load(<em>filename</em>)</b>
 
 Reads in a files and executes the contents in the current context.
 
-<b>sys.logLevel()</b>
+<b>internal.logLevel()</b>
 
 Returns the current log-level as string.
 
     avocado> logLevel();
     "info"
 
-<b>sys.logLevel(<em>level</em>)</b>
+<b>internal.logLevel(<em>level</em>)</b>
 
 Changes the current log-level. Valid log-level are:
 
@@ -813,7 +814,7 @@ trace
     avocado> logLevel("debug");
     "debug"
 
-<b>sys.output(<em>string1</em>, <em>string2</em>, <em>string3</em>,
+<b>internal.output(<em>string1</em>, <em>string2</em>, <em>string3</em>,
 ...)</b>
 
 Outputs the arguments to standard output.
@@ -884,11 +885,11 @@ If you use <tt>processJsonFile</tt> on this file, you get
     0: { "a" : 1, "b" : false }
     1: { "a" : 2, "c" : true }
 
-<b>sys.read(<em>filename</em>)</b>
+<b>internal.read(<em>filename</em>)</b>
 
 Reads in a files and returns the content as string.
 
-<b>sys.time()</b>
+<b>internal.time()</b>
 
 Returns the current time in seconds.
 

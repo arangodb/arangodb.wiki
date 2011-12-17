@@ -24,19 +24,21 @@
 
 The following functions are used internally.
 
-<a name="1JSModuleInternalExecute"></a> <b>sys.execute(<em>script</em>,
-<em>sandbox</em>, <em>filename</em>)</b>
+<a name="1JSModuleInternalExecute"></a>
+<b>internal.execute(<em>script</em>, <em>sandbox</em>,
+<em>filename</em>)</b>
 
 Executes the <em>script</em> with the <em>sandbox</em> as context.
 Global variables assigned inside the <em>script</em>, will be visible in
 the <em>sandbox</em> object after execution. The <em>filename</em> is
 used for displaying error messages.
 
-<a name="1JSModuleInternalLoad"></a> <b>sys.load(<em>filename</em>)</b>
+<a name="1JSModuleInternalLoad"></a>
+<b>internal.load(<em>filename</em>)</b>
 
 Reads in a files and executes the contents in the current context.
 
-<a name="1JSModuleInternalLog"></a> <b>sys.log(<em>level</em>,
+<a name="1JSModuleInternalLog"></a> <b>internal.log(<em>level</em>,
 <em>message</em>)</b>
 
 Logs the <em>message</em> at the given log <em>level</em>.
@@ -61,14 +63,14 @@ trace
 
 
 
-<a name="1JSModuleInternalLogLevel"></a> <b>sys.logLevel()</b>
+<a name="1JSModuleInternalLogLevel"></a> <b>internal.logLevel()</b>
 
 Returns the current log-level as string.
 
     avocado> logLevel();
     "info"
 
-<b>sys.logLevel(<em>level</em>)</b>
+<b>internal.logLevel(<em>level</em>)</b>
 
 Changes the current log-level. Valid log-level are:
 
@@ -90,16 +92,17 @@ trace
     avocado> logLevel("debug");
     "debug"
 
-<a name="1JSModuleInternalRead"></a> <b>sys.read(<em>filename</em>)</b>
+<a name="1JSModuleInternalRead"></a>
+<b>internal.read(<em>filename</em>)</b>
 
 Reads in a files and returns the content as string.
 
-<a name="1JSModuleInternalSPrintF"></a> <b>sys.sprintf(<em>format</em>,
-<em>argument1</em>, ...)</b>
+<a name="1JSModuleInternalSPrintF"></a>
+<b>internal.sprintf(<em>format</em>, <em>argument1</em>, ...)</b>
 
 Formats the arguments according to the format string <em>format</em>.
 
-<a name="1JSModuleInternalTime"></a> <b>sys.time()</b>
+<a name="1JSModuleInternalTime"></a> <b>internal.time()</b>
 
 Returns the current time in seconds.
 
