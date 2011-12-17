@@ -18,6 +18,9 @@
 
 
 
+The implementation follows the specification
+[Console](http://wiki.commonjs.org/wiki/Console).
+
 <a name="1JSModuleConsoleDebug"></a>
 <a name="1JSModuleConsoleError"></a>
 <a name="1JSModuleConsoleInfo"></a>
