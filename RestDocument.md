@@ -1,13 +1,13 @@
 # REST Interface for Documents
 
 <ol><li>
-<a href="RestDocument#wiki-1RestDocumentCreate">POST /\_document</a>
+<a href="RestDocument#wiki-1RestDocumentCreate">POST /_document</a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentRead">GET /\_document</a>
+<a href="RestDocument#wiki-1RestDocumentRead">GET /_document</a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentUpdate">PUT /\_document</a>
+<a href="RestDocument#wiki-1RestDocumentUpdate">PUT /_document</a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentDelete">DELETE /\_document</a>
+<a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_document</a>
 </li></ol>
 
 
