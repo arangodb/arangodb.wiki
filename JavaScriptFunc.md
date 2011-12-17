@@ -72,7 +72,7 @@ replaced with the value given as second argument and the
     { "Hallo" : "World", "_id" : "148759:5437094" }
 
     avocado> db.examples.replace(id, { Hallo : "You" });
-    5437094
+    "148759:5437094"
 
     avocado> db.examples.document(id);
     { "Hallo" : "You", "_id" : "148759:5437094" }

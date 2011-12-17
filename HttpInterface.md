@@ -10,7 +10,7 @@ Next steps:
 <ul><li>
 learn more about the <a href="RestInterface">REST Interface</a>
 </li><li>
-learn more about the <a href="CRUDDocument">REST Interface for
+learn more about the <a href="RestDocument">REST Interface for
 Documents</a>
 </li></ul>
 

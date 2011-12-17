@@ -71,6 +71,11 @@ all vertices and the collection <em>edges</em> for all edges.
     avocado> new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>)</b>
+
+Creates a new edge from <em>out</em> to <em>in</em> and returns the edge
+object.
+
 <b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>)</b>
 
 Creates a new edge from <em>out</em> to <em>in</em> with <em>label</em>
@@ -88,11 +93,16 @@ and returns the edge object.
     avocado> e = g.addEdge(v1, v2, "knows");
     Edge(<graph>, "3999653:5570857")
 
-<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>,
-<em>data</em>)</b>
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>data</em>)</b>
 
 Creates a new edge and returns the edge object. The edge contains the
 properties defined in <em>data</em>.
+
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>,
+<em>data</em>)</b>
+
+Creates a new edge and returns the edge object. The edge has the label
+<em>label</em> and contains the properties defined in <em>data</em>.
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
