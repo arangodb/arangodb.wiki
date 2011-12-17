@@ -13,8 +13,8 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <ol>
    <li><a href="wiki/JSModules">JavaScript Modules</a></li>
    <li><a href="wiki/JSModuleConsole">Module "console"</a></li>
+   <li><a href="wiki/JSModuleInternal">Module "internal"</a></li>
    <li><a href="wiki/JSModuleFs">Module "fs"</a></li>
-   <li><a href="wiki/JSModuleSys">Module "sys"</a></li>
   </ol>
   <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
