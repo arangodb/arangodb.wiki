@@ -13,7 +13,8 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
    <li><a href="wiki/RestInterface">REST Interface</a></li>
-   <li><a href="wiki/CRUDDocument">REST Interface for Documents</a></li>
+   <li><a href="wiki/RestDocument">REST Interface for Documents</a></li>
+   <li><a href="wiki/RestSystem">REST Interface for System Administration</a></li>
   </ol>
   <li>Actions</li>
   <ol>
