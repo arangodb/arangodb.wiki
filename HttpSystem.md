@@ -90,4 +90,7 @@ Returns information about a collection
       "sizeDead" : 88, 
       "numberDeletion" : 1}}
 
-<a name="1HttpSystemCollectionIndexes"></a>
+<a name="1HttpSystemCollectionIndexes"></a> <b>GET
+/\_system/collection/indexes?collection=<em>identifier</em></b>
+
+Returns information about all indexes of a collection of the database.
