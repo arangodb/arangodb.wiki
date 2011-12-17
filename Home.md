@@ -5,7 +5,14 @@ My colleagues and I started developing a document-store, which focuses on durabi
 <ol>
  <li>Basics</li>
  <ol>
-   <li><a href="wiki/StartStop">Starting the AvocadoDB</a></li>
+  <li><a href="wiki/StartStop">Starting the AvocadoDB</a></li>
+  <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
+  <ol>
+   <li><a href="wiki/RestInterface">REST Interface</a></li>
+   <ol>
+    <li><a href="wiki/RestDocument">REST Interface for Documents</a></li>
+   </ol>
+  </ol>
  </ol>
  <li>Advanced Topics</li>
  <ol>
@@ -18,10 +25,6 @@ My colleagues and I started developing a document-store, which focuses on durabi
   </ol>
   <li><a href="wiki/HttpInterface">Lightweight HTTP Interface</a></li>
   <ol>
-   <li><a href="wiki/RestInterface">REST Interface</a></li>
-   <ol>
-    <li><a href="wiki/RestDocument">REST Interface for Documents</a></li>
-   </ol>
    <li><a href="wiki/HttpSystem">HTTP Interface for System Administration</a></li>
   </ol>
   <li>Actions</li>
