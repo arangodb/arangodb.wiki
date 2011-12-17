@@ -1,7 +1,7 @@
 # Starting and Stopping the AvocadoDB
 
-The AvocadoDB has two mode of operations: as server, where it will
-answer to HTTP request, see <a href="HttpInterface">Lightweight HTTP
+The AvocadoDB has two mode of operation: as server, where it will answer
+to HTTP requests, see <a href="HttpInterface">Lightweight HTTP
 Interface</a>, and a debug shell, where you can access the database
 directly. Using the debug shell allows you to issue all commands
 normally available in actions and transactions, see
