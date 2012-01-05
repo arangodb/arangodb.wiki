@@ -75,7 +75,7 @@ Edge
 
 Constructs a new graph object using the collection <em>vertices</em> for
 all vertices and the collection <em>edges</em> for all edges. Note that
-it is possible to construct two graphs with the vertex set, but
+it is possible to construct two graphs with the same vertex set, but
 different edge sets.
 
     avocado> var Graph = require("graph").Graph;
@@ -187,10 +187,10 @@ Returns the vertex identified by <em>id</em> or undefined.
 ## Vertex
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
-<b><em>vertex</em>.addInEdge(<em>peer</em>, <em>label</em>)</b>
+<b><em>vertex</em>.addInEdge(<em>peer</em>)</b>
 
-Creates a new edge from <em>peer</em> to <em>vertex</em> with given
-label and returns the edge object.
+Creates a new edge from <em>peer</em> to <em>vertex</em> and returns the
+edge object.
 
     avocado> var Graph = require("graph").Graph;
 
@@ -202,6 +202,20 @@ label and returns the edge object.
 
     avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:8777591")
+
+    avocado> v1.addInEdge(v2);
+    Edge(<graph>, "3999653:8908663")
+
+    avocado> v1.getInEdges();
+    [ Edge(<graph>, "3999653:8908663") ]
+
+<b><em>vertex</em>.addInEdge(<em>peer</em>, <em>label</em>)</b>
+
+Creates a new edge from <em>peer</em> to <em>vertex</em> with given
+label and returns the edge object.
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
 
     avocado> v1.addInEdge(v2, "knows");
     Edge(<graph>, "3999653:8908663")
@@ -228,10 +242,10 @@ label and properties defined in <em>data</em>. Returns the edge object.
     [ Edge(<graph>, "3999653:8908663") ]
 
 <a name="1JSModuleGraphVertexAddOutEdge"></a>
-<b><em>vertex</em>.addOutEdge(<em>peer</em>, <em>label</em>)</b>
+<b><em>vertex</em>.addOutEdge(<em>peer</em>)</b>
 
-Creates a new edge from <em>vertex</em> to <em>peer</em> with given
-<em>label</em> and returns the edge object.
+Creates a new edge from <em>vertex</em> to <em>peer</em> and returns the
+edge object.
 
     avocado> var Graph = require("graph").Graph;
 
@@ -243,6 +257,20 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given
 
     avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:8843127")
+
+    avocado> v1.addOutEdge(v2);
+    Edge(<graph>, "3999653:8974199")
+
+    avocado> v1.getOutEdges();
+    [ Edge(<graph>, "3999653:8974199") ]
+
+<b><em>vertex</em>.addOutEdge(<em>peer</em>, <em>label</em>)</b>
+
+Creates a new edge from <em>vertex</em> to <em>peer</em> with given
+<em>label</em> and returns the edge object.
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
 
     avocado> v1.addOutEdge(v2, "knows");
     Edge(<graph>, "3999653:8974199")
