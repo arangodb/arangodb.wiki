@@ -323,10 +323,10 @@ label(s).
     avocado> v2 = g.addVertex({ name : "Emil" }); 
     Vertex(<graph>, "153246:2310673")
 
-    avocado> e1 = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e1 = g.addEdge(v1, v2, "knows");
     Edge(<graph>, "3999653:7360858")
 
-    avocado> e2 = g.addEdge(v1, v2, "hates", { "weight" : 10 });
+    avocado> e2 = g.addEdge(v1, v2, "hates");
     Edge(<graph>, "3999653:7426394")
 
     avocado> v2.getInEdges();
@@ -337,6 +337,9 @@ label(s).
 
     avocado> v2.getInEdges("hates");
     [ Edge(<graph>, "3999653:7426394") ]
+
+    avocado> v2.getInEdges("knows", "hates");
+    [ Edge(<graph>, "3999653:7360858"), Edge(<graph>, "3999653:7426394") ]
 
 <a name="1JSModuleGraphVertexGetOutEdges"></a>
 <b><em>vertex</em>.getOutEdges(<em>label</em>, ...)</b>
@@ -354,20 +357,23 @@ label(s).
     avocado> v2 = g.addVertex({ name : "Emil" }); 
     Vertex(<graph>, "153246:2310673")
 
-    avocado> e1 = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e1 = g.addEdge(v1, v2, "knows");
     Edge(<graph>, "3999653:7360858")
 
-    avocado> e2 = g.addEdge(v1, v2, "hates", { "weight" : 10 });
+    avocado> e2 = g.addEdge(v1, v2, "hates");
     Edge(<graph>, "3999653:7426394")
 
     avocado> v1.getOutEdges();
     [ Edge(<graph>, "3999653:7360858"), Edge(<graph>, "3999653:7426394") ]
 
-    avocado> v1.getOutEdges(\'knows\');
+    avocado> v1.getOutEdges("knows");
     [ Edge(<graph>, "3999653:7360858") ]
 
-    avocado> v1.getOutEdges(\'hates\');
+    avocado> v1.getOutEdges("hates");
     [ Edge(<graph>, "3999653:7426394") ]
+
+    avocado> v1.getOutEdges("knows", "hates");
+    [ Edge(<graph>, "3999653:7360858"), Edge(<graph>, "3999653:7426394") ]
 
 <a name="1JSModuleGraphVertexGetProperty"></a>
 <b><em>vertex</em>.getProperty(<em>name</em>)</b>
@@ -383,7 +389,7 @@ Returns the property <em>name</em> a <em>vertex</em>.
     Vertex(<graph>, "153246:2310672")
 
     avocado> v.getProperty("name");
-    "Hugo"
+    Hugo
 
 <a name="1JSModuleGraphVertexGetPropertyKeys"></a>
 <b><em>vertex</em>.getPropertyKeys()</b>
@@ -458,13 +464,10 @@ Returns the identifier of the <em>edge</em>.
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" });
-    Vertex(<graph>, "153246:2310673")
-
-    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e = g.addEdge(v, v, "self");
     Edge(<graph>, "3999653:5570857")
 
     avocado> e.getId();
@@ -479,13 +482,10 @@ Returns the vertex at the head of the <em>edge</em>.
 
     avocado> g = new Graph("vertices", "edges");
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" }); 
-    Vertex(<graph>, "153246:2310673")
-
-    avocado> e1 = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e1 = g.addEdge(v, v, "self");
     Edge(<graph>, "3999653:7360858")
 
     avocado> e1.getInVertex();
@@ -500,17 +500,14 @@ Returns the label of the <em>edge</em>.
 
     avocado> g = new Graph("vertices", "edges");
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" }); 
-    Vertex(<graph>, "153246:2310673")
-
-    avocado> e1 = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e1 = g.addEdge(v, v, "self");
     Edge(<graph>, "3999653:7360858")
 
     avocado> e1.getLabel();
-    "knows"
+    knows
 
 <a name="1JSModuleGraphEdgeGetOutVertex"></a>
 <b><em>edge</em>.getOutVertex()</b>
@@ -521,13 +518,10 @@ Returns the vertex at the tail of the <em>edge</em>.
 
     avocado> g = new Graph("vertices", "edges");
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" }); 
-    Vertex(<graph>, "153246:2310673")
-
-    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e = g.addEdge(v, v, "self");
     Edge(<graph>, "3999653:7360858")
 
     avocado> e.getOutVertex();
@@ -543,39 +537,39 @@ Returns the property <em>name</em> an <em>edge</em>.
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" });
-    Vertex(<graph>, "153246:2310673")
-
-    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e = g.addEdge(v, v, "self", { "weight" : 10 });
     Edge(<graph>, "3999653:5570857")
 
     avocado> e.getProperty("weight");
     10
 
 <a name="1JSModuleGraphEdgeGetPropertyKeys"></a>
-<b><em>vertex</em>.getPropertyKeys()</b>
+<b><em>edge</em>.getPropertyKeys()</b>
 
-Returns all propety names a <em>vertex</em>.
+Returns all propety names an <em>edge</em>.
 
     avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-    avocado> v = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v.getPropertyKeys();
-    [ "name" ]
+    avocado> e = g.addEdge(v, v, "self", { weight: 10 })
+    Edge(<graph>, "2141724:6339989")
 
-    avocado> v.setProperty("email", "hugo@hugo.de");
-    "hugo@hugo.de"
+    avocado> e.getPropertyKeys()
+    [ "weight" ]
 
-    avocado> v.getPropertyKeys();
-    [ "name", "email" ]
+    avocado> e.setProperty("name", "Hugo");
+    Hugo
+
+    avocado> e.getPropertyKeys()
+    [ "weight", "name" ]
 
 <a name="1JSModuleGraphEdgeProperties"></a>
 <b><em>edge</em>.properties()</b>
@@ -587,10 +581,10 @@ Returns all properties and their values of an <em>edge</em>
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" });
+    avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:2310673")
 
     avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
@@ -610,20 +604,17 @@ Changes or sets the property <em>name</em> an <em>edges</em> to
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" });
-    Vertex(<graph>, "153246:2310673")
+    avocado> e = g.addEdge(v, v, "self", { weight: 10 })
+    Edge(<graph>, "2141724:6339989")
 
-    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
-    Edge(<graph>, "3999653:5570857")
-
-    avocado> e.getProperty("weight");
+    avocado> e.getPropert("weight")
     10
 
     avocado> e.setProperty("weight", 20);
     20
 
-    avocado> e.getProperty("weight");
+    avocado> e.getPropert("weight")
     20
