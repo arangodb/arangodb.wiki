@@ -79,6 +79,7 @@ all vertices and the collection <em>edges</em> for all edges.
     avocado> var Graph = require("graph").Graph;
 
     avocado> var g = new Graph(db.vertices, edges.edges);
+
     avocado> g;
     Graph("vertices", "edges")
 
@@ -180,6 +181,21 @@ Returns the vertex identified by <em>id</em> or undefined.
     avocado> v = g.addVertex();
     Vertex(<graph>, "153246:1824463")
 
+<b><em>graph</em>.getVertex(<em>id</em>)</b>
+
+Returns the vertex identified by <em>id</em> or undefined.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v = g.addVertex();
+    Vertex(<graph>, "153246:1824463")
+
+    avocado> g.getVertex("153246:1824463")
+    Vertex(<graph>, "153246:1824463")
+
 <a name="1Vertex"></a>
 ## Vertex
 
@@ -223,20 +239,11 @@ label and returns the edge object.
     avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:8777591")
 
-    avocado> v3 = g.addVertex();
-    Vertex(<graph>, "153246:8843127")
-
     avocado> v1.addInEdge(v2, "knows");
     Edge(<graph>, "3999653:8908663")
 
     avocado> v1.getInEdges();
     [ Edge(<graph>, "3999653:8908663") ]
-
-    avocado> v1.addOutEdge(v3, "knows");
-    Edge(<graph>, "3999653:8974199")
-
-    avocado> v1.getOutEdges();
-    [ Edge(<graph>, "3999653:8974199") ]
 
 <b><em>vertex</em>.addInEdge(<em>peer</em>, <em>label</em>,
 <em>data</em>)</b>
@@ -244,31 +251,17 @@ label and returns the edge object.
 Creates a new edge from <em>peer</em> to <em>vertex</em> with given
 label and properties defined in <em>data</em>. Returns the edge object.
 
-    avocado> var Graph = require("graph").Graph;
-
-    avocado> g = new Graph("vertices", "edges");
-    Graph("vertices", "edges")
-
     avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:8712055")
 
     avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:8777591")
 
-    avocado> v3 = g.addVertex();
-    Vertex(<graph>, "153246:8843127")
-
     avocado> v1.addInEdge(v2, "knows", { data : 1 });
     Edge(<graph>, "3999653:8908663")
 
     avocado> v1.getInEdges();
     [ Edge(<graph>, "3999653:8908663") ]
-
-    avocado> v1.addOutEdge(v3, "knows", { data : 1 });
-    Edge(<graph>, "3999653:8974199")
-
-    avocado> v1.getOutEdges();
-    [ Edge(<graph>, "3999653:8974199") ]
 
 <a name="1JSModuleGraphVertexAddOutEdge"></a>
 <b><em>vertex</em>.addOutEdge(<em>peer</em>, <em>label</em>)</b>
@@ -287,16 +280,48 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given
     avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:8777591")
 
-    avocado> v3 = g.addVertex();
-    Vertex(<graph>, "153246:8843127")
-
     avocado> v1.addInEdge(v2, "knows");
     Edge(<graph>, "3999653:8908663")
 
     avocado> v1.getInEdges();
     [ Edge(<graph>, "3999653:8908663") ]
 
-    avocado> v1.addOutEdge(v3, "knows");
+<b><em>vertex</em>.addOutEdge(<em>peer</em>, <em>label</em>,
+<em>data</em>)</b>
+
+Creates a new edge from <em>vertex</em> to <em>peer</em> with given
+<em>label</em> and properties defined in <em>data</em>. Returns the edge
+object.
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "153246:8777591")
+
+    avocado> v1.addInEdge(v2, "knows", { data : 1 });
+    Edge(<graph>, "3999653:8908663")
+
+    avocado> v1.getInEdges();
+    [ Edge(<graph>, "3999653:8908663") ]
+
+<b><em>vertex</em>.addOutEdge(<em>peer</em>, <em>label</em>)</b>
+
+Creates a new edge from <em>vertex</em> to <em>peer</em> with given
+<em>label</em> and returns the edge object.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:8712055")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "153246:8843127")
+
+    avocado> v1.addOutEdge(v2, "knows");
     Edge(<graph>, "3999653:8974199")
 
     avocado> v1.getOutEdges();
@@ -309,27 +334,13 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given
 <em>label</em> and properties defined in <em>data</em>. Returns the edge
 object.
 
-    avocado> var Graph = require("graph").Graph;
-
-    avocado> g = new Graph("vertices", "edges");
-    Graph("vertices", "edges")
-
     avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:8712055")
 
     avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:8777591")
 
-    avocado> v3 = g.addVertex();
-    Vertex(<graph>, "153246:8843127")
-
-    avocado> v1.addInEdge(v2, "knows", { data : 1 });
-    Edge(<graph>, "3999653:8908663")
-
-    avocado> v1.getInEdges();
-    [ Edge(<graph>, "3999653:8908663") ]
-
-    avocado> v1.addOutEdge(v3, "knows", { data : 1 });
+    avocado> v1.addOutEdge(v2, "knows", { data : 1 });
     Edge(<graph>, "3999653:8974199")
 
     avocado> v1.getOutEdges();
