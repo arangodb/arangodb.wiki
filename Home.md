@@ -39,11 +39,11 @@ My colleagues and I started developing a document-store, which focuses on durabi
    <li><a href="wiki/CommandLineRandom">Command Line Options for Random Numbers</a></li>
   </ol>
  </ol>
- <li>JavaScript Modules</li>
+ <li><a href="wiki/JSModules">JavaScript Modules</a></li>
  <ol>
-  <li><a href="wiki/JSModules">JavaScript Modules</a></li>
   <li><a href="wiki/JSModuleConsole">Module "console"</a></li>
-  <li><a href="wiki/JSModuleInternal">Module "internal"</a></li>
   <li><a href="wiki/JSModuleFs">Module "fs"</a></li>
+  <li><a href="wiki/JSModuleGraph">Module "graph"</a></li>
+  <li><a href="wiki/JSModuleInternal">Module "internal"</a></li>
  </ol>
 </ol>
