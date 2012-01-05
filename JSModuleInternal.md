@@ -35,7 +35,8 @@ Global variables assigned inside the <em>script</em>, will be visible in
 the <em>sandbox</em> object after execution. The <em>filename</em> is
 used for displaying error messages.
 
-If <em>sandbox</em> is undefined, then use the current context.
+If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current
+context.
 
 <a name="1JSModuleInternalLoad"></a>
 <b>internal.load(<em>filename</em>)</b>
