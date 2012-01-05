@@ -20,11 +20,11 @@ constructor</a>
 </li><li>
 Vertex
 <ol><li>
-<a href="JSModuleGraph#wiki-1JSModuleGraphVertexEdges">Vertex.edges</a>
-</li><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddInEdge">Vertex.addInEdge</a>
 </li><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddOutEdge">Vertex.addOutEdge</a>
+</li><li>
+<a href="JSModuleGraph#wiki-1JSModuleGraphVertexEdges">Vertex.edges</a>
 </li><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphVertexGetId">Vertex.getId</a>
 </li><li>
@@ -122,7 +122,7 @@ and returns the edge object.
 Creates a new edge and returns the edge object. The edge contains the
 properties defined in <em>data</em>.
 
-    avocado> e = g.addEdge(v1, v2, { "name" : "Emil");
+    avocado> e = g.addEdge(v1, v2, { name : "Emil");
     Edge(<graph>, "3999653:5570857")
 
     avocado> e.getProperty("name");
@@ -134,8 +134,11 @@ properties defined in <em>data</em>.
 Creates a new edge and returns the edge object. The edge has the label
 <em>label</em> and contains the properties defined in <em>data</em>.
 
-    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    avocado> e = g.addEdge(v1, v2, "knows", { weight : 10 });
     Edge(<graph>, "3999653:5570857")
+
+    avocado> e.getLabel();
+    knows
 
     avocado> e.getProperty(e, "weight");
     10
@@ -158,16 +161,11 @@ Creates a new vertex and returns the vertex object.
 Creates a new vertex and returns the vertex object. The vertex contains
 the properties defined in <em>data</em>.
 
-    avocado> var Graph = require("graph").Graph;
-
-    avocado> g = new Graph("vertices", "edges");
-    Graph("vertices", "edges")
-
     avocado> v = g.addVertex({ name : "Hugo" });
     Vertex(<graph>, "153246:2034680")
 
     avocado> v.getProperty("name");
-    "Hugo"
+    Hugo
 
 <a name="1JSModuleGraphGraphGetVertex"></a>
 <b><em>graph</em>.getVertex(<em>id</em>)</b>
@@ -187,29 +185,6 @@ Returns the vertex identified by <em>id</em> or undefined.
 
 <a name="1Vertex"></a>
 ## Vertex
-
-<a name="1JSModuleGraphVertexEdges"></a> <b><em>vertex</em>.edges()</b>
-
-Returns a list of in- or outbound edges of the <em>vertex</em>.
-
-    avocado> var Graph = require("graph").Graph;
-
-    avocado> g = new Graph("vertices", "edges");
-
-    avocado> v1 = g.addVertex({ name : "Hugo" });
-    Vertex(<graph>, "153246:2310672")
-
-    avocado> v2 = g.addVertex({ name : "Emil" }); 
-    Vertex(<graph>, "153246:2310673")
-
-    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
-    Edge(<graph>, "3999653:7197720")
-
-    avocado> v1.edges();
-    [  Edge(<graph>, "3999653:7197720") ]
-
-    avocado> v2.edges();
-    [  Edge(<graph>, "3999653:7197720") ]
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
 <b><em>vertex</em>.addInEdge(<em>peer</em>, <em>label</em>)</b>
@@ -293,6 +268,29 @@ object.
 
     avocado> v1.getOutEdges();
     [ Edge(<graph>, "3999653:8974199") ]
+
+<a name="1JSModuleGraphVertexEdges"></a> <b><em>vertex</em>.edges()</b>
+
+Returns a list of in- or outbound edges of the <em>vertex</em>.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> g = new Graph("vertices", "edges");
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "153246:2310672")
+
+    avocado> v2 = g.addVertex(); 
+    Vertex(<graph>, "153246:2310673")
+
+    avocado> e = g.addEdge(v1, v2);
+    Edge(<graph>, "3999653:7197720")
+
+    avocado> v1.edges();
+    [  Edge(<graph>, "3999653:7197720") ]
+
+    avocado> v2.edges();
+    [  Edge(<graph>, "3999653:7197720") ]
 
 <a name="1JSModuleGraphVertexGetId"></a> <b><em>vertex</em>.getId()</b>
 
