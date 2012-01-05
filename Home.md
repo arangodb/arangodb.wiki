@@ -21,13 +21,6 @@ My colleagues and I started developing a document-store, which focuses on durabi
  </ol>
  <li>Advanced Topics</li>
  <ol>
-  <li>JavaScript</li>
-  <ol>
-   <li><a href="wiki/JSModules">JavaScript Modules</a></li>
-   <li><a href="wiki/JSModuleConsole">Module "console"</a></li>
-   <li><a href="wiki/JSModuleInternal">Module "internal"</a></li>
-   <li><a href="wiki/JSModuleFs">Module "fs"</a></li>
-  </ol>
   <li>Actions</li>
   <ol>
    <li><a href="wiki/Actions">First Steps</a></li>
@@ -45,4 +38,12 @@ My colleagues and I started developing a document-store, which focuses on durabi
    <li><a href="wiki/CommandLineLogging">Command Line Options for Logging</a></li>
    <li><a href="wiki/CommandLineRandom">Command Line Options for Random Numbers</a></li>
   </ol>
+ </ol>
+ <li>JavaScript Modules</li>
+ <ol>
+  <li><a href="wiki/JSModules">JavaScript Modules</a></li>
+  <li><a href="wiki/JSModuleConsole">Module "console"</a></li>
+  <li><a href="wiki/JSModuleInternal">Module "internal"</a></li>
+  <li><a href="wiki/JSModuleFs">Module "fs"</a></li>
+ </ol>
 </ol>
