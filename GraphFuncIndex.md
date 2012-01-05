@@ -69,6 +69,8 @@ Edge
 Constructs a new graph object using the collection <em>vertices</em> for
 all vertices and the collection <em>edges</em> for all edges.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> var g = new Graph(db.vertices, edges.edges);
     avocado> g;
     Graph("vertices", "edges")
@@ -86,6 +88,8 @@ object.
 
 Creates a new edge from <em>out</em> to <em>in</em> with <em>label</em>
 and returns the edge object.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -110,6 +114,8 @@ properties defined in <em>data</em>.
 Creates a new edge and returns the edge object. The edge has the label
 <em>label</em> and contains the properties defined in <em>data</em>.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -130,6 +136,8 @@ Creates a new edge and returns the edge object. The edge has the label
 
 Creates a new vertex and returns the vertex object.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -140,6 +148,8 @@ Creates a new vertex and returns the vertex object.
 
 Creates a new vertex and returns the vertex object. The vertex contains
 the properties defined in <em>data</em>.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -155,6 +165,8 @@ the properties defined in <em>data</em>.
 
 Returns the vertex identified by <em>id</em> or undefined.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -167,6 +179,8 @@ Returns the vertex identified by <em>id</em> or undefined.
 <a name="1GraphFuncIndexVertexEdges"></a> <b><em>vertex</em>.edges()</b>
 
 Returns a list of in- or outbound edges of the <em>vertex</em>.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
 
@@ -190,6 +204,8 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
 
 Creates a new edge from <em>peer</em> to <em>vertex</em> with given
 label and returns the edge object.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -221,6 +237,8 @@ label and returns the edge object.
 Creates a new edge from <em>peer</em> to <em>vertex</em> with given
 label and properties defined in <em>data</em>. Returns the edge object.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -250,6 +268,8 @@ label and properties defined in <em>data</em>. Returns the edge object.
 
 Creates a new edge from <em>vertex</em> to <em>peer</em> with given
 <em>label</em> and returns the edge object.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -282,6 +302,8 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given
 <em>label</em> and properties defined in <em>data</em>. Returns the edge
 object.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -310,6 +332,8 @@ object.
 
 Returns the identifier of the <em>vertex</em>.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -324,6 +348,8 @@ Returns the identifier of the <em>vertex</em>.
 
 Returns a list of inbound edges of the <em>vertex</em> with given
 label(s).
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
 
@@ -354,6 +380,8 @@ label(s).
 Returns a list of outbound edges of the <em>vertex</em> with given
 label(s).
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
 
     avocado> v1 = g.addVertex({ name : "Hugo" });
@@ -382,6 +410,8 @@ label(s).
 
 Returns the property <em>name</em> a <em>vertex</em>.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -395,6 +425,8 @@ Returns the property <em>name</em> a <em>vertex</em>.
 <b><em>vertex</em>.getPropertyKeys()</b>
 
 Returns all propety names a <em>vertex</em>.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -416,6 +448,8 @@ Returns all propety names a <em>vertex</em>.
 
 Returns all properties and their values of a <em>vertex</em>
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -430,6 +464,8 @@ Returns all properties and their values of a <em>vertex</em>
 
 Changes or sets the property <em>name</em> a <em>vertex</em> to
 <em>value</em>.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -453,6 +489,8 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to
 
 Returns the identifier of the <em>edge</em>.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -473,6 +511,8 @@ Returns the identifier of the <em>edge</em>.
 
 Returns the vertex at the head of the <em>edge</em>.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
 
     avocado> v1 = g.addVertex({ name : "Hugo" });
@@ -491,6 +531,8 @@ Returns the vertex at the head of the <em>edge</em>.
 <b><em>edge</em>.getLabel()</b>
 
 Returns the label of the <em>edge</em>.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
 
@@ -511,6 +553,8 @@ Returns the label of the <em>edge</em>.
 
 Returns the vertex at the tail of the <em>edge</em>.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
 
     avocado> v1 = g.addVertex({ name : "Hugo" });
@@ -529,6 +573,8 @@ Returns the vertex at the tail of the <em>edge</em>.
 <b><em>edge</em>.getProperty(<em>name</em>)</b>
 
 Returns the property <em>name</em> an <em>edge</em>.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -550,6 +596,8 @@ Returns the property <em>name</em> an <em>edge</em>.
 
 Returns all propety names a <em>vertex</em>.
 
+    avocado> var Graph = require("graph").Graph;
+
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
@@ -569,6 +617,8 @@ Returns all propety names a <em>vertex</em>.
 <b><em>edge</em>.properties()</b>
 
 Returns all properties and their values of an <em>edge</em>
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
@@ -590,6 +640,8 @@ Returns all properties and their values of an <em>edge</em>
 
 Changes or sets the property <em>name</em> an <em>edges</em> to
 <em>value</em>.
+
+    avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
