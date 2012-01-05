@@ -67,9 +67,6 @@ Edge
 
 
 
-<a name="1Graph"></a>
-## Graph
-
 <a name="1JSModuleGraphGraphConstructor"></a>
 <b>Graph(<em>vertices</em>, <em>edges</em>)</b>
 
@@ -183,8 +180,9 @@ Returns the vertex identified by <em>id</em> or undefined.
     avocado> g.getVertex("153246:1824463")
     Vertex(<graph>, "153246:1824463")
 
-<a name="1Vertex"></a>
-## Vertex
+<hr>
+
+
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
 <b><em>vertex</em>.addInEdge(<em>peer</em>)</b>
@@ -480,8 +478,9 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to
     avocado> v.getProperty("name");
     "Emil"
 
-<a name="1Edge"></a>
-## Edge
+<hr>
+
+
 
 <a name="1JSModuleGraphEdgeGetId"></a> <b><em>edge</em>.getId()</b>
 
