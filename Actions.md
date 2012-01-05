@@ -30,7 +30,7 @@ description of the parameters.
     );
 
 This will define a new action accessible under
-<tt>/_action/pagination</tt>, with three parameters
+<tt>/\_action/pagination</tt>, with three parameters
 <em>collection</em>, <em>blocksize</em>, and <em>page</em>. The action
 function is called with two parameters <tt>req</tt> and <tt>res</tt>.
 The variable <tt>req</tt> contains the request parameters. The result is
@@ -131,6 +131,7 @@ Next steps: learn more about
 </li><li>
 <a href="ActionsQueryBuilding">Query Building Functions for Actions</a>
 </li></ul>
+
 
 
 

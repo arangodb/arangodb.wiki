@@ -23,7 +23,7 @@ wide directory.
 <em>callback</em>)</b>
 
 Defines an action named <em>name</em>, which might contain slashes. The
-action can be accessed using the path <tt>/_action/name</tt>. The
+action can be accessed using the path <tt>/\_action/name</tt>. The
 callback function is executed as soon as a request is received.
 
 <em>callback</em>(<em>request</em>, <em>response</em>)
@@ -83,4 +83,4 @@ use the <em>options</em>, to force a converstion of the parameter to
 This functions works like <tt>defineAction</tt> but defines a system
 action instead of a user action. A system action is only available in
 the administration interface and the access path is
-<tt>/_action/name</tt>.
+<tt>/\_action/name</tt>.
