@@ -78,9 +78,22 @@ all vertices and the collection <em>edges</em> for all edges.
 
     avocado> var Graph = require("graph").Graph;
 
-    avocado> var g = new Graph(db.vertices, edges.edges);
+    avocado> new Graph(db.vertices, edges.edges);
+    Graph("vertices", "edges")
 
-    avocado> g;
+    avocado> new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+<b>Graph(<em>vertices</em>, <em>edges</em>)</b>
+
+Constructs a new graph object using the collection <em>vertices</em> for
+all vertices and the collection <em>edges</em> for all edges. Note that
+it is possible to construct two graphs with the vertex set, but
+different edge sets.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> new Graph(db.vertices, edges.edges);
     Graph("vertices", "edges")
 
     avocado> new Graph("vertices", "edges");
@@ -97,19 +110,11 @@ object.
 Creates a new edge from <em>out</em> to <em>in</em> with <em>label</em>
 and returns the edge object.
 
-    avocado> var Graph = require("graph").Graph;
-
-    avocado> g = new Graph("vertices", "edges");
-    Graph("vertices", "edges")
-
-    avocado> v1 = g.addVertex({ name : "Hugo" });
-    Vertex(<graph>, "153246:2310672")
-
-    avocado> v2 = g.addVertex({ name : "Emil" });
-    Vertex(<graph>, "153246:2310673")
-
     avocado> e = g.addEdge(v1, v2, "knows");
     Edge(<graph>, "3999653:5570857")
+
+    avocado> e.getLabel();
+    knows
 
 <b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>data</em>)</b>
 
@@ -122,16 +127,58 @@ properties defined in <em>data</em>.
 Creates a new edge and returns the edge object. The edge has the label
 <em>label</em> and contains the properties defined in <em>data</em>.
 
+    avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
+    Edge(<graph>, "3999653:5570857")
+
+    avocado> e.getProperty(e, "weight");
+    10
+
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>)</b>
+
+Creates a new edge from <em>out</em> to <em>in</em> and returns the edge
+object.
+
     avocado> var Graph = require("graph").Graph;
 
     avocado> g = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:2310672")
 
-    avocado> v2 = g.addVertex({ name : "Emil" });
+    avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:2310673")
+
+    avocado> e = g.addEdge(v1, v2);
+    Edge(<graph>, "3999653:5570857")
+
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>)</b>
+
+Creates a new edge from <em>out</em> to <em>in</em> with <em>label</em>
+and returns the edge object.
+
+    avocado> e = g.addEdge(v1, v2, "knows");
+    Edge(<graph>, "3999653:5570857")
+
+    avocado> e.getLabel();
+    knows
+
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>data</em>)</b>
+
+Creates a new edge and returns the edge object. The edge contains the
+properties defined in <em>data</em>.
+
+    avocado> e = g.addEdge(v1, v2, { "name" : "Emil");
+    Edge(<graph>, "3999653:5570857")
+
+    avocado> e.getProperty("name");
+    Emil
+
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>label</em>,
+<em>data</em>)</b>
+
+Creates a new edge and returns the edge object. The edge has the label
+<em>label</em> and contains the properties defined in <em>data</em>.
 
     avocado> e = g.addEdge(v1, v2, "knows", { "weight" : 10 });
     Edge(<graph>, "3999653:5570857")
