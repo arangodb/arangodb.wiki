@@ -8,14 +8,22 @@ It exports the constructors for Graph, Vertex, and Edge.
 <ol><li>
 Graph
 <ol><li>
-<a href="JSModuleGraph#wiki-1JSModuleGraphGraphConstructor">Graph
-constructor</a>
-</li><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddEdge">Graph.addEdge</a>
 </li><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddVertex">Graph.addVertex</a>
 </li><li>
+<a href="JSModuleGraph#wiki-1JSModuleGraphGraphConstructor">Graph
+constructor</a>
+</li><li>
+<a href="JSModuleGraph#wiki-1JSModuleGraphGraphGetVertex">Graph.getEdges</a>
+</li><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphGraphGetVertex">Graph.getVertex</a>
+</li><li>
+<a href="JSModuleGraph#wiki-1JSModuleGraphGraphGetVertices">Graph.getVertices</a>
+</li><li>
+<a href="JSModuleGraph#wiki-1JSModuleGraphGraphRemoveEdge">Graph.removeEdge</a>
+</li><li>
+<a href="JSModuleGraph#wiki-1JSModuleGraphGraphRemoveVertex">Graph.removeVertex</a>
 </li></ol>
 </li><li>
 Vertex
@@ -164,6 +172,26 @@ the properties defined in <em>data</em>.
     avocado> v.getProperty("name");
     Hugo
 
+<a name="1JSModuleGraphGraphGetEdges"></a>
+<b><em>graph</em>.getEdges()</b>
+
+Returns an iterator for all edges of the graph. The iterator supports
+the methods <tt>hasNext</tt> and <tt>next</tt>.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> f = g.getEdges();
+    [edge iterator]
+
+    avocado> f.hasNext();
+    true
+
+    avocado> e = f.next();
+    Edge(<graph>, "2141724:4636053")
+
 <a name="1JSModuleGraphGraphGetVertex"></a>
 <b><em>graph</em>.getVertex(<em>id</em>)</b>
 
@@ -179,6 +207,75 @@ Returns the vertex identified by <em>id</em> or undefined.
 
     avocado> g.getVertex("153246:1824463")
     Vertex(<graph>, "153246:1824463")
+
+<a name="1JSModuleGraphGraphGetVertices"></a>
+<b><em>graph</em>.getVertices()</b>
+
+Returns an iterator for all vertices of the graph. The iterator supports
+the methods <tt>hasNext</tt> and <tt>next</tt>.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> f = g.getVertices();
+    [vertex iterator]
+
+    avocado> f.hasNext();
+    true
+
+    avocado> v = f.next();
+    Vertex(<graph>, "179962:1945116")
+
+<a name="1JSModuleGraphGraphRemoveVertex"></a>
+<b><em>graph</em>.removeVertex(<em>vertex</em>)</b>
+
+Deletes the <em>vertex</em> and all its edges.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "179962:10521976")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "179962:10653048")
+
+    avocado> e = g.addEdge(v1, v2);
+    Edge(<graph>, "2141724:10784120")
+
+    avocado> g.removeVertex(v1);
+
+    avocado> v2.edges();
+    [ ]
+
+<a name="1JSModuleGraphGraphRemoveEdge"></a>
+<b><em>graph</em>.removeVertex(<em>vertex</em>)</b>
+
+Deletes the <em>edge</em>. Note that the in and out vertices are left
+untouched.
+
+    avocado> var Graph = require("graph").Graph;
+
+    avocado> g = new Graph("vertices", "edges");
+    Graph("vertices", "edges")
+
+    avocado> v1 = g.addVertex();
+    Vertex(<graph>, "179962:10521976")
+
+    avocado> v2 = g.addVertex();
+    Vertex(<graph>, "179962:10653048")
+
+    avocado> e = g.addEdge(v1, v2);
+    Edge(<graph>, "2141724:10784120")
+
+    avocado> g.removeEdge(e);
+
+    avocado> v2.edges();
+    [ ]
 
 <hr>
 
@@ -320,7 +417,8 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
 
 <a name="1JSModuleGraphVertexGetId"></a> <b><em>vertex</em>.getId()</b>
 
-Returns the identifier of the <em>vertex</em>.
+Returns the identifier of the <em>vertex</em>. If the vertex was
+deleted, then <tt>undefined</tt> is returned.
 
     avocado> var Graph = require("graph").Graph;
 
