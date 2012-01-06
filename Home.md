@@ -16,7 +16,6 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <li>Vertices, Edges, and Graphs</li>
   <ol>
    <li><a href="wiki/Graphs">First Steps</a></li>
-   <li><a href="wiki/GraphFuncIndex">Index of Graph Functions</a></li>
   </ol>
  </ol>
  <li>Advanced Topics</li>
