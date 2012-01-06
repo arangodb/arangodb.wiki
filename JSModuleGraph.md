@@ -253,7 +253,7 @@ Deletes the <em>vertex</em> and all its edges.
     [ ]
 
 <a name="1JSModuleGraphGraphRemoveEdge"></a>
-<b><em>graph</em>.removeVertex(<em>vertex</em>)</b>
+<b><em>graph</em>.removeEdge(<em>vertex</em>)</b>
 
 Deletes the <em>edge</em>. Note that the in and out vertices are left
 untouched.
