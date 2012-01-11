@@ -1,0 +1,30 @@
+# Compiling the AvocadoDB
+
+In order to compile the AvocadoDB, you will need
+
+<ul><li>
+a recent version of GCC / G++
+</li><li>
+a recent version of FLEX
+</li><li>
+a recent version of BISON
+</li></ul>
+
+
+<ul><li>
+the libev in version 3 or 4
+</li><li>
+Google's V8 engine
+</li><li>
+the readline library
+</li><li>
+the ncurses library
+</li><li>
+the boost header files
+</li></ul>
+
+
+
+
+
+
