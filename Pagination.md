@@ -39,22 +39,11 @@ instead.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-The corresponding AQL query would be:
+The corresponding AQL queries would be:
 
     aql> select x from five;
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
     aql> select x from five limit 2;
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-
     aql> select x from five limit -2;
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
 
 <a name="1SkipOperator"></a>
 ## The Skip Operator
@@ -101,16 +90,7 @@ Skips the first <em>number</em> documents.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-The corresponding AQL query would be:
+The corresponding AQL queries would be:
 
     aql> select x from five;
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
     aql> select x from five skip 2;
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }

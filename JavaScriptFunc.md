@@ -249,6 +249,10 @@ Selects all documents of a collection and returns a cursor.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
+The corresponding AQL query would be:
+
+    sql> select x from five;
+
 <b>distance()</b>
 
 Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with
@@ -325,7 +329,6 @@ with document identifier <em>document-identifier</em>.
 The corresponding AQL query would be:
 
     aql> select x from examples x where d == "148759:5437094";
-    { "Hallo" : "World", "_id" : "148759:5437094" }
 
 <b>geo(<em>location</em>)</b>
 
@@ -400,22 +403,11 @@ instead.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-The corresponding AQL query would be:
+The corresponding AQL queries would be:
 
     aql> select x from five;
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
     aql> select x from five limit 2;
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-
     aql> select x from five limit -2;
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
 
 <b>near(<em>latitiude</em>, <em>longitude</em>)</b>
 
@@ -570,19 +562,10 @@ Skips the first <em>number</em> documents.
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
-The corresponding AQL query would be:
+The corresponding AQL queries would be:
 
     aql> select x from five;
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
     aql> select x from five skip 2;
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
 
