@@ -316,8 +316,16 @@ The <tt>document</tt> operator finds a document given it's identifier.
 It returns the empty result set or a result set containing the document
 with document identifier <em>document-identifier</em>.
 
-    avocado> db.examples.all().next();
-    { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
+    avocado> id = db.examples.save({ Hallo : "World" });
+    "148759:5437094"
+
+    avocado> db.examples.document(id);
+    { "Hallo" : "World", "_id" : "148759:5437094" }
+
+The corresponding AQL query would be:
+
+    aql> select d from examples d where d == "148759:5437094";
+    { "Hallo" : "World", "_id" : "148759:5437094" }
 
 <b>geo(<em>location</em>)</b>
 

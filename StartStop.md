@@ -22,6 +22,8 @@ independent from the mode of operation.
 
 
 
+<hr>
+
 
 
 <a name="1StartStopDebug"></a>

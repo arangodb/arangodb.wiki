@@ -43,6 +43,8 @@ log.hostname
 
 
 
+<hr>
+
 
 
 <a name="1GeneralLogging"></a>

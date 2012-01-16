@@ -1,5 +1,21 @@
 # Compiling the AvocadoDB
 
+<hr>
+
+<ol><li>
+<a href="Compiling#wiki-1CompilingPrerequisites">Prerequisites</a>
+</li></ol>
+
+
+
+<hr>
+
+
+
+<a name="1CompilingPrerequisites"></a>
+<a name="1CompilingPrerequisites"></a>
+## CompilingPrerequisites
+
 In order to compile the AvocadoDB, you will need
 
 <ul><li>

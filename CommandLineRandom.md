@@ -1,5 +1,7 @@
 # Command-Line Options for Random Numbers
 
+<hr>
+
 <ol><li>
 random.generator
 </li><li>

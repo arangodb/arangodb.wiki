@@ -1,5 +1,7 @@
 # Command-Line Options for the AvocadoDB
 
+<hr>
+
 <ol><li>
 database.directory
 </li><li>
