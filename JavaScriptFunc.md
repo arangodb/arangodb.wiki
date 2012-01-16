@@ -324,7 +324,7 @@ with document identifier <em>document-identifier</em>.
 
 The corresponding AQL query would be:
 
-    aql> select d from examples d where d == "148759:5437094";
+    aql> select x from examples x where d == "148759:5437094";
     { "Hallo" : "World", "_id" : "148759:5437094" }
 
 <b>geo(<em>location</em>)</b>
@@ -397,6 +397,23 @@ instead.
     { "doc" : 4, "_id" : "5961858:7403650" }
 
     avocado> db.five.all().limit(-2);
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+
+The corresponding AQL query would be:
+
+    aql> select x from five;
+    { "doc" : 2, "_id" : "5961858:7272578" }
+    { "doc" : 4, "_id" : "5961858:7403650" }
+    { "doc" : 3, "_id" : "5961858:7338114" }
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+
+    aql> select x from five limit 2;
+    { "doc" : 2, "_id" : "5961858:7272578" }
+    { "doc" : 4, "_id" : "5961858:7403650" }
+
+    aql> select x from five limit -2;
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
 
@@ -549,6 +566,20 @@ Skips the first <em>number</em> documents.
     { "doc" : 5, "_id" : "5961858:7469186" }
 
     avocado> db.five.all().skip(2);
+    { "doc" : 3, "_id" : "5961858:7338114" }
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+
+The corresponding AQL query would be:
+
+    aql> select x from five;
+    { "doc" : 2, "_id" : "5961858:7272578" }
+    { "doc" : 4, "_id" : "5961858:7403650" }
+    { "doc" : 3, "_id" : "5961858:7338114" }
+    { "doc" : 1, "_id" : "5961858:7207042" }
+    { "doc" : 5, "_id" : "5961858:7469186" }
+
+    aql> select x from five skip 2;
     { "doc" : 3, "_id" : "5961858:7338114" }
     { "doc" : 1, "_id" : "5961858:7207042" }
     { "doc" : 5, "_id" : "5961858:7469186" }
