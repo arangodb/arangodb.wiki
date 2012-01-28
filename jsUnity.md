@@ -1,0 +1,41 @@
+# Using jsUnity
+
+The AvocadoDB contains a wrapper for [jsUnity](http://jsunity.com/), a
+lightyweight universal JavAScript unit testing framework.
+
+<a name="1jsUnityRunningTest"></a>
+## Running jsUnity Tests
+
+Assume that you have a test file containing
+
+    function aqlTestSuite () {
+      function testSizeOfTestCollection () {
+        assertEqual(5, 5);
+      }
+    }
+
+    jsUnity.run(aqlTestSuite);
+
+Then you can run the test suite using <tt>runTest</tt>
+
+    avocado> ju.runTest("test.js");
+    2012-01-28T19:10:23Z [10671] INFO Running aqlTestSuite
+    2012-01-28T19:10:23Z [10671] INFO 1 test found
+    2012-01-28T19:10:23Z [10671] INFO [PASSED] testSizeOfTestCollection
+    2012-01-28T19:10:23Z [10671] INFO 1 test passed
+    2012-01-28T19:10:23Z [10671] INFO 0 tests failed
+    2012-01-28T19:10:23Z [10671] INFO 1 millisecond elapsed
+
+<a name="1jsUnityRunningCoverage"></a>
+## Running jsUnity Tests with Coverage
+
+You can use the coverage tool
+[<tt>node-jscoverage</tt>](https://github.com/visionmedia/node-jscoverage).
+
+Assume that your file live in a directory called <tt>lib</tt>. Use
+
+<tt>node-jscoverage lib lib-cov</tt>
+
+to create a copy of the JavaScript files with coverage information.
+Start the AvocadoDB with these files and use <tt>runCoverage</tt>
+instead of <tt>runTest</tt>.
