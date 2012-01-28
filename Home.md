@@ -30,6 +30,7 @@ My colleagues and I started developing a document-store, which focuses on durabi
   <ol>
    <li><a href="wiki/HttpSystem">HTTP Interface for System Administration</a></li>
   </ol>
+  <li><a href="wiki/jsUnity">Using jsUnity and node-jscoverage</a></li>
  </ol>
  <li><a href="wiki/JSModules">JavaScript Modules</a></li>
  <ol>
