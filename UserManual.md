@@ -20,6 +20,21 @@ Vertices, Edges, and Graphs
 </li></ol>
 </li><li>
 Advanced Topics
+<ol><li>
+Actions
+<ol><li>
+<a href="Actions">First Steps with Actions</a>
+</li><li>
+<a href="DefineAction">Defining an Action</a>
+</li><li>
+<a href="ActionsQueryBuilding">Query Building Functions for Actions</a>
+</li></ol>
+</li><li>
+<a href="HttpInterface">Lightweight HTTP Interface</a>
+<ol><li>
+<a href="RestSystem">HTTP Interface for System Administration</a>
+</li></ol>
+</li></ol>
 </li><li>
 <a href="JSModules">JavaScript Modules</a>
 </li></ol>

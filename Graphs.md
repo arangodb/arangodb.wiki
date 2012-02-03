@@ -19,3 +19,6 @@ instance, to build a new graph with a different edge collection use
 
     avocado> g2 = new Graph("vertices", "alternativeEdges");
     Graph("vertices", "alternativeEdges")
+
+It is, however, impossible to use different vertices with the same
+edges. Edges are tied to the vertices.
