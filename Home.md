@@ -4,5 +4,6 @@ My colleagues and I started developing a document-store, which focuses on durabi
 
 <ul>
   <li><a href="wiki/UserManual">User Manual</a></li>
+  <li><a href="wiki/RefManual">Reference Manual</a></li>
   <li><a href="wiki/InstallManual">Installation Manual</a></li>
 </ul>
