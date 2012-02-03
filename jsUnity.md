@@ -1,4 +1,4 @@
-# Using jsUnity
+# Using jsUnity and node-jscoverage
 
 The AvocadoDB contains a wrapper for [jsUnity](http://jsunity.com/), a
 lightyweight universal JavAScript unit testing framework.
