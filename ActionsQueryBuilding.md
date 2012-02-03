@@ -54,7 +54,7 @@ Selects all documents of a collection and returns a cursor.
 
 The corresponding AQL query would be:
 
-    sql> select x from five;
+    aql> select x from five;
 
 <a name="1ActionsQueryBuildingDistance"></a> <b>distance()</b>
 

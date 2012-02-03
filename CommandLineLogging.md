@@ -92,6 +92,14 @@ line log.file option was set), log output is also sent to the system
 logging facility. The <em>arg</em> is the system log facility to use.
 See syslog for further details.
 
+The value of <em>arg</em> depends on your syslog configuration. In
+general it will be <tt>user</tt>. Fatal messages are mapped to
+<tt>crit</tt>, so if <em>arg</em> is <tt>user</tt>, these messages will
+be logged as <tt>user.crit</tt>. Error messages are mapped to
+<tt>err</tt>. Warnings are mapped to <tt>warn</tt>. Info messages are
+mapped to <tt>notice</tt>. Debug messages are mapped to <tt>info</tt>.
+Trace messages are mapped to <tt>debug</tt>.
+
 <a name="1HumanReadableLogging"></a>
 ## Human Readable Logging
 

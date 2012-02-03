@@ -251,7 +251,7 @@ Selects all documents of a collection and returns a cursor.
 
 The corresponding AQL query would be:
 
-    sql> select x from five;
+    aql> select x from five;
 
 <b>distance()</b>
 
@@ -747,9 +747,9 @@ runtime: the runtime in seconds
 
 <b>hasNext()</b>
 
-The <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor still
-has documents. In this case the next document can be accessed using the
-<tt>next</tt> operator, which will advance the cursor.
+The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
+still has documents. In this case the next document can be accessed
+using the <tt>next</tt> operator, which will advance the cursor.
 
     avoado> var cursor = db.examples.limit(3);
 
@@ -760,16 +760,18 @@ has documents. In this case the next document can be accessed using the
 
 <b>next()</b>
 
-If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
 still has documents. In this case the next document can be accessed
-using the <tt>next</tt> operator, which will advance the cursor.
+using the <tt>next</tt> operator, which will advance the cursor. If you
+use <tt>next</tt> on an exhausted cursor, then <tt>undefined</tt> is
+returned.
 
     avocado> db.examples.all().next();
     { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
 
 <b>nextRef()</b>
 
-If the <tt>hasNext</tt> operator returns <tt>true</tt>, if the cursor
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
 still has documents. In this case the next document reference can be
 accessed using the <tt>nextRef</tt> operator, which will advance the
 cursor.

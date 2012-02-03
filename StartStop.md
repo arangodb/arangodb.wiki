@@ -1,4 +1,4 @@
-# Starting and Stopping the AvocadoDB
+# Starting the AvocadoDB
 
 The AvocadoDB has two mode of operation: as server, where it will answer
 to HTTP requests, see <a href="HttpInterface">Lightweight HTTP
