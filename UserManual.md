@@ -36,7 +36,7 @@ Actions
 </li></ol>
 </li><li>
 <a href="jsUnity">Using jsUnity and node-jscoverage</a>
-</li><li></li></ol>
+</li></ol>
 </li><li>
 <a href="JSModules">JavaScript Modules</a>
 <ol><li>

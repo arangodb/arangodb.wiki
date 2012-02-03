@@ -3,7 +3,7 @@
 <hr>
 
 <ol><li>
-<a href="Compiling#wiki-1CompilingPrerequisites">Prerequisites</a>
+<a href="Compiling#wiki-1CompilingPrerequisites">CompilingPrerequisites</a>
 </li></ol>
 
 
@@ -30,7 +30,7 @@ a recent version of BISON
 <ul><li>
 the libev in version 3 or 4
 </li><li>
-Google's V8 engine
+a recent version of the Google's V8 engine
 </li><li>
 the readline library
 </li><li>
