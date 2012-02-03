@@ -4,16 +4,16 @@
 
 <ol><li>
 <a href="RestSystem#wiki-1RestSystemCollections">GET
-/\_system/collections</a>
+/_system/collections</a>
 </li><li>
 <a href="RestSystem#wiki-1RestSystemCollectionLoad">GET
-/\_system/collection/load</a>
+/_system/collection/load</a>
 </li><li>
 <a href="RestSystem#wiki-1RestSystemCollectionInfo">GET
-/\_system/collection/info</a>
+/_system/collection/info</a>
 </li><li>
 <a href="RestSystem#wiki-1RestSystemCollectionIndexes">GET
-/\_system/collection/indexes</a>
+/_system/collection/indexes</a>
 </li></ol>
 
 
@@ -22,7 +22,7 @@
 
 
 
-<a name="1RestSystemCollections"></a> <b>GET /\_system/collections</b>
+<a name="1RestSystemCollections"></a> <b>GET /_system/collections</b>
 
 Returns information about all collections of the database. The returned
 array contains the following entries.
@@ -68,12 +68,12 @@ loaded, 4 = corrupted.
     }
 
 <a name="1RestSystemCollectionLoad"></a> <b>GET
-/\_system/collection/load?collection=<em>identifier</em></b>
+/_system/collection/load?collection=<em>identifier</em></b>
 
 Loads a collection into memory.
 
 <a name="1RestSystemCollectionInfo"></a> <b>GET
-/\_system/collection/info?collection=<em>identifier</em></b>
+/_system/collection/info?collection=<em>identifier</em></b>
 
 Returns information about a collection
 
@@ -93,6 +93,6 @@ Returns information about a collection
       "numberDeletion" : 1}}
 
 <a name="1RestSystemCollectionIndexes"></a> <b>GET
-/\_system/collection/indexes?collection=<em>identifier</em></b>
+/_system/collection/indexes?collection=<em>identifier</em></b>
 
 Returns information about all indexes of a collection of the database.
