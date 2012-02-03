@@ -37,29 +37,6 @@ Actions
 </li><li>
 <a href="jsUnity">Using jsUnity and node-jscoverage</a>
 </li></ol>
-</li><li>
-<a href="JSModules">JavaScript Modules</a>
-<ol><li>
-<a href="JSModuleConsole">Module "console"</a>
-</li><li>
-<a href="JSModuleFs">Module "fs"</a>
-</li><li>
-<a href="JSModuleGraph">Module "graph"</a>
-</li><li>
-<a href="JSModuleInternal">Module "internal"</a>
-</li></ol>
-</li><li>
-<a href="CommandLine">Command-Line Options</a>
-<ol><li>
-<a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>
-</li><li>
-<a href="CommandLineScheduler">Command-Line Options for
-Communication</a>
-</li><li>
-<a href="CommandLineLogging">Command-Line Options for Logging</a>
-</li><li>
-<a href="CommandLineRandom">Command-Line Options for Random Numbers</a>
-</li></ol>
 </li></ol>
 
 

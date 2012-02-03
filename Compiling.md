@@ -3,7 +3,7 @@
 <hr>
 
 <ol><li>
-<a href="Compiling#wiki-1CompilingPrerequisites">CompilingPrerequisites</a>
+<a href="Compiling#wiki-1CompilingPrerequisites">Prerequisites</a>
 </li></ol>
 
 
@@ -12,8 +12,7 @@
 
 
 
-<a name="1CompilingPrerequisites"></a> Prerequisites
-
+<a name="1CompilingPrerequisites"></a>
 <a name="1Prerequisites"></a>
 ## Prerequisites
 
