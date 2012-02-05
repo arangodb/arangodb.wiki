@@ -23,8 +23,7 @@ should compile with any Posix compliant compiler. Please let us know,
 whether you successfully compiled it with another C++ compiler.
 
 <a name="1CompilingPrerequisites"></a>
-<a name="1CompilingPrerequisites"></a>
-## CompilingPrerequisites
+## Basic System Requirements
 
 Verify that your system contains
 
@@ -61,8 +60,7 @@ versions of FLEX, BISON, and the V8 engine. In that case you need to
 compile newer versions of the programs and/or libraries.
 
 <a name="1CompilingGeneral"></a>
-<a name="1CompilingGeneral"></a>
-## CompilingGeneral
+## Compiling the AvocadoDB
 
 <a name="1DownloadSource"></a>
 ### "Download the Source"
