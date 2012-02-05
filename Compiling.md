@@ -6,7 +6,7 @@
 <a href="Compiling#wiki-1CompilingPrerequisites">Basic System
 Requirements</a>
 </li><li>
-Compiling the AvocadoDB
+<a href="Compiling#wiki-1CompilingGeneral">Compiling the AvocadoDB</a>
 </li></ol>
 
 
@@ -23,8 +23,8 @@ should compile with any Posix compliant compiler. Please let us know,
 whether you successfully compiled it with another C++ compiler.
 
 <a name="1CompilingPrerequisites"></a>
-<a name="1Basic"></a>
-## System Requirements
+<a name="1CompilingPrerequisites"></a>
+## CompilingPrerequisites
 
 Verify that your system contains
 
@@ -60,12 +60,12 @@ Some distributions, for example Centos 5, provide only very out-dated
 versions of FLEX, BISON, and the V8 engine. In that case you need to
 compile newer versions of the programs and/or libraries.
 
-<a name="1CompilingGenerale"></a>
-<a name="1CompilingGenerale"></a>
-## CompilingGenerale
+<a name="1CompilingGeneral"></a>
+<a name="1CompilingGeneral"></a>
+## CompilingGeneral
 
 <a name="1DownloadSource"></a>
-### Download the Source
+### "Download the Source"
 
 Download the latest source using GIT:
 
