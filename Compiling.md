@@ -63,7 +63,7 @@ compile newer versions of the programs and/or libraries.
 ## Compiling the AvocadoDB
 
 <a name="1DownloadSource"></a>
-### "Download the Source"
+### Download the Source
 
 Download the latest source using GIT:
 
