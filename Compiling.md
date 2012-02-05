@@ -5,6 +5,8 @@
 <ol><li>
 <a href="Compiling#wiki-1CompilingPrerequisites">Basic System
 Requirements</a>
+</li><li>
+Compiling the AvocadoDB
 </li></ol>
 
 
@@ -42,9 +44,9 @@ the GNU parser generator BISON
 In addition you will need the following libraries
 
 <ul><li>
-[libev](http://software.schmorp.de/pkg/libev.html) in version 3 or 4
+libev in version 3 or 4
 </li><li>
-Google's [V8 engine](http://code.google.com/p/v8/)
+Google's V8 engine
 </li><li>
 the GNU readline library
 </li><li>
@@ -55,15 +57,15 @@ boost header files, at least version 1.33
 
 
 Some distributions, for example Centos 5, provide only very out-dated
-versions of FLEX, BISON, and the V8. In that case you need to compile
-newer versions of the programs and/or libraries.
+versions of FLEX, BISON, and the V8 engine. In that case you need to
+compile newer versions of the programs and/or libraries.
 
 <a name="1CompilingGenerale"></a>
-<a name="1Compile"></a>
-## the AvocadoDB
+<a name="1CompilingGenerale"></a>
+## CompilingGenerale
 
-<a name="1Download"></a>
-### the Source
+<a name="1DownloadSource"></a>
+### Download the Source
 
 Download the latest source using GIT:
 
@@ -75,13 +77,11 @@ Download the latest source using GIT:
 Install or download the prerequisites
 
 <ul><li>
-boost development package (see
-[http://www.boost.org](http://www.boost.org)), at least version 1.33
+boost development package (see www.boost.org), at least version 1.33
 </li><li>
-Google's V8 engine
+Google's V8 engine (see code.google.com/p/v8)
 </li><li>
-libev (see
-[http://software.schmorp.de/pkg/libev.html](http://software.schmorp.de/pkg/libev.html))
+libev (see software.schmorp.de/pkg/libev.html)
 </li></ul>
 
 
@@ -117,7 +117,7 @@ to find the boost library, check that C++ is installed and working and
 that the boost-devel package was successfully installed.
 
 <a name="1Compile"></a>
-### the AvocadoDB
+### Compile
 
 Compile the program by executing
 
