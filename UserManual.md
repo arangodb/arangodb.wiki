@@ -5,6 +5,8 @@
 <ol><li>
 <a href="StartStop">Starting the AvocadoDB</a>
 </li><li>
+<a href="AvocadoScript">Avocado Script</a>
+</li><li>
 <a href="HttpInterface">Lightweight HTTP Interface</a>
 <ol><li>
 <a href="RestInterface">REST Interface</a>
