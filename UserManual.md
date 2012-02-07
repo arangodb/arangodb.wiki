@@ -6,13 +6,17 @@
 <a href="StartStop">Starting the AvocadoDB</a>
 </li><li>
 <a href="AvocadoScript">Avocado Script</a>
+<ol><li>
+<a href="GeoCoordinates">Geo Coordinates</a>
+</li><li>
+<a href="Pagination">Pagination</a>
+</li></ol>
 </li><li>
 <a href="HttpInterface">Lightweight HTTP Interface</a>
 <ol><li>
 <a href="RestInterface">REST Interface</a>
-<ol><li>
+</li><li>
 <a href="RestDocument">REST Interface for Documents</a>
-</li></ol>
 </li></ol>
 </li><li>
 Vertices, Edges, and Graphs
