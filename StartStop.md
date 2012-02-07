@@ -13,9 +13,9 @@ independent from the mode of operation.
 <hr>
 
 <ol><li>
-<a href="StartStop#wiki-1StartStopDebug">Starting the Debug Shell</a>
-</li><li>
 <a href="StartStop#wiki-1StartStopHttp">Starting the HTTP Server</a>
+</li><li>
+<a href="StartStop#wiki-1StartStopDebug">Starting the Debug Shell</a>
 </li><li>
 <a href="StartStop#wiki-1StartStopOptions">Frequently Used Options</a>
 </li></ol>
@@ -25,6 +25,20 @@ independent from the mode of operation.
 <hr>
 
 
+
+<a name="1StartStopHttp"></a>
+## Starting the HTTP Server
+
+The following command starts the AvocadoDB in server mode. You will be
+able to access the server using HTTP request on port 8529. See below for
+a list of frequently used options, see <a href="CommandLine">here</a>
+for a complete list.
+
+    > ./avocado /tmp/vocbase --port 8528 /tmp/vocbase
+    2011-12-05T09:58:31Z  [2690] INFO AvocadoDB (version 1 (9711)) is ready for business
+    2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
+    2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
+    2011-12-05T09:58:31Z  [2690] INFO Have Fun!
 
 <a name="1StartStopDebug"></a>
 ## Starting the Debug Shell
@@ -41,20 +55,6 @@ complete list.
 
     avocado> db.geo.count();
     703
-
-<a name="1StartStopHttp"></a>
-## Starting the HTTP Server
-
-The following command starts the AvocadoDB in server mode. You will be
-able to access the server using HTTP request on port 8529. See below for
-a list of frequently used options, see <a href="CommandLine">here</a>
-for a complete list.
-
-    > ./avocado /tmp/vocbase --port 8528 /tmp/vocbase
-    2011-12-05T09:58:31Z  [2690] INFO AvocadoDB (version 1 (9711)) is ready for business
-    2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
-    2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
-    2011-12-05T09:58:31Z  [2690] INFO Have Fun!
 
 <a name="1StartStopOptions"></a>
 ## Frequently Used Options

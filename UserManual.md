@@ -1,7 +1,7 @@
 # AvocadoDB User Manual
 
 <ol><li>
-Basics
+<a href="Basics">Basics</a>
 <ol><li>
 <a href="StartStop">Starting the AvocadoDB</a>
 </li><li>
