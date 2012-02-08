@@ -1,9 +1,9 @@
 # Defining an Action
 
 Actions are user defined functions and are stored in JavaScript files in
-a directory called \_ACTIONS under the database directory. System action
-are predefined actions used by the server. They are stored in system
-wide directory.
+a directory called <tt>\_ACTIONS</tt> under the database directory.
+System action are predefined actions used by the server. They are stored
+in system wide directory.
 
 <hr>
 
@@ -11,6 +11,10 @@ wide directory.
 <a href="DefineAction#wiki-1DefineActionDefineAction">defineAction</a>
 </li><li>
 <a href="DefineAction#wiki-1DefineActionDefineSystemAction">defineSystemAction</a>
+</li><li>
+<a href="DefineAction#wiki-1JSF#wiki-actionResult">actionResult</a>
+</li><li>
+<a href="DefineAction#wiki-1JSF#wiki-actionError">actionError</a>
 </li></ol>
 
 
@@ -23,8 +27,8 @@ wide directory.
 <em>callback</em>)</b>
 
 Defines an action named <em>name</em>, which might contain slashes. The
-action can be accessed using the path <tt>/\_action/name</tt>. The
-callback function is executed as soon as a request is received.
+action can be accessed using the path <tt>/\_action/<em>name</em></tt>.
+The callback function is executed as soon as a request is received.
 
 <em>callback</em>(<em>request</em>, <em>response</em>)
 
@@ -34,11 +38,11 @@ parameter <tt>foo</tt> is accessible as <tt>request.foo</tt>.
 The callback must define the <em>response</em>.
 
 <ul><li>
-<em>response</em>.responseCode: the response code
+<tt><em>response</em>.responseCode</tt>: the response code
 </li><li>
-<em>response</em>.contentType: the content type of the response
+<tt><em>response</em>.contentType</tt>: the content type of the response
 </li><li>
-<em>response</em>.body: the body of the response
+<tt><em>response</em>.body</tt>: the body of the response
 </li></ul>
 
 
@@ -77,10 +81,22 @@ use the <em>options</em>, to force a converstion of the parameter to
 <a name="1DefineActionDefineSystemAction"></a>
 <b>defineSystemAction(<em>name</em>, <em>callback</em>)</b>
 
+This function works like <tt>defineAction</tt> but defines a system
+action instead of a user action. A system action is only available in
+the administration interface and the access path is
+<tt>/\_system/<em>name</em></tt>.
+
 <b>defineSystemAction(<em>request</em>, <em>response</em>,
 <em>options</em>)</b>
 
-This functions works like <tt>defineAction</tt> but defines a system
+This function works like <tt>defineAction</tt> but defines a system
 action instead of a user action. A system action is only available in
 the administration interface and the access path is
-<tt>/\_action/name</tt>.
+<tt>/\_action/<em>name</em></tt>.
+
+<a name="actionResult"></a> The functions returns a result object.
+<em>code</em> is the status code to return.
+
+<a name="actionError"></a> The functions returns an error message. The
+status code is 500 and the returned object is an array with an attribute
+<tt>error</tt> containing the error message.

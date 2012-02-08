@@ -32,8 +32,6 @@ Actions
 <a href="Actions">First Steps with Actions</a>
 </li><li>
 <a href="DefineAction">Defining an Action</a>
-</li><li>
-<a href="ActionsQueryBuilding">Query Building Functions for Actions</a>
 </li></ol>
 </li><li>
 <a href="HttpInterface">Lightweight HTTP Interface</a>
