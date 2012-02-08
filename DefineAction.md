@@ -15,6 +15,10 @@ in system wide directory.
 <a href="DefineAction#wiki-1DefineActionActionResult">actionResult</a>
 </li><li>
 <a href="DefineAction#wiki-1DefineActionActionError">actionError</a>
+</li><li>
+<a href="DefineAction#wiki-1DefineActionQueryResult">queryResult</a>
+</li><li>
+<a href="DefineAction#wiki-1DefineActionQueryReferences">queryReferences</a>
 </li></ol>
 
 
@@ -94,9 +98,34 @@ action instead of a user action. A system action is only available in
 the administration interface and the access path is
 <tt>/\_action/<em>name</em></tt>.
 
-<a name="1DefineActionActionResult"></a> The functions returns a result
-object. <em>code</em> is the status code to return.
+<a name="1DefineActionActionResult"></a> <b>actionResult(<em>req</em>,
+<em>res</em>, <em>code</em>, <em>result</em>)</b>
 
-<a name="1DefineActionActionError"></a> The functions returns an error
-message. The status code is 500 and the returned object is an array with
-an attribute <tt>error</tt> containing the error message.
+The functions returns a result object. <em>code</em> is the status code
+to return.
+
+<a name="1DefineActionActionError"></a> <b>actionError(<em>req</em>,
+<em>res</em>, <em>errorMessage</em>)</b>
+
+The functions returns an error message. The status code is 500 and the
+returned object is an array with an attribute <tt>error</tt> containing
+the error message <em>errorMessage</em>.
+
+<a name="1DefineActionQueryResult"></a> <b>queryResult(<em>req</em>,
+<em>res</em>, <em>query</em>)</b>
+
+The functions returns the result of a query using pagination. It assumes
+that the request has the numerical parameters <tt>blocksize</tt> and
+<tt>page</tt> or <tt>offset</tt>. <tt>blocksize</tt> determines the
+maximal number of result documents to return. You can either specify
+<tt>page</tt> or <tt>offset</tt>. <tt>page</tt> is the number of pages
+to skip, i. e. <tt>page</tt> \* <tt>blocksize</tt> documents.
+<tt>offset</tt> is the number of documents to skip.
+
+If you are using pagination, than the query must be a sorted query.
+
+<a name="1DefineActionQueryReferences"></a>
+<b>queryReferences(<em>req</em>, <em>res</em>, <em>query</em>)</b>
+
+The methods works like <tt>queryResult</tt> but instead of the documents
+only document identifiers are returned.
