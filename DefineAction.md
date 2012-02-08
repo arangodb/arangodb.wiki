@@ -12,9 +12,9 @@ in system wide directory.
 </li><li>
 <a href="DefineAction#wiki-1DefineActionDefineSystemAction">defineSystemAction</a>
 </li><li>
-<a href="DefineAction#wiki-1JSF#wiki-actionResult">actionResult</a>
+<a href="DefineAction#wiki-1DefineActionActionResult">actionResult</a>
 </li><li>
-<a href="DefineAction#wiki-1JSF#wiki-actionError">actionError</a>
+<a href="DefineAction#wiki-1DefineActionActionError">actionError</a>
 </li></ol>
 
 
@@ -94,9 +94,9 @@ action instead of a user action. A system action is only available in
 the administration interface and the access path is
 <tt>/\_action/<em>name</em></tt>.
 
-<a name="actionResult"></a> The functions returns a result object.
-<em>code</em> is the status code to return.
+<a name="1DefineActionActionResult"></a> The functions returns a result
+object. <em>code</em> is the status code to return.
 
-<a name="actionError"></a> The functions returns an error message. The
-status code is 500 and the returned object is an array with an attribute
-<tt>error</tt> containing the error message.
+<a name="1DefineActionActionError"></a> The functions returns an error
+message. The status code is 500 and the returned object is an array with
+an attribute <tt>error</tt> containing the error message.
