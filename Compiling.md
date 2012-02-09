@@ -76,7 +76,7 @@ Requirements</a>
 <a name="1CompilingAIOPrerequisites"></a>
 ### Basic System Requirements
 
-Verify that your system contains
+Verify that your system contains:
 
 <ul><li>
 the GNU C++ compiler "g++" and standard C++ libraries
@@ -85,7 +85,7 @@ the GNU make
 </li></ul>
 
 
-In addition you will need the following libraries
+In addition you will need the following libraries:
 
 <ul><li>
 the GNU readline library
@@ -94,7 +94,7 @@ the GNU ncurses library in version 5 or 6
 </li></ul>
 
 
-Under Mac OS X you need to install
+Under Mac OS X you need to install:
 
 <ul><li>
 Xcode
