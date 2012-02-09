@@ -94,6 +94,15 @@ the GNU ncurses library in version 5 or 6
 </li></ul>
 
 
+Under MacOS X you additional need to install
+
+<ul><li>
+Xcode
+</li><li>
+scons
+</li></ul>
+
+
 <a name="1DownloadSourceAIO"></a>
 ### Download the Source
 
