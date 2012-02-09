@@ -26,9 +26,6 @@ Requirements</a>
 </li><li>
 <a href="Compiling#wiki-1DownloadSourceMaster">Download the Source</a>
 </li><li>
-<a href="Compiling#wiki-1CompilingMasterPrerequisites">Basic System
-Requirements</a>
-</li><li>
 <a href="Compiling#wiki-1CompilingMasterSetup">Setup</a>
 </li><li>
 <a href="Compiling#wiki-1CompilingMasterConfigure">Configure</a>
