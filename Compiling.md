@@ -4,7 +4,7 @@
 
 <ol><li>
 <a href="Compiling#wiki-1CompilingAIO">All In One Branch</a>
-</li><li>
+<ol><li>
 <a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System
 Requirements</a>
 </li><li>
@@ -17,9 +17,10 @@ Requirements</a>
 <a href="Compiling#wiki-1CompilingAIOTest">Test</a>
 </li><li>
 <a href="Compiling#wiki-1CompilingAIOInstall">Install</a>
+</li></ol>
 </li><li>
 <a href="Compiling#wiki-1CompilingMaster">Master Branch</a>
-</li><li>
+<ol><li>
 <a href="Compiling#wiki-1CompilingMasterPrerequisites">Basic System
 Requirements</a>
 </li><li>
@@ -37,6 +38,7 @@ Requirements</a>
 <a href="Compiling#wiki-1CompilingMasterTest">Test</a>
 </li><li>
 <a href="Compiling#wiki-1CompilingMasterInstall">Install</a>
+</li></ol>
 </li></ol>
 
 
