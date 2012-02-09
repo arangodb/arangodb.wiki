@@ -1,5 +1,31 @@
 # Compiling the AvocadoDB
 
+The following sections describe how to compile and build the AvocadoDB
+from scratch. The AvocadoDB will compile on most Linux and Mac OS X
+systems. It assumes that you use the GNU C++ compiler to compile the
+source. The AvocadoDB has been tested with the GNU C++ compiler, but
+should compile with any Posix compliant compiler. Please let us know,
+whether you successfully compiled it with another C++ compiler.
+
+There are two branches:
+
+<ul><li>
+all-in-one: this branch contains the source code of the AvocadoDB, all
+generated files from the autotools, FLEX, and BISON as well as a version
+of V8, libev and boost
+</li></ul>
+
+
+<ul><li>
+master: this branch contains the development version of the AvocadoDB,
+use this branch, if you want to make changes to AvocadoDB source
+</li></ul>
+
+
+The master branch requires a complete development environment, while the
+all-in-one branch allows you to compile the AvocadoDB without installing
+all the prerequisites.
+
 <hr>
 
 <ol><li>
@@ -43,32 +69,6 @@ Requirements</a>
 <hr>
 
 
-
-The following sections describe how to compile and build the AvocadoDB
-from scratch. The AvocadoDB will compile on most Linux and Mac OS X
-systems. It assumes that you use the GNU C++ compiler to compile the
-source. The AvocadoDB has been tested with the GNU C++ compiler, but
-should compile with any Posix compliant compiler. Please let us know,
-whether you successfully compiled it with another C++ compiler.
-
-The are two branches:
-
-<ul><li>
-all-in-one: this branch contains the source code of the AvocadoDB, all
-generated files from the autotools, FLEX, and BISON as well as a version
-of V8 and libev
-</li></ul>
-
-
-<ul><li>
-master: this branch contains the development version of the AvocadoDB,
-use this branch, if you want to make changes to AvocadoDB source
-</li></ul>
-
-
-The master branch requires a complete development environment, while the
-all-in-one branch allows you to compile the AvocadoDB without installing
-all the prerequisites.
 
 <a name="1CompilingAIO"></a>
 ## All In One Branch
