@@ -94,7 +94,7 @@ the GNU ncurses library in version 5 or 6
 </li></ul>
 
 
-Under MacOS X you additional need to install
+Under Mac OS X you need to install
 
 <ul><li>
 Xcode
