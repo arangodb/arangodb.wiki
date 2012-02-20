@@ -1,0 +1,623 @@
+# Avocado Query Language (AQL)
+
+Queries can be used to extract arbitrary data from one or multiple
+collections. A query needs to be composed in the Avocado Query Language
+(AQL).
+
+The purpose of AQL is somewhat similar to SQL, but the language has
+notable differences to it. This means that AQL queries cannot be run in
+an SQL database and vice versa.
+
+<a name="1AqlBasics"></a>
+## Language basics
+
+AQL consists mainly of keywords, names, literals, compound types, and
+operators.
+
+<a name="1AqlKeywords"></a>
+### Keywords
+
+For example, the terms <tt>SELECT</tt>, <tt>FROM</tt>, <tt>JOIN</tt>,
+and <tt>WHERE</tt> are keywords. Keywords have a special meaning in the
+language and are used by the language parser to uniquely identify the
+meaning of a query part.
+
+Keywords can only be used at certains locations of a query and must not
+be used at others. For example, it is not possible to use a keyword as a
+collection or attribute name.
+
+Keywords are case-insensitive, meaning they can be specified in lower or
+upper case in queries.
+
+In this documentation, all keywords are written in upper case to make
+them distinguishable from the rest of the definitions.
+
+<a name="1AqlNames"></a>
+### Names
+
+In general, names are used to identify objects (collections, attributes,
+functions in queries.
+
+The maximum length of any name is 64 bytes. All names are
+case-sensitive.
+
+Keywords must not be used as names. Instead, if a reserved keyword
+should be as used a query, the name must be enclosed in backticks.
+Enclosing a name in backticks allows to use otherwise-reserved words as
+names, e.g. <tt>`select`</tt>.
+
+<a name="1AqlCollectionNames"></a>
+#### Collection names and aliases
+
+All collections to be used in a query need to be specified. When
+specified, the original collection name and a mandatory alias must be
+specified for each collection used. The alias can be any (unquoted)
+string, as long as it is unique within the context of the query. This
+means the same alias cannot be declared multiple times in the same
+query.
+
+Allowed characters in collection names are the letters <tt>a</tt> to
+<tt>z</tt> (both in lower and upper case) and the numbers <tt>0</tt> to
+<tt>9</tt>. A collection name must always start with a letter.
+
+Allowed characters in aliases are the letters <tt>a</tt> to <tt>z</tt>
+(both in lower and upper case), the numbers <tt>0</tt> to <tt>9</tt> and
+the underscore (<tt>\_</tt>) symbol. An alias must not start with a
+number. If an alias starts with the underscore character, it must also
+contain at least one letter (a-z or A-Z).
+
+    users u
+    locations locs
+    visitors v
+    `select` s
+    `select` `select`
+
+<a name="1AqlAttributeNames"></a>
+#### Attribute names
+
+When referring to attributes of documents from a collection, the fully
+qualified (i.e. aliased) name must be used. It is not valid to use an
+attribute name without the collection alias.
+
+    u.name
+    u.age
+    locs.longitude
+    v.when
+
+<a name="1AqlLiterals"></a>
+### Literals
+
+Literals are fixed values in queries. There are
+<ul><li>
+string literals
+</li><li>
+numeric
+</li><li>
+the boolean literals <tt>true</tt> and <tt>false</tt>
+</li><li>
+<tt>null</tt>
+</li><li>
+<tt>undefined</tt>
+</li></ul>
+
+
+<a name="1AqlLiteralsString"></a>
+#### String literals
+
+String literals are enclosed in single or double quotes. The quote
+character within the string literal must be escaped using the
+<tt>\\</tt> symbol. Backslash literals must also be escaped using the
+<tt>\\</tt> symbol.
+
+    "yikes!"
+    "don\'t know"
+    "this is a longer string."
+    "the path separator on Windows is \\\\"
+
+    \'yikes!\'
+    \'don\\\'t know\'
+    \'this is a longer string."
+    \'the path separator on Windows is \\\\\'
+
+The string encoding is always UTF-8. It is currently not possible to use
+arbitrary binary data if it is not UTF-8 encoded. A workaround to use
+binary data is to encode the data using base64 or other algorithms on
+the application side before storing, and decoding it on application side
+after retrieval.
+
+<a name="1AqlLiteralsNumber"></a>
+#### Numeric literals
+
+Numeric literals can be integers or real values. They can optionally be
+signed using the <tt>+</tt> or <tt>-</tt> symbols. The scientific
+notation is supported.
+
+    1
+    42
+    -1
+    -42
+
+    1.23
+    -99.99
+    0.1
+    -4.87e103
+
+All numeric values are treated as 64-bit double-precision values
+internally. The format used is IEEE 754.
+
+<a name="1AqlLiteralsSpecial"></a>
+#### Special values
+
+There are also special predefined literals for the boolean values
+<tt>true</tt> and <tt>false</tt>. There are also predefined
+<tt>null</tt> and <tt>undefined</tt> values.
+
+    true
+    false
+    null
+    undefined
+
+Note: the special predefined literals are case-insensitive.
+
+<a name="1AqlCompound"></a>
+### Compound types
+
+AQL supports two compound types:
+<ul><li>
+documents: a composition of named values, accessible by name
+</li><li>
+array: a composition of unnamed values, accessible by position
+</li></ul>
+
+
+<a name="1AqlCompoundDoc"></a>
+#### Documents
+
+Documents are a composition of zero to many name/value pairs. Document
+attributes can individually accessed by their names.
+
+In its easiest form, a document can be expressed as a reference to the
+current document of a collection that is used in the query. In this case
+the collection alias can be used. The document then contains all
+attributes and attribute values that the referenced document from the
+collection has.
+
+The alternative is to construct a document on-the-fly using a
+<tt>document-declaration</tt>. A <tt>document-declaration</tt> starts
+with the <tt>{</tt> symbol and ends with the <tt>}</tt> symbol.
+
+A <tt>document-declaration</tt> contains zero or many
+<tt>attribute-declaration</tt>s, seperated from each other with the
+<tt>,</tt> symbol. In the simplest case, a document is empty. Its
+declaration would then be:
+
+    { }
+
+Each <tt>attribute-declaration</tt> is a name/value pair. Name and value
+are separated using the <tt>:</tt> symbol.
+
+The syntax for a single <tt>attribute-declaration</tt> is thus:
+
+    attribute-name : attribute-value
+
+The <tt>attribute-name</tt> is an unquoted string. It is not possible to
+use a keyword as an <tt>attribute-name</tt>.
+
+The <tt>attribute-value</tt> can either be a <tt>collection-alias</tt>
+or an <tt>expression</tt>. <tt>expression</tt>s can be constructed using
+literals, names, (nested) documents, arrays, and operators.
+
+    { name : "Fox" }
+    { name : "Fox", age : 15 }
+    { name : "Fox", age : 15, is15: true, likes: { name : "Bird", type : "Robin" } }
+
+<a name="1AqlCompoundArray"></a>
+#### Arrays
+
+The other supported compound type is the array type. Arrays are
+effectively lists of (unnamed) values. Individual array elements can be
+accessed by their position.
+
+An <tt>array-declaration</tt> starts with the <tt>[</tt> symbol and ends
+with the <tt>]</tt> symbol. A <tt>array-declaration</tt> contains zero
+or many <tt>expression</tt>s, seperated from each other with the
+<tt>,</tt> symbol.
+
+In the easiest case, an array is empty and thus looks like:
+
+    [ ]
+
+Array elements can be any legal <tt>expression</tt> values. Nesting of
+arrays is supported.
+
+    [ 1, 2, 3 ]
+    [ -99, "yikes!", [ true, [ "no"], [ ] ], 1 ]
+    [ { "name" : "fox" }, { "name" : "marshal" } ] 
+
+<a name="1AqlOperators"></a>
+### Operators
+
+AQL supports a number of operators that can be used in expressions.
+There are comparison, logical, and arithmetic operators.
+
+<a name="1AqlOperatorsComp"></a>
+#### Comparison operators
+
+The following comparison operators are supported:
+
+<ul><li>
+<tt>==</tt> equality (value equality, values might have different types)
+</li><li>
+<tt>===</tt> strict equality (value and type equality)
+</li><li>
+<tt>!=</tt> inequality (value inequality)
+</li><li>
+<tt>!==</tt> strict inequality (value or type inequality)
+</li><li>
+<tt><</tt>, <tt><=</tt>, <tt>\>=</tt>, <tt>\></tt> less than, less than
+or equal, greater than or equal, greater than
+</li><li>
+<tt>in</tt> tests if a key exists
+</li></ul>
+
+
+    1 > 0
+    true !== null
+    45 <= "yikes!"
+    65 !== "65"
+    65 == 65
+    1.23 < 1.32
+
+The result of each comparison is a boolean value.
+
+<a name="1AqlOperatorsLog"></a>
+#### Logical operators
+
+The following logical operators are supported:
+
+<ul><li>
+<tt>&&</tt> logical <tt>and</tt> operator
+</li><li>
+<tt>||</tt> logical <tt>or</tt> operator
+</li><li>
+<tt>!</tt> logical <tt>not</tt> operator
+</li></ul>
+
+
+    1 && 0
+    true || false
+    !u.isInvalid
+    u.age in [0, 1, 2]
+
+The <tt>!</tt> operator returns boolean value.
+
+The <tt>&&</tt> operator returns the first operand if it evaluates to
+<tt>false</tt>. It returns the result of the evaluation of the second
+operand otherwise.
+
+The <tt>||</tt> operators returns the first operand if it evaluates to
+<tt>true</tt>. Otherwise it returns the result of the evaluation of the
+second operand.
+
+Both <tt>&&</tt> and <tt>||</tt> use short-circuit evaluation and only
+evaluate the second operand if the result of the operation cannot be
+determined by the first operand alone.
+
+<a name="1AqlOperatorsArit"></a>
+#### Arithmetic operators
+
+The following arithmetic operators are supported:
+
+<ul><li>
+<tt>+</tt> addition
+</li><li>
+<tt>-</tt> subtraction
+</li><li>
+<tt>\*</tt> multiplication
+</li><li>
+<tt>/</tt> division
+</li><li>
+<tt>%</tt> modulus
+</li></ul>
+
+
+Unary plus and unary minus are supported as well.
+
+    1 + 1
+    33 - 99
+    12.4 * 4.5
+    13.0 / 0.1
+    23 % 7
+    -15
+    +9.99
+
+<a name="1AQLOperatorsTernary"></a>
+#### Ternary operator
+
+AQL also supports the ternary operator <tt>? :</tt> that can be used for
+conditional evaluation. The syntax is:
+
+    condition-expression ? true-expression : false-expression
+
+If <tt>condition-expression</tt> evaluates to true, the result of the
+ternary operator is the <tt>true-expression</tt>, otherwise, the result
+is the <tt>false-expression</tt>.
+
+<a name="1AQLOperatorsOther"></a>
+#### Other operators
+
+The <tt>+</tt> sign can also be used for string concatenation.
+
+<a name="1AQLOperatorsPrec"></a>
+#### Operator precedence
+
+The operator precedence is as follows (lowest precedence first):
+
+<ul><li>
+<tt>? :</tt> ternary operator
+</li><li>
+<tt>||</tt> logical or
+</li><li>
+<tt>&&</tt> logical and
+</li><li>
+<tt>===</tt>, <tt>!==</tt>, <tt>==</tt>, <tt>!=</tt> equality and
+inequality
+</li><li>
+<tt>IN</tt> in operator
+</li><li>
+<tt><</tt>, <tt><=</tt>, <tt>\>=</tt>, <tt>\></tt> less than, less than
+or equal, greater than or equal, greater than
+</li><li>
+<tt>+</tt>, <tt>-</tt> addition, subtraction
+</li><li>
+<tt>\*</tt>, <tt>/</tt>, <tt>%</tt> multiplication, division, modulus
+</li><li>
+<tt>!</tt> logical not
+</li><li>
+<tt>-</tt>, <tt>+</tt> unary minus, unary plus
+</li><li>
+<tt>.</tt> member access
+</li></ul>
+
+
+Parenthesis (<tt>(</tt> and <tt>)</tt>) can be used to enforce a
+different evaluation order.
+
+<a name="1AqlSelect"></a>
+## Select queries
+
+Select queries can be used to extract data from one or many collections.
+The result can be restricted to certain documents, and the result can
+also be a modified version of the original documents.
+
+An AQL select query has the following structure:
+
+    SELECT select-expression 
+    FROM from-expression 
+    [ WHERE where-expression ]
+    [ ORDER BY order-by-expression ]
+    [ LIMIT limit-expression ]
+
+Note: the terms <tt>SELECT</tt>, <tt>FROM</tt>, <tt>WHERE</tt>,
+<tt>ORDER</tt>, <tt>BY</tt>, and <tt>LIMIT</tt> are keywords.
+
+The select part of a query, consisting of the <tt>SELECT</tt> keyword
+plus the <tt>select-expression</tt> is mandatory, so is the from part,
+consisting of the <tt>FROM</tt> keyword plus the
+<tt>join-expression</tt>.
+
+The where, order by and limit parts are optional.
+
+<a name="1AqlSelectClause"></a>
+### Select clause
+
+The <tt>select-expression</tt> determines the structure of the documents
+to be returned by the select. There are two ways to define the structure
+of the documents to return. Therefore, the <tt>select-expression</tt>
+can either be <tt>collection-alias</tt> or a newly constructed document.
+
+To select all documents from a collection without alteration use the
+following syntax:
+
+    SELECT collection-alias 
+    FROM collection-name collection-alias
+
+Example (assumes there is a collection named <tt>users</tt>):
+
+    SELECT u
+    FROM users u
+
+You can also construct new documents using expressions that may or may
+not contain attributes of the documents found:
+
+    SELECT { } 
+    FROM users u
+
+    SELECT { name: "yikes!" }
+    FROM users u
+
+    SELECT { age: 15, likes: [ "fishing", "swimming"] }
+    FROM users u
+
+    SELECT { name: u.name, age: u.age } 
+    FROM users u
+
+    SELECT { name: u.name, nextAge : u.age + 1 } 
+    FROM users u
+
+    SELECT { person: { name: u.name, age: u.u_age }, likes: [ "fishing", "swimming"] } 
+    FROM users u
+
+Note: document attributes always need to be accessed in combination with
+their <tt>collection-alias</tt>. Furthermore if a document attribute is
+used and it is not defined in the current document, the attribute will
+be assigned a value of <tt>null</tt>.
+
+<a name="1AqlFrom"></a>
+## From clause
+
+An AQL select query must have a from clause. The from clause defines the
+collections that should be accessed by the query. The from clause always
+starts with the <tt>FROM</tt> keyword, following by a list of
+collections.
+
+Each collection must be declared using a <tt>collection-definition</tt>.
+It looks like:
+
+    {collection-name} {collection-alias}
+
+Where <tt>collection-name</tt> is the name of the collection and
+<tt>collection-alias</tt> is its alias.
+
+Specifying an alias is mandatory. Aliases must be unique within the
+context of one query, i.e. the same alias cannot be used multiple times
+in the same query.
+
+The <tt>from-expression</tt> of a query can either consist of a single
+<tt>collection-definition</tt> or multiple joined
+<tt>collection-definition</tt>s.
+
+<a name="1AqlFromSingle"></a>
+### Single collection access
+
+As we've seen before, the <tt>collection-definition</tt> for a single
+collection can look as follows:
+
+    users u
+
+In this case, the collection accessed is named <tt>users</tt> and
+<tt>u</tt> is used as its alias.
+
+<a name="1AqlJoin"></a>
+### Multi collection access (joins)
+
+Data from multiple collections can be accessed together in one query,
+provided the documents match. This is called joining. There are 3
+different types of joins, but all have the same structure:
+
+    left-collection join-type right-collection on-expression
+
+<tt>left-collection</tt> and <tt>right-collection</tt> are simply
+<tt>collection-definition</tt>s. <tt>join-type</tt> is one of
+<ul><li>
+<tt>INNER JOIN</tt>
+</li><li>
+<tt>LEFT JOIN</tt>
+</li><li>
+<tt>RIGHT JOIN</tt>
+</li><li>
+<tt>LIST JOIN</tt>
+</li></ul>
+
+
+The <tt>on-expression</tt> consists of the <tt>ON</tt> keyword, followed
+by a <tt>(</tt> and an expression and is terminated by a <tt>)</tt>
+symbol.
+
+The <tt>left-collection</tt> and <tt>right-collection</tt> values define
+which collections should be joined to together, the <tt>join-types</tt>
+determines how to join, and the <tt>on-expression</tt> determines what
+is considered a match.
+
+Multiple joins are evaluated from left to right.
+
+<a name="1AllInnerJoin"></a>
+#### Inner join
+
+An inner join outputs the documents from both the left and right hand
+sides of the join if, and only if the <tt>on-condition</tt> is true.
+
+    SELECT u
+    FROM users u
+    INNER JOIN locations locs ON (u.id == locs.uid)
+
+There will be one result document for each match found. As each document
+on the left side might match multiple documents on the right side (and
+vice versa), this means that each document from either side might appear
+multiple times in the result.
+
+<a name="1AllOuterJoin"></a>
+#### Left and right (outer) joins
+
+A left (outer) join outputs the documents from both the left and right
+hand sides of the join if, and only if the <tt>on-condition</tt> is
+true.
+
+Additionally, it will output the document on the left hand side of the
+join if no matching document on the right side can be found. If this is
+the case, the right document will be substituted with <tt>null</tt> when
+the result is produced.
+
+    SELECT { name : u.name, latitude : locs.latitude ? locs.latitude : null, longitude : locs.longitude ? locs.longitude : null }
+    FROM users u
+    LEFT JOIN locations locs ON (u.id == locs.uid)
+
+    SELECT { name : u.name, latitude : locs.latitude ? locs.latitude : null, longitude : locs.longitude ? locs.longitude : null }
+    FROM locations locs
+    RIGHT JOIN users u ON (u.id == locs.uid)
+
+There will be one result document for each match found.
+
+As each document on the left side might match multiple documents on the
+right side (and vice versa), this means that each document from either
+side might appear multiple times in the result. If a document on the
+left side has no matching document on the right side, it will be output
+exactly once. Altogether this means all documents from the left hand
+side will be contained in the result set at least once.
+
+A right (outer) join acts like a left (outer join) but the roles of the
+left and right operands are swapped. Thus, right joins are implemented
+as reversed left joins (i.e. left joins with their operands swapped).
+
+<a name="1AllInnerJoin"></a>
+#### Inner join
+
+A list join outputs all documents on the left hand side exactly once,
+and for each document, it produces a list of matching documents of the
+right hand side. The list is produced as an array of complete documents
+of the right hand side.
+
+    SELECT { name : u.name, latitude : locs.latitude ? locs.latitude : null, longitude : locs.longitude ? locs.longitude : null }
+    FROM users u
+    LEFT JOIN locations locs ON (u.id == locs.uid)
+
+    SELECT { name : u.name, latitude : locs.latitude ? locs.latitude : null, longitude : locs.longitude ? locs.longitude : null }
+    FROM locations locs
+    RIGHT JOIN users u ON (u.id == locs.uid)
+
+<a name="1AqlWhere"></a>
+## Where clause
+
+The where clause can be specified to restrict the result to documents
+that match certain criteria.
+
+The where clause is initiated by the <tt>WHERE</tt> keyword, followed by
+an expression that defines the search condition. A document is included
+in the result if the search condition evaluates to <tt>true</tt>.
+
+<a name="1AqlParameter"></a>
+## Parameters
+
+AQL supports usage of query parameters, thus allowing to separate the
+query from the actual parameter values used. It is good practice to
+separate the query from the values because this will prevent the
+(malicious) injection of keywords and other collection names into an
+existing query. This injection would be dangerous because it might
+change the meaning of an existing query.
+
+Using parameters, the meaning of an existing query cannot be changed.
+Parameters can be used everywhere in a query where literals or
+attributes can be used.
+
+Two types of parameters are supported:
+<ul><li>
+<tt>@0</tt> - positional parameter, starting with 0
+</li><li>
+<tt>@name@</tt> - named parameter
+</li></ul>
+
+
+
+
+
+
