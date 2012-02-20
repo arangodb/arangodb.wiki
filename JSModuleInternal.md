@@ -13,6 +13,10 @@ The following functions are used internally.
 </li><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalLogLevel">internal.logLevel</a>
 </li><li>
+<a href="JSModuleInternal#wiki-1JSModuleInternalOutput">internal.output</a>
+</li><li>
+internal.processStat
+</li><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalRead">internal.read</a>
 </li><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalSPrintF">internal.sprintf</a>
@@ -96,6 +100,15 @@ trace
 
     avocado> logLevel("debug");
     "debug"
+
+<a name="1JSModuleInternalOutput"></a>
+<b>internal.output(<em>string1</em>, <em>string2</em>, <em>string3</em>,
+...)</b>
+
+Outputs the arguments to standard output.
+
+    avocado> output("Hallo", " ", "World", "\\n");
+    Hallo World
 
 <a name="1JSModuleInternalRead"></a>
 <b>internal.read(<em>filename</em>)</b>
