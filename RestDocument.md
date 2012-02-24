@@ -67,7 +67,7 @@ Create a document given a collection identifier:
     connection: Keep-Alive
     server: triagens GmbH High-Performance HTTP Server
     etag: "13323664"
-    location: /collection/9496015:13323664
+    location: /collection/9496015/13323664
     content-length: 0
 
 Unknown collection identifier:
@@ -81,7 +81,7 @@ Unknown collection identifier:
     server: triagens GmbH High-Performance HTTP Server
     content-length: 90
 
-    { "error" : true, "message" : "collection /_collection/9496016 not found", "code" : 404}
+    { "error" : true, "message" : "collection /collection/9496016 not found", "code" : 404}
 
 Illegal document:
 
