@@ -309,7 +309,8 @@ Produce a revision conflict:
       "_id" : "9496015:13658604"
       "_rev" : 13865832 }
 
-    > curl --data @- -X PUT --header \'etag: "13865832"\' \\\n>                       --dump - http://localhost:8529/collection/9496015/13658604
+    > curl --data @- -X PUT --header \'etag: "13865832"\'
+    >                       --dump - http://localhost:8529/collection/9496015/13658604
     { "Hallo" : "World" }
 
     HTTP/1.1 204 No Content
@@ -319,7 +320,8 @@ Produce a revision conflict:
     etag: "14252313"
     content-length: 0
 
-    > curl --data @- -X PUT --header \'etag: "13865832"\' \\\n>                       --dump - http://localhost:8529/_document/9496015/13658604
+    > curl --data @- -X PUT --header \'etag: "13865832"\'
+    >                       --dump - http://localhost:8529/_document/9496015/13658604
     { "Hallo" : "World" }
 
     HTTP/1.1 409 Conflict
@@ -333,7 +335,8 @@ Produce a revision conflict:
 
 Last write wins:
 
-    > curl --data @- -X PUT --header \'etag: "13865833"\' \\\n>      --dump - http://localhost:8529/collection/9496015/13658604
+    > curl --data @- -X PUT --header \'etag: "13865833"\'
+    >      --dump - http://localhost:8529/collection/9496015/13658604
     { "Hallo" : "Me" }
 
     HTTP/1.1 409 Conflict
@@ -345,7 +348,8 @@ Last write wins:
       "message" : "document /collection/9496015:13658604 has been altered",
       "code" : 409}
 
-    > curl --data @- -X PUT --header \'etag: "13865833"\' \\\n>      --dump - http://localhost:8529/collection/9496015:13658604?policy=last
+    > curl --data @- -X PUT --header \'etag: "13865833"\'
+    >      --dump - http://localhost:8529/collection/9496015:13658604?policy=last
     { "Hallo" : "Me" }
 
     HTTP/1.1 204 No Content
@@ -357,7 +361,8 @@ Last write wins:
 
 Alternative to ETag header field:
 
-    > curl --data @- -X PUT \\\n>      --dump - http://localhost:8529/collection/9496015:13658604?_rev=1234567
+    > curl --data @- -X PUT
+    >      --dump - http://localhost:8529/collection/9496015:13658604?_rev=1234567
     {}
 
     HTTP/1.1 409 Conflict
@@ -431,7 +436,8 @@ Unknown document identifier:
 
 Revision conflict:
 
-    > curl -X DELETE --header \'etag: "13865833"\' \\\n>                --dump - http://localhost:8529/collection/9496015/13658604
+    > curl -X DELETE --header \'etag: "13865833"\'
+    >                --dump - http://localhost:8529/collection/9496015/13658604
     HTTP/1.1 409 Conflict
     content-type: application/json
     connection: Keep-Alive
