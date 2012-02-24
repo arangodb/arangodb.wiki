@@ -444,12 +444,15 @@ You can also supply the etag using the parameter "\_rev" instead of an
 <a name="1RestCollectionHead"></a> reads a single document head
 
 <b>HEAD
-/collection/<em>collection-identifier</em>/<em>document-identifier</em></b></tt>
-<tt><b>HEAD
-/collection/<em>collection-identifier</em>/<em>document-reference</em></b></tt>
-<tt><b>HEAD
-/collection/<em>collection-name</em>/<em>document-identifier</em></b></tt>
-<tt><b>HEAD
+/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
+
+<b>HEAD
+/collection/<em>collection-identifier</em>/<em>document-reference</em></b>
+
+<b>HEAD
+/collection/<em>collection-name</em>/<em>document-identifier</em></b>
+
+<b>HEAD
 /collection/<em>collection-name</em>/<em>document-reference</em></b>
 
 Like <tt>GET</tt>, but does not return the body.
