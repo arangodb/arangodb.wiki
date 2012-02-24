@@ -443,6 +443,38 @@ You can also supply the etag using the parameter "\_rev" instead of an
 
 <a name="1RestCollectionHead"></a> reads a single document head
 
+<b>HEAD
+/collection/<em>collection-identifier</em>/<em>document-identifier</em></b></tt>
+<tt><b>HEAD
+/collection/<em>collection-identifier</em>/<em>document-reference</em></b></tt>
+<tt><b>HEAD
+/collection/<em>collection-name</em>/<em>document-identifier</em></b></tt>
+<tt><b>HEAD
+/collection/<em>collection-name</em>/<em>document-reference</em></b>
+
+Like <tt>GET</tt>, but does not return the body.
+
+<b>Examples</b>
+
+    > curl --data \'@\'- -X POST --dump - http://localhost:8529/collection/examples
+    { "Hallo" : "World" }
+
+    HTTP/1.1 201 Created
+    content-type: text/plain;charset=utf-8
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    etag: "13658605"
+    location: /collection/9496015/13658604
+    content-length: 0
+
+    > curl -X HEAD --dump - http://localhost:8529/collection/9496015/13658604
+    HTTP/1.1 200 OK
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    etag: "13658605"
+    content-length: 0
+
 <hr>
 
 

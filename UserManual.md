@@ -13,6 +13,11 @@
 </li></ol>
 </li><li>
 <a href="AQL">Avocado Query Language (AQL)</a>
+<ol><li>
+Optimizer
+</li><li>
+<a href="IndexUsage">Index usage</a>
+</li></ol>
 </li><li>
 <a href="AvocadoScript">Avocado Script</a>
 <ol><li>
