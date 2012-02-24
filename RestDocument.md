@@ -52,7 +52,7 @@ then a <tt>HTTP 400</tt> is returned.
 
 <b>POST /collection/<em>collection-name</em></b>
 
-Same as above. Instead of a collection identifier, a collection name
+Same as above. Instead of a collection identifier, a
 <em>collection-name</em> can be given.
 
 <b>Examples</b>
@@ -106,7 +106,7 @@ Create a document given a collection name:
     connection: Keep-Alive
     server: triagens GmbH High-Performance HTTP Server
     etag: "13389200"
-    location: /collection/9496015:13389200
+    location: /collection/9496015/13389200
     content-length: 0
 
 <hr>
