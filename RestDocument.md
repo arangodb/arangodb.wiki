@@ -113,7 +113,99 @@ Create a document given a collection name:
 
 
 
-<a name="1RestCollectionRead"></a>
+<a name="1RestCollectionRead"></a> reads a single document
+
+<b>GET
+/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
+
+Returns the document identified by <em>document-identifier</em> from the
+collection identified by <em>collection-identifier</em>.
+
+If the document exists, then a <tt>HTTP 200</tt> is returned and the
+JSON representation of the document is the body of the response.
+
+If the document-reference points to a non-existing document, then a
+<tt>HTTP 404</tt> is returned and the body contains an error document.
+
+<b>GET
+/collection/<em>collection-identifier</em>/<em>document-reference</em></b>
+
+Same as above. Instead of a document identifier, a
+<em>document-reference</em> can be given.
+
+<b>GET
+/collection/<em>collection-name</em>/<em>document-identifier</em></b>
+
+Same as above. Instead of a collection identifier, a
+<em>collection-name</em> can be given.
+
+<b>Examples</b>
+
+Use a collection and document identfier:
+
+    > curl --data \'@\'- -X POST --dump - http://localhost:8529/collection/examples
+    { "Hallo" : "World" }
+
+    HTTP/1.1 201 Created
+    content-type: text/plain;charset=utf-8
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    etag: "13658605"
+    location: /collection/9496015/13658604
+    content-length: 0
+
+    > curl -X GET --dump - http://localhost:8529/collection/9496015/13658604
+    HTTP/1.1 200 OK
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    etag: "13658605"
+    content-length: 43
+
+    { "Hallo" : "World",
+      "_id" : "9496015:13658604",
+      "_rev" : 13658605 }
+
+Use a collection name and document reference:
+
+    > curl -X GET --dump - http://localhost:8529/collection/example/9496015:13658604
+    HTTP/1.1 200 OK
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    etag: "13658605"
+    content-length: 43
+
+    { "Hallo" : "World",
+      "_id" : "9496015:13658604",
+      "_rev" : 13658605 }
+
+Unknown document identifier:
+
+    > curl --dump - http://localhost:8529/collection/145168/2176785
+    HTTP/1.1 404 Not Found
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    content-length: 94
+
+    { "error" : true, 
+      "message" : "document /collection/145168/2176785 not found", 
+      "code" : 404 }
+
+Unknown collection identifier:
+
+    > curl --dump - http://localhost:8529/collection/145169/2176785
+    HTTP/1.1 404 Not Found
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    content-length: 94
+
+    { "error" : true, 
+      "message" : "collection /collection/145169 not found", 
+      "code" : 404 }
+
 <hr>
 
 
