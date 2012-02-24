@@ -46,6 +46,8 @@ for edges
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gac6f92d4f6f827d19cdc4e9198ed922fe">ensureHashIndex</a>
 </li><li>
+<a href="group#wiki-#wiki-VocBase#wiki-1ga325931ee5992747f69291ef3c5e63274">ensureMultiHashIndex</a>
+</li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gad021ece734c554af172d6defc88aa6cb">getIndexes</a>
 </li></ul>
 

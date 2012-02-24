@@ -7,33 +7,38 @@ modify a document, you can use the "ETag" field to detect conflicts.
 
 <hr>
 
-<ol><li>
-<a href="RestDocument#wiki-1RestDocumentCreate">POST /_document</a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentRead">GET /_document</a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentUpdate">PUT /_document</a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_document</a>
-</li></ol>
-
-
 
 <hr>
 
 
 
-<a name="1RestDocumentCreate"></a> <b>POST
-/_document/<em>collection-identifier</em></b>
+<a name="1RestCollectionCreate"></a> <b>POST
+/collection/<em>collection-identifier</em></b>
 
 Creates a new document in the collection identified by the
 <em>collection-identifier</em>. A JSON representation of the document
-must be passed in the body of the POST request. If the document was
-created, then a <tt>HTTP 201</tt> is returned and the "Location" header
-contains the path to the newly created document. The "ETag" contains the
-revision of the newly created document.
+must be passed in the body of the POST request.
 
-    > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/9496015
+If the document was created, then a <tt>HTTP 201</tt> is returned and
+the "Location" header contains the path to the newly created document.
+The "ETag" contains the revision of the newly created document.
+
+If the <em>collection-identifier</em> is unknown, then a <tt>HTTP
+404</tt> is returned.
+
+If the body does not contain a valid JSON representation of an document,
+then a <tt>HTTP 400</tt> is returned.
+
+<b>POST /collection/<em>collection-name</em></b>
+
+Same as above. Instead of a collection identifier, a collection name
+<em>collection-name</em> can be given.
+
+<b>Examples</b>
+
+Create a document given a collection identifier:
+
+    > curl --data \'@\'- -X POST --dump - http://localhost:8529/collection/9496015
     { "Hallo" : "World" }
 
     HTTP/1.1 201 Created
@@ -41,13 +46,12 @@ revision of the newly created document.
     connection: Keep-Alive
     server: triagens GmbH High-Performance HTTP Server
     etag: "13323664"
-    location: /_document/9496015:13323664
+    location: /collection/9496015:13323664
     content-length: 0
 
-If the <em>collection-identifier</em> is unknown, then a <tt>HTTP
-404</tt> is returned.
+Unknown collection identifier:
 
-    > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/9496016
+    > curl --data \'@\'- -X POST --dump - http://localhost:8529/collection/9496016
     { "Hallo" : "World" }
 
     HTTP/1.1 404 Not Found
@@ -58,10 +62,9 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP
 
     { "error" : true, "message" : "collection /_collection/9496016 not found", "code" : 404}
 
-If the body does not contain a valid JSON representation of an document,
-then a <tt>HTTP 400</tt> is returned.
+Illegal document:
 
-    > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/9496015
+    > curl --data \'@\'- -X POST --dump - http://localhost:8529/collection/9496015
     { Hallo }
 
     HTTP/1.1 400 Bad Request
@@ -72,11 +75,9 @@ then a <tt>HTTP 400</tt> is returned.
 
     { "error" : true, "message" : "expecting attribute name", "code" : 400}
 
-<b>POST /_document/<em>collection-name</em></b>
+Create a document given a collection name:
 
-Creates a new document in the collection named <em>collection-name</em>.
-
-    > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/examples
+    > curl --data \'@\'- -X POST --dump - http://localhost:8529/collection/examples
     { "Hallo" : "World" }
 
     HTTP/1.1 201 Created
@@ -84,58 +85,19 @@ Creates a new document in the collection named <em>collection-name</em>.
     connection: Keep-Alive
     server: triagens GmbH High-Performance HTTP Server
     etag: "13389200"
-    location: /_document/9496015:13389200
+    location: /collection/9496015:13389200
     content-length: 0
 
-<a name="1RestDocumentRead"></a> <b>GET
-/_document/<em>document-reference</em></b>
-
-Returns the document referenced by <em>document-reference</em>. If the
-document exists, then a <tt>HTTP 200</tt> is returned and the JSON
-representation of the document is the body of the response.
-
-    > curl --data \'@\'- -X POST --dump - http://localhost:8529/_document/examples
-    { "Hallo" : "World" }
-
-    HTTP/1.1 201 Created
-    content-type: text/plain;charset=utf-8
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13658604"
-    location: /_document/9496015:13658604
-    content-length: 0
-
-    > curl -X GET --dump - http://localhost:8529/_document/9496015:13658604
-    HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13658604"
-    content-length: 43
-
-    {"Hallo":"World","_id":"9496015:13658604"}
-
-If the document-reference points to a non-existing document, then a
-<tt>HTTP 404</tt> is returned and the body contains an error document.
-
-    > curl --dump - http://localhost:8529/_document/145168:2176785
-    HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    content-length: 94
-
-    { "error" : true, "message" : "document /_document/145168:2176785 not found", "code" : 404}
-
-<a name="1RestDocumentUpdate"></a> <b>PUT
-/_document/<em>document-reference</em></b>
+<a name="1RestCollectionRead"></a>
+<a name="1RestCollectionUpdate"></a> <b>PUT
+/collection/<em>collection-identifier</em>/<em>document-reference</em></b>
 
 Updates the document referenced by <em>document-reference</em>. If the
 document exists and could be updated, then a <tt>HTTP 201</tt> is
 returned and the "ETag" header contains the new revision of the
 document.
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/_document/9496015:13658604
+    > curl --data @- -X PUT --dump - http://localhost:8529/collection/9496015/9496015:13658604
     { "Hallo" : "You" }
 
     HTTP/1.1 204 No Content
@@ -145,7 +107,7 @@ document.
     etag: "13865832"
     content-length: 0
 
-    > curl -X GET --dump - http://localhost:8529/_document/9496015:13658604
+    > curl -X GET --dump - http://localhost:8529/collection/9496015/9496015:13658604
     HTTP/1.1 200 OK
     content-type: application/json
     connection: Keep-Alive
@@ -153,11 +115,13 @@ document.
     etag: "13865832"
     content-length: 41
 
-    {"Hallo":"You","_id":"9496015:13658604"}
+    { "Hallo" : "You", 
+      "_id" : "9496015:13658604",
+      "_rev" : 13865832 }
 
 If the document does not exists, then a <tt>HTTP 404</tt> is returned.
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/_document/9496015:13658605
+    > curl --data @- -X PUT --dump - http://localhost:8529/collection/9496015/9496015:13658605
     {}
 
     HTTP/1.1 404 Not Found
@@ -166,7 +130,9 @@ If the document does not exists, then a <tt>HTTP 404</tt> is returned.
     server: triagens GmbH High-Performance HTTP Server
     content-length: 95
 
-    { "error" : true, "message" : "document /_document/9496015:13658605 not found", "code" : 404}
+    { "error" : true, 
+      "message" : "document /collection/9496015/9496015:13658605 not found",
+      "code" : 404 }
 
 If an etag is supplied in the "ETag" field, then the AvocadoDB checks
 that the revision of the document is equal to the etag. If there is a
@@ -205,7 +171,7 @@ performed.
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
 <b>PUT
-/_document/<em>document-reference</em>?policy=<em>policy</em></b>
+/collection/<em>collection-identifier</em>/<em>document-reference</em>?policy=<em>policy</em></b>
 
 As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is
 <tt>last</tt>, then the last write will win.
@@ -239,7 +205,8 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is
     etag: "14384917"
     content-length: 0
 
-<b>PUT /*document/<em>document-reference</em>?*rev=<em>etag</em></b>
+<b>PUT
+/collection/<em>collection-identifier</em>/<em>document-reference</em>?\_rev=<em>etag</em></b>
 
 You can also supply the etag using the parameter "\_rev" instead of an
 "ETag" header.
@@ -265,7 +232,7 @@ You can also supply the etag using the parameter "\_rev" instead of an
 
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
-<a name="1RestDocumentDelete"></a> <b>DELETE
+<a name="1RestCollectionDelete"></a> <b>DELETE
 /_document/<em>document-reference</em></b>
 
 Deletes the document referenced by <em>document-reference</em>. If the
@@ -335,3 +302,7 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is
 
 You can also supply the etag using the parameter "\_rev" instead of an
 "ETag" header.
+
+<a name="1RestCollectionHead"></a> reads a single document head
+
+<a name="1RestCollectionReadAll"></a>

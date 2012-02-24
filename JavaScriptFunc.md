@@ -251,6 +251,46 @@ returned.
       "_id" : "48956356:74843076" }
     ...more results...
 
+<b>ensureMutliHashIndex(<em>field1</em>, <em>field2</em>, ...,
+<em>fieldn</em>)</b>
+
+Creates a non-unique hash index on all documents using attributes as
+paths to the fields. At least one attribute must be given. All
+documents, which do not have the attribute path or with one or more
+values that are not suitable, are ignored.
+
+In case that the index was successfully created, the index indetifier is
+returned.
+
+    avocado> db.geo2.drop();
+    true
+
+    avocado> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
+    23735273
+
+    avocado> for (i = -90;  i <= 90;  i += 10) 
+    .......>   for (j = -180; j <= 180; j += 10)
+    .......>     db.geo2.save({ name : "Name" + i + "-" + j,
+    .......>                    location: { latitude : i,
+    .......>                                longitude : j } });
+
+    avocado> db.geo2.near(0,0);
+    { "location" : { "latitude" : 0, "longitude" : 0 },
+      "name" : "Name0-0", 
+      "_id" : "48956356:73466820" }
+    { "location" : { "latitude" : 0, "longitude" : -10 },
+      "name" : "Name0--10",
+      "_id" : "48956356:73401284" }
+    .
+    .
+    { "location" : { "latitude" : 20, "longitude" : -10 },
+      "name" : "Name20--10",
+      "_id" : "48956356:75891652" }
+    { "location" : { "latitude" : 10, "longitude" : 20 },
+      "name" : "Name10-20",
+      "_id" : "48956356:74843076" }
+    ...more results...
+
 <b>getIndexes()</b>
 
 Returns a list of all indexes defined for the collection.
