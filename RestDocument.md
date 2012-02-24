@@ -7,6 +7,27 @@ modify a document, you can use the "ETag" field to detect conflicts.
 
 <hr>
 
+<ol><li>
+<a href="RestDocument#wiki-1RestCollectionCreate">POST
+/collection/<cid></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionRead">GET
+/collection/<cid>/<doc-ref></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionUpdate">PUT
+/collection/<cid>/<doc-ref></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionDelete">DELETE
+/collection/<cid>/<doc-ref></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionHead">HEAD
+/collection/<cid>/<doc-ref></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionReadAll">GET
+/collection/<cid></a>
+</li></ol>
+
+
 
 <hr>
 
@@ -88,7 +109,15 @@ Create a document given a collection name:
     location: /collection/9496015:13389200
     content-length: 0
 
+<hr>
+
+
+
 <a name="1RestCollectionRead"></a>
+<hr>
+
+
+
 <a name="1RestCollectionUpdate"></a> <b>PUT
 /collection/<em>collection-identifier</em>/<em>document-reference</em></b>
 
@@ -232,6 +261,10 @@ You can also supply the etag using the parameter "\_rev" instead of an
 
     { "error" : true, "message" : "document /_document/9496015:13658604 is been altered", "code" : 409}
 
+<hr>
+
+
+
 <a name="1RestCollectionDelete"></a> <b>DELETE
 /_document/<em>document-reference</em></b>
 
@@ -303,6 +336,14 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is
 You can also supply the etag using the parameter "\_rev" instead of an
 "ETag" header.
 
+<hr>
+
+
+
 <a name="1RestCollectionHead"></a> reads a single document head
+
+<hr>
+
+
 
 <a name="1RestCollectionReadAll"></a>
