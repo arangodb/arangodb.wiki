@@ -124,7 +124,10 @@ collection identified by <em>collection-identifier</em>.
 If the document exists, then a <tt>HTTP 200</tt> is returned and the
 JSON representation of the document is the body of the response.
 
-If the document-reference points to a non-existing document, then a
+If the collection identifier points to a non-existing collection, then a
+<tt>HTTP 404</tt> is returned and the body contains an error document.
+
+If the document identifier points to a non-existing document, then a
 <tt>HTTP 404</tt> is returned and the body contains an error document.
 
 <b>GET
@@ -138,6 +141,12 @@ Same as above. Instead of a document identifier, a
 
 Same as above. Instead of a collection identifier, a
 <em>collection-name</em> can be given.
+
+<b>GET
+/collection/<em>collection-name</em>/<em>document-reference</em></b>
+
+Same as above with <em>collection-name</em> and
+<em>document-reference</em>.
 
 <b>Examples</b>
 
