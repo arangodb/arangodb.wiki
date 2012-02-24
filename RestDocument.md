@@ -113,9 +113,7 @@ Create a document given a collection name:
 
 
 
-<a name="1RestCollectionRead"></a> reads a single document
-
-<b>GET
+<a name="1RestCollectionRead"></a> <b>GET
 /collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
 
 Returns the document identified by <em>document-identifier</em> from the
