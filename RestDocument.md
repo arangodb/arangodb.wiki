@@ -10,22 +10,22 @@ revision of a document can be checking using the HTTP method HEAD.
 
 <ol><li>
 <a href="RestDocument#wiki-1RestCollectionCreate">POST
-/collection/<cid></a>
+/collection/<collection-identifier></a>
 </li><li>
 <a href="RestDocument#wiki-1RestCollectionRead">GET
-/collection/<cid>/<doc-ref></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionUpdate">PUT
-/collection/<cid>/<doc-ref></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionDelete">DELETE
-/collection/<cid>/<doc-ref></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionHead">HEAD
-/collection/<cid>/<doc-ref></a>
+/collection/<collection-identifier>/<document-identifier></a>
 </li><li>
 <a href="RestDocument#wiki-1RestCollectionReadAll">GET
-/collection/<cid></a>
+/collection/<collection-identifier></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionUpdate">PUT
+/collection/<collection-identifier>/<document-identifier></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionDelete">DELETE
+/collection/<collection-identifier>/<document-identifier></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionHead">HEAD
+/collection/<collection-identifier>/<document-identifier></a>
 </li></ol>
 
 
@@ -39,7 +39,7 @@ revision of a document can be checking using the HTTP method HEAD.
 
 Creates a new document in the collection identified by the
 <em>collection-identifier</em>. A JSON representation of the document
-must be passed in the body of the POST request.
+must be passed as the body of the POST request.
 
 If the document was created successfully, then a <tt>HTTP 201</tt> is
 returned and the "Location" header contains the path to the newly
@@ -193,7 +193,8 @@ Unknown collection identifier:
 
 
 
-<b>GET /collection/<em>collection-identifier</em></b>
+<a name="1RestCollectionReadAll"></a> <b>GET
+/collection/<em>collection-identifier</em></b>
 
 Returns the URI for all documents from the collection identified by
 <em>collection-identifier</em>.
@@ -225,7 +226,7 @@ given.
 <a name="1RestCollectionUpdate"></a> <b>PUT
 /collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
 
-Updates the document identifier by <em>document-identifier</em> in the
+Updates the document identified by <em>document-identifier</em> in the
 collection identified by <em>collection-identifier</em>. If the document
 exists and could be updated, then a <tt>HTTP 201</tt> is returned and
 the "ETag" header field contains the new revision of the document.
@@ -332,15 +333,7 @@ Produce a revision conflict:
 
 Last write wins:
 
-    > curl -X GET --dump - http://localhost:8529/collection/9496015/13658604
-    HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "14252313"
-    content-length: 43
-
-    > curl --data @- -X PUT --header \'etag: "13865833"\' \\\n>                       --dump - http://localhost:8529/collection/9496015/13658604
+    > curl --data @- -X PUT --header \'etag: "13865833"\' \\\n>      --dump - http://localhost:8529/collection/9496015/13658604
     { "Hallo" : "Me" }
 
     HTTP/1.1 409 Conflict
@@ -349,10 +342,10 @@ Last write wins:
     server: triagens GmbH High-Performance HTTP Server
 
     { "error" : true,
-      "message" : "document /_document/9496015:13658604 has been altered",
+      "message" : "document /collection/9496015:13658604 has been altered",
       "code" : 409}
 
-    > curl --data @- -X PUT --header \'etag: "13865833"\' \\\n>                       --dump - http://localhost:8529/_document/9496015:13658604?policy=last
+    > curl --data @- -X PUT --header \'etag: "13865833"\' \\\n>      --dump - http://localhost:8529/collection/9496015:13658604?policy=last
     { "Hallo" : "Me" }
 
     HTTP/1.1 204 No Content
@@ -364,17 +357,7 @@ Last write wins:
 
 Alternative to ETag header field:
 
-    > curl -X GET --dump - http://localhost:8529/collection/9496015:13658604
-    HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "14755542"
-
-    { "_id":"9496015:13658604",
-      "_rev" : 14755542 }
-
-    > curl --data @- -X PUT --dump - http://localhost:8529/collection/9496015:13658604?_rev=1234567
+    > curl --data @- -X PUT \\\n>      --dump - http://localhost:8529/collection/9496015:13658604?_rev=1234567
     {}
 
     HTTP/1.1 409 Conflict
@@ -448,7 +431,7 @@ Unknown document identifier:
 
 Revision conflict:
 
-    > curl -X DELETE --header \'etag: "13865833"\' --dump - http://localhost:8529/collection/9496015/13658604
+    > curl -X DELETE --header \'etag: "13865833"\' \\\n>                --dump - http://localhost:8529/collection/9496015/13658604
     HTTP/1.1 409 Conflict
     content-type: application/json
     connection: Keep-Alive
@@ -476,33 +459,3 @@ Like <tt>GET</tt>, but does not return the body.
     server: triagens GmbH High-Performance HTTP Server
     etag: "13658605"
     content-length: 0
-
-<hr>
-
-
-
-<a name="1RestCollectionReadAll"></a> <b>GET
-/collection/<em>collection-identifier</em></b>
-
-Returns the URI for all documents from the collection identified by
-<em>collection-identifier</em>.
-
-Instead of a <em>collection-identifier</em>, a collection name can be
-given.
-
-<b>Examples</b>
-
-    > curl -X GET --dump - http://localhost:8529/collection/173560
-    HTTP/1.1 200 OK
-    connection: Keep-Alive
-    content-type: application/json
-    server: triagens GmbH High-Performance HTTP Server
-
-    { "documents" : [
-        "/collection/173560/1973117",
-        "/collection/173560/1854703",
-        "/collection/173560/1946150",
-        "/collection/173560/2075398",
-        "/collection/173560/1680888"
-      ]
-    }
