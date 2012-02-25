@@ -1,19 +1,4 @@
-# Compiling the AvocadoDB
-
-<hr>
-
-<ol><li>
-<a href="Compiling#wiki-1CompilingPrerequisites">Basic System
-Requirements</a>
-</li><li>
-<a href="Compiling#wiki-1CompilingGeneral">Compiling the AvocadoDB</a>
-</li></ol>
-
-
-
-<hr>
-
-
+# Compiling the AvocadoDB from scratch
 
 The following sections describe how to compile and build the AvocadoDB
 from scratch. The AvocadoDB will compile on most Linux and Mac OS X
@@ -22,99 +7,120 @@ source. The AvocadoDB has been tested with the GNU C++ compiler, but
 should compile with any Posix compliant compiler. Please let us know,
 whether you successfully compiled it with another C++ compiler.
 
-<a name="1CompilingPrerequisites"></a>
-## Basic System Requirements
+There are possibilities:
 
-Verify that your system contains
+<ul><li>
+all-in-one: this version contains the source code of the AvocadoDB, all
+generated files from the autotools, FLEX, and BISON as well as a version
+of V8, libev and boost
+</li></ul>
+
+
+<ul><li>
+devel: this version contains the development version of the AvocadoDB.
+Use this branch, if you want to make changes to AvocadoDB source.
+</li></ul>
+
+
+The devel version requires a complete development environment, while the
+all-in-one version allows you to compile the AvocadoDB without
+installing all the prerequisites. The disadvantage is that it takes
+longer to compile and you cannot make changes to the flex or bison
+files.
+
+<hr>
+
+<ol><li>
+<a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a>
+<ol><li>
+<a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System
+Requirements</a>
+</li><li>
+<a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>
+</li><li>
+<a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>
+</li><li>
+<a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>
+</li><li>
+<a href="Compiling#wiki-1CompilingAIOTest">Test</a>
+</li><li>
+<a href="Compiling#wiki-1CompilingAIOInstall">Install</a>
+</li></ol>
+</li><li>
+<a href="Compiling#wiki-1CompilingDevel">Devel Version</a>
+<ol><li>
+<a href="Compiling#wiki-1CompilingDevelPrerequisites">Basic System
+Requirements</a>
+</li><li>
+<a href="Compiling#wiki-1DownloadSourceDevel">Download the Source</a>
+</li><li>
+<a href="Compiling#wiki-1CompilingDevelSetup">Setup</a>
+</li><li>
+<a href="Compiling#wiki-1CompilingDevelConfigure">Configure</a>
+</li></ol>
+</li></ol>
+
+
+
+<hr>
+
+
+
+<a name="1CompilingAIO"></a>
+## All-In-One Version
+
+<a name="1CompilingAIOPrerequisites"></a>
+### Basic System Requirements
+
+Verify that your system contains:
 
 <ul><li>
 the GNU C++ compiler "g++" and standard C++ libraries
 </li><li>
-the GNU autotools (autoconf, automake)
-</li><li>
 the GNU make
-</li><li>
-the GNU scanner generator FLEX
-</li><li>
-the GNU parser generator BISON
 </li></ul>
 
 
-In addition you will need the following libraries
+In addition you will need the following libraries:
 
 <ul><li>
-libev in version 3 or 4
-</li><li>
-Google's V8 engine
-</li><li>
 the GNU readline library
 </li><li>
 the GNU ncurses library in version 5 or 6
-</li><li>
-boost header files, at least version 1.33
 </li></ul>
 
 
-Some distributions, for example Centos 5, provide only very out-dated
-versions of FLEX, BISON, and the V8 engine. In that case you need to
-compile newer versions of the programs and/or libraries.
+Under Mac OS X you also need to install:
 
-<a name="1CompilingGeneral"></a>
-## Compiling the AvocadoDB
+<ul><li>
+Xcode
+</li><li>
+scons
+</li></ul>
 
-<a name="1DownloadSource"></a>
+
+<a name="1DownloadSourceAIO"></a>
 ### Download the Source
 
 Download the latest source using GIT:
 
 <tt>git clone git://github.com/triAGENS/AvocadoDB.git</tt>
 
-<a name="1Prerequisites"></a>
-### Prerequisites
-
-Install or download the prerequisites
-
-<ul><li>
-boost development package (see www.boost.org), at least version 1.33
-</li><li>
-Google's V8 engine (see code.google.com/p/v8)
-</li><li>
-libev (see software.schmorp.de/pkg/libev.html)
-</li></ul>
-
-
-Most linux systems already supply RPM or DEP for there packages. Please
-note that you have to install the development packages.
-
-<a name="1Setup"></a>
-### Setup
+<a name="1CompilingAIOConfigure"></a>
+### Configure
 
 Switch into the AvocadoDB directory
 
 <tt>cd AvocadoDB</tt>
 
-The source tarball contains a pre-generated "configure" script. You can
-regenerate this script by using the GNU auto tools. In order to do so,
-execute
-
-<tt>make setup</tt>
-
-This will call aclocal, autoheader, automake, and autoconf in the
-correct order.
-
-<a name="1Configure"></a>
-### Configure
-
 In order to configure the build environment execute
 
 <tt>./configure</tt>
 
-to setup the makefiles. This will check for the various system
-characteristics and installed libraries. If the configure scripts fail
-to find the boost library, check that C++ is installed and working and
-that the boost-devel package was successfully installed.
+to setup the makefiles. This will check the various system
+characteristics and installed libraries.
 
-<a name="1Compile"></a>
+<a name="1CompilingAIOCompile"></a>
 ### Compile
 
 Compile the program by executing
@@ -125,7 +131,7 @@ This will compile the AvocadoDB and create a binary of the server in
 
 <tt>./avocadodb</tt>
 
-<a name="1Test"></a>
+<a name="1CompilingAIOTest"></a>
 ### Test
 
 Check the binary by starting it using the command line.
@@ -151,7 +157,7 @@ This should produce a JSON object like
 
 as result.
 
-<a name="1Install"></a>
+<a name="1CompilingAIOInstall"></a>
 ### Install
 
 Install everything by executing
@@ -160,3 +166,99 @@ Install everything by executing
 
 You must be root to do this or at least have write permission to the
 corresponding directories.
+
+<a name="1CompilingDevel"></a>
+## Devel Version
+
+<a name="1CompilingDevelPrerequisites"></a>
+### Basic System Requirements
+
+Verify that your system contains
+
+<ul><li>
+the GNU C++ compiler "g++" and standard C++ libraries
+</li><li>
+the GNU autotools (autoconf, automake)
+</li><li>
+the GNU make
+</li><li>
+the GNU scanner generator FLEX, at least version 2.3.35
+</li><li>
+the GNU parser generator BISON, at least version 2.4
+</li></ul>
+
+
+In addition you will need the following libraries
+
+<ul><li>
+libev in version 3 or 4
+</li><li>
+Google's V8 engine
+</li><li>
+the GNU readline library
+</li><li>
+the GNU ncurses library in version 5 or 6
+</li><li>
+boost header files, at least version 1.33
+</li></ul>
+
+
+Some distributions, for example Centos 5, provide only very out-dated
+versions of FLEX, BISON, and the V8 engine. In that case you need to
+compile newer versions of the programs and/or libraries.
+
+Install or download the prerequisites
+
+<ul><li>
+boost development package (see www.boost.org)
+</li><li>
+Google's V8 engine (see code.google.com/p/v8)
+</li><li>
+libev (see software.schmorp.de/pkg/libev.html)
+</li></ul>
+
+
+if neccessary. Most linux systems already supply RPM or DEP for there
+packages. Please note that you have to install the development packages.
+
+<a name="1DownloadSourceDevel"></a>
+### Download the Source
+
+Download the latest source using GIT:
+
+<tt>git clone git://github.com/triAGENS/AvocadoDB.git</tt>
+
+<a name="1CompilingDevelSetup"></a>
+### Setup
+
+Switch into the AvocadoDB directory
+
+<tt>cd AvocadoDB</tt>
+
+The source tarball contains a pre-generated "configure" script. You can
+regenerate this script by using the GNU auto tools. In order to do so,
+execute
+
+<tt>make setup</tt>
+
+This will call aclocal, autoheader, automake, and autoconf in the
+correct order.
+
+<a name="1CompilingDevelConfigure"></a>
+### Configure
+
+In order to configure the build environment execute
+
+<tt>./configure --disable-all-in-one --enable-bison --enable-flex</tt>
+
+to setup the makefiles. This will check for the various system
+characteristics and installed libraries. If the configure scripts fail
+to find the boost library, check that C++ is installed and working and
+that the boost-devel package was successfully installed.
+
+Specifying <tt>disable-all-in-one</tt> will tell the build system to use
+the installed system versions of boost, V8, and libev instead of
+compiling these libaries in the make run.
+
+Now continue with
+<a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>.

@@ -14,8 +14,6 @@ field selection (aka projection)
 </li><li>
 sorting
 </li><li>
-cursors
-</li><li>
 pagination of the result-set
 </li></ul>
 
@@ -131,11 +129,17 @@ A query can also be executed using <tt>hasNext</tt> and <tt>next</tt>.
 Next steps:
 
 <ul><li>
-learn about <a href="GeoCoordinates">geo coordinates</a>
+learn about SelectionByExample
 </li><li>
-learn about <a href="Pagination">pagination</a>
+learn about FieldSelection
 </li><li>
-look at all the <a href="JavaScriptFunc">functions</a>
+learn about Sorting
+</li><li>
+learn about <a href="Pagination">Pagination</a>
+</li><li>
+learn about <a href="GeoCoordinates">Geo Coordinates</a>
+</li><li>
+look at all the <a href="JavaScriptFunc">JavaScript Functions</a>
 </li></ul>
 
 

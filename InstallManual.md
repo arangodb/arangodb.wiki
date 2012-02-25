@@ -1,10 +1,9 @@
 # AvocadoDB Installation Manual
 
 <ol><li>
-Building the AvocadoDB from Scratch
-<ol><li>
-<a href="Compiling">Compiling the AvocadoDB</a>
-</li></ol>
+<a href="Installing">Installing the AvocadoDB</a>
+</li><li></li><li>
+<a href="Compiling">Compiling the AvocadoDB from scratch</a>
 </li></ol>
 
 

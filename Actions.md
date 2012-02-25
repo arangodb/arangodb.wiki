@@ -128,8 +128,6 @@ Next steps: learn more about
 
 <ul><li>
 <a href="DefineAction">Defining an Action</a>
-</li><li>
-<a href="ActionsQueryBuilding">Query Building Functions for Actions</a>
 </li></ul>
 
 

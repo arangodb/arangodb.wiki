@@ -211,6 +211,86 @@ returned.
       "_id" : "48956356:74843076" }
     ...more results...
 
+<b>ensureHashIndex(<em>field1</em>, <em>field2</em>, ...,
+<em>fieldn</em>)</b>
+
+Creates a hash index on all documents using attributes as paths to the
+fields. At least one attribute must be given. The value of this
+attribute must be a list. All documents, which do not have the attribute
+path or with ore or more values that are not suitable, are ignored.
+
+In case that the index was successfully created, the index indetifier is
+returned.
+
+    avocado> db.geo2.drop();
+    true
+
+    avocado> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
+    23735273
+
+    avocado> for (i = -90;  i <= 90;  i += 10) 
+    .......>   for (j = -180; j <= 180; j += 10)
+    .......>     db.geo2.save({ name : "Name" + i + "-" + j,
+    .......>                    location: { latitude : i,
+    .......>                                longitude : j } });
+
+    avocado> db.geo2.near(0,0);
+    { "location" : { "latitude" : 0, "longitude" : 0 },
+      "name" : "Name0-0", 
+      "_id" : "48956356:73466820" }
+    { "location" : { "latitude" : 0, "longitude" : -10 },
+      "name" : "Name0--10",
+      "_id" : "48956356:73401284" }
+    .
+    .
+    { "location" : { "latitude" : 20, "longitude" : -10 },
+      "name" : "Name20--10",
+      "_id" : "48956356:75891652" }
+    { "location" : { "latitude" : 10, "longitude" : 20 },
+      "name" : "Name10-20",
+      "_id" : "48956356:74843076" }
+    ...more results...
+
+<b>ensureMutliHashIndex(<em>field1</em>, <em>field2</em>, ...,
+<em>fieldn</em>)</b>
+
+Creates a non-unique hash index on all documents using attributes as
+paths to the fields. At least one attribute must be given. All
+documents, which do not have the attribute path or with one or more
+values that are not suitable, are ignored.
+
+In case that the index was successfully created, the index indetifier is
+returned.
+
+    avocado> db.geo2.drop();
+    true
+
+    avocado> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
+    23735273
+
+    avocado> for (i = -90;  i <= 90;  i += 10) 
+    .......>   for (j = -180; j <= 180; j += 10)
+    .......>     db.geo2.save({ name : "Name" + i + "-" + j,
+    .......>                    location: { latitude : i,
+    .......>                                longitude : j } });
+
+    avocado> db.geo2.near(0,0);
+    { "location" : { "latitude" : 0, "longitude" : 0 },
+      "name" : "Name0-0", 
+      "_id" : "48956356:73466820" }
+    { "location" : { "latitude" : 0, "longitude" : -10 },
+      "name" : "Name0--10",
+      "_id" : "48956356:73401284" }
+    .
+    .
+    { "location" : { "latitude" : 20, "longitude" : -10 },
+      "name" : "Name20--10",
+      "_id" : "48956356:75891652" }
+    { "location" : { "latitude" : 10, "longitude" : 20 },
+      "name" : "Name10-20",
+      "_id" : "48956356:74843076" }
+    ...more results...
+
 <b>getIndexes()</b>
 
 Returns a list of all indexes defined for the collection.
@@ -317,18 +397,14 @@ attribute called <em>name</em>.
 <b>document(<em>document-identifier</em>)</b>
 
 The <tt>document</tt> operator finds a document given it's identifier.
-It returns the empty result set or a result set containing the document
-with document identifier <em>document-identifier</em>.
+It returns the document. Undefined is returned if the document
+identifier is not valid.
 
     avocado> id = db.examples.save({ Hallo : "World" });
     "148759:5437094"
 
     avocado> db.examples.document(id);
     { "Hallo" : "World", "_id" : "148759:5437094" }
-
-The corresponding AQL query would be:
-
-    aql> select x from examples x where d == "148759:5437094";
 
 <b>geo(<em>location</em>)</b>
 
