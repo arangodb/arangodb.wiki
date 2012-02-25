@@ -5,9 +5,9 @@
 <ol><li>
 <a href="StartStop">Starting the AvocadoDB</a>
 </li><li>
-<a href="HttpInterface">Lightweight HTTP Interface</a>
+AvocadoScript
 <ol><li>
-<a href="RestDocument">REST Interface for Documents</a>
+<a href="SimpleQueries">Simple Queries</a>
 </li></ol>
 </li><li>
 <a href="AQL">Avocado Query Language (AQL)</a>
@@ -28,6 +28,13 @@ Vertices, Edges, and Graphs
 <ol><li>
 <a href="Graphs">First Steps with Graphs</a>
 </li></ol>
+</li></ol>
+</li><li>
+Client Communication
+</li><li>
+<a href="HttpInterface">Lightweight HTTP Interface</a>
+<ol><li>
+<a href="RestDocument">REST Interface for Documents</a>
 </li></ol>
 </li><li>
 Advanced Topics
