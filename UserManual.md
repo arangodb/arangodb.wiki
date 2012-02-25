@@ -5,7 +5,10 @@
 <ol><li>
 <a href="StartStop">Starting the AvocadoDB</a>
 </li><li>
+<a href="HttpInterface">Lightweight HTTP Interface</a>
+<ol><li>
 <a href="RestDocument">REST Interface for Documents</a>
+</li></ol>
 </li><li>
 <a href="AQL">Avocado Query Language (AQL)</a>
 <ol><li>
