@@ -31,10 +31,11 @@ Vertices, Edges, and Graphs
 </li></ol>
 </li><li>
 Client Communication
-</li><li>
+<ol><li>
 <a href="HttpInterface">Lightweight HTTP Interface</a>
 <ol><li>
 <a href="RestDocument">REST Interface for Documents</a>
+</li></ol>
 </li></ol>
 </li><li>
 Advanced Topics

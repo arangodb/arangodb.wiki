@@ -1,15 +1,20 @@
 # Simple Queries
 
-<hr>
-
-
-<hr>
-
-
-
 Simple queries can be used if the query condition is very simple, i. e.,
 a document reference, all documents, a query-by-example, or a simple geo
 query. Simple queries can be sorted and restricted.
+
+<hr>
+
+<ol><li>
+<a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<var>collection</var>.document(<var>document-reference</var>)</a>
+</li></ol>
+
+
+
+<hr>
+
+
 
 <a name="1SimpleQueryDocument"></a>
 <b>document(<em>document-identifier</em>)</b>
