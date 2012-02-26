@@ -24,8 +24,8 @@ It returns the document. Undefined is returned if the document
 identifier is not valid.
 
 Note that the returned docuement contains two pseudo-attributes, namely
-<tt>*id</tt> and <tt>*rev</tt>. The attribute <tt>*id</tt> contains the
-document reference and <tt>*rev</tt> contains the document revision.
+<tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the
+document reference and <tt>_rev</tt> contains the document revision.
 
 <b>Examples</b>
 
