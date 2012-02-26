@@ -23,6 +23,12 @@ The <tt>document</tt> operator finds a document given it's identifier.
 It returns the document. Undefined is returned if the document
 identifier is not valid.
 
+Note that the returned docuement contains two pseudo-attributes, namely
+<tt>*id</tt> and <tt>*rev</tt>. The attribute <tt>*id</tt> contains the
+document reference and <tt>*rev</tt> contains the document revision.
+
+<b>Examples</b>
+
     avocado> id = db.examples.save({ Hallo : "World" });
     "148759:5437094"
 

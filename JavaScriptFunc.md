@@ -400,6 +400,12 @@ The <tt>document</tt> operator finds a document given it's identifier.
 It returns the document. Undefined is returned if the document
 identifier is not valid.
 
+Note that the returned docuement contains two pseudo-attributes, namely
+<tt>*id</tt> and <tt>*rev</tt>. The attribute <tt>*id</tt> contains the
+document reference and <tt>*rev</tt> contains the document revision.
+
+<b>Examples</b>
+
     avocado> id = db.examples.save({ Hallo : "World" });
     "148759:5437094"
 
@@ -917,6 +923,29 @@ Outputs the arguments to standard output.
 
     avocado> output("Hallo", " ", "World", "\\n");
     Hallo World
+
+<b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
+
+Only available in shell mode.
+
+Prints the arguments. If an argument is an object having a function
+<tt>\_PRINT</tt>, then this function is called. Otherwise
+<tt>toJson</tt> is used. A final newline is printed
+
+    avocado> var a = { "Hallo" : "World" };
+
+    avocado> var b = { "Hallo" : "World" };
+    avocado> b.PRINT = function() { output(this.Hallo); };
+    function () { output(this.Hallo); }
+
+    avocado> print(a);
+    { "Hallo" : "World" }
+
+    avocado> print(b);
+    World
+
+    avocado> print(a, b);
+    { "Hallo" : "World" }World
 
 <b>print(<em>arg1</em>, <em>arg2</em>, <em>arg3</em>, ...)</b>
 
