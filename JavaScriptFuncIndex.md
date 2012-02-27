@@ -77,24 +77,6 @@ limit
 </li></ul>
 
 
-<a name="1JSFQueryExecuting"></a>
-### Query Execution Functions
-
-<ul><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga668888950caf23f74aaecdbfcc36725b">count</a>
-</li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1gad8516784bb8e7413c3142676e8e1edb5">explain</a>
-</li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga9fdf711b9768adad7c6dc0bd31797a5a">hasNext</a>
-</li><li>
-next
-</li><li>
-nextRef
-</li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1gaf2d1b762f980d3a664f943ebcdd8cb35">show</a>
-</li></ul>
-
-
 <a name="1JSFGlobal"></a>
 ## Global Functions
 
