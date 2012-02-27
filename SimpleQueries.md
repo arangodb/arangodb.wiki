@@ -7,19 +7,28 @@ query. Simple queries can be sorted and restricted.
 <hr>
 
 <ol><li>
+Simple Query
+<ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<var>collection</var>.document(<var>document-reference</var>)</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
+</li></ol>
 </li><li>
+Pagination
+<ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryLimit"><var>query</var>.limit(<var>limit</var>)</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQuerySkip"><var>query</var>.skip(<var>skip</var>)</a>
+</li></ol>
 </li><li>
+Sequential Access
+<ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryHasNext"><var>query</var>.hasNext()</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryNext"><var>query</var>.next()</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryNextRef"><var>query</var>.nextRef()</a>
+</li></ol>
 </li></ol>
 
 
@@ -102,7 +111,11 @@ will be unclear which documents are used in the result set.
       { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
 
-    avocado> db.five.all().limit(3).toArray();
+    avocado> db.five.all().limit(2).toArray();
+    [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
+      { _id : 159896:1732760, _rev : 1732760, doc : 2 } ]
+
+    avocado> db.five.all().limit(-2);
     [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
 
@@ -119,8 +132,16 @@ will be unclear which documents are used in the result set.
 
 <b>Examples</b>
 
-    avocado> db.five.all().next();
-    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+    avocado> db.five.all().toArray();
+    [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
+      { _id : 159896:1732760, _rev : 1732760, doc : 2 },
+      { _id : 159896:1863832, _rev : 1863832, doc : 4 },
+      { _id : 159896:1667224, _rev : 1667224, doc : 1 },
+      { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
+
+    avocado> db.five.all().skip(3).toArray();
+    [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
+      { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
 
 <hr>
 
