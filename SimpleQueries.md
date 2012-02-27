@@ -7,21 +7,21 @@ query. Simple queries can be sorted and restricted.
 <hr>
 
 <ol><li>
-Simple Query
+<a href="SimpleQueries#wiki-1Queries">Queries</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<var>collection</var>.document(<var>document-reference</var>)</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
 </li></ol>
 </li><li>
-Pagination
+<a href="SimpleQueries">Pagination</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryLimit"><var>query</var>.limit(<var>limit</var>)</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQuerySkip"><var>query</var>.skip(<var>skip</var>)</a>
 </li></ol>
 </li><li>
-Sequential Access
+<a href="SimpleQueries#wiki-1SequentialAccess">Sequential Access</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryHasNext"><var>query</var>.hasNext()</a>
 </li><li>
@@ -36,6 +36,9 @@ Sequential Access
 <hr>
 
 
+
+<a name="1Queries"></a>
+## Queries
 
 <a name="1SimpleQueryDocument"></a>
 <b>document(<em>document-identifier</em>)</b>
@@ -87,9 +90,8 @@ Use <tt>next</tt> to loop over all documents:
     { _id : 159896:1667224, _rev : 1667224, doc : 1 }
     { _id : 159896:1929368, _rev : 1929368, doc : 5 }
 
-<hr>
-
-
+<a name="1Pagination"></a>
+## Pagination
 
 <a name="1SimpleQueryLimit"></a> <b>limit(<em>number</em>)</b>
 
@@ -143,9 +145,8 @@ will be unclear which documents are used in the result set.
     [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
 
-<hr>
-
-
+<a name="1SequentialAccess"></a>
+## Sequential Access
 
 <a name="1SimpleQueryHasNext"></a> <b>hasNext()</b>
 
