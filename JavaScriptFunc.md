@@ -307,32 +307,6 @@ Returns a list of all indexes defined for the collection.
 <a name="1JSFQueryBuilding"></a>
 ### Query Building Functions
 
-<b>all()</b>
-
-Selects all documents of a collection and returns a cursor.
-
-    avocado> db.five.save({ doc : 1 })
-    "5961858:7207042"
-    avocado> db.five.save({ doc : 2 });
-    "5961858:7272578"
-    avocado> db.five.save({ doc : 3 });
-    "5961858:7338114"
-    avocado> db.five.save({ doc : 4 });
-    "5961858:7403650"
-    avocado> db.five.save({ doc : 5 });
-    "5961858:7469186"
-
-    avocado> db.five.all();
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-The corresponding AQL query would be:
-
-    aql> select x from five;
-
 <b>distance()</b>
 
 Aguments the result-set of a <tt>near</tt> or <tt>within</tt> query with
@@ -397,18 +371,20 @@ attribute called <em>name</em>.
 <b>document(<em>document-identifier</em>)</b>
 
 The <tt>document</tt> operator finds a document given it's identifier.
-It returns the empty result set or a result set containing the document
-with document identifier <em>document-identifier</em>.
+It returns the document. Undefined is returned if the document
+identifier is not valid.
+
+Note that the returned docuement contains two pseudo-attributes, namely
+<tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the
+document reference and <tt>_rev</tt> contains the document revision.
+
+<b>Examples</b>
 
     avocado> id = db.examples.save({ Hallo : "World" });
     "148759:5437094"
 
-    avocado> db.examples.document(id);
-    { "Hallo" : "World", "_id" : "148759:5437094" }
-
-The corresponding AQL query would be:
-
-    aql> select x from examples x where d == "148759:5437094";
+    avocado> doc = db.examples.document(id);
+    { "Hallo" : "World", "_id" : "148759:5437094", "_rev" : 5437095 }
 
 <b>geo(<em>location</em>)</b>
 
@@ -459,35 +435,6 @@ near query.
     { "name" : "Name_-10_-170", "home" : [ -10, -170 ], "work" : [ 10, 170 ], "_id" : "..." }
     { "name" : "Name_10_-170", "home" : [ 10, -170 ], "work" : [ -10, 170 ], "_id" : "..." }
     { "name" : "Name_0_180", "home" : [ 0, 180 ], "work" : [ 0, -180 ], "_id" : "..." }
-
-<b>limit(<em>number</em>)</b>
-
-Limits a result to the first <em>number</em> documents. Specifying a
-limit of <tt>0</tt> returns no documents at all. If you do not need a
-limit, just do not add the limit operator. If you specifiy a negtive
-limit of <tt>-n</tt>, this will return the last <tt>n</tt> documents
-instead.
-
-    avocado> db.five.all();
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-    avocado> db.five.all().limit(2);
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-
-    avocado> db.five.all().limit(-2);
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-The corresponding AQL queries would be:
-
-    aql> select x from five;
-    aql> select x from five limit 2;
-    aql> select x from five limit -2;
 
 <b>near(<em>latitiude</em>, <em>longitude</em>)</b>
 
@@ -625,27 +572,6 @@ This version selects all documents with match a given example.
     avocado> db.full.select({ "b.c" : 1 });
     {"a":1,"b":{"c":1},"_id":"134057:1837993"}
     {"a":1,"b":{"c":1,"d":1},"_id":"134057:2100137"}
-
-<b>skip(<em>number</em>)</b>
-
-Skips the first <em>number</em> documents.
-
-    avocado> db.five.all();
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-    avocado> db.five.all().skip(2);
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-The corresponding AQL queries would be:
-
-    aql> select x from five;
-    aql> select x from five skip 2;
 
 <b>within(<em>latitiude</em>, <em>longitude</em>, <em>radius</em>)</b>
 
@@ -838,29 +764,6 @@ using the <tt>next</tt> operator, which will advance the cursor.
     1: { "age" : 8, "name" : "Name8", "first_name" : "Yes", "_id" : "9496015:11519861" }
     2: { "age" : 6, "name" : "Name6", "first_name" : "Yes", "_id" : "9496015:11388789" }
 
-<b>next()</b>
-
-If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
-still has documents. In this case the next document can be accessed
-using the <tt>next</tt> operator, which will advance the cursor. If you
-use <tt>next</tt> on an exhausted cursor, then <tt>undefined</tt> is
-returned.
-
-    avocado> db.examples.all().next();
-    { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
-
-<b>nextRef()</b>
-
-If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
-still has documents. In this case the next document reference can be
-accessed using the <tt>nextRef</tt> operator, which will advance the
-cursor.
-
-    avocado> var x = db.examples.all().nextRef();
-
-    avocado> db.examples.document(x);
-    { "age" : 4, "name" : "Name4", "_id" : "148759:2114839" }
-
 <b>show()</b>
 
 Shows the representation of the query.
@@ -927,8 +830,8 @@ Outputs the arguments to standard output.
 Only available in shell mode.
 
 Prints the arguments. If an argument is an object having a function
-<tt>PRINT</tt>, then this function is called. Otherwise <tt>toJson</tt>
-is used. A final newline is printed
+<tt>\_PRINT</tt>, then this function is called. Otherwise
+<tt>toJson</tt> is used. A final newline is printed
 
     avocado> var a = { "Hallo" : "World" };
 

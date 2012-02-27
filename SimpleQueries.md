@@ -1,0 +1,171 @@
+# Simple Queries
+
+Simple queries can be used if the query condition is very simple, i. e.,
+a document reference, all documents, a query-by-example, or a simple geo
+query. Simple queries can be sorted and restricted.
+
+<hr>
+
+<ol><li>
+<a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<var>collection</var>.document(<var>document-reference</var>)</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryLimit"><var>query</var>.limit(<var>limit</var>)</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQuerySkip"><var>query</var>.skip(<var>skip</var>)</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryHasNext"><var>query</var>.hasNext()</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryNext"><var>query</var>.next()</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryNextRef"><var>query</var>.nextRef()</a>
+</li></ol>
+
+
+
+<hr>
+
+
+
+<a name="1SimpleQueryDocument"></a>
+<b>document(<em>document-identifier</em>)</b>
+
+The <tt>document</tt> operator finds a document given it's identifier.
+It returns the document. Undefined is returned if the document
+identifier is not valid.
+
+Note that the returned docuement contains two pseudo-attributes, namely
+<tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the
+document reference and <tt>_rev</tt> contains the document revision.
+
+<b>Examples</b>
+
+    avocado> id = db.examples.save({ Hallo : "World" });
+    "148759:5437094"
+
+    avocado> doc = db.examples.document(id);
+    { "Hallo" : "World", "_id" : "148759:5437094", "_rev" : 5437095 }
+
+<hr>
+
+
+
+<a name="1SimpleQueryAll"></a> <b>all()</b>
+
+Selects all documents of a collection. You can use <tt>toArray</tt>,
+<tt>next</tt>, <em>nextRef</em>, or <em>hasNext</em> to access the
+result.
+
+<b>Examples</b>
+
+Use <tt>toArray</tt> to get all documents at once:
+
+    avocado> db.five.all().toArray();
+    [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
+      { _id : 159896:1732760, _rev : 1732760, doc : 2 },
+      { _id : 159896:1863832, _rev : 1863832, doc : 4 },
+      { _id : 159896:1667224, _rev : 1667224, doc : 1 },
+      { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
+
+Use <tt>next</tt> to loop over all documents:
+
+    avocado> var a = db.five.all();
+    avocado> while (a.hasNext()) print(a.next());
+    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+    { _id : 159896:1732760, _rev : 1732760, doc : 2 }
+    { _id : 159896:1863832, _rev : 1863832, doc : 4 }
+    { _id : 159896:1667224, _rev : 1667224, doc : 1 }
+    { _id : 159896:1929368, _rev : 1929368, doc : 5 }
+
+<hr>
+
+
+
+<a name="1SimpleQueryLimit"></a> <b>limit(<em>number</em>)</b>
+
+Limits a result to the first <em>number</em> documents. Specifying a
+limit of <tt>0</tt> returns no documents at all. If you do not need a
+limit, just do not add the limit operator. If you specifiy a negtive
+limit of <tt>-n</tt>, this will return the last <tt>n</tt> documents
+instead.
+
+In general the input to <tt>limit</tt> should be sorted. Otherwise it
+will be unclear which documents are used in the result set.
+
+<b>Examples</b>
+
+    avocado> db.five.all().toArray();
+    [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
+      { _id : 159896:1732760, _rev : 1732760, doc : 2 },
+      { _id : 159896:1863832, _rev : 1863832, doc : 4 },
+      { _id : 159896:1667224, _rev : 1667224, doc : 1 },
+      { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
+
+    avocado> db.five.all().limit(3).toArray();
+    [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
+      { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
+
+<hr>
+
+
+
+<a name="1SimpleQuerySkip"></a> <b>skip(<em>number</em>)</b>
+
+Skips the first <em>number</em> documents.
+
+In general the input to <tt>limit</tt> should be sorted. Otherwise it
+will be unclear which documents are used in the result set.
+
+<b>Examples</b>
+
+    avocado> db.five.all().next();
+    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+
+<hr>
+
+
+
+<a name="1SimpleQueryHasNext"></a> <b>hasNext()</b>
+
+The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
+still has documents. In this case the next document can be accessed
+using the <tt>next</tt> operator, which will advance the cursor.
+
+    avocado> var a = db.five.all();
+    avocado> while (a.hasNext()) print(a.next());
+    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+    { _id : 159896:1732760, _rev : 1732760, doc : 2 }
+    { _id : 159896:1863832, _rev : 1863832, doc : 4 }
+    { _id : 159896:1667224, _rev : 1667224, doc : 1 }
+    { _id : 159896:1929368, _rev : 1929368, doc : 5 }
+
+<hr>
+
+
+
+<a name="1SimpleQueryNext"></a> <b>next()</b>
+
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the
+underlying cursor of the simple query still has documents. In this case
+the next document can be accessed using the <tt>next</tt> operator,
+which will advance the underlying cursor. If you use <tt>next</tt> on an
+exhausted cursor, then <tt>undefined</tt> is returned.
+
+    avocado> db.five.all().next();
+    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+
+<hr>
+
+
+
+<a name="1SimpleQueryNextRef"></a> <b>nextRef()</b>
+
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the
+underlying cursor of the simple query still has documents. In this case
+the next document reference can be accessed using the <tt>nextRef</tt>
+operator, which will advance the cursor. If you use <tt>next</tt> on an
+exhausted cursor, then <tt>undefined</tt> is returned.
+
+    avocado> db.five.all().nextRef();
+    159896:1798296

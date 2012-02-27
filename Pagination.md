@@ -16,35 +16,6 @@ of documents to return.
     { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "9496015:10733429" }
     { "age" : 25, "name" : "Name25", "first_name" : "Yes", "_id" : "9496015:12633973" }
 
-<b>limit(<em>number</em>)</b>
-
-Limits a result to the first <em>number</em> documents. Specifying a
-limit of <tt>0</tt> returns no documents at all. If you do not need a
-limit, just do not add the limit operator. If you specifiy a negtive
-limit of <tt>-n</tt>, this will return the last <tt>n</tt> documents
-instead.
-
-    avocado> db.five.all();
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-    avocado> db.five.all().limit(2);
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-
-    avocado> db.five.all().limit(-2);
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-The corresponding AQL queries would be:
-
-    aql> select x from five;
-    aql> select x from five limit 2;
-    aql> select x from five limit -2;
-
 <a name="1SkipOperator"></a>
 ## The Skip Operator
 
@@ -73,24 +44,3 @@ you can use <tt>skip(n \* 10).limit(10)</tt> to access the n.th page.
     { "age" : 3, "name" : "Name3", "first_name" : "Yes", "_id" : "9496015:11192181" }
     { "age" : 1, "name" : "Name1", "first_name" : "Yes", "_id" : "9496015:11061109" }
     { "age" : 7, "name" : "Name7", "first_name" : "Yes", "_id" : "9496015:11454325" }
-
-<b>skip(<em>number</em>)</b>
-
-Skips the first <em>number</em> documents.
-
-    avocado> db.five.all();
-    { "doc" : 2, "_id" : "5961858:7272578" }
-    { "doc" : 4, "_id" : "5961858:7403650" }
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-    avocado> db.five.all().skip(2);
-    { "doc" : 3, "_id" : "5961858:7338114" }
-    { "doc" : 1, "_id" : "5961858:7207042" }
-    { "doc" : 5, "_id" : "5961858:7469186" }
-
-The corresponding AQL queries would be:
-
-    aql> select x from five;
-    aql> select x from five skip 2;

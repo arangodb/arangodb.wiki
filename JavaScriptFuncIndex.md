@@ -67,13 +67,11 @@ for edges
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gaea0fc025fead36af75a31f7a181fd197">geo</a>
 </li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga29d48d734e29b755c027293862464df5">limit</a>
+limit
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga8ca7f24a8ce28fe3e35e5ee08b4af6b6">near</a>
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gae406ec9b9ee13af64eb73f3bb1ccaeed">select</a>
-</li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga5229cf9d2d13ae5250302e3de3c54ed8">skip</a>
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga0f937dd1d71eb14731f2a45ff7ae44b8">within</a>
 </li></ul>
@@ -89,9 +87,9 @@ for edges
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga9fdf711b9768adad7c6dc0bd31797a5a">hasNext</a>
 </li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1gace29319d3f2271aa7e041d95fd2a1583">next</a>
+next
 </li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga06261d1cd9e0456ecee3ff645bccfad8">nextRef</a>
+nextRef
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gaf2d1b762f980d3a664f943ebcdd8cb35">show</a>
 </li></ul>
