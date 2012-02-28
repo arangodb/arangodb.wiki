@@ -17,11 +17,11 @@ pages.
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
 </li><li>
-<a href="SimpleQueries#wiki-1SimpleQueryEdges">db.<var>collection</var>.edges()</a>
+<a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<var>collection</var>.edges()</a>
 </li><li>
-<a href="SimpleQueries#wiki-1SimpleQueryInEdges">db.<var>collection</var>.inEdges()</a>
+<a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges.<var>collection</var>.inEdges()</a>
 </li><li>
-<a href="SimpleQueries#wiki-1SimpleQueryOutEdges">db.<var>collection</var>.outEdges()</a>
+<a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges.<var>collection</var>.outEdges()</a>
 </li></ol>
 </li><li>
 <a href="SimpleQueries">Pagination</a>
@@ -134,8 +134,7 @@ Counting any limit or skip:
 
 
 
-<a name="1SimpleQueryEdges"></a>
-<b><em>edges-collection</em>.edges(<em>vertices</em>)</b>
+<a name="1SimpleQueryEdges"></a> <b>edges(<em>vertices</em>)</b>
 
 The <tt>edges</tt> operator finds all edges starting from (outbound) or
 ending in (inbound) a document from <em>vertices</em>.
@@ -149,8 +148,7 @@ ending in (inbound) a document from <em>vertices</em>.
 
 
 
-<a name="1SimpleQueryInEdges"></a>
-<b><em>edges-collection</em>.inEdges(<em>vertices</em>)</b>
+<a name="1SimpleQueryInEdges"></a> <b>inEdges(<em>vertices</em>)</b>
 
 The <tt>edges</tt> operator finds all edges ending in (inbound) a
 document from <em>vertices</em>.
@@ -164,8 +162,7 @@ document from <em>vertices</em>.
 
 
 
-<a name="1SimpleQueryOutEdges"></a>
-<b><em>edges-collection</em>.outEdges(<em>vertices</em>)</b>
+<a name="1SimpleQueryOutEdges"></a> <b>outEdges(<em>vertices</em>)</b>
 
 The <tt>edges</tt> operator finds all edges starting from (outbound) a
 document from <em>vertices</em>.
