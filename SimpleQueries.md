@@ -2,7 +2,9 @@
 
 Simple queries can be used if the query condition is very simple, i. e.,
 a document reference, all documents, a query-by-example, or a simple geo
-query. Simple queries can be sorted and restricted.
+query. In a simple query you can specify exactly one collection and one
+condition. The result can then be sorted and result can be split into
+pages.
 
 <hr>
 
@@ -12,6 +14,14 @@ query. Simple queries can be sorted and restricted.
 <a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<var>collection</var>.document(<var>document-reference</var>)</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryEdges">db.<var>collection</var>.edges()</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryInEdges">db.<var>collection</var>.inEdges()</a>
+</li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryOutEdges">db.<var>collection</var>.outEdges()</a>
 </li></ol>
 </li><li>
 <a href="SimpleQueries">Pagination</a>
@@ -89,6 +99,81 @@ Use <tt>next</tt> to loop over all documents:
     { _id : 159896:1863832, _rev : 1863832, doc : 4 }
     { _id : 159896:1667224, _rev : 1667224, doc : 1 }
     { _id : 159896:1929368, _rev : 1929368, doc : 5 }
+
+<hr>
+
+
+
+<a name="1SimpleQueryCount"></a> <b>count()</b>
+
+The <tt>count</tt> operator counts the number of document in the result
+set and returns that number. The <tt>count</tt> operator ignores any
+limits and returns the total number of documents found.
+
+<b>count(<tt>true</tt>)</b>
+
+If the result set was limited by the <tt>limit</tt> operator or
+documents were skiped using the <tt>skip</tt> operator, the
+<tt>count</tt> operator with argument <tt>true</tt> will use the number
+of elements in the final result set - after applying <tt>limit</tt> and
+<tt>skip</tt>.
+
+<b>Examples</b>
+
+Ignore any limit:
+
+    avocado> db.five.all().limit(2).count();
+    5
+
+Counting any limit or skip:
+
+    avocado> db.five.all().limit(2).count(true);
+    2
+
+<hr>
+
+
+
+<a name="1SimpleQueryEdges"></a>
+<b><em>edges-collection</em>.edges(<em>vertices</em>)</b>
+
+The <tt>edges</tt> operator finds all edges starting from (outbound) or
+ending in (inbound) a document from <em>vertices</em>.
+
+<b>Examples</b>
+
+    avocado> edges.edges-collection.edges("195189:1702517");
+    [ { _id : 2030197:3537525, _rev : 3537525, _from : 195189:1702517, _to : 195189:1833589, label : knows } ]
+
+<hr>
+
+
+
+<a name="1SimpleQueryInEdges"></a>
+<b><em>edges-collection</em>.inEdges(<em>vertices</em>)</b>
+
+The <tt>edges</tt> operator finds all edges ending in (inbound) a
+document from <em>vertices</em>.
+
+<b>Examples</b>
+
+    avocado> edges.edges-collection.edges("195189:1702517");
+    [ { _id : 2030197:3537525, _rev : 3537525, _from : 195189:1702517, _to : 195189:1833589, label : knows } ]
+
+<hr>
+
+
+
+<a name="1SimpleQueryOutEdges"></a>
+<b><em>edges-collection</em>.outEdges(<em>vertices</em>)</b>
+
+The <tt>edges</tt> operator finds all edges starting from (outbound) a
+document from <em>vertices</em>.
+
+<b>Examples</b>
+
+    avocado> edges.edges-collection.inEdges("195189:1702517");
+    [ { _id : 2030197:3537525, _rev : 3537525, _from : 195189:1702517, _to : 195189:1833589, label : knows } ]
 
 <a name="1Pagination"></a>
 ## Pagination

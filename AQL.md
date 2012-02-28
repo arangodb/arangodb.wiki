@@ -492,8 +492,9 @@ In this case, the collection accessed is named <tt>users</tt> and
 ### Multi collection access (joins)
 
 Data from multiple collections can be accessed together in one query,
-provided the documents match. This is called joining. There are 3
-different types of joins, but all have the same structure:
+provided the documents from the collections satisfy some criteria. This
+is called joining. There are 3 different types of joins, but all have
+the same structure:
 
     left-collection join-type right-collection on-expression
 
@@ -517,9 +518,12 @@ symbol.
 The <tt>left-collection</tt> and <tt>right-collection</tt> values define
 which collections should be joined to together, the <tt>join-types</tt>
 determines how to join, and the <tt>on-expression</tt> determines what
-is considered a match.
+match criteria should be applied.
 
-Multiple joins are evaluated from left to right.
+Multiple joins are evaluated from left to right. That means
+<tt>on-expression</tt>s can only contain references to collections that
+have been specified before (left) of them. References to collections
+specified on the right of them will cause a parse error.
 
 <a name="1AllInnerJoin"></a>
 #### Inner join
