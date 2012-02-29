@@ -61,11 +61,9 @@ for edges
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gaf75ec626c832ac0200e57265dc97693d">all</a>
 </li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga9d282d383d5d3dc257b8234efb79d376">distance</a>
+distance
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga02b5b34e5856b6b38181db5b4fccb4e6">document</a>
-</li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1gaea0fc025fead36af75a31f7a181fd197">geo</a>
 </li><li>
 limit
 </li><li>
