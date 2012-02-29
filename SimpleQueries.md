@@ -34,7 +34,7 @@ pages.
 <a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges.<var>collection</var>.outEdges()</a>
 </li></ol>
 </li><li>
-<a href="SimpleQueries">Pagination</a>
+<a href="SimpleQueries#wiki-1Pagination">Pagination</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryLimit"><var>query</var>.limit(<var>limit</var>)</a>
 </li><li>
@@ -143,6 +143,26 @@ Counting any limit or skip:
 
 <a name="1GeoQueries"></a>
 ## Geo Queries
+
+The AvocadoDB allows to selects documents based on geographic
+coordinates. In order for this to work, a geo-spatial index must be
+defined. This index will use a very elaborate algorithm to lookup
+neighbours that is a magnitude faster than a simple R\* index.
+
+In general a geo coordinate is a pair of latitude and longitude. This
+can either be an list with two elements like <tt>[ -10, +30 ]</tt>
+(latitude first, followed by longitude) or an object like <tt>{ lon:
+-10, lat: +30 }</tt>. In order to find all documents within a given
+radius around a coordinate use the <tt>within</tt> operator. In order to
+find all documents near a given document use the <tt>near</tt> operator.
+
+It is possible to define more than one geo-spatial index per collection.
+In this case you must give a hint which of indexes should be used in a
+query.
+
+<hr>
+
+
 
 <a name="1SimpleQueryNear"></a> <b>near(<em>latitiude</em>,
 <em>longitude</em>)</b>
@@ -301,6 +321,18 @@ document from <em>vertices</em>.
 
 <a name="1Pagination"></a>
 ## Pagination
+
+If, for example, you display the result of a user search, then you are
+in general not interested in the completed result set, but only the
+first 10 or so documents. Or maybe the next 10 documents for the second
+page. In this case, you can the <tt>skip</tt> and <tt>limit</tt>
+operators. These operators works like LIMIT in MySQL.
+
+<tt>skip</tt> used together with <tt>limit</tt> can be used to implement
+pagination. The <tt>skip</tt> operator skips over the first n documents.
+So, in order to create result pages with 10 result documents per page,
+you can use <tt>skip(n \* 10).limit(10)</tt> to access the 10 documents
+on the n.th page.
 
 <a name="1SimpleQueryLimit"></a> <b>limit(<em>number</em>)</b>
 

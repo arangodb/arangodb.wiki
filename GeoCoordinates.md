@@ -1,21 +1,5 @@
 # Geo Coordinates
 
-The AvocadoDB allows to selects documents based on geographic
-coordinates. In order for this to work, a geo-spatial index must be
-defined. This index will use a very elaborate algorithm to lookup
-neighbours that is a magnitude faster than a simple R\* index.
-
-In general a geo coordinate is a pair of latitude and longitude. This
-can either be an list with two elements like <tt>[ -10, +30 ]</tt>
-(latitude first, followed by longitude) or an object like <tt>{ lon:
--10, lat: +30 }</tt>. In order to find all documents within a given
-radius around a coordinate use the <tt>within</tt> operator. In order to
-find all documents near a given document use the <tt>near</tt> operator.
-
-It is possible to define more than one geo-spatial index per collection.
-In this case you must give a hint which of indexes should be used in a
-query.
-
 <a name="1EnsureGeoIndex"></a>
 ## Create a Geo-Spatial Index
 
@@ -107,9 +91,6 @@ returned.
       "_id" : "48956356:74843076" }
     ...more results...
 
-<a name="1NearOperator"></a>
-## The Near Operator
-
 <a name="1WithinOperator"></a>
 ## The Within Operator
 
@@ -182,6 +163,3 @@ meter.
 
 If you have more then one geo-spatial index, you can use the
 <tt>geo</tt> operator to select a particular index.
-
-<a name="1GeoOperator"></a>
-## The Geo Operator

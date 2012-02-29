@@ -21,7 +21,7 @@ Optimizer
 <ol><li>
 <a href="GeoCoordinates">Geo Coordinates</a>
 </li><li>
-<a href="SimpleQueries">Pagination</a>
+<a href="SimpleQueries#wiki-1Pagination">Pagination</a>
 </li></ol>
 </li><li>
 Vertices, Edges, and Graphs
