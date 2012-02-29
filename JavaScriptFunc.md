@@ -533,9 +533,6 @@ distances in meters.
     { "name" : "10_0", "loc" : [ 10, 0 ], "_id" : "144958:27265656", "distance" : 1111949.2664455874 }
     { "name" : "0_10", "loc" : [ 0, 10 ], "_id" : "144958:24906360", "distance" : 1111949.2664455874 }
 
-If you have more then one geo-spatial index, you can use the
-<tt>geo</tt> operator to select a particular index.
-
 <b>select()</b>
 
 The <tt>select</tt> operator finds all documents.

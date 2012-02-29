@@ -76,8 +76,9 @@ document reference and <tt>_rev</tt> contains the document revision.
 <a name="1SimpleQueryAll"></a> <b>all()</b>
 
 Selects all documents of a collection. You can use <tt>toArray</tt>,
-<tt>next</tt>, <em>nextRef</em>, or <em>hasNext</em> to access the
-result.
+<tt>next</tt>, <tt>nextRef</tt>, or <tt>hasNext</tt> to access the
+result. The result can be limited using the <tt>skip</tt> and
+<tt>limit</tt> operator.
 
 <b>Examples</b>
 
@@ -104,32 +105,7 @@ Use <tt>next</tt> to loop over all documents:
 
 
 
-<a name="1SimpleQueryCount"></a> <b>count()</b>
-
-The <tt>count</tt> operator counts the number of document in the result
-set and returns that number. The <tt>count</tt> operator ignores any
-limits and returns the total number of documents found.
-
-<b>count(<tt>true</tt>)</b>
-
-If the result set was limited by the <tt>limit</tt> operator or
-documents were skiped using the <tt>skip</tt> operator, the
-<tt>count</tt> operator with argument <tt>true</tt> will use the number
-of elements in the final result set - after applying <tt>limit</tt> and
-<tt>skip</tt>.
-
-<b>Examples</b>
-
-Ignore any limit:
-
-    avocado> db.five.all().limit(2).count();
-    5
-
-Counting any limit or skip:
-
-    avocado> db.five.all().limit(2).count(true);
-    2
-
+<a name="1SimpleQueryCount"></a>
 <hr>
 
 
@@ -230,46 +206,14 @@ will be unclear which documents are used in the result set.
 <a name="1SequentialAccess"></a>
 ## Sequential Access
 
-<a name="1SimpleQueryHasNext"></a> <b>hasNext()</b>
-
-The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
-still has documents. In this case the next document can be accessed
-using the <tt>next</tt> operator, which will advance the cursor.
-
-    avocado> var a = db.five.all();
-    avocado> while (a.hasNext()) print(a.next());
-    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
-    { _id : 159896:1732760, _rev : 1732760, doc : 2 }
-    { _id : 159896:1863832, _rev : 1863832, doc : 4 }
-    { _id : 159896:1667224, _rev : 1667224, doc : 1 }
-    { _id : 159896:1929368, _rev : 1929368, doc : 5 }
-
+<a name="1SimpleQueryHasNext"></a>
 <hr>
 
 
 
-<a name="1SimpleQueryNext"></a> <b>next()</b>
-
-If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the
-underlying cursor of the simple query still has documents. In this case
-the next document can be accessed using the <tt>next</tt> operator,
-which will advance the underlying cursor. If you use <tt>next</tt> on an
-exhausted cursor, then <tt>undefined</tt> is returned.
-
-    avocado> db.five.all().next();
-    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
-
+<a name="1SimpleQueryNext"></a>
 <hr>
 
 
 
-<a name="1SimpleQueryNextRef"></a> <b>nextRef()</b>
-
-If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the
-underlying cursor of the simple query still has documents. In this case
-the next document reference can be accessed using the <tt>nextRef</tt>
-operator, which will advance the cursor. If you use <tt>next</tt> on an
-exhausted cursor, then <tt>undefined</tt> is returned.
-
-    avocado> db.five.all().nextRef();
-    159896:1798296
+<a name="1SimpleQueryNextRef"></a>

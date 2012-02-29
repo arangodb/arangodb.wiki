@@ -10,22 +10,22 @@ revision of a document can be checking using the HTTP method HEAD.
 
 <ol><li>
 <a href="RestDocument#wiki-1RestCollectionCreate">POST
-/collection/<var>collection-identifier</var></a>
+/collection/<var><collection-identifier></var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestCollectionRead">GET
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestCollectionReadAll">GET
-/collection/<var>collection-identifier</var></a>
+/collection/<var><collection-identifier></var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestCollectionUpdate">PUT
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestCollectionDelete">DELETE
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestCollectionHead">HEAD
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
 </li></ol>
 
 
