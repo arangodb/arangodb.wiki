@@ -22,6 +22,8 @@ pages.
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryNear">db.<var>collection</var>.near()</a>
 </li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryWithin">db.<var>collection</var>.within()</a>
+</li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryGeo">db.<var>collection</var>.geo()</a>
 </li></ol>
 </li><li>
@@ -157,8 +159,8 @@ radius around a coordinate use the <tt>within</tt> operator. In order to
 find all documents near a given document use the <tt>near</tt> operator.
 
 It is possible to define more than one geo-spatial index per collection.
-In this case you must give a hint which of indexes should be used in a
-query.
+In this case you must give a hint using the <tt>geo</tt> operator which
+of indexes should be used in a query.
 
 <hr>
 
@@ -223,6 +225,52 @@ If you need the distance as well, then you can use:
     avocado> db.geo.near(0,0).distance().limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
       { _id : 131840:22348544, _rev : 22348544, distance : 1111949.3, name : Name/-10/0, loc : [ -10, 0 ] } ]
+
+<hr>
+
+
+
+<a name="1SimpleQueryWithin"></a> <b>within(<em>latitiude</em>,
+<em>longitude</em>, <em>radius</em>)</b>
+
+This will find all documents with in a given radius around the
+coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
+is sorted by distance.
+
+In order to use the <tt>within</tt> operator, a geo index must be
+defined for the collection. This index also defines which attribute
+holds the coordinates for the document. If you have more then one
+geo-spatial index, you can use the <tt>geo</tt> operator to select a
+particular index.
+
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance()</b>
+
+This will add an attribute <tt>\_distance</tt> to all documents
+returned, which contains the distance between the given point and the
+document in meter.
+
+<b>within(<em>latitiude</em>, <em>longitude</em>,
+<em>radius</em>).distance(<em>name</em>)</b>
+
+This will add an attribute <em>name</em> to all documents returned,
+which contains the distance between the given point and the document in
+meter.
+
+<b>Examples</b>
+
+To find all documents within a radius of 2000 km use:
+
+    avocado> db.geo.within(0, 0, 2000 * 1000).distance().toArray();
+    [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] }, 
+      { _id : 131840:24707840, _rev : 24707840, distance : 1111949.3, name : Name/0/-10, loc : [ 0, -10 ] },
+      { _id : 131840:24838912, _rev : 24838912, distance : 1111949.3, name : Name/0/10, loc : [ 0, 10 ] },
+      { _id : 131840:22348544, _rev : 22348544, distance : 1111949.3, name : Name/-10/0, loc : [ -10, 0 ] },
+      { _id : 131840:27198208, _rev : 27198208, distance : 1111949.3, name : Name/10/0, loc : [ 10, 0 ] },
+      { _id : 131840:22414080, _rev : 22414080, distance : 1568520.6, name : Name/-10/10, loc : [ -10, 10 ] },
+      { _id : 131840:27263744, _rev : 27263744, distance : 1568520.6, name : Name/10/10, loc : [ 10, 10 ] },
+      { _id : 131840:22283008, _rev : 22283008, distance : 1568520.6, name : Name/-10/-10, loc : [ -10, -10 ] },
+      { _id : 131840:27132672, _rev : 27132672, distance : 1568520.6, name : Name/10/-10, loc : [ 10, -10 ] } ]
 
 <hr>
 
@@ -332,7 +380,8 @@ operators. These operators works like LIMIT in MySQL.
 pagination. The <tt>skip</tt> operator skips over the first n documents.
 So, in order to create result pages with 10 result documents per page,
 you can use <tt>skip(n \* 10).limit(10)</tt> to access the 10 documents
-on the n.th page.
+on the n.th page. This result should be sorted, so that the pagination
+works in a predicable way.
 
 <a name="1SimpleQueryLimit"></a> <b>limit(<em>number</em>)</b>
 

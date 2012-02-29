@@ -61,15 +61,9 @@ for edges
 <ul><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gaf75ec626c832ac0200e57265dc97693d">all</a>
 </li><li>
-distance
-</li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga02b5b34e5856b6b38181db5b4fccb4e6">document</a>
 </li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga8ca7f24a8ce28fe3e35e5ee08b4af6b6">near</a>
-</li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gae406ec9b9ee13af64eb73f3bb1ccaeed">select</a>
-</li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1ga0f937dd1d71eb14731f2a45ff7ae44b8">within</a>
 </li></ul>
 
 
