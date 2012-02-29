@@ -1,6 +1,6 @@
 # First Steps with Graphs
 
-Graphs consists of vertices and edges. The vertex collection contains
+A Graph consists of vertices and edges. The vertex collection contains
 the documents forming the vertices. The edge collection contains the
 documents forming the edges. Together both collections form a graph.
 Assume that the vertex collection is called <tt>vertices</tt> and the
@@ -22,3 +22,15 @@ instance, to build a new graph with a different edge collection use
 
 It is, however, impossible to use different vertices with the same
 edges. Edges are tied to the vertices.
+
+Next steps: learn more about
+
+<ul><li>
+<a href="JSModuleGraph">Module "graph"</a>
+</li></ul>
+
+
+
+
+
+

@@ -63,7 +63,7 @@ for edges
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga02b5b34e5856b6b38181db5b4fccb4e6">document</a>
 </li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1gae406ec9b9ee13af64eb73f3bb1ccaeed">select</a>
+select
 </li></ul>
 
 

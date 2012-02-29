@@ -27,6 +27,8 @@ Optimizer
 Vertices, Edges, and Graphs
 <ol><li>
 <a href="Graphs">First Steps with Graphs</a>
+</li><li>
+<a href="JSModuleGraph">Module "graph"</a>
 </li></ol>
 </li></ol>
 </li><li>
