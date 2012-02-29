@@ -15,6 +15,8 @@ pages.
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
 </li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryNear">db.<var>collection</var>.near()</a>
+</li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<var>collection</var>.edges()</a>
@@ -100,6 +102,72 @@ Use <tt>next</tt> to loop over all documents:
     { _id : 159896:1863832, _rev : 1863832, doc : 4 }
     { _id : 159896:1667224, _rev : 1667224, doc : 1 }
     { _id : 159896:1929368, _rev : 1929368, doc : 5 }
+
+<hr>
+
+
+
+<a name="1SimpleQueryNear"></a> <b>near(<em>latitiude</em>,
+<em>longitude</em>)</b>
+
+The default will find at most 100 documents near the coordinate
+(<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
+according to the distance, with the nearest document coming first. If
+there are near documents of equal distance, documents are chosen
+randomly from this set until the limit is reached. It is possible to
+change the limit using the <em>limit</em> operator.
+
+In order to use the <tt>near</tt> operator, a geo index must be defined
+for the collection. This index also defines which attribute holds the
+coordinates for the document. If you have more then one geo-spatial
+index, you can use the <tt>geo</tt> operator to select a particular
+index.
+
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).limit(<em>limit</em>)</b>
+
+Limits the result to <em>limit</em> documents. Note that <em>limit</em>
+can be more than 100, this will raise the default limit.
+
+If you need the distance as well, then you can use
+
+<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
+
+This will add an attribute <tt>distance</tt> to all documents returned,
+which contains the distance between the given point and the document in
+meter.
+
+<b>near(<em>latitiude</em>,
+<em>longitude</em>).distance(<em>name</em>)</b>
+
+This will add an attribute <em>name</em> to all documents returned,
+which contains the distance between the given point and the document in
+meter.
+
+<b>Examples</b>
+
+To get the nearst two locations:
+
+    avocado> db.geo.ensureGeoIndex("loc");
+    162534834
+
+    avocado> for (i = -90;  i <= 90;  i += 10) 
+    .......>   for (j = -180; j <= 180; j += 10)
+    .......>     db.geo.save({ name : "Name/" + i + "/" + j,
+    .......>                   loc: [ i, j ] });
+
+    avocado> db.geo.count();
+    703
+
+    avocado> db.geo.near(0,0).limit(2).toArray();
+    [ { _id : 131840:24773376, _rev : 24773376, name : Name/0/0, loc : [ 0, 0 ] }, 
+      { _id : 131840:22348544, _rev : 22348544, name : Name/-10/0, loc : [ -10, 0 ] } ]
+
+And the distance as well:
+
+    avocado> db.geo.near(0,0).distance().limit(2).toArray();
+    [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
+      { _id : 131840:22348544, _rev : 22348544, distance : 1111949.3, name : Name/-10/0, loc : [ -10, 0 ] } ]
 
 <hr>
 
