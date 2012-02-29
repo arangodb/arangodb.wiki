@@ -129,8 +129,6 @@ index.
 Limits the result to <em>limit</em> documents. Note that <em>limit</em>
 can be more than 100, this will raise the default limit.
 
-If you need the distance as well, then you can use
-
 <b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
 
 This will add an attribute <tt>distance</tt> to all documents returned,
@@ -163,7 +161,7 @@ To get the nearst two locations:
     [ { _id : 131840:24773376, _rev : 24773376, name : Name/0/0, loc : [ 0, 0 ] }, 
       { _id : 131840:22348544, _rev : 22348544, name : Name/-10/0, loc : [ -10, 0 ] } ]
 
-And the distance as well:
+If you need the distance as well, then you can use:
 
     avocado> db.geo.near(0,0).distance().limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
@@ -173,7 +171,32 @@ And the distance as well:
 
 
 
-<a name="1SimpleQueryCount"></a>
+<a name="1SimpleQueryCount"></a> <b>count()</b>
+
+The <tt>count</tt> operator counts the number of document in the result
+set and returns that number. The <tt>count</tt> operator ignores any
+limits and returns the total number of documents found.
+
+<b>count(<tt>true</tt>)</b>
+
+If the result set was limited by the <tt>limit</tt> operator or
+documents were skiped using the <tt>skip</tt> operator, the
+<tt>count</tt> operator with argument <tt>true</tt> will use the number
+of elements in the final result set - after applying <tt>limit</tt> and
+<tt>skip</tt>.
+
+<b>Examples</b>
+
+Ignore any limit:
+
+    avocado> db.five.all().limit(2).count();
+    5
+
+Counting any limit or skip:
+
+    avocado> db.five.all().limit(2).count(true);
+    2
+
 <hr>
 
 
@@ -274,14 +297,46 @@ will be unclear which documents are used in the result set.
 <a name="1SequentialAccess"></a>
 ## Sequential Access
 
-<a name="1SimpleQueryHasNext"></a>
+<a name="1SimpleQueryHasNext"></a> <b>hasNext()</b>
+
+The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor
+still has documents. In this case the next document can be accessed
+using the <tt>next</tt> operator, which will advance the cursor.
+
+    avocado> var a = db.five.all();
+    avocado> while (a.hasNext()) print(a.next());
+    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+    { _id : 159896:1732760, _rev : 1732760, doc : 2 }
+    { _id : 159896:1863832, _rev : 1863832, doc : 4 }
+    { _id : 159896:1667224, _rev : 1667224, doc : 1 }
+    { _id : 159896:1929368, _rev : 1929368, doc : 5 }
+
 <hr>
 
 
 
-<a name="1SimpleQueryNext"></a>
+<a name="1SimpleQueryNext"></a> <b>next()</b>
+
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the
+underlying cursor of the simple query still has documents. In this case
+the next document can be accessed using the <tt>next</tt> operator,
+which will advance the underlying cursor. If you use <tt>next</tt> on an
+exhausted cursor, then <tt>undefined</tt> is returned.
+
+    avocado> db.five.all().next();
+    { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+
 <hr>
 
 
 
-<a name="1SimpleQueryNextRef"></a>
+<a name="1SimpleQueryNextRef"></a> <b>nextRef()</b>
+
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the
+underlying cursor of the simple query still has documents. In this case
+the next document reference can be accessed using the <tt>nextRef</tt>
+operator, which will advance the cursor. If you use <tt>next</tt> on an
+exhausted cursor, then <tt>undefined</tt> is returned.
+
+    avocado> db.five.all().nextRef();
+    159896:1798296
