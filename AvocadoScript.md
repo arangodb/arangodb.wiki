@@ -135,7 +135,7 @@ learn about FieldSelection
 </li><li>
 learn about Sorting
 </li><li>
-learn about <a href="SimpleQueries#wiki-1Pagination">Pagination</a>
+learn about Pagination
 </li><li>
 learn about <a href="GeoCoordinates">Geo Coordinates</a>
 </li><li>

@@ -6,7 +6,8 @@ It exports the constructors for Graph, Vertex, and Edge.
 <hr>
 
 <ol><li>
-Graph
+<a href="JSModuleGraph#wiki-1JSModuleGraphGraph">Graph Constructors and
+Methods</a>
 <ol><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddEdge">Graph.addEdge</a>
 </li><li>
@@ -26,7 +27,7 @@ constructor</a>
 <a href="JSModuleGraph#wiki-1JSModuleGraphGraphRemoveVertex">Graph.removeVertex</a>
 </li></ol>
 </li><li>
-Vertex
+<a href="JSModuleGraph#wiki-1JSModuleGraphVertex">Vertex Methods</a>
 <ol><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddInEdge">Vertex.addInEdge</a>
 </li><li>
@@ -49,7 +50,7 @@ Vertex
 <a href="JSModuleGraph#wiki-1JSModuleGraphVertexSetProperty">Vertex.setProperty</a>
 </li></ol>
 </li><li>
-Edge
+<a href="JSModuleGraph#wiki-1JSModuleGraphEdge">Edge Methods</a>
 <ol><li>
 <a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetId">Edge.getId</a>
 </li><li>
@@ -75,6 +76,9 @@ Edge
 
 
 
+<a name="1JSModuleGraphGraph"></a>
+## Graph Constructors and Methods
+
 <a name="1JSModuleGraphGraphConstructor"></a>
 <b>Graph(<em>vertices</em>, <em>edges</em>)</b>
 
@@ -90,6 +94,10 @@ different edge sets.
 
     avocado> new Graph("vertices", "edges");
     Graph("vertices", "edges")
+
+<hr>
+
+
 
 <a name="1JSModuleGraphGraphAddEdge"></a>
 <b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>)</b>
@@ -148,6 +156,10 @@ Creates a new edge and returns the edge object. The edge has the label
     avocado> e.getProperty(e, "weight");
     10
 
+<hr>
+
+
+
 <a name="1JSModuleGraphGraphAddVertex"></a>
 <b><em>graph</em>.addVertex()</b>
 
@@ -172,6 +184,10 @@ the properties defined in <em>data</em>.
     avocado> v.getProperty("name");
     Hugo
 
+<hr>
+
+
+
 <a name="1JSModuleGraphGraphGetEdges"></a>
 <b><em>graph</em>.getEdges()</b>
 
@@ -192,6 +208,10 @@ the methods <tt>hasNext</tt> and <tt>next</tt>.
     avocado> e = f.next();
     Edge(<graph>, "2141724:4636053")
 
+<hr>
+
+
+
 <a name="1JSModuleGraphGraphGetVertex"></a>
 <b><em>graph</em>.getVertex(<em>id</em>)</b>
 
@@ -207,6 +227,10 @@ Returns the vertex identified by <em>id</em> or undefined.
 
     avocado> g.getVertex("153246:1824463")
     Vertex(<graph>, "153246:1824463")
+
+<hr>
+
+
 
 <a name="1JSModuleGraphGraphGetVertices"></a>
 <b><em>graph</em>.getVertices()</b>
@@ -227,6 +251,10 @@ the methods <tt>hasNext</tt> and <tt>next</tt>.
 
     avocado> v = f.next();
     Vertex(<graph>, "179962:1945116")
+
+<hr>
+
+
 
 <a name="1JSModuleGraphGraphRemoveVertex"></a>
 <b><em>graph</em>.removeVertex(<em>vertex</em>)</b>
@@ -251,6 +279,10 @@ Deletes the <em>vertex</em> and all its edges.
 
     avocado> v2.edges();
     [ ]
+
+<hr>
+
+
 
 <a name="1JSModuleGraphGraphRemoveEdge"></a>
 <b><em>graph</em>.removeEdge(<em>vertex</em>)</b>
@@ -277,9 +309,8 @@ untouched.
     avocado> v2.edges();
     [ ]
 
-<hr>
-
-
+<a name="1JSModuleGraphVertex"></a>
+## Vertex Methods
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
 <b><em>vertex</em>.addInEdge(<em>peer</em>)</b>
@@ -335,6 +366,10 @@ label and properties defined in <em>data</em>. Returns the edge object.
 
     avocado> v1.getInEdges();
     [ Edge(<graph>, "3999653:8908663") ]
+
+<hr>
+
+
 
 <a name="1JSModuleGraphVertexAddOutEdge"></a>
 <b><em>vertex</em>.addOutEdge(<em>peer</em>)</b>
@@ -392,6 +427,10 @@ object.
     avocado> v1.getOutEdges();
     [ Edge(<graph>, "3999653:8974199") ]
 
+<hr>
+
+
+
 <a name="1JSModuleGraphVertexEdges"></a> <b><em>vertex</em>.edges()</b>
 
 Returns a list of in- or outbound edges of the <em>vertex</em>.
@@ -415,6 +454,10 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
     avocado> v2.edges();
     [  Edge(<graph>, "3999653:7197720") ]
 
+<hr>
+
+
+
 <a name="1JSModuleGraphVertexGetId"></a> <b><em>vertex</em>.getId()</b>
 
 Returns the identifier of the <em>vertex</em>. If the vertex was
@@ -430,6 +473,10 @@ deleted, then <tt>undefined</tt> is returned.
 
     avocado> v.getId();
     "153246:2310672"
+
+<hr>
+
+
 
 <a name="1JSModuleGraphVertexGetInEdges"></a>
 <b><em>vertex</em>.getInEdges(<em>label</em>, ...)</b>
@@ -465,6 +512,10 @@ label(s).
     avocado> v2.getInEdges("knows", "hates");
     [ Edge(<graph>, "3999653:7360858"), Edge(<graph>, "3999653:7426394") ]
 
+<hr>
+
+
+
 <a name="1JSModuleGraphVertexGetOutEdges"></a>
 <b><em>vertex</em>.getOutEdges(<em>label</em>, ...)</b>
 
@@ -499,6 +550,10 @@ label(s).
     avocado> v1.getOutEdges("knows", "hates");
     [ Edge(<graph>, "3999653:7360858"), Edge(<graph>, "3999653:7426394") ]
 
+<hr>
+
+
+
 <a name="1JSModuleGraphVertexGetProperty"></a>
 <b><em>vertex</em>.getProperty(<em>name</em>)</b>
 
@@ -514,6 +569,10 @@ Returns the property <em>name</em> a <em>vertex</em>.
 
     avocado> v.getProperty("name");
     Hugo
+
+<hr>
+
+
 
 <a name="1JSModuleGraphVertexGetPropertyKeys"></a>
 <b><em>vertex</em>.getPropertyKeys()</b>
@@ -537,6 +596,10 @@ Returns all propety names a <em>vertex</em>.
     avocado> v.getPropertyKeys();
     [ "name", "email" ]
 
+<hr>
+
+
+
 <a name="1JSModuleGraphVertexProperties"></a>
 <b><em>vertex</em>.properties()</b>
 
@@ -552,6 +615,10 @@ Returns all properties and their values of a <em>vertex</em>
 
     avocado> v.properties();
     { name : "Hugo" }
+
+<hr>
+
+
 
 <a name="1JSModuleGraphVertexSetProperty"></a>
 <b><em>vertex</em>.setProperty(<em>name</em>, <em>value</em>)</b>
@@ -576,9 +643,8 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to
     avocado> v.getProperty("name");
     "Emil"
 
-<hr>
-
-
+<a name="1JSModuleGraphEdge"></a>
+## Edge Methods
 
 <a name="1JSModuleGraphEdgeGetId"></a> <b><em>edge</em>.getId()</b>
 
@@ -598,6 +664,10 @@ Returns the identifier of the <em>edge</em>.
     avocado> e.getId();
     "3999653:5570857"
 
+<hr>
+
+
+
 <a name="1JSModuleGraphEdgeGetInVertex"></a>
 <b><em>edge</em>.getInVertex()</b>
 
@@ -615,6 +685,10 @@ Returns the vertex at the head of the <em>edge</em>.
 
     avocado> e1.getInVertex();
     Vertex(<graph>, "153246:2310673")
+
+<hr>
+
+
 
 <a name="1JSModuleGraphEdgeGetLabel"></a>
 <b><em>edge</em>.getLabel()</b>
@@ -634,6 +708,10 @@ Returns the label of the <em>edge</em>.
     avocado> e1.getLabel();
     knows
 
+<hr>
+
+
+
 <a name="1JSModuleGraphEdgeGetOutVertex"></a>
 <b><em>edge</em>.getOutVertex()</b>
 
@@ -651,6 +729,10 @@ Returns the vertex at the tail of the <em>edge</em>.
 
     avocado> e.getOutVertex();
     Vertex(<graph>, "153246:2310672")
+
+<hr>
+
+
 
 <a name="1JSModuleGraphEdgeGetProperty"></a>
 <b><em>edge</em>.getProperty(<em>name</em>)</b>
@@ -670,6 +752,10 @@ Returns the property <em>name</em> an <em>edge</em>.
 
     avocado> e.getProperty("weight");
     10
+
+<hr>
+
+
 
 <a name="1JSModuleGraphEdgeGetPropertyKeys"></a>
 <b><em>edge</em>.getPropertyKeys()</b>
@@ -696,6 +782,10 @@ Returns all propety names an <em>edge</em>.
     avocado> e.getPropertyKeys()
     [ "weight", "name" ]
 
+<hr>
+
+
+
 <a name="1JSModuleGraphEdgeProperties"></a>
 <b><em>edge</em>.properties()</b>
 
@@ -717,6 +807,10 @@ Returns all properties and their values of an <em>edge</em>
 
     avocado> e.properties(e);
     { "weight" : 10 }
+
+<hr>
+
+
 
 <a name="1JSModuleGraphEdgeSetProperty"></a>
 <b><em>edge</em>.setProperty(<em>name</em>, <em>value</em>)</b>

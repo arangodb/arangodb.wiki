@@ -9,7 +9,7 @@ pages.
 <hr>
 
 <ol><li>
-<a href="SimpleQueries#wiki-1Queries">Queries</a>
+<a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<var>collection</var>.document(<var>document-reference</var>)</a>
 </li><li>
@@ -18,7 +18,7 @@ pages.
 <a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
 </li></ol>
 </li><li>
-<a href="AQL#wiki-1GeoQueries">Geo Queries</a>
+<a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryNear">db.<var>collection</var>.near()</a>
 </li><li>
@@ -27,7 +27,8 @@ pages.
 <a href="SimpleQueries#wiki-1SimpleQueryGeo">db.<var>collection</var>.geo()</a>
 </li></ol>
 </li><li>
-<a href="SimpleQueries#wiki-1EdgesQueries">Edges Queries</a>
+<a href="SimpleQueries#wiki-1SimpleQueriesEdgesQueries">Edges
+Queries</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<var>collection</var>.edges()</a>
 </li><li>
@@ -36,14 +37,15 @@ pages.
 <a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges.<var>collection</var>.outEdges()</a>
 </li></ol>
 </li><li>
-<a href="SimpleQueries#wiki-1Pagination">Pagination</a>
+<a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryLimit"><var>query</var>.limit(<var>limit</var>)</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQuerySkip"><var>query</var>.skip(<var>skip</var>)</a>
 </li></ol>
 </li><li>
-<a href="SimpleQueries#wiki-1SequentialAccess">Sequential Access</a>
+<a href="SimpleQueries#wiki-1SimpleQueriesSequentialAccess">Sequential
+Access</a>
 <ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryHasNext"><var>query</var>.hasNext()</a>
 </li><li>
@@ -59,7 +61,7 @@ pages.
 
 
 
-<a name="1Queries"></a>
+<a name="1SimpleQueriesQueries"></a>
 ## Queries
 
 <a name="1SimpleQueryDocument"></a>
@@ -143,7 +145,7 @@ Counting any limit or skip:
     avocado> db.five.all().limit(2).count(true);
     2
 
-<a name="1GeoQueries"></a>
+<a name="1SimpleQueriesGeoQueries"></a>
 ## Geo Queries
 
 The AvocadoDB allows to selects documents based on geographic
@@ -326,7 +328,7 @@ near query.
       { _id : 48834092:74851884, _rev : 74851884, name : Name/10/-170, home : [ 10, -170 ], work : [ -10, 170 ] }, 
       { _id : 48834092:74720812, _rev : 74720812, name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] } ]
 
-<a name="1EdgesQueries"></a>
+<a name="1SimpleQueriesEdgesQueries"></a>
 ## Edges Queries
 
 <a name="1SimpleQueryEdges"></a> <b>edges(<em>vertices</em>)</b>
@@ -367,7 +369,7 @@ document from <em>vertices</em>.
     avocado> edges.edges-collection.inEdges("195189:1702517");
     [ { _id : 2030197:3537525, _rev : 3537525, _from : 195189:1702517, _to : 195189:1833589, label : knows } ]
 
-<a name="1Pagination"></a>
+<a name="1SimpleQueriesPagination"></a>
 ## Pagination
 
 If, for example, you display the result of a user search, then you are
@@ -435,7 +437,7 @@ will be unclear which documents are used in the result set.
     [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
 
-<a name="1SequentialAccess"></a>
+<a name="1SimpleQueriesSequentialAccess"></a>
 ## Sequential Access
 
 <a name="1SimpleQueryHasNext"></a> <b>hasNext()</b>
