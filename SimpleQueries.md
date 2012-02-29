@@ -15,10 +15,18 @@ pages.
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
 </li><li>
+<a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
+</li></ol>
+</li><li>
+<a href="AQL#wiki-1GeoQueries">Geo Queries</a>
+<ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryNear">db.<var>collection</var>.near()</a>
 </li><li>
-<a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
+<a href="SimpleQueries#wiki-1SimpleQueryGeo">db.<var>collection</var>.geo()</a>
+</li></ol>
 </li><li>
+<a href="SimpleQueries#wiki-1EdgesQueries">Edges Queries</a>
+<ol><li>
 <a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<var>collection</var>.edges()</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges.<var>collection</var>.inEdges()</a>
@@ -107,6 +115,35 @@ Use <tt>next</tt> to loop over all documents:
 
 
 
+<a name="1SimpleQueryCount"></a> <b>count()</b>
+
+The <tt>count</tt> operator counts the number of document in the result
+set and returns that number. The <tt>count</tt> operator ignores any
+limits and returns the total number of documents found.
+
+<b>count(<tt>true</tt>)</b>
+
+If the result set was limited by the <tt>limit</tt> operator or
+documents were skiped using the <tt>skip</tt> operator, the
+<tt>count</tt> operator with argument <tt>true</tt> will use the number
+of elements in the final result set - after applying <tt>limit</tt> and
+<tt>skip</tt>.
+
+<b>Examples</b>
+
+Ignore any limit:
+
+    avocado> db.five.all().limit(2).count();
+    5
+
+Counting any limit or skip:
+
+    avocado> db.five.all().limit(2).count(true);
+    2
+
+<a name="1GeoQueries"></a>
+## Geo Queries
+
 <a name="1SimpleQueryNear"></a> <b>near(<em>latitiude</em>,
 <em>longitude</em>)</b>
 
@@ -171,35 +208,58 @@ If you need the distance as well, then you can use:
 
 
 
-<a name="1SimpleQueryCount"></a> <b>count()</b>
+<a name="1SimpleQueryGeo"></a> <b>geo(<em>location</em>)</b>
 
-The <tt>count</tt> operator counts the number of document in the result
-set and returns that number. The <tt>count</tt> operator ignores any
-limits and returns the total number of documents found.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific
+geo-spatial index.
 
-<b>count(<tt>true</tt>)</b>
+<b>geo(<em>location</em>, <tt>true</tt>)</b>
 
-If the result set was limited by the <tt>limit</tt> operator or
-documents were skiped using the <tt>skip</tt> operator, the
-<tt>count</tt> operator with argument <tt>true</tt> will use the number
-of elements in the final result set - after applying <tt>limit</tt> and
-<tt>skip</tt>.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific
+geo-spatial index.
+
+<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
+
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific
+geo-spatial index.
 
 <b>Examples</b>
 
-Ignore any limit:
+Assume you have a location stored as list in the attribute <tt>home</tt>
+and a destination stored in the attribute <tt>work</tt>. Than you can
+use the <tt>geo</tt> operator to select, which coordinates to use in a
+near query.
 
-    avocado> db.five.all().limit(2).count();
-    5
+    avocado> for (i = -90;  i <= 90;  i += 10)
+    .......>   for (j = -180;  j <= 180;  j += 10) 
+    .......>     db.complex.save({ name : "Name/" + i + "/" + j, 
+    .......>                       home : [ i, j ], 
+    .......>                       work : [ -i, -j ] });
 
-Counting any limit or skip:
+    avocado> db.complex.near(0, 170).limit(5);
+    exception in file \'/simple-query\' at 1018,5: an geo-index must be known
 
-    avocado> db.five.all().limit(2).count(true);
-    2
+    avocado> db.complex.ensureGeoIndex("home");
+    avocado> db.complex.near(0, 170).limit(5).toArray();
+    [ { _id : 48834092:74655276, _rev : 74655276, name : Name/0/170, home : [ 0, 170 ], work : [ 0, -170 ] },
+      { _id : 48834092:74720812, _rev : 74720812, name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] }, 
+      { _id : 48834092:77080108, _rev : 77080108, name : Name/10/170, home : [ 10, 170 ], work : [ -10, -170 ] },
+      { _id : 48834092:72230444, _rev : 72230444, name : Name/-10/170, home : [ -10, 170 ], work : [ 10, -170 ] },
+      { _id : 48834092:72361516, _rev : 72361516, name : Name/0/-180, home : [ 0, -180 ], work : [ 0, 180 ] } ]      
 
-<hr>
+    avocado> db.complex.geo("work").near(0, 170).limit(5);
+    exception in file \'/simple-query\' at 1018,5: an geo-index must be known
 
+    avocado> db.complex.ensureGeoIndex("work");
+    avocado> db.complex.geo("work").near(0, 170).limit(5).toArray();
+    [ { _id : 48834092:72427052, _rev : 72427052, name : Name/0/-170, home : [ 0, -170 ], work : [ 0, 170 ] }, 
+      { _id : 48834092:72361516, _rev : 72361516, name : Name/0/-180, home : [ 0, -180 ], work : [ 0, 180 ] }, 
+      { _id : 48834092:70002220, _rev : 70002220, name : Name/-10/-170, home : [ -10, -170 ], work : [ 10, 170 ] }, 
+      { _id : 48834092:74851884, _rev : 74851884, name : Name/10/-170, home : [ 10, -170 ], work : [ -10, 170 ] }, 
+      { _id : 48834092:74720812, _rev : 74720812, name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] } ]
 
+<a name="1EdgesQueries"></a>
+## Edges Queries
 
 <a name="1SimpleQueryEdges"></a> <b>edges(<em>vertices</em>)</b>
 
