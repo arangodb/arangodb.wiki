@@ -3,6 +3,8 @@
 <ol><li>
 <a href="JSModules">JavaScript Modules</a>
 <ol><li>
+<a href="JSModuleActions">Module "actions"</a>
+</li><li>
 <a href="JSModuleConsole">Module "console"</a>
 </li><li>
 <a href="JSModuleFs">Module "fs"</a>
