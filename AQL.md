@@ -5,7 +5,7 @@ collections. A query needs to be composed in the Avocado Query Language
 (AQL).
 
 The purpose of AQL is somewhat similar to SQL, but the language has
-notable differences to it. This means that AQL queries cannot be run in
+notable differences to SQL. This means that AQL queries cannot be run in
 an SQL database and vice versa.
 
 <a name="1AqlBasics"></a>
@@ -13,6 +13,10 @@ an SQL database and vice versa.
 
 AQL consists mainly of keywords, names, literals, compound types, and
 operators.
+
+An example AQL query looks like this:
+
+    SELECT { name: u.name } FROM users u WHERE u.name == 'Fox'
 
 <a name="1AqlKeywords"></a>
 ### Keywords
@@ -464,7 +468,7 @@ collections.
 Each collection must be declared using a <tt>collection-definition</tt>.
 It looks like:
 
-    {collection-name} {collection-alias}
+    collection-name collection-alias
 
 Where <tt>collection-name</tt> is the name of the collection and
 <tt>collection-alias</tt> is its alias.
@@ -589,6 +593,73 @@ of the right hand side.
     FROM locations locs
     RIGHT JOIN users u ON (u.id == locs.uid)
 
+<a name="1GeoQueries"></a>
+### Geo restrictions
+
+AQL supports special geo restrictions in case a collection has a geo
+index defined for it. These queries can be used to find document that
+have coordinates attached to them that are located around some
+two-dimensional geo point (reference point).
+
+There are two types of geo queries:
+<ul><li>
+WITHIN: finds all documents that have coordinates that are within a
+certain radius around the reference point
+</li><li>
+NEAR: finds the first n documents whose coordinates have the least
+distance to the reference point
+</li></ul>
+
+
+For all geo queries, the distance between the coordinates as specified
+in the document and the reference point. This distance is returned as an
+additional (virtual) collection. This collection can be used in other
+parts of the query (e.g. WHERE condition) by using its alias.
+
+Geo queries extend the FROM/JOIN syntax as follows:
+
+    FROM collection-name collection-alias
+    WITHIN geo-alias = ( document-coordinate, reference-coordinate, radius )
+
+    FROM collection-name collection-alias
+    NEAR geo-alias = ( document-coordinate, reference-coordinate, number-of-documents )
+
+For the <tt>geo-alias</tt>, the same naming rules apply as for normal
+collections. It must be unique within the query. The
+<tt>document-coordinate</tt> can either be an array of two attribute
+names, or two separate attribute names, separated by a comma. The
+attribute names in <tt>document-coordinate</tt> must refer to the
+<tt>collection-alias</tt> specified directly before the geo query. The
+first attribute is interpreted as the latitude attribute name, the
+second as the longitude attribute name.
+
+The reference coordinate can either be an array of two numbers, or or
+two separate numbers, separated by a comma. The first number is
+interpreted as the latitude value, the second number as the longitude
+value of the reference point.
+
+    FROM users u
+    WITHIN d = ( [ users.x, users.y ], [ 10.3, 40.5 ], 10000 )
+
+    FROM users u
+    WITHIN d = ( users.x, users.y , 10.3, 40.5 , 10000 )
+
+    FROM users u
+    WITHIN d = ( [ users.x, users.y ], [ 10.3, 40.5 ], 25 )
+
+    FROM users u
+    WITHIN d = ( users.x, users.y, 10.3, 40.5, 25 )
+
+For WITHIN, the <tt>radius</tt> is specified in meters. For NEAR, the
+<tt>number-of-documents</tt> value will restrict the result to at most
+this number of documents.
+
+Geo restrictions can be used for joined collections as well. In this
+case, the restriction is applied first to find the relevant documents
+from the collection, and afterwards, the ON condition specified for the
+join is evaluated. Evaluating the ON condition might further reduce the
+result.
+
 <a name="1AqlWhere"></a>
 ## Where clause
 
@@ -598,6 +669,8 @@ that match certain criteria.
 The where clause is initiated by the <tt>WHERE</tt> keyword, followed by
 an expression that defines the search condition. A document is included
 in the result if the search condition evaluates to <tt>true</tt>.
+
+Geo restrictions cannot be used in the where clause.
 
 <a name="1AqlParameter"></a>
 ## Parameters

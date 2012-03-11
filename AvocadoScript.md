@@ -137,7 +137,7 @@ learn about Sorting
 </li><li>
 learn about Pagination
 </li><li>
-learn about <a href="GeoCoordinates">Geo Coordinates</a>
+learn about GeoCoordinates
 </li><li>
 look at all the <a href="JavaScriptFunc">JavaScript Functions</a>
 </li></ul>

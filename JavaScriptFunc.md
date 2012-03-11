@@ -10,25 +10,35 @@
 
 <b>parameter()</b>
 
-Returns the collection parameter.
+Returns an object containing all collection parameters.
 
-    avocado> db.examples.parameter();
-    {
-     "syncAfterObjects" : 0,
-     "syncAfterBytes" : 0,
-     "syncAfterTime" : 0,
-     "journalSize" : 134217728 
-    }
+<ul><li>
+<tt>waitForSync</tt>: If <tt>true</tt> creating a document will only
+return after the data was synced to disk.
+</li><li>
+<tt>journalSize</tt> : The size of the journal in bytes.
+</li></ul>
+
 
 <b>parameter(<em>parameter-array</em>)</b>
 
-Changes the collection parameter.
+Changes the collection parameters.
 
-    avocado> db.examples.parameter({ syncAfterTime : 1 });
+<b>Examples</b>
+
+Read all parameters
+
+    avocado> db.examples.parameter();
     {
-     "syncAfterObjects" : 0,
-     "syncAfterBytes" : 0,
-     "syncAfterTime" : 1,
+     "waitForSync" : false,
+     "journalSize" : 134217728 
+    }
+
+Change a parameter
+
+    avocado> db.examples.parameter({ waitForSync : true });
+    {
+     "waitForSync" : true,
      "journalSize" : 134217728
     }
 
@@ -137,32 +147,6 @@ ignored.
 In case that the index was successfully created, the index indetifier is
 returned.
 
-    avocado> db.geo.drop();
-    true
-
-    avocado> db.geo.ensureGeoIndex("loc");
-    162534834
-
-    avocado> for (i = -90;  i <= 90;  i += 10) 
-    .......>   for (j = -180; j <= 180; j += 10)
-    .......>     db.geo.save({ name : "Name" + i + "-" + j,
-    .......>                   loc: [ i, j ] });
-
-    avocado> db.geo.count();
-    357
-
-    avocado> db.geo.near(0,0);
-    { "name" : "Name0-0", "loc" : [ 0, 0 ], "_id" : "162972:24607900" }
-    { "name" : "Name0-10", "loc" : [ 0, 10 ], "_id" : "162972:24673436" }
-    .
-    .
-    { "name" : "Name-20--10", "loc" : [ -20, -10 ], "_id" : "162972:19692700" }
-    { "name" : "Name-10--20", "loc" : [ -10, -20 ], "_id" : "162972:22051996" }
-    ...more results...
-
-    avocado> db.geo.near(0,0).count();
-    100
-
 <b>ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b>
 
 As above which the exception, that the order within the list is
@@ -182,74 +166,63 @@ attribute paths or which values are not suitable, are ignored.
 In case that the index was successfully created, the index indetifier is
 returned.
 
-    avocado> db.geo2.drop();
-    true
+<b>Examples</b>
+
+Create an geo index for a list attribute:
+
+    avocado> db.geo.ensureGeoIndex("loc");
+    162534834
+
+    avocado> for (i = -90;  i <= 90;  i += 10) {
+    .......>   for (j = -180; j <= 180; j += 10) {
+    .......>     db.geo.save({ name : "Name/" + i + "/" + j,
+    .......>                   loc: [ i, j ] });
+    .......>   }
+    .......> }
+
+    avocado> db.geo.count();
+    703
+
+    avocado> db.geo.near(0,0).limit(3).toArray();
+    [ { "_id" : "154092:24861164", "_rev" : 24861164, "name" : "Name/0/0", "loc" : [0, 0]},
+      { "_id" : "154092:24926700", "_rev" : 24926700, "name" : "Name/0/10", "loc" : [0, 10]},
+      { "_id" : "154092:22436332", "_rev" : 22436332, "name" : "Name/-10/0", "loc" : [-10, 0]}]
+
+    avocado> db.geo.near(0,0).count();
+    100
+
+Create an geo index for a hash array attribute:
 
     avocado> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
     23735273
 
-    avocado> for (i = -90;  i <= 90;  i += 10) 
-    .......>   for (j = -180; j <= 180; j += 10)
-    .......>     db.geo2.save({ name : "Name" + i + "-" + j,
+    avocado> for (i = -90;  i <= 90;  i += 10) {
+    .......>   for (j = -180; j <= 180; j += 10) {
+    .......>     db.geo2.save({ name : "Name/" + i + "/" + j,
     .......>                    location: { latitude : i,
     .......>                                longitude : j } });
+    .......>   }
+    .......> }
 
-    avocado> db.geo2.near(0,0);
-    { "location" : { "latitude" : 0, "longitude" : 0 },
-      "name" : "Name0-0", 
-      "_id" : "48956356:73466820" }
-    { "location" : { "latitude" : 0, "longitude" : -10 },
-      "name" : "Name0--10",
-      "_id" : "48956356:73401284" }
-    .
-    .
-    { "location" : { "latitude" : 20, "longitude" : -10 },
-      "name" : "Name20--10",
-      "_id" : "48956356:75891652" }
-    { "location" : { "latitude" : 10, "longitude" : 20 },
-      "name" : "Name10-20",
-      "_id" : "48956356:74843076" }
-    ...more results...
-
-<b>ensureHashIndex(<em>field1</em>, <em>field2</em>, ...,
-<em>fieldn</em>)</b>
-
-Creates a hash index on all documents using attributes as paths to the
-fields. At least one attribute must be given. The value of this
-attribute must be a list. All documents, which do not have the attribute
-path or with ore or more values that are not suitable, are ignored.
-
-In case that the index was successfully created, the index indetifier is
-returned.
-
-    avocado> db.geo2.drop();
-    true
-
-    avocado> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
-    23735273
-
-    avocado> for (i = -90;  i <= 90;  i += 10) 
-    .......>   for (j = -180; j <= 180; j += 10)
-    .......>     db.geo2.save({ name : "Name" + i + "-" + j,
-    .......>                    location: { latitude : i,
-    .......>                                longitude : j } });
-
-    avocado> db.geo2.near(0,0);
-    { "location" : { "latitude" : 0, "longitude" : 0 },
-      "name" : "Name0-0", 
-      "_id" : "48956356:73466820" }
-    { "location" : { "latitude" : 0, "longitude" : -10 },
-      "name" : "Name0--10",
-      "_id" : "48956356:73401284" }
-    .
-    .
-    { "location" : { "latitude" : 20, "longitude" : -10 },
-      "name" : "Name20--10",
-      "_id" : "48956356:75891652" }
-    { "location" : { "latitude" : 10, "longitude" : 20 },
-      "name" : "Name10-20",
-      "_id" : "48956356:74843076" }
-    ...more results...
+    avocado> db.geo2.near(0,0).limit(3).toArray();
+    [{
+       "_id" : "48126444:72964588",
+       "_rev" : 72964588, 
+       "location" : { "latitude" : 0, "longitude" : 0}, 
+       "name" : "Name/0/0"
+     },
+     {
+       "_id" : "48126444:73030124",
+       "_rev" : 73030124, 
+       "location" : { "latitude" : 0, "longitude" : 10}, 
+       "name" : "Name/0/10"
+     },
+     {
+       "_id" : "48126444:70539756",
+       "_rev" : 70539756,
+       "location" : { "latitude" : -10, "longitude" : 0},
+       "name" : "Name/-10/0"
+     }]
 
 <b>ensureMutliHashIndex(<em>field1</em>, <em>field2</em>, ...,
 <em>fieldn</em>)</b>

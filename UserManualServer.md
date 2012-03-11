@@ -1,9 +1,9 @@
-# AvocadoDB User Manual
+# User Manual for the AvocadoDB Server
 
 <ol><li>
-<a href="Basics">Basics</a>
+<a href="UserManualServerBasics">Basics</a>
 <ol><li>
-<a href="StartStop">Starting the AvocadoDB</a>
+<a href="UserManualServerStartStop">Starting the AvocadoDB</a>
 </li><li>
 AvocadoScript
 <ol><li>
@@ -19,9 +19,7 @@ Optimizer
 </li><li>
 <a href="AvocadoScript">Avocado Script</a>
 <ol><li>
-<a href="GeoCoordinates">Geo Coordinates</a>
-</li><li>
-Pagination
+GeoCoordinates
 </li></ol>
 </li><li>
 Vertices, Edges, and Graphs
@@ -37,6 +35,16 @@ Client Communication
 <a href="HttpInterface">Lightweight HTTP Interface</a>
 <ol><li>
 <a href="RestDocument">REST Interface for Documents</a>
+</li></ol>
+</li></ol>
+</li><li>
+<a href="DBAdmin">Database Administration</a>
+<ol><li>
+<a href="DBAdmin#wiki-1DBAdminDurability">Durability</a>
+</li><li>
+<a href="DBAdmin#wiki-1DBAdminIndex">Index Management</a>
+<ol><li>
+<a href="DBAdmin#wiki-1DBAdminIndexGeo">Geo Indexes</a>
 </li></ol>
 </li></ol>
 </li><li>

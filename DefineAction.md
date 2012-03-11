@@ -46,33 +46,19 @@ Possible queues are:
 
 <a name="1DefineActionDefineSystemAction"></a>
 <a name="1DefineActionActionResult"></a> <b>actionResult(<em>req</em>,
-<em>res</em>, <em>code</em>, <em>result</em>)</b>
+<em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em>)</b>
 
-The functions returns a result object. <em>code</em> is the status code
-to return.
+The functions defines a response. <em>code</em> is the status code to
+return. <em>result</em> is the result object, which will be returned as
+JSON object in the body. <tt>headers</tt> is an array of headers to
+returned.
 
 <a name="1DefineActionActionError"></a> <b>actionError(<em>req</em>,
 <em>res</em>, <em>errorMessage</em>)</b>
 
-The functions returns an error message. The status code is 500 and the
-returned object is an array with an attribute <tt>error</tt> containing
-the error message <em>errorMessage</em>.
+The functions generates an error response. The status code is 500 and
+the returned object is an array with an attribute <tt>error</tt>
+containing the error message <em>errorMessage</em>.
 
-<a name="1DefineActionQueryResult"></a> <b>queryResult(<em>req</em>,
-<em>res</em>, <em>query</em>)</b>
-
-The functions returns the result of a query using pagination. It assumes
-that the request has the numerical parameters <tt>blocksize</tt> and
-<tt>page</tt> or <tt>offset</tt>. <tt>blocksize</tt> determines the
-maximal number of result documents to return. You can either specify
-<tt>page</tt> or <tt>offset</tt>. <tt>page</tt> is the number of pages
-to skip, i. e. <tt>page</tt> \* <tt>blocksize</tt> documents.
-<tt>offset</tt> is the number of documents to skip.
-
-If you are using pagination, than the query must be a sorted query.
-
+<a name="1DefineActionQueryResult"></a>
 <a name="1DefineActionQueryReferences"></a>
-<b>queryReferences(<em>req</em>, <em>res</em>, <em>query</em>)</b>
-
-The methods works like <tt>queryResult</tt> but instead of the documents
-only document identifiers are returned.

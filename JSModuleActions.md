@@ -6,6 +6,16 @@ The action module provides the infrastructure for defining HTTP actions.
 
 <ol><li>
 <a href="JSModuleActions#wiki-1JSModuleActionsDefineHttp">defineHttp</a>
+</li><li>
+<a href="JSModuleActions#wiki-1JSModuleActionsActionResult">actionResult</a>
+</li><li>
+<a href="JSModuleActions#wiki-1JSModuleActionsActionResultOK">actionResultOK</a>
+</li><li>
+<a href="JSModuleActions#wiki-1JSModuleActionsActionResultError">actionResultError</a>
+</li><li>
+<a href="JSModuleActions#wiki-1JSModuleActionsActionResultUnsupported">actionResultUnsupported</a>
+</li><li>
+<a href="JSModuleActions#wiki-1JSModuleActionsActionError">actionError</a>
 </li></ol>
 
 
@@ -36,11 +46,14 @@ the normal queue for clients. The "api" actions are used by the client
 api to communicate with the AvocadoDB server. Both the "api" and "user"
 actions are using the same worker queue.
 
-Note that the url for "user" actions is automatically prefixed with
-<tt>action</tt>.
-
 It is possible to specify a list of contexts, in case an actions belongs
 to more than one context.
+
+Note that the url for "user" actions is automatically prefixed with
+<tt>_action</tt>. This applies to all specified contexts. For example,
+if the context contains "admin" and "user" and the url is
+<tt>hallo</tt>, then the action is accessible under
+<tt>/*action/hallo</tt> - even for the admin context.
 
 <em>options.callback</em>(<em>request</em>, <em>response</em>)
 
@@ -49,7 +62,7 @@ parameter <tt>foo</tt> is accessible as <tt>request.parametrs.foo</tt>.
 A request header <tt>bar</tt> is accessible as
 <tt>request.headers.bar</tt>. Assume that the action is defined for the
 url "/foo/bar" and the request url is "/foo/bar/hugo/egon". Then the
-suffix parts {[ "hugon", "egon" ]} are availible in
+suffix parts <tt>[ "hugon", "egon" ]</tt> are availible in
 <tt>request.suffix</tt>.
 
 The callback must define fill the <em>response</em>.
@@ -83,9 +96,63 @@ use the <em>options</em>, to force a converstion of the parameter to
 
 
 
+<hr>
 
 
 
+<a name="1JSModuleActionsActionResult"></a>
+<b>actionResult(<em>req</em>, <em>res</em>, <em>code</em>,
+<em>result</em>, <em>headers</em>)</b>
+
+The functions defines a response. <em>code</em> is the status code to
+return. <em>result</em> is the result object, which will be returned as
+JSON object in the body. <tt>headers</tt> is an array of headers to
+returned.
+
+<hr>
 
 
 
+<a name="1JSModuleActionsActionResultOK"></a>
+<tt><b>actionResultOK(<em>req</em>, <em>res</em>, <em>code</em>,
+<em>result</em>, <em>headers</em></b></tt>)}
+
+Works like <tt>actionResult</tt> but adds the attribute <tt>error</tt>
+with value <tt>false</tt> and <tt>code</tt> with value <em>code</em> to
+the <em>result</em>.
+
+<hr>
+
+
+
+<a name="1JSModuleActionsActionResultError"></a>
+<b>actionResultError(<em>req</em>, <em>res</em>, <em>code</em>,
+<em>errorNum</em>, <em>errorMessage</em>, <em>headers</em>)</b>
+
+The functions generates an error response. The response body is an array
+with an attribute <tt>errorMessage</tt> containing the error message
+<em>errorMessage</em>, <tt>error</tt> containing <tt>true</tt>,
+<tt>code</tt> containing <em>code</em>, <tt>errorNum</tt> containing
+<em>errorNum</em>, and $LIT{errorMessage} containing the error message
+<em>errorMessage</em>.
+
+<hr>
+
+
+
+<a name="1JSModuleActionsActionResultUnsupported"></a>
+<b>actionResultUnsupported(<em>req</em>, <em>res</em>,
+<em>headers</em>)</b>
+
+The functions generates an error response.
+
+<hr>
+
+
+
+<a name="1JSModuleActionsActionError"></a> <b>actionError(<em>req</em>,
+<em>res</em>, <em>errorMessage</em>)</b>
+
+The functions generates an error response. The status code is 500 and
+the returned object is an array with an attribute <tt>error</tt>
+containing the error message <em>errorMessage</em>.

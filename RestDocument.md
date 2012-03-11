@@ -46,6 +46,10 @@ returned and the "Location" header contains the path to the newly
 created document. The "ETag" header field contains the revision of the
 newly created document.
 
+If the collection parameter <tt>waitForSync</tt> is <tt>false</tt>, then
+a <tt>HTTP 202</tt> is returned in order to indicate that the document
+has been accepted but not yet stored.
+
 If the <em>collection-identifier</em> is unknown, then a <tt>HTTP
 404</tt> is returned.
 

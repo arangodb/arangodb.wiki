@@ -15,6 +15,8 @@ pages.
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
 </li><li>
+<a href="SimpleQueries#wiki-1SimpleQuerySelect">db.<var>collection</var>.select()</a>
+</li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
 </li></ol>
 </li><li>
@@ -114,6 +116,47 @@ Use <tt>next</tt> to loop over all documents:
     { _id : 159896:1863832, _rev : 1863832, doc : 4 }
     { _id : 159896:1667224, _rev : 1667224, doc : 1 }
     { _id : 159896:1929368, _rev : 1929368, doc : 5 }
+
+<hr>
+
+
+
+<a name="1SimpleQuerySelect"></a> <b>select()</b>
+
+Selects all documents of a collection that match the specified example.
+The example must be specified as an object, with the object attributes
+being the search values. Allowed attribute types for searching are
+numbers, strings, and boolean values.
+
+You can use <tt>toArray</tt>, <tt>next</tt>, <tt>nextRef</tt>, or
+<tt>hasNext</tt> to access the result. The result can be limited using
+the <tt>skip</tt> and <tt>limit</tt> operator.
+
+<b>Examples</b>
+
+Use <tt>toArray</tt> to get all documents at once:
+
+    avocado> db.users.all().toArray();
+    [ { "_id" : "553063885:554702285", "_rev" : 554702285, "id" : 323, "name" : "Peter" }, 
+      { "_id" : "553063885:554636749", "_rev" : 554636749, "id" : 535, "name" : "Peter" }, 
+      { "_id" : "553063885:554833357", "_rev" : 554833357, "id" : 25, "name" : "Vladimir" } ]
+
+    avocado> db.users.select( {"id" : 323 } ).toArray();
+    [ { "id" : 323, "name" : "Peter", "_id" : "553063885:554702285" } ]
+
+    avocado> db.users.select( {"name" : "Peter" } ).toArray();
+    [ { "id" : 323, "name" : "Peter", "_id" : "553063885:554702285" }, 
+      { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" } ]
+
+    avocado> db.users.select( {"name" : "Peter", "id" : 535 } ).toArray();
+    [ { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" } ]
+
+Use <tt>next</tt> to loop over all documents:
+
+    avocado> var a = db.users.select( {"name" : "Peter" } );
+    avocado> while (a.hasNext()) print(a.next());
+    { "id" : 323, "name" : "Peter", "_id" : "553063885:554702285" } 
+    { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" }
 
 <hr>
 

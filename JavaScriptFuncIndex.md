@@ -44,7 +44,7 @@ for edges
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1gacde597293cdda25e973fae6447f0a4bb">ensureGeoIndex</a>
 </li><li>
-<a href="group#wiki-#wiki-VocBase#wiki-1gac6f92d4f6f827d19cdc4e9198ed922fe">ensureHashIndex</a>
+ensureHashIndex
 </li><li>
 <a href="group#wiki-#wiki-VocBase#wiki-1ga325931ee5992747f69291ef3c5e63274">ensureMultiHashIndex</a>
 </li><li>
@@ -79,7 +79,7 @@ select
 </li><li>
 <a href="group#wiki-#wiki-V8Utils#wiki-1ga87eda506c83b07929b4e014cda71d5c6">output</a>
 </li><li>
-<a href="group#wiki-#wiki-V8Shell#wiki-1gaad610ff15ca885423c069eb04f521949">print</a>
+print
 </li><li>
 <a href="group#wiki-#wiki-V8Shell#wiki-1ga81b1ef9b7fceb805a76d6e4f30c83e48">processCsvFile</a>
 </li><li>
