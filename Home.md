@@ -4,7 +4,7 @@ My colleagues and I started developing a document-store, which focuses on durabi
 
 The AvocadoDB consists of a server, a separate shell, which allows you to administrate the server, and a set of client API for various languages.
 
-## Server
+## AvocadoDB Server
 
 <ul>
   <li><a href="wiki/UserManualServer">User Manual</a></li>
@@ -12,7 +12,7 @@ The AvocadoDB consists of a server, a separate shell, which allows you to admini
   <li><a href="wiki/InstallManual">Installation Manual</a></li>
 </ul>
 
-## Avocado Shell
+## AvocadoDB Shell
 
 <ul>
   <li><a href="wiki/UserManualShell">User Manual</a></li>
