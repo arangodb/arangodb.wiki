@@ -20,12 +20,12 @@ The AvocadoDB consists of a server, a separate shell, which allows you to admini
 
 ## API
 
-## C# / LINQ
+### C# / LINQ
 
-## PHP
+### PHP
 
-## Python
+### Python
 
-## REST
+### REST
 
-## Ruby
+### Ruby
