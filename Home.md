@@ -18,10 +18,14 @@ The AvocadoDB consists of a server, a separate shell, which allows you to admini
   <li><a href="wiki/UserManualShell">User Manual</a></li>
 </ul>
 
-## C# / LINQ API
+## API
 
-## PHP API
+## C# / LINQ
 
-## Python API
+## PHP
 
-## Ruby API
+## Python
+
+## REST
+
+## Ruby
