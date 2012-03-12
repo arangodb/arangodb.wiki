@@ -26,7 +26,7 @@ The directory containing the collections and data-files. Defaults to
 When using the command line version, you can simply supply the database
 directory as argument.
 
-    > ./avocado /tmp/vocbase --port 8528 /tmp/vocbase
+    > ./avocado --port 8529 /tmp/vocbase
     2011-12-05T09:58:31Z  [2690] INFO AvocadoDB (version 1 (9711)) is ready for business
     2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
     2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
@@ -56,4 +56,4 @@ to the given <em>address</em>, which can be a numeric value like
 
 <b>--port <em>port</em></b>
 
-This variant can be used as command line options.
+This variant can be used as command line option.

@@ -280,6 +280,9 @@ Returns a list of all indexes defined for the collection.
 <a name="1JSFQueryBuilding"></a>
 ### Query Building Functions
 
+A complete list of the available query building functions can be found
+<a href="SimpleQueries">here</a>.
+
 <b>document(<em>document-identifier</em>)</b>
 
 The <tt>document</tt> operator finds a document given it's identifier.

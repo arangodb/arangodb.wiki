@@ -1,20 +1,17 @@
-# User Manual for the AvocadoDB Shell
+# AvocadoDB Shell User Manual
 
 <ol><li>
 <a href="UserManualShellBasics">Basics</a>
 <ol><li>
-<a href="StartStop">Starting the AvocadoDB</a>
+<a href="UserManualShellStartStop">Starting the AvocadoDB Shell</a>
 </li><li>
-AvocadoScript
-<ol><li>
 <a href="SimpleQueries">Simple Queries</a>
-</li></ol>
 </li><li>
 Vertices, Edges, and Graphs
 <ol><li>
-<a href="Graphs">First Steps with Graphs</a>
+Graphs
 </li><li>
-<a href="JSModuleGraph">Module "graph"</a>
+JSModuleGraph
 </li></ol>
 </li></ol>
 </li></ol>

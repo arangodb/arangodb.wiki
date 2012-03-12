@@ -1,10 +1,10 @@
 # Simple Queries
 
-Simple queries can be used if the query condition is very simple, i. e.,
-a document reference, all documents, a query-by-example, or a simple geo
-query. In a simple query you can specify exactly one collection and one
-condition. The result can then be sorted and result can be split into
-pages.
+Simple queries can be used if the query condition is straight forward
+simple, i. e., a document reference, all documents, a query-by-example,
+or a simple geo query. In a simple query you can specify exactly one
+collection and one condition. The result can then be sorted and result
+can be split into pages.
 
 <hr>
 

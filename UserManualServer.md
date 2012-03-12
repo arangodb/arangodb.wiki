@@ -10,8 +10,10 @@ AvocadoScript
 <a href="SimpleQueries">Simple Queries</a>
 </li></ol>
 </li><li>
-<a href="AQL">Avocado Query Language (AQL)</a>
+Avocado Query Language
 <ol><li>
+<a href="AQLBasics">Query language basics</a>
+</li><li>
 Optimizer
 </li><li>
 <a href="IndexUsage">Index usage</a>
@@ -24,10 +26,12 @@ GeoCoordinates
 </li><li>
 Vertices, Edges, and Graphs
 <ol><li>
-<a href="Graphs">First Steps with Graphs</a>
+Graphs
 </li><li>
-<a href="JSModuleGraph">Module "graph"</a>
+JSModuleGraph
 </li></ol>
+</li><li>
+<a href="AvocadoErrors">Errors</a>
 </li></ol>
 </li><li>
 Client Communication

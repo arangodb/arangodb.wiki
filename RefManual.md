@@ -9,7 +9,7 @@
 </li><li>
 <a href="JSModuleFs">Module "fs"</a>
 </li><li>
-<a href="JSModuleGraph">Module "graph"</a>
+JSModuleGraph
 </li><li>
 <a href="JSModuleInternal">Module "internal"</a>
 </li></ol>

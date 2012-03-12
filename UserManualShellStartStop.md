@@ -1,0 +1,75 @@
+# Starting the AvocadoDB Shell
+
+After starting the AvocadoDB server, you can access the server using the
+avocsh JavaScript shell.
+
+<hr>
+
+<ol><li>
+<a href="UserManualShellStartStop#wiki-1UserManualShellStartStopShell">avocsh</a>
+</li><li>
+<a href="UserManualShellStartStop#wiki-1UserManualShellStartStopOptions">Command-Line
+Options</a>
+</li></ol>
+
+
+
+<hr>
+
+
+
+<a name="1UserManualShellStartStopShell"></a>
+## avocsh
+
+After the server has been
+<a href="UserManualServerStartStop">started</a>, you can use the
+AvocadoDB shell to administrate the server. Without any arguments, the
+AvocadoDB shell will try to contact the server on port 8529 on the
+localhost.
+
+    > ./avocsh 
+                                _         
+       __ ___   _____   ___ ___| |__      
+      / _` \\ \\ / / _ \\ / __/ __| '_ \\   
+     | (_| |\\ V / (_) | (__\\__ \\ | | | 
+      \\__,_| \\_/ \\___/ \\___|___/_| |_|   
+
+    Welcome to avocsh x.y.z. Copyright (c) 2012 triAGENS GmbH.
+    Using Google V8 3.8.5 JavaScript engine.
+    Using READLINE 6.1.
+
+    Connected to Avocado DB 127.0.0.1:8529 Version 0.x.y
+
+    ------------------------------------- Help -------------------------------------
+    Predefined objects:                                                 
+      avocado:                               AvocadoConnection          
+      db:                                    AvocadoDatabase            
+    Example:                                                            
+     > db._collections();                    list all collections       
+     > db.<coll_name>.all();                 list all documents         
+     > id = db.<coll_name>.save({ ... });    save a document            
+     > db.<coll_name>.delete(<_id>);         delete a document          
+     > db.<coll_name>.document(<_id>);       get a document             
+     > help                                  show help pages            
+     > helpQueries                           query help                 
+     > exit                                                             
+
+The shell will print its own version number and, if successfully
+connected to a server, the version number of the AvocadoDB server.
+
+<a name="1UserManualShellStartStopOptions"></a>
+## Command-Line Options
+
+Use <tt>--help</tt> to get a list of command-line options:
+
+    > ./avocsh --help
+    STANDARD options:
+      --help                  help message
+      --log.level <string>    log level (default: "info")
+      --no-auto-complete      disable auto completion
+      --no-colors             deactivate color support
+      --pager <string>        output pager (default: \'more\') (default: "more")
+      --pretty-print          pretty print values
+      --server <string>       server address and port (default: "127.0.0.1:8529")
+      --startup <string>      startup path containing the JavaScript files
+      --use-pager             use pager
