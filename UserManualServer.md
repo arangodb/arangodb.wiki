@@ -26,9 +26,9 @@ GeoCoordinates
 </li><li>
 Vertices, Edges, and Graphs
 <ol><li>
-Graphs
+<a href="Graphs">First Steps with Graphs</a>
 </li><li>
-JSModuleGraph
+<a href="JSModuleGraph">Module "graph"</a>
 </li></ol>
 </li><li>
 <a href="AvocadoErrors">Errors</a>

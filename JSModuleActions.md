@@ -32,9 +32,9 @@ Defines a new action. The <em>options</em> are as follows:
 <em>options.url</em>
 
 The URL, which can be used to access the action. This path might contain
-slashes. Note that this action will also be call, if a url is given such
-that <em>options.url</em> is a prefix of the given url and no longer
-definition matches.
+slashes. Note that this action will also be called, if a url is given
+such that <em>options.url</em> is a prefix of the given url and no
+longer definition matches.
 
 <em>options.context</em>
 
@@ -61,9 +61,9 @@ The request argument contains a description of the request. A request
 parameter <tt>foo</tt> is accessible as <tt>request.parametrs.foo</tt>.
 A request header <tt>bar</tt> is accessible as
 <tt>request.headers.bar</tt>. Assume that the action is defined for the
-url "/foo/bar" and the request url is "/foo/bar/hugo/egon". Then the
-suffix parts <tt>[ "hugon", "egon" ]</tt> are availible in
-<tt>request.suffix</tt>.
+url <tt>/foo/bar</tt> and the request url is
+<tt>/foo/bar/hugo/egon</tt>. Then the suffix parts <tt>[ "hugon", "egon"
+]</tt> are availible in <tt>request.suffix</tt>.
 
 The callback must define fill the <em>response</em>.
 

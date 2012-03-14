@@ -1,0 +1,75 @@
+# Over the Wire Protocol
+
+<hr>
+
+<ol><li>
+Querying and Managing Documents
+<ol><li><ol><li>
+<a href="RestDocument#wiki-1RestCollectionCreate">POST
+/collection/<var><collection-identifier></var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionRead">GET
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionReadAll">GET
+/collection/<var><collection-identifier></var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionUpdate">PUT
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionDelete">DELETE
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestCollectionHead">HEAD
+/collection/<var><collection-identifier></var>/<var><document-identifier></var></a>
+</li></ol>
+</li><li>
+Simple Queries
+<ol><li>
+PUT /_api/simple/all
+</li><li>
+PUT /_api/simple/near
+</li><li>
+PUT /_api/simple/within
+</li><li>
+PUT /_api/simple/geo
+</li><li>
+PUT /_api/simple/by-example
+</li></ol>
+</li><li>
+Queries and Cursors
+</li></ol>
+</li><li>
+Querying and Managing Collections
+<ol><li>
+GET /_api/vocbase/collections
+</li><li>
+GET /_api/vocbase/collection/<em>collection-identifier</em>
+</li><li>
+POST /_api/vocbase/collection
+</li></ol>
+</li><li>
+Administration
+<ol><li>
+GET /_admin/collection/<em>collection-identifier</em>
+</li><li>
+POST /_admin/vocbase/collection/index
+</li><li>
+GET /_admin/vocbase/collection/indexes
+</li><li>
+GET /_admin/vocbase/collection/index/<em>index-identifier</em>
+</li><li>
+DELETE /_admin/vocbase/collection/index/<em>index-identifier</em>
+</li></ol>
+</li></ol>
+
+
+
+<hr>
+
+
+
+
+
+
+
