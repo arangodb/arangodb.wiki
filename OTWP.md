@@ -48,6 +48,8 @@ Queries and Cursors
 </li><li>
 <a href="RestCursor#wiki-1RestCursorDelete">DELETE
 /_api/cursor/<var>cursor-identifier</var></a>
+</li><li>
+<a href="RestCursor#wiki-1RestQueryPost">POST /_api/query</a>
 </li></ol>
 </li></ol>
 </li><li>

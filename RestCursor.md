@@ -268,3 +268,49 @@ with <tt>HTTP 404</tt> as well.
 
 Note: the server will also destroy abandoned cursors automatically after
 a certain server-controlled timeout to avoid resource leakage.
+
+<a name="1RestQueryValidate"></a>
+## Validating a query
+
+To validate a query string without executing it, the query string can be
+passed to the server via an HTTP POST request.
+
+<a name="1RestQueryPost"></a> <b>POST /_api/query</b>
+
+These query string needs to be passed in the attribute <tt>query</tt> of
+a JSON object as the body of the POST request.
+
+The server will respond with <tt>HTTP 400</tt> or {HTTP 500} in case of
+a malformed request or a general error. If the query contains a parse
+error, the server will respond with an <tt>HTTP 404</tt> error.
+
+The body of the response will contain the error details embedded in a
+JSON object.
+
+    POST /_api/query HTTP/1.1
+
+    { "query" : "SELECT u FROM users u WHERE" }
+
+
+    HTTP/1.1 404 Not Found
+    connection: Keep-Alive
+    content-type: application/json
+    server: triagens GmbH High-Performance HTTP Server
+
+    {"error":true,"code":404,"errorNum":8010,"errorMessage":"parse error: syntax error, unexpected $end"}
+
+If the query is valid, the server will respond with <tt>HTTP 200</tt>
+and return the names of the bind parameters it found in the query (if
+any) in the <tt>"bindVars"</tt> attribute of the response.
+
+    POST /_api/query HTTP/1.1
+
+    { "query" : "SELECT u FROM users u WHERE u.active == @active@ && u.name == @name@" }
+
+
+    HTTP/1.1 200 OK
+    connection: Keep-Alive
+    content-type: application/json
+    server: triagens GmbH High-Performance HTTP Server
+
+    {"bindVars":["active","name"],"error":false,"code":200}
