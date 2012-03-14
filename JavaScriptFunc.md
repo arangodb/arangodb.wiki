@@ -139,7 +139,7 @@ returned.
 
 Creates a geo-spatial index on all documents using <em>location</em> as
 path to the coordinates. The value of the attribute must be a list with
-at least two double values. The list must contain the latitiude (first
+at least two double values. The list must contain the latitude (first
 value) and the longitude (second value). All documents, which do not
 have the attribute path or with value that are not suitable, are
 ignored.
@@ -150,18 +150,18 @@ returned.
 <b>ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b>
 
 As above which the exception, that the order within the list is
-longitude followed by latitiude. This corresponds to the format
-described in
+longitude followed by latitude. This corresponds to the format described
+in
 
 [http://geojson.org/geojson-spec.html\#positions](http://geojson.org/geojson-spec.html#positions)
 
-<b>ensureGeoIndex(<em>latitiude</em>, <em>longitude</em>)</b>
+<b>ensureGeoIndex(<em>latitude</em>, <em>longitude</em>)</b>
 
-Creates a geo-spatial index on all documents using <em>latitiude</em>
-and <em>longitude</em> as paths the latitiude and the longitude. The
-value of the attribute <em>latitiude</em> and of the attribute
-<em>longitude</em> must a double. All documents, which do not have the
-attribute paths or which values are not suitable, are ignored.
+Creates a geo-spatial index on all documents using <em>latitude</em> and
+<em>longitude</em> as paths the latitude and the longitude. The value of
+the attribute <em>latitude</em> and of the attribute <em>longitude</em>
+must a double. All documents, which do not have the attribute paths or
+which values are not suitable, are ignored.
 
 In case that the index was successfully created, the index indetifier is
 returned.

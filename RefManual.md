@@ -27,7 +27,6 @@ Communication</a>
 </li></ol>
 </li><li>
 <a href="OTWP">Over the Wire Protocol</a>
-<ol><li></li></ol>
 </li></ol>
 
 

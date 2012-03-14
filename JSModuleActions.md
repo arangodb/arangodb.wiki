@@ -89,6 +89,8 @@ use the <em>options</em>, to force a converstion of the parameter to
 </li><li>
 <tt>"collection-identifier"</tt>
 </li><li>
+<tt>"collection-name"</tt>
+</li><li>
 <tt>"number"</tt>
 </li><li>
 <tt>"string"</tt>
