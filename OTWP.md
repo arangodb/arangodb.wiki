@@ -354,7 +354,7 @@ With distance:
 ## Querying and Managing Collections
 
 <a name="1OTWPDatabaseCollections"></a> <b>GET
-/_api/vocbase/collections</b>
+/_api/database/collections</b>
 
 Returns all collections. The result is a list of objects with the
 following attributes:
@@ -383,7 +383,7 @@ The name of the collection.
 
 
 <a name="1OTWPDatabaseCollection"></a> <b>GET
-/_api/vocbase/collection/<em>collection-identifier</em></b>
+/_api/database/collection/<em>collection-identifier</em></b>
 
 The result is an objects with the following attributes:
 
@@ -420,7 +420,7 @@ Using an identifier:
 
 
 <a name="1OTWPDatabaseCollectionCreate"></a> <b>POST
-/_api/vocbase/collection</b>
+/_api/database/collection</b>
 
 Creates a new collection. If the collection could be create, a <tt>HTTP
 200</tt> is returned. If the collection already exists, a <tt>HTTP
