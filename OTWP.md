@@ -42,31 +42,30 @@ Queries and Cursors
 </li><li>
 Querying and Managing Collections
 <ol><li>
-GET /_api/vocbase/collections
+GET /_api/database/collections
 </li><li>
-GET /_api/vocbase/collection/<em>collection-identifier</em>
+GET /_api/database/collection/<em>collection-identifier</em>
 </li><li>
-POST /_api/vocbase/collection
+POST /_api/database/collection
 </li></ol>
 </li><li>
 Administration
 <ol><li>
-GET /_admin/collection/<em>collection-identifier</em>
+GET /_admin/database/collection/<em>collection-identifier</em>
 </li><li>
-POST /_admin/vocbase/collection/index
+POST /_admin/database/collection/<em>collection-identifier</em>/index
 </li><li>
-GET /_admin/vocbase/collection/indexes
+GET /_admin/database/collection/<em>collection-identifier</em>/indexes
 </li><li>
-GET /_admin/vocbase/collection/index/<em>index-identifier</em>
+GET /_admin/database/collection/<em>collection-identifier</em>/index/<em>index-identifier</em>
 </li><li>
-DELETE /_admin/vocbase/collection/index/<em>index-identifier</em>
+DELETE /_admin/database/collection/<em>collection-identifier</em>/index/<em>index-identifier</em>
 </li></ol>
 </li></ol>
 
 
 
 <hr>
-
 
 
 
