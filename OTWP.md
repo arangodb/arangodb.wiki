@@ -36,6 +36,18 @@ PUT /_api/simple/geo
 </li><li>
 PUT /_api/simple/by-example
 </li></ol>
+
+POST /_api/key/collection-identifier/key1/key2/key3
+
+X-Extended-Attributes: { name : "Hallo", age : 30 }
+
+xyz
+
+POST /_api/key/examples/Achim/Brandt => { key = "Achim/Brandt", value = "....", attributes : { name : "hallo", age: 30 } }
+
+GET /_api/key/examples/Achim/Brandt => ...
+
+
 </li><li>
 Queries and Cursors
 </li></ol>
