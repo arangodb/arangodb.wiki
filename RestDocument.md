@@ -5,11 +5,11 @@ This is an introduction to AvocadoDB's REST interface to documents.
 <hr>
 
 <ol><li>
-<a href="RestDocument#wiki-1RestDocumentIntro">"Documents, Identifiers,
-Handles"</a>
+<a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers,
+Handles</a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentResource">"Address of an
-Document"</a>
+<a href="RestDocument#wiki-1RestDocumentResource">Address of an
+Document</a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents
 using REST</a>
@@ -41,7 +41,7 @@ using REST</a>
 
 
 <a name="1RestDocumentIntro"></a>
-## "Documents, Identifiers, Handles"
+## Documents, Identifiers, Handles
 
 <b>Document</b>: Documents in AvocadoDB are JSON objects. These objects
 can be nested (to any depth) and may contains lists.
@@ -95,16 +95,96 @@ you modify a document, you can use the "ETag" field to detect conflicts.
 The revision of a document can be checking using the HTTP method HEAD.
 
 <a name="1RestDocumentResource"></a>
-## "Address of an Document"
+## Address of an Document
 
 All documents in AvocadoDB have a document handle. This handle uniquely
 defines a document and is managed by AvocadoDB. Assume that the document
-handle is <tt>7254820/362549736</tt>, then the HTTP URI is:
+handle is <tt>7254820/362549736</tt>, then the HTTP URI of that
+document, which is stored in the <tt>\_id</tt> field of the document,
+is:
 
 <tt>[http://localhost:8529/document/7254820/362549736](http://localhost:8529/document/7254820/362549736)</tt>
 
 <a name="1RestDocumentHttp"></a>
 ## Working with Documents using REST
+
+<a name="1RestDocumentRead"></a> <b>GET
+/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
+
+Returns the document identified by <em>document-identifier</em> from the
+collection identified by <em>collection-identifier</em>.
+
+If the document exists, then a <tt>HTTP 200</tt> is returned and the
+JSON representation of the document is the body of the response.
+
+If the collection identifier points to a non-existing collection, then a
+<tt>HTTP 404</tt> is returned and the body contains an error document.
+
+If the document identifier points to a non-existing document, then a
+<tt>HTTP 404</tt> is returned and the body contains an error document.
+
+Instead of a <em>document-identifier</em>, a document reference can be
+given. A <tt>HTTP 400</tt> is returned, if there is a mismatch between
+the <em>collection-identifier</em> and the <em>document-reference</em>.
+
+Instead of a <em>collection-identifier</em>, a collection name can be
+given.
+
+<b>Examples</b>
+
+Use a collection and document identfier:
+
+    > curl -X GET --dump - http://localhost:8529/collection/9496015/13658604
+    HTTP/1.1 200 OK
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    etag: "13658605"
+
+    { "Hallo" : "World",
+      "_id" : "9496015:13658604",
+      "_rev" : 13658605 }
+
+Use a collection name and document reference:
+
+    > curl -X GET --dump - http://localhost:8529/collection/example/9496015:13658604
+    HTTP/1.1 200 OK
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+    etag: "13658605"
+
+    { "Hallo" : "World",
+      "_id" : "9496015:13658604",
+      "_rev" : 13658605 }
+
+Unknown document identifier:
+
+    > curl --dump - http://localhost:8529/collection/145168/2176785
+    HTTP/1.1 404 Not Found
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+
+    { "error" : true, 
+      "message" : "document /collection/145168/2176785 not found", 
+      "code" : 404 }
+
+Unknown collection identifier:
+
+    > curl --dump - http://localhost:8529/collection/145169/2176785
+    HTTP/1.1 404 Not Found
+    content-type: application/json
+    connection: Keep-Alive
+    server: triagens GmbH High-Performance HTTP Server
+
+    { "error" : true, 
+      "message" : "collection /collection/145169 not found", 
+      "code" : 404 }
+
+<hr>
+
+
 
 <a name="1RestDocumentCreate"></a> <b>POST
 /collection/<em>collection-identifier</em></b>
@@ -186,84 +266,6 @@ Create a document given a collection name:
     etag: "13389200"
     location: /collection/9496015/13389200
     content-length: 0
-
-<hr>
-
-
-
-<a name="1RestDocumentRead"></a> <b>GET
-/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
-
-Returns the document identified by <em>document-identifier</em> from the
-collection identified by <em>collection-identifier</em>.
-
-If the document exists, then a <tt>HTTP 200</tt> is returned and the
-JSON representation of the document is the body of the response.
-
-If the collection identifier points to a non-existing collection, then a
-<tt>HTTP 404</tt> is returned and the body contains an error document.
-
-If the document identifier points to a non-existing document, then a
-<tt>HTTP 404</tt> is returned and the body contains an error document.
-
-Instead of a <em>document-identifier</em>, a document reference can be
-given. A <tt>HTTP 400</tt> is returned, if there is a mismatch between
-the <em>collection-identifier</em> and the <em>document-reference</em>.
-
-Instead of a <em>collection-identifier</em>, a collection name can be
-given.
-
-<b>Examples</b>
-
-Use a collection and document identfier:
-
-    > curl -X GET --dump - http://localhost:8529/collection/9496015/13658604
-    HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13658605"
-
-    { "Hallo" : "World",
-      "_id" : "9496015:13658604",
-      "_rev" : 13658605 }
-
-Use a collection name and document reference:
-
-    > curl -X GET --dump - http://localhost:8529/collection/example/9496015:13658604
-    HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13658605"
-
-    { "Hallo" : "World",
-      "_id" : "9496015:13658604",
-      "_rev" : 13658605 }
-
-Unknown document identifier:
-
-    > curl --dump - http://localhost:8529/collection/145168/2176785
-    HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-
-    { "error" : true, 
-      "message" : "document /collection/145168/2176785 not found", 
-      "code" : 404 }
-
-Unknown collection identifier:
-
-    > curl --dump - http://localhost:8529/collection/145169/2176785
-    HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-
-    { "error" : true, 
-      "message" : "collection /collection/145169 not found", 
-      "code" : 404 }
 
 <hr>
 
