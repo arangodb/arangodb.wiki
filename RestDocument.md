@@ -8,29 +8,29 @@ This is an introduction to AvocadoDB's REST interface to documents.
 <a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers,
 Handles</a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentResource">Address of an
+<a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an
 Document</a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents
 using REST</a>
 <ol><li>
-<a href="RestDocument#wiki-1RestDocumentCreate">POST
-/collection/<var>collection-identifier</var></a>
-</li><li>
 <a href="RestDocument#wiki-1RestDocumentRead">GET
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/document/<var>document-handle</var></a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentReadAll">GET
-/collection/<var>collection-identifier</var></a>
+<a href="RestDocument#wiki-1RestDocumentCreate">POST
+/document/collection=<var>collection-identifier</var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentUpdate">PUT
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/document/<var>document-handle</var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentDelete">DELETE
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/document/<var>document-handle</var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentHead">HEAD
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+/document/<var>document-handle</var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentReadAll">GET
+/document/collection=<var>collection-identifier</var></a>
 </li></ol>
 </li></ol>
 
@@ -67,7 +67,7 @@ For example:
 All documents contain two special fields, the document handle in
 <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
 
-All examples in the document assume that you have created some examples
+All examples in the document assume that you have created some example
 collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
 
 <b>Document Handle</b>: A document handle uniquely identifies a document
@@ -90,45 +90,48 @@ document revision.
 
 The basic operations (create, read, update, delete) for documents are
 mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An
-identifier for the document revision is returned in the "ETag" field. If
-you modify a document, you can use the "ETag" field to detect conflicts.
-The revision of a document can be checking using the HTTP method HEAD.
+identifier for the document revision is returned in the "ETag" header
+field. If you modify a document, you can use the "If-Not-Modified" field
+to detect conflicts. The revision of a document can be checking using
+the HTTP method HEAD.
 
 <a name="1RestDocumentResource"></a>
-## Address of an Document
+## Address and ETag of an Document
 
 All documents in AvocadoDB have a document handle. This handle uniquely
 defines a document and is managed by AvocadoDB. Assume that the document
-handle is <tt>7254820/362549736</tt>, then the HTTP URI of that
-document, which is stored in the <tt>\_id</tt> field of the document,
-is:
+handle, which is stored in the <tt>\_id</tt> field of the document, is
+<tt>7254820/362549736</tt>, then the HTTP URI of that document is:
 
 <tt>[http://localhost:8529/document/7254820/362549736](http://localhost:8529/document/7254820/362549736)</tt>
+
+Each document has also a document revision or etag with is returned in
+the "ETag" header field when requesting a document.
+
+If you obtain a document using <tt>GET</tt> and you want to check if a
+newer revision is available, then you can use the "If-Modified" header.
+If the document is unchanged, a LIT{HTTP 412} is returned.
+
+If you want to update or delete a document, then you can use the
+"If-Not-Modified" header. If the document has changed, then the
+operation is aborted and a LIT{HTTP 409} is returned.
 
 <a name="1RestDocumentHttp"></a>
 ## Working with Documents using REST
 
 <a name="1RestDocumentRead"></a> <b>GET
-/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
+/document/<em>document-handle</em></b>
 
-Returns the document identified by <em>document-identifier</em> from the
-collection identified by <em>collection-identifier</em>.
+Returns the document identified by <em>document-handle</em>. The
+returned document contains two special attributes <tt>_id</tt>
+containing the document handle and <tt>_rev</tt> containing the
+revision.
 
 If the document exists, then a <tt>HTTP 200</tt> is returned and the
 JSON representation of the document is the body of the response.
 
-If the collection identifier points to a non-existing collection, then a
-<tt>HTTP 404</tt> is returned and the body contains an error document.
-
-If the document identifier points to a non-existing document, then a
-<tt>HTTP 404</tt> is returned and the body contains an error document.
-
-Instead of a <em>document-identifier</em>, a document reference can be
-given. A <tt>HTTP 400</tt> is returned, if there is a mismatch between
-the <em>collection-identifier</em> and the <em>document-reference</em>.
-
-Instead of a <em>collection-identifier</em>, a collection name can be
-given.
+If the <em>document-handle</em> points to a non-existing document, then
+a <tt>HTTP 404</tt> is returned and the body contains an error document.
 
 <b>Examples</b>
 
@@ -187,7 +190,7 @@ Unknown collection identifier:
 
 
 <a name="1RestDocumentCreate"></a> <b>POST
-/collection/<em>collection-identifier</em></b>
+/document?collection=<em>collection-identifier</em></b>
 
 Creates a new document in the collection identified by the
 <em>collection-identifier</em>. A JSON representation of the document
@@ -198,18 +201,29 @@ returned and the "Location" header contains the path to the newly
 created document. The "ETag" header field contains the revision of the
 newly created document.
 
+The body of the response contains a JSON object with the same
+information. The attribute <tt>_id</tt> contains the document handle of
+the newly created document, the attribute <tt>_rev</tt> contains the
+document revision.
+
 If the collection parameter <tt>waitForSync</tt> is <tt>false</tt>, then
 a <tt>HTTP 202</tt> is returned in order to indicate that the document
 has been accepted but not yet stored.
 
 If the <em>collection-identifier</em> is unknown, then a <tt>HTTP
-404</tt> is returned.
+404</tt> is returned and the body of the response contains an error
+document.
 
 If the body does not contain a valid JSON representation of an document,
-then a <tt>HTTP 400</tt> is returned.
+then a <tt>HTTP 400</tt> is returned and the body of the response
+contains an error document.
+
+<b>POST
+/document?collection=<em>collection-identifier</em>&createCollection=<em>create</em></b>
 
 Instead of a <em>collection-identifier</em>, a collection name can be
-given.
+used. If <em>create</em> is true, then the collection is created if it
+does not exists.
 
 <b>Examples</b>
 
@@ -271,68 +285,43 @@ Create a document given a collection name:
 
 
 
-<a name="1RestDocumentReadAll"></a> <b>GET
-/collection/<em>collection-identifier</em></b>
-
-Returns the URI for all documents from the collection identified by
-<em>collection-identifier</em>.
-
-Instead of a <em>collection-identifier</em>, a collection name can be
-given.
-
-<b>Examples</b>
-
-    > curl -X GET --dump - http://localhost:8529/collection/173560
-    HTTP/1.1 200 OK
-    connection: Keep-Alive
-    content-type: application/json
-    server: triagens GmbH High-Performance HTTP Server
-
-    { "documents" : [
-        "/collection/173560/1973117",
-        "/collection/173560/1854703",
-        "/collection/173560/1946150",
-        "/collection/173560/2075398",
-        "/collection/173560/1680888"
-      ]
-    }
-
-<hr>
-
-
-
 <a name="1RestDocumentUpdate"></a> <b>PUT
-/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
+/document/<em>document-handle</em></b>
 
-Updates the document identified by <em>document-identifier</em> in the
-collection identified by <em>collection-identifier</em>. If the document
-exists and could be updated, then a <tt>HTTP 201</tt> is returned and
-the "ETag" header field contains the new revision of the document.
+Updates the document identified by <em>document-handle</em>. If the
+document exists and can be updated, then a <tt>HTTP 201</tt> is returned
+and the "ETag" header field contains the new revision of the document.
 
-If the document does not exists, then a <tt>HTTP 404</tt> is returned.
+Note the updated document passed in the body of the request normally
+also contains the <em>document-handle</em> in the attribute <tt>_id</tt>
+and the revision <tt>_rev</tt>. These attributes, however, are ignored.
+Only the URI and the "ETag" header are relevant in order to avoid
+confusion when using proxies.
+
+The body of the response contains a JSON object with the information
+about the handle and the revision. The attribute <tt>_id</tt> contains
+the known <em>document-handle</em> of the updated document, the
+attribute <tt>_rev</tt> contains the new document revision.
+
+If the document does not exists, then a <tt>HTTP 404</tt> is returned
+and the body of the response contains an error document.
 
 If an etag is supplied in the "ETag" field, then the AvocadoDB checks
 that the revision of the document is equal to the etag. If there is a
 mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is
 performed.
 
-Instead of a <em>document-identifier</em>, a document reference can be
-given.
-
-Instead of a <em>collection-identifier</em>, a collection name can be
-given.
-
-<b>PUT
-/collection/<em>collection-identifier</em>/<em>document-identifier</em>?policy=<em>policy</em></b>
+<b>PUT /document/<em>document-handle</em>?policy=<em>policy</em></b>
 
 As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is
 <tt>last</tt>, then the last write will win.
 
 <b>PUT
-/collection/<em>collection-identifier</em>/<em>document-identifier</em>?\_rev=<em>etag</em></b>
+/document/<em>collection-identifier</em>/<em>document-identifier</em>?rev=<em>etag</em></b>
 
-You can also supply the etag using the parameter "\_rev" instead of an
-"ETag" header.
+You can also supply the etag using the parameter <tt>rev</tt> instead of
+an "ETag" header. You must never supply both the "ETag" header and the
+<tt>rev</tt> parameter.
 
 <b>Examples</b>
 
@@ -457,37 +446,35 @@ Alternative to ETag header field:
 
 
 <a name="1RestDocumentDelete"></a> <b>DELETE
-/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
+/document/<em>document-handle</em></b>
 
-Deletes the document identified by <em>document-identifier</em> from the
+Deletes the document identified by <em>document-handle</em> from the
 collection identified by <em>collection-identifier</em>. If the document
 exists and could be deleted, then a <tt>HTTP 204</tt> is returned.
 
-If the document does not exists, then a <tt>HTTP 404</tt> is returned.
+The body of the response contains a JSON object with the information
+about the handle and the revision. The attribute <tt>_id</tt> contains
+the known <em>document-handle</em> of the updated document, the
+attribute <tt>_rev</tt> contains the new document revision.
+
+If the document does not exists, then a <tt>HTTP 404</tt> is returned
+and the body of the response contains an error document.
 
 If an etag is supplied in the "ETag" field, then the AvocadoDB checks
-that the revision of the document is equal to the etag. If there is a
+that the revision of the document is equal to the tag. If there is a
 mismatch, then a <tt>HTTP 409</tt> conflict is returned and no delete is
 performed.
 
-Instead of a <em>document-identifier</em>, a document reference can be
-given.
-
-Instead of a <em>collection-identifier</em>, a collection name can be
-given.
-
-<b>DELETE
-/collection/<em>collection-identifier</em>/<em>document-identifier</em>?policy=<em>policy</em></b>
+<b>DELETE /document/<em>document-handle</em>?policy=<em>policy</em></b>
 
 As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is
 <tt>last</tt>, then the last write will win.
 
-<b>DELETE
-/collection/<em>collection-identifier</em>/<em>document-identifier</em>?
-\_rev=<em>etag</em></b>
+<b>DELETE /document/<em>document-handle</em>?rev=<em>etag</em></b>
 
-You can also supply the etag using the parameter "\_rev" instead of an
-"ETag" header.
+You can also supply the etag using the parameter <tt>rev</tt> instead of
+an "ETag" header. You must never supply both the "ETag" header and the
+<tt>rev</tt> parameter.
 
 <b>Examples</b>
 
@@ -530,9 +517,11 @@ Revision conflict:
 
 
 <a name="1RestDocumentHead"></a> <b>HEAD
-/collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
+/document/<em>document-handle</em></b>
 
-Like <tt>GET</tt>, but does not return the body.
+Like <tt>GET</tt>, but only returns the header fields and not the body.
+You can use this call to get the current revision of a document or check
+if the document was deleted.
 
 <b>Examples</b>
 
@@ -543,3 +532,33 @@ Like <tt>GET</tt>, but does not return the body.
     server: triagens GmbH High-Performance HTTP Server
     etag: "13658605"
     content-length: 0
+
+<hr>
+
+
+
+<a name="1RestDocumentReadAll"></a> <b>GET
+/document?collection=<em>collection-identifier</em></b>
+
+Returns a list of all URI for all documents from the collection
+identified by <em>collection-identifier</em>.
+
+Instead of a <em>collection-identifier</em>, a collection name can be
+given.
+
+<b>Examples</b>
+
+    > curl -X GET --dump - http://localhost:8529/collection/173560
+    HTTP/1.1 200 OK
+    connection: Keep-Alive
+    content-type: application/json
+    server: triagens GmbH High-Performance HTTP Server
+
+    { "documents" : [
+        "/collection/173560/1973117",
+        "/collection/173560/1854703",
+        "/collection/173560/1946150",
+        "/collection/173560/2075398",
+        "/collection/173560/1680888"
+      ]
+    }
