@@ -1,7 +1,9 @@
 # REST Interface for Documents
 
-Documents in AvocadoDB are JSON objects. The objects can be nested to
-any depth and can contains lists, for example:
+<b>Document</b>: Documents in AvocadoDB are JSON objects. The objects
+can be nested to any depth and can contains lists.
+
+For example:
 
     {
       "_id" : "1234567/2345678",
@@ -22,55 +24,26 @@ any depth and can contains lists, for example:
 All documents contain two special fields, the document handle in
 <tt>_id</tt> and the document revision in <tt>_rev</tt>.
 
-<hr>
-
-
-
-
-
-
 All examples in the document assume that you have created some examples
 collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
 
-<tt><b>Document Handle</b></tt>: A document handle uniquely identifies a
-document in the database. It is a string and consists of a collection
-identifier and a document identifier separated by <tt>/</tt>.
+<b>Document Handle</b>: A document handle uniquely identifies a document
+in the database. It is a string and consists of a collection identifier
+and a document identifier separated by <tt>/</tt>.
 
-<hr>
+<b>Document Identifier</b>: A document identifier identifies a document
+in a database. It is an integer and is unique within the collection of
+the document.
 
+<b>Document Revision</b>: As AvocaodDB supports MVCC, documents can
+exist in more than one revision. The document revision is the MVCC token
+used to identify a particular revision of a document. It is an integer
+and unique within the list of document revision for a single document.
+Earlier revision of a document have smaller numbers. In order to find a
+particular revision of a document, you need the document handle and the
+document revision.
 
-
-
-
-
-<tt><b>Document Identifier</b></tt>: A document identifier identifies a
-document in a database. It is an integer and is unique within the
-collection of the document.
-
-<hr>
-
-
-
-
-
-
-<tt><b>Document Revision</b></tt>: As AvocaodDB supports MVCC, documents
-can exist in more than one revision. The document revision is the MVCC
-token used to identify a particular revision of a document. It is an
-integer and unique within the list of document revision for a single
-document. Earlier revision of a document have smaller numbers. In order
-to find a particular revision of a document, you need the document
-handle and the document revision.
-
-<hr>
-
-
-
-
-
-
-<tt><b>Document Etag</b></tt>: The document revision enclosed in double
-quotes.
+<b>Document Etag</b>: The document revision enclosed in double quotes.
 
 The basic operations (create, read, update, delete) for documents are
 mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An
