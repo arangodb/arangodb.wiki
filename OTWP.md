@@ -7,23 +7,21 @@ Querying and Managing Documents
 <ol><li>
 Documents
 <ol><li>
-<a href="RestDocument#wiki-1RestCollectionCreate">POST
-/collection/<var>collection-identifier</var></a>
+POST /collection/<var>collection-identifier</var>
 </li><li>
-<a href="RestDocument#wiki-1RestCollectionRead">GET
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+GET
+/collection/<var>collection-identifier</var>/<var>document-identifier</var>
 </li><li>
-<a href="RestDocument#wiki-1RestCollectionReadAll">GET
-/collection/<var>collection-identifier</var></a>
+GET /collection/<var>collection-identifier</var>
 </li><li>
-<a href="RestDocument#wiki-1RestCollectionUpdate">PUT
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+PUT
+/collection/<var>collection-identifier</var>/<var>document-identifier</var>
 </li><li>
-<a href="RestDocument#wiki-1RestCollectionDelete">DELETE
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+DELETE
+/collection/<var>collection-identifier</var>/<var>document-identifier</var>
 </li><li>
-<a href="RestDocument#wiki-1RestCollectionHead">HEAD
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+HEAD
+/collection/<var>collection-identifier</var>/<var>document-identifier</var>
 </li></ol>
 </li><li>
 <a href="OTWP#wiki-1OTWPSimpleQueries">Simple Queries</a>

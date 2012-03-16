@@ -1,7 +1,50 @@
 # REST Interface for Documents
 
-<b>Document</b>: Documents in AvocadoDB are JSON objects. The objects
-can be nested to any depth and can contains lists.
+This is an introduction to AvocadoDB's REST interface to documents.
+
+<hr>
+
+<ol><li>
+<a href="RestDocument#wiki-1RestDocumentIntro">"Documents, Identifiers,
+Handles"</a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentResource">"Address of an
+Document"</a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents
+using REST</a>
+<ol><li>
+<a href="RestDocument#wiki-1RestDocumentCreate">POST
+/collection/<var>collection-identifier</var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentRead">GET
+/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentReadAll">GET
+/collection/<var>collection-identifier</var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentUpdate">PUT
+/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentDelete">DELETE
+/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+</li><li>
+<a href="RestDocument#wiki-1RestDocumentHead">HEAD
+/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
+</li></ol>
+</li></ol>
+
+
+
+<hr>
+
+
+
+<a name="1RestDocumentIntro"></a>
+## "Documents, Identifiers, Handles"
+
+<b>Document</b>: Documents in AvocadoDB are JSON objects. These objects
+can be nested (to any depth) and may contains lists.
 
 For example:
 
@@ -22,7 +65,7 @@ For example:
     }
 
 All documents contain two special fields, the document handle in
-<tt>_id</tt> and the document revision in <tt>_rev</tt>.
+<tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
 
 All examples in the document assume that you have created some examples
 collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
@@ -32,8 +75,8 @@ in the database. It is a string and consists of a collection identifier
 and a document identifier separated by <tt>/</tt>.
 
 <b>Document Identifier</b>: A document identifier identifies a document
-in a database. It is an integer and is unique within the collection of
-the document.
+in a given collection. It is an integer and is unique within the
+collection of the document.
 
 <b>Document Revision</b>: As AvocaodDB supports MVCC, documents can
 exist in more than one revision. The document revision is the MVCC token
@@ -51,35 +94,19 @@ identifier for the document revision is returned in the "ETag" field. If
 you modify a document, you can use the "ETag" field to detect conflicts.
 The revision of a document can be checking using the HTTP method HEAD.
 
-<hr>
+<a name="1RestDocumentResource"></a>
+## "Address of an Document"
 
-<ol><li>
-<a href="RestDocument#wiki-1RestCollectionCreate">POST
-/collection/<var>collection-identifier</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionRead">GET
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionReadAll">GET
-/collection/<var>collection-identifier</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionUpdate">PUT
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionDelete">DELETE
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestCollectionHead">HEAD
-/collection/<var>collection-identifier</var>/<var>document-identifier</var></a>
-</li></ol>
+All documents in AvocadoDB have a document handle. This handle uniquely
+defines a document and is managed by AvocadoDB. Assume that the document
+handle is <tt>7254820/362549736</tt>, then the HTTP URI is:
 
+<tt>[http://localhost:8529/document/7254820/362549736](http://localhost:8529/document/7254820/362549736)</tt>
 
+<a name="1RestDocumentHttp"></a>
+## Working with Documents using REST
 
-<hr>
-
-
-
-<a name="1RestCollectionCreate"></a> <b>POST
+<a name="1RestDocumentCreate"></a> <b>POST
 /collection/<em>collection-identifier</em></b>
 
 Creates a new document in the collection identified by the
@@ -164,7 +191,7 @@ Create a document given a collection name:
 
 
 
-<a name="1RestCollectionRead"></a> <b>GET
+<a name="1RestDocumentRead"></a> <b>GET
 /collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
 
 Returns the document identified by <em>document-identifier</em> from the
@@ -242,7 +269,7 @@ Unknown collection identifier:
 
 
 
-<a name="1RestCollectionReadAll"></a> <b>GET
+<a name="1RestDocumentReadAll"></a> <b>GET
 /collection/<em>collection-identifier</em></b>
 
 Returns the URI for all documents from the collection identified by
@@ -272,7 +299,7 @@ given.
 
 
 
-<a name="1RestCollectionUpdate"></a> <b>PUT
+<a name="1RestDocumentUpdate"></a> <b>PUT
 /collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
 
 Updates the document identified by <em>document-identifier</em> in the
@@ -427,7 +454,7 @@ Alternative to ETag header field:
 
 
 
-<a name="1RestCollectionDelete"></a> <b>DELETE
+<a name="1RestDocumentDelete"></a> <b>DELETE
 /collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
 
 Deletes the document identified by <em>document-identifier</em> from the
@@ -500,7 +527,7 @@ Revision conflict:
 
 
 
-<a name="1RestCollectionHead"></a> <b>HEAD
+<a name="1RestDocumentHead"></a> <b>HEAD
 /collection/<em>collection-identifier</em>/<em>document-identifier</em></b>
 
 Like <tt>GET</tt>, but does not return the body.

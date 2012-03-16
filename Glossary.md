@@ -2,16 +2,16 @@
 collection in a database. It is an integer and is unique within the
 database.
 
-<b>Document</b>: Documents in AvocadoDB are JSON objects. The objects
-can be nested to any depth and can contains lists.
+<b>Document</b>: Documents in AvocadoDB are JSON objects. These objects
+can be nested (to any depth) and may contains lists.
 
 <b>Document Handle</b>: A document handle uniquely identifies a document
 in the database. It is a string and consists of a collection identifier
 and a document identifier separated by <tt>/</tt>.
 
 <b>Document Identifier</b>: A document identifier identifies a document
-in a database. It is an integer and is unique within the collection of
-the document.
+in a given collection. It is an integer and is unique within the
+collection of the document.
 
 <b>Document Revision</b>: As AvocaodDB supports MVCC, documents can
 exist in more than one revision. The document revision is the MVCC token
