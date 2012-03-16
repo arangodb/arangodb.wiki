@@ -21,15 +21,15 @@ should be returned as "count" attribute in the result set (optional).
 Calculating the "count" attribute might have a performance penalty for
 some queries so this option is turned off by default.
 </li><li>
-maxResults: maximum number of result documents to be transferred from
-the server to the client in one roundtrip (optional). If this attribute
-is not set, a server-controlled default value will be used.
+batchSize: maximum number of result documents to be transferred from the
+server to the client in one roundtrip (optional). If this attribute is
+not set, a server-controlled default value will be used.
 </li><li>
 bindVars: key/value list of bind parameters (optional).
 </li></ul>
 
 
-    { "query" : "SELECT u FROM users u LIMIT 15", "count" : true, "bindVars" : {}, "maxResults" : 2 }
+    { "query" : "SELECT u FROM users u LIMIT 15", "count" : true, "bindVars" : {}, "batchSize" : 2 }
 
 If the JSON representation is malformed or the query specification is
 missing from the request, the server will respond with <tt>HTTP 400</tt>
@@ -125,7 +125,7 @@ the server
 count: the total number of result documents available (only available if
 the query was executed with the <tt>count</tt> attribute set.
 </li><li>
-\_id: id of temporary cursor created on the server (optional, see below)
+: id of temporary cursor created on the server (optional, see below)
 </li></ul>
 
 
@@ -155,7 +155,7 @@ using a cursor
 
 The server will only transfer a certain number of result documents back
 to the client in one roundtrip. This number is controllable by the
-client by setting the <tt>maxResults</tt> attribute when issueing the
+client by setting the <tt>batchSize</tt> attribute when issueing the
 query.
 
 If the complete result can be transferred to the client in one go, the
@@ -168,7 +168,7 @@ then the client has fetched the complete result set from the server.
 ### Using a Cursor
 
 If the result set contains more documents than should be transferred in
-a single roundtrip (i.e. as set via the <tt>maxResults</tt> attribute),
+a single roundtrip (i.e. as set via the <tt>batchSize</tt> attribute),
 the server will return the first few documents and create a temporary
 cursor. The cursor id will also be returned to the client. The server
 will put the cursor id in the <tt>\_id</tt> attribute of the response
@@ -178,7 +178,7 @@ client that there are additional results to fetch from the server.
 
     POST /_api/cursor HTTP/1.1
 
-    {"query":"SELECT u FROM users u LIMIT 5","count":true,"maxResults":2}
+    {"query":"SELECT u FROM users u LIMIT 5","count":true,"batchSize":2}
 
 
     HTTP/1.1 201 Created

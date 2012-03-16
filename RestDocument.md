@@ -22,6 +22,13 @@ any depth and can contains lists, for example:
 All documents contain two special fields, the document handle in
 <tt>_id</tt> and the document revision in <tt>_rev</tt>.
 
+<hr>
+
+
+
+
+
+
 All examples in the document assume that you have created some examples
 collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
 
@@ -29,9 +36,23 @@ collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
 document in the database. It is a string and consists of a collection
 identifier and a document identifier separated by <tt>/</tt>.
 
+<hr>
+
+
+
+
+
+
 <tt><b>Document Identifier</b></tt>: A document identifier identifies a
 document in a database. It is an integer and is unique within the
 collection of the document.
+
+<hr>
+
+
+
+
+
 
 <tt><b>Document Revision</b></tt>: As AvocaodDB supports MVCC, documents
 can exist in more than one revision. The document revision is the MVCC
@@ -40,6 +61,13 @@ integer and unique within the list of document revision for a single
 document. Earlier revision of a document have smaller numbers. In order
 to find a particular revision of a document, you need the document
 handle and the document revision.
+
+<hr>
+
+
+
+
+
 
 <tt><b>Document Etag</b></tt>: The document revision enclosed in double
 quotes.

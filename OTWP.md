@@ -51,6 +51,24 @@ Queries and Cursors
 </li><li>
 <a href="RestCursor#wiki-1RestQueryPost">POST /_api/query</a>
 </li></ol>
+</li><li>
+<a href="Key-Value">REST Interface for storing key-value pairs</a>
+<ol><li>
+<a href="Key-Value#wiki-1Key-ValuePost">POST
+/_api/key/<var>collection-name</var>/<var>key</var></a>
+</li><li>
+<a href="Key-Value#wiki-1Key-ValuePut">PUT
+/_api/key/<var>collection-name</var>/<var>key</var></a>
+</li><li>
+<a href="Key-Value#wiki-1Key-ValueGet">GET
+/_api/key/<var>collection-name</var>/<var>key</var></a>
+</li><li>
+<a href="Key-Value#wiki-1Key-ValueDelete">DELETE
+/_api/key/<var>collection-name</var>/<var>key</var></a>
+</li><li>
+<a href="Key-Value#wiki-1Key-ValueSearch">GET
+/_api/keys/<var>collection-name</var>/<var>prefix</var></a>
+</li></ol>
 </li></ol>
 </li><li>
 <a href="OTWP#wiki-1OTWPDatabase">Querying and Managing Collections</a>

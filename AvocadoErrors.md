@@ -66,52 +66,52 @@ TODO
 TODO
 
 </li><li>
-2000: Wrong path.
+1100: Wrong path.
 
 TODO
 
 </li><li>
-3001: Cannot rename.
+1101: Cannot rename.
 
 TODO
 
 </li><li>
-4000: Write failed.
+1102: Write failed.
 
 TODO
 
 </li><li>
-4001: Read only.
+1103: Read only.
 
 TODO
 
 </li><li>
-4002: Datafile full.
+1104: Datafile full.
 
 TODO
 
 </li><li>
-4004: Filesystem full.
+1105: Filesystem full.
 
 TODO
 
 </li><li>
-5000: Read failed.
+1106: Read failed.
 
 TODO
 
 </li><li>
-5001: File not found.
+1107: File not found.
 
 TODO
 
 </li><li>
-5002: File not accessible.
+1108: File not accessible.
 
 TODO
 
 </li><li>
-6000: Document not found.
+1200: Document not found.
 
 TODO
 
@@ -124,112 +124,112 @@ TODO
 The following errors might be raised during query execution:
 
 <ul><li>
-8000: Out of memory.
+1500: Out of memory.
 
 Will be raised during query execution when a memory allocation request
 can not be satisfied.
 
 </li><li>
-8001: Query was killed by administrator.
+1501: Query was killed by administrator.
 
 Will be raised when a running query is killed by an explicit admin
 command.
 
 </li><li>
-8010: Parse error.
+1510: Parse error.
 
 Will be raised when query is parsed and is found to be syntactially
 invalid.
 
 </li><li>
-8011: Query is emtpy / no command specified.
+1511: Query is emtpy / no command specified.
 
 Will be raised when an empty query is specified.
 
 </li><li>
-8020: Specified numeric value is out of range.
+1520: Specified numeric value is out of range.
 
 Will be raised when a numeric value inside a query is out of the allowed
 value range.
 
 </li><li>
-8021: Specified limit value is out of range.
+1521: Specified limit value is out of range.
 
 Will be raised when a limit value in the query is outside the allowed
 range (e. g. when passing a negative skip value)
 
 </li><li>
-8040: Too many joins.
+1540: Too many joins.
 
 Will be raised when the number of joins in a query is beyond the allowed
 value.
 
 </li><li>
-8050: Invalid name for collection.
+1550: Invalid name for collection.
 
 Will be raised when an invalid collection name is used in the from
 clause of a query.
 
 </li><li>
-8051: Invalid alias for collection.
+1551: Invalid alias for collection.
 
 Will be raised when an invalid alias name is used for a collection.
 
 </li><li>
-8052: Redeclaration of alias within query.
+1552: Redeclaration of alias within query.
 
 Will be raised when the same alias name is declared multiple times in
 the same query's from clause.
 
 </li><li>
-8053: Usage of undeclared alias in query.
+1553: Usage of undeclared alias in query.
 
 Will be raised when an alias not declared in the from clause is used in
 the query.
 
 </li><li>
-8060: Collection not found.
+1560: Collection not found.
 
 Will be raised when one of the collections referenced in the query was
 not found.
 
 </li><li>
-8070: Invalid geo restriction specification.
+1570: Invalid geo restriction specification.
 
 Will be raised when a specified geo restriction is invalid.
 
 </li><li>
-8071: No suitable geo index found to resolve query.
+1571: No suitable geo index found to resolve query.
 
 Will be raised when a geo restriction was specified but no suitable geo
 index is found to resolve it.
 
 </li><li>
-8100: No value specified for declared bind parameter.
+1590: No value specified for declared bind parameter.
 
 Will be raised when a bind parameter was declared in the query but the
 query is being executed with no value for that parameter.
 
 </li><li>
-8101: Redeclaration of same bind parameter value.
+1591: Redeclaration of same bind parameter value.
 
 Will be raised when a value gets specified multiple times for the same
 bind parameter.
 
 </li><li>
-8102: Value specified for undeclared bind parameter.
+1592: Value specified for undeclared bind parameter.
 
 Will be raised when a value gets specified for an undeclared bind
 parameter.
 
 </li><li>
-8103: Invalid value for bind parameter.
+1593: Invalid value for bind parameter.
 
 Will be raised when an invalid value is specified for one of the bind
 parameters.
 
 </li><li>
-8104: Bind parameter number is out of range.
+1594: Bind parameter number is out of range.
 
 Will be specified when the numeric index for a bind parameter of type
 <tt>@n</tt> is out of the allowed range.
