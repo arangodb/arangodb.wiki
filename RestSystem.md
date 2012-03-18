@@ -22,7 +22,13 @@
 
 
 
-<a name="1RestSystemCollections"></a>
-<a name="1RestSystemCollectionLoad"></a>
-<a name="1RestSystemCollectionInfo"></a>
-<a name="1RestSystemCollectionIndexes"></a>
+<a name="1RestSystemCollections"></a> copydetails JSA\_collections
+
+<a name="1RestSystemCollectionLoad"></a> copydetails
+JSA\_collection\_load
+
+<a name="1RestSystemCollectionInfo"></a> copydetails
+JSA\_collection\_info
+
+<a name="1RestSystemCollectionIndexes"></a> copydetails
+JSA\_collection\_indexes

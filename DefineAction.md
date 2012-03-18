@@ -44,7 +44,9 @@ Possible queues are:
 
 
 
-<a name="1DefineActionDefineSystemAction"></a>
+<a name="1DefineActionDefineSystemAction"></a> copydetails
+JS\_DefineSystemAction
+
 <a name="1DefineActionActionResult"></a> <b>actionResult(<em>req</em>,
 <em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em>)</b>
 
@@ -60,5 +62,7 @@ The functions generates an error response. The status code is 500 and
 the returned object is an array with an attribute <tt>error</tt>
 containing the error message <em>errorMessage</em>.
 
-<a name="1DefineActionQueryResult"></a>
-<a name="1DefineActionQueryReferences"></a>
+<a name="1DefineActionQueryResult"></a> copydetails JSF\_queryResult
+
+<a name="1DefineActionQueryReferences"></a> copydetails
+JSF\_queryReferences

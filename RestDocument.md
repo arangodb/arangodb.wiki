@@ -275,7 +275,7 @@ Create a document in a known, named collection
 
 Create a document in a new, named collection
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=NewCollection&create=true
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=NewCollection&createCollection=true
     { "Hallo" : "World" }
 
     HTTP/1.1 202 Accepted

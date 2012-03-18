@@ -224,6 +224,8 @@ Create an geo index for a hash array attribute:
        "name" : "Name/-10/0"
      }]
 
+copydetails JS\_EnsureHashIndexVocbaseCol
+
 <b>ensureMutliHashIndex(<em>field1</em>, <em>field2</em>, ...,
 <em>fieldn</em>)</b>
 

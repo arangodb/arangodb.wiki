@@ -125,7 +125,7 @@ the server
 count: the total number of result documents available (only available if
 the query was executed with the <tt>count</tt> attribute set.
 </li><li>
-: id of temporary cursor created on the server (optional, see below)
+\_id: id of temporary cursor created on the server (optional, see below)
 </li></ul>
 
 
@@ -280,9 +280,9 @@ passed to the server via an HTTP POST request.
 These query string needs to be passed in the attribute <tt>query</tt> of
 a JSON object as the body of the POST request.
 
-The server will respond with <tt>HTTP 400</tt> or {HTTP 500} in case of
-a malformed request or a general error. If the query contains a parse
-error, the server will respond with an <tt>HTTP 404</tt> error.
+The server will respond with <tt>HTTP 400</tt> or <tt>HTTP 500</tt> in
+case of a malformed request or a general error. If the query contains a
+parse error, the server will respond with an <tt>HTTP 404</tt> error.
 
 The body of the response will contain the error details embedded in a
 JSON object.

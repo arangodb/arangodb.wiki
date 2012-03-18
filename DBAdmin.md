@@ -90,94 +90,9 @@ Change a parameter
 <a name="1DBAdminIndexHash"></a>
 ### Hash Indexes
 
+copydetails JS\_EnsureHashIndexVocbaseCol
+
 <a name="1DBAdminIndexGeo"></a>
 ### Geo Indexes
 
-<b>ensureGeoIndex(<em>location</em>)</b>
-
-Creates a geo-spatial index on all documents using <em>location</em> as
-path to the coordinates. The value of the attribute must be a list with
-at least two double values. The list must contain the latitude (first
-value) and the longitude (second value). All documents, which do not
-have the attribute path or with value that are not suitable, are
-ignored.
-
-In case that the index was successfully created, the index indetifier is
-returned.
-
-<b>ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b>
-
-As above which the exception, that the order within the list is
-longitude followed by latitude. This corresponds to the format described
-in
-
-[http://geojson.org/geojson-spec.html\#positions](http://geojson.org/geojson-spec.html#positions)
-
-<b>ensureGeoIndex(<em>latitude</em>, <em>longitude</em>)</b>
-
-Creates a geo-spatial index on all documents using <em>latitude</em> and
-<em>longitude</em> as paths the latitude and the longitude. The value of
-the attribute <em>latitude</em> and of the attribute <em>longitude</em>
-must a double. All documents, which do not have the attribute paths or
-which values are not suitable, are ignored.
-
-In case that the index was successfully created, the index indetifier is
-returned.
-
-<b>Examples</b>
-
-Create an geo index for a list attribute:
-
-    avocado> db.geo.ensureGeoIndex("loc");
-    162534834
-
-    avocado> for (i = -90;  i <= 90;  i += 10) {
-    .......>   for (j = -180; j <= 180; j += 10) {
-    .......>     db.geo.save({ name : "Name/" + i + "/" + j,
-    .......>                   loc: [ i, j ] });
-    .......>   }
-    .......> }
-
-    avocado> db.geo.count();
-    703
-
-    avocado> db.geo.near(0,0).limit(3).toArray();
-    [ { "_id" : "154092:24861164", "_rev" : 24861164, "name" : "Name/0/0", "loc" : [0, 0]},
-      { "_id" : "154092:24926700", "_rev" : 24926700, "name" : "Name/0/10", "loc" : [0, 10]},
-      { "_id" : "154092:22436332", "_rev" : 22436332, "name" : "Name/-10/0", "loc" : [-10, 0]}]
-
-    avocado> db.geo.near(0,0).count();
-    100
-
-Create an geo index for a hash array attribute:
-
-    avocado> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
-    23735273
-
-    avocado> for (i = -90;  i <= 90;  i += 10) {
-    .......>   for (j = -180; j <= 180; j += 10) {
-    .......>     db.geo2.save({ name : "Name/" + i + "/" + j,
-    .......>                    location: { latitude : i,
-    .......>                                longitude : j } });
-    .......>   }
-    .......> }
-
-    avocado> db.geo2.near(0,0).limit(3).toArray();
-    [{
-       "_id" : "48126444:72964588",
-       "_rev" : 72964588, 
-       "location" : { "latitude" : 0, "longitude" : 0}, 
-       "name" : "Name/0/0"
-     },
-     {
-       "_id" : "48126444:73030124",
-       "_rev" : 73030124, 
-       "location" : { "latitude" : 0, "longitude" : 10}, 
-       "name" : "Name/0/10"
-     },
-     {
-       "_id" : "48126444:70539756",
-       "_rev" : 70539756,
-       "location" : { "latitude" : -10, "longitude" : 0},
-       "name" : "Name/-10/0"
-     }]
+copydetails JS\_EnsureGeoIndexVocbaseCol

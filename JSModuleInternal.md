@@ -9,13 +9,13 @@ The following functions are used internally.
 </li><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalLoad">internal.load</a>
 </li><li>
-<a href="JSModuleInternal#wiki-1JSModuleInternalLogLevel">internal.log</a>
+<a href="JSModuleInternal#wiki-1JSModuleInternalLog">internal.log</a>
 </li><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalLogLevel">internal.logLevel</a>
 </li><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalOutput">internal.output</a>
 </li><li>
-internal.processStat
+JSModuleInternalProcessStat "internal.processStat"
 </li><li>
 <a href="JSModuleInternal#wiki-1JSModuleInternalRead">internal.read</a>
 </li><li>

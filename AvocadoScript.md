@@ -129,15 +129,15 @@ A query can also be executed using <tt>hasNext</tt> and <tt>next</tt>.
 Next steps:
 
 <ul><li>
-learn about SelectionByExample
+learn about ref SelectionByExample
 </li><li>
-learn about FieldSelection
+learn about ref FieldSelection
 </li><li>
-learn about Sorting
+learn about ref Sorting
 </li><li>
-learn about Pagination
+learn about ref Pagination
 </li><li>
-learn about GeoCoordinates
+learn about ref GeoCoordinates
 </li><li>
 look at all the <a href="JavaScriptFunc">JavaScript Functions</a>
 </li></ul>
