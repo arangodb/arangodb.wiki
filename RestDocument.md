@@ -91,9 +91,9 @@ document revision.
 The basic operations (create, read, update, delete) for documents are
 mapped to the standard HTTP methods (POST, GET, PUT, DELETE). An
 identifier for the document revision is returned in the "ETag" header
-field. If you modify a document, you can use the "If-Not-Modified" field
-to detect conflicts. The revision of a document can be checking using
-the HTTP method HEAD.
+field. If you modify a document, you can use the "If-Match" field to
+detect conflicts. The revision of a document can be checking using the
+HTTP method HEAD.
 
 <a name="1RestDocumentResource"></a>
 ## Address and ETag of an Document
@@ -105,16 +105,16 @@ handle, which is stored in the <tt>\_id</tt> field of the document, is
 
 <tt>[http://localhost:8529/document/7254820/362549736](http://localhost:8529/document/7254820/362549736)</tt>
 
-Each document has also a document revision or etag with is returned in
+Each document also has a document revision or etag with is returned in
 the "ETag" header field when requesting a document.
 
 If you obtain a document using <tt>GET</tt> and you want to check if a
-newer revision is available, then you can use the "If-Modified" header.
-If the document is unchanged, a LIT{HTTP 412} is returned.
+newer revision is available, then you can use the "If-None-Match"
+header. If the document is unchanged, a <tt>HTTP 412</tt> is returned.
 
 If you want to update or delete a document, then you can use the
-"If-Not-Modified" header. If the document has changed, then the
-operation is aborted and a LIT{HTTP 409} is returned.
+"If-Match" header. If the document has changed, then the operation is
+aborted and a <tt>HTTP 409</tt> is returned.
 
 <a name="1RestDocumentHttp"></a>
 ## Working with Documents using REST
@@ -123,7 +123,7 @@ operation is aborted and a LIT{HTTP 409} is returned.
 /document/<em>document-handle</em></b>
 
 Returns the document identified by <em>document-handle</em>. The
-returned document contains two special attributes <tt>_id</tt>
+returned document contains two special attributes: <tt>_id</tt>
 containing the document handle and <tt>_rev</tt> containing the
 revision.
 
@@ -199,7 +199,7 @@ must be passed as the body of the POST request.
 If the document was created successfully, then a <tt>HTTP 201</tt> is
 returned and the "Location" header contains the path to the newly
 created document. The "ETag" header field contains the revision of the
-newly created document.
+document.
 
 The body of the response contains a JSON object with the same
 information. The attribute <tt>_id</tt> contains the document handle of
@@ -227,59 +227,102 @@ does not exists.
 
 <b>Examples</b>
 
-Create a document given a collection identifier:
+Create a document given a collection identifier <tt>161039</tt> for the
+collection named <tt>demo</tt>. Note that the revision identifier might
+or might by equal to the last part of the document handle. It generally
+will be equal, but there is no guaranty.
 
-    > curl --data @- -X POST --dump - http://localhost:8529/collection/9496015
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=161039
     { "Hallo" : "World" }
 
     HTTP/1.1 201 Created
-    content-type: text/plain;charset=utf-8
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13323664"
-    location: /collection/9496015/13323664
-    content-length: 0
+    content-type: application/json; charset=utf-8
+    location: /document/161039/2686242
+    etag: "2686242"
+
+    {
+      "_rev": 2686242,
+      "_id": "161039/2686242",
+      "error": false
+    }
+
+Create a document in collection where <tt>waitForSync</tt> is
+<tt>false</tt>.
+
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=164100
+    { "Hallo" : "World" }
+
+    HTTP/1.1 202 Accepted
+    content-type: application/json; charset=utf-8
+    location: /document/164100/2982148
+    etag: "2982148"
+
+    {
+      "_rev": 2982148,
+      "_id": "164100/2982148",
+      "error": false
+    }
+
+Create a document in a known, named collection
+
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=demo
+    { "Hallo" : "World" }
+
+    HTTP/1.1 201 Created
+    content-type: application/json; charset=utf-8
+    location: /document/161039/3965188
+    etag: "3965188"
+
+    {
+      "_rev": 3965188,
+      "_id": "161039/3965188",
+      "error": false
+    }
+
+Create a document in a new, named collection
+
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=NewCollection&create=true
+    { "Hallo" : "World" }
+
+    HTTP/1.1 202 Accepted
+    content-type: application/json; charset=utf-8
+    location: /document/33652169/35159497
+    etag: "35159497"
+
+    {
+      "_rev": 35159497,
+      "_id": "33652169/35159497",
+      "error": false
+    }
 
 Unknown collection identifier:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/collection/9496016
-    { "Hallo" : "World" }
+    > curl -X POST --dump - http://localhost:8529/document?collection=123456
 
     HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
+    content-type: application/json; charset=utf-8
 
-    { "error" : true, 
-      "message" : "collection /collection/9496016 not found",
-      "code" : 404}
+    {
+      "errorMessage": "collection /collection/123456 not found",
+      "errorNum": 1201,
+      "code": 404,
+      "error": true
+    }
 
 Illegal document:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/collection/9496015
-    { Hallo }
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=173347
+    { 1 : 2 }
 
     HTTP/1.1 400 Bad Request
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
+    content-type: application/json; charset=utf-8
 
-    { "error" : true,
-      "message" : "expecting attribute name", 
-      "code" : 400}
-
-Create a document given a collection name:
-
-    > curl --data @- -X POST --dump - http://localhost:8529/collection/examples
-    { "Hallo" : "World" }
-
-    HTTP/1.1 201 Created
-    content-type: text/plain;charset=utf-8
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13389200"
-    location: /collection/9496015/13389200
-    content-length: 0
+    {
+      "errorMessage": "expecting attribute name",
+      "errorNum": 502,
+      "code": 400,
+      "error": true
+    }
 
 <hr>
 
@@ -294,9 +337,9 @@ and the "ETag" header field contains the new revision of the document.
 
 Note the updated document passed in the body of the request normally
 also contains the <em>document-handle</em> in the attribute <tt>_id</tt>
-and the revision <tt>_rev</tt>. These attributes, however, are ignored.
-Only the URI and the "ETag" header are relevant in order to avoid
-confusion when using proxies.
+and the revision in <tt>_rev</tt>. These attributes, however, are
+ignored. Only the URI and the "ETag" header are relevant in order to
+avoid confusion when using proxies.
 
 The body of the response contains a JSON object with the information
 about the handle and the revision. The attribute <tt>_id</tt> contains
@@ -306,10 +349,10 @@ attribute <tt>_rev</tt> contains the new document revision.
 If the document does not exists, then a <tt>HTTP 404</tt> is returned
 and the body of the response contains an error document.
 
-If an etag is supplied in the "ETag" field, then the AvocadoDB checks
-that the revision of the document is equal to the etag. If there is a
-mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is
-performed.
+If an etag is supplied in the "If-Match" header field, then the
+AvocadoDB checks that the revision of the document is equal to the etag.
+If there is a mismatch, then a <tt>HTTP 409</tt> conflict is returned
+and no update is performed.
 
 <b>PUT /document/<em>document-handle</em>?policy=<em>policy</em></b>
 
@@ -455,15 +498,15 @@ exists and could be deleted, then a <tt>HTTP 204</tt> is returned.
 The body of the response contains a JSON object with the information
 about the handle and the revision. The attribute <tt>_id</tt> contains
 the known <em>document-handle</em> of the updated document, the
-attribute <tt>_rev</tt> contains the new document revision.
+attribute <tt>_rev</tt> contains the known document revision.
 
 If the document does not exists, then a <tt>HTTP 404</tt> is returned
 and the body of the response contains an error document.
 
-If an etag is supplied in the "ETag" field, then the AvocadoDB checks
-that the revision of the document is equal to the tag. If there is a
-mismatch, then a <tt>HTTP 409</tt> conflict is returned and no delete is
-performed.
+If an etag is supplied in the "If-Match" field, then the AvocadoDB
+checks that the revision of the document is equal to the tag. If there
+is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no
+delete is performed.
 
 <b>DELETE /document/<em>document-handle</em>?policy=<em>policy</em></b>
 

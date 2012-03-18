@@ -1,9 +1,9 @@
-# Error codes and meanings
+# Error Codes and Meanings
 
 The following errors might be raised when running AvocadoDB:
 
-<a name="1AvocadoGeneralErrors"></a>
-## General errors
+<a name="1AvocadoErrorsGeneral"></a>
+## General Errors
 
 <ul><li>
 1000: Illegal state.
@@ -110,16 +110,11 @@ TODO
 
 TODO
 
-</li><li>
-1200: Document not found.
-
-TODO
-
 </li></ul>
 
 
-<a name="1AvocadoQueryErrors"></a>
-## Query errors
+<a name="1AvocadoErrorsQuery"></a>
+## Query Errors
 
 The following errors might be raised during query execution:
 
@@ -233,6 +228,71 @@ parameters.
 
 Will be specified when the numeric index for a bind parameter of type
 <tt>@n</tt> is out of the allowed range.
+
+</li></ul>
+
+
+<a name="1AvocadoErrorsRest"></a>
+## HTTP/REST Errors
+
+The following errors might be raised during a HTTP/REST call:
+
+<ul><li>
+500: Method (GET/PUT/POST/DELETE) not allowed.
+
+Will be raised when the request method is not allowed.
+
+</li><li>
+501: Bad parameter.
+
+Will be raised when the a bad does not fulfill the requirements.
+
+</li><li>
+502: Invalid JSON object.
+
+Will be raised when a string representation an JSON object is corrupt.
+
+</li></ul>
+
+
+<a name="1AvocadoErrorsApi"></a>
+## API Errors
+
+The following errors might be raised during an api call:
+
+<ul><li>
+1205: Collection already exists.
+
+Will be raised when a collection with a given identifier or name already
+exists.
+
+</li><li>
+1201: Collection not found.
+
+Will be raised when a collection with a given identifier or name is
+unknown.
+
+</li><li>
+1202: Parameter collection not found.
+
+Will be raised when the collection parameter is missing.
+
+</li><li>
+1203: Document altered.
+
+Will be raised when a document has been altered and a change would
+result in a conflict.
+
+</li><li>
+1203: Illegal document handle.
+
+Will be raised when a document handle is corrupt.
+
+</li><li>
+1200: Document not found.
+
+Will be raised when a document with a given identifier or handle is
+unknown.
 
 </li></ul>
 

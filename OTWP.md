@@ -451,6 +451,11 @@ attributes:
 
 The name of the collection.
 
+<em>waitForSync</em> (optional, default true)
+
+If <em>waitForSync</em> is false, then creation of documents will not
+wait for the synchronization to file.
+
 In case of success, returns information about the created collection:
 
 <em>id</em>

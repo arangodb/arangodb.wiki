@@ -23,7 +23,7 @@ collections. The script works without any additional client, but will
 not be able to detect any errors.
 
 <a name="1ExamplesSetupDemo"></a>
-## Collection "Demo"
+## Collection "demo"
 
     avocsh> db.demo.all();
     [

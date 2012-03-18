@@ -102,8 +102,8 @@ contain details about the error.
 
     {"error":true,"code":404,"errorNum":8010,"errorMessage":"parse error: syntax error, unexpected $end"}
 
-A list of query errors can be found <a href="AvocadoErrors">Error codes
-and meanings</a> here.
+A list of query errors can be found <a href="AvocadoErrors">Error Codes
+and Meanings</a> here.
 
 If the result set can be created by the server, the server will respond
 with <tt>HTTP 201</tt>. The body of the response will contain a JSON

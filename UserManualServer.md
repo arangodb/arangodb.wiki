@@ -31,7 +31,7 @@ Vertices, Edges, and Graphs
 <a href="JSModuleGraph">Module "graph"</a>
 </li></ol>
 </li><li>
-<a href="AvocadoErrors">Error codes and meanings</a>
+<a href="AvocadoErrors">Error Codes and Meanings</a>
 </li></ol>
 </li><li>
 Client Communication
