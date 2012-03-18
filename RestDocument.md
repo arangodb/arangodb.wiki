@@ -133,57 +133,51 @@ JSON representation of the document is the body of the response.
 If the <em>document-handle</em> points to a non-existing document, then
 a <tt>HTTP 404</tt> is returned and the body contains an error document.
 
+If the "If-None-Match" header is given, then it must contain exactly one
+etag. The document is returned, if it has a different revision than the
+given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+
+If the "If-Match" header is given, then it must contain exactly one
+etag. The document is returned, if it has the same revision ad the given
+etag. Otherwise a <tt>HTTP 412</tt> is returned.
+
 <b>Examples</b>
 
-Use a collection and document identfier:
+Use a document handle:
 
-    > curl -X GET --dump - http://localhost:8529/collection/9496015/13658604
+    > curl -X GET --dump - http://localhost:8529/document/161039/11108289
+
     HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13658605"
+    content-type: application/json; charset=utf-8
+    etag: "11108289"
 
-    { "Hallo" : "World",
-      "_id" : "9496015:13658604",
-      "_rev" : 13658605 }
+    {
+      "_rev": 11108289,
+      "_id": "161039/11108289",
+      "Hallo": "World"
+    }
 
-Use a collection name and document reference:
+Use a document handle and an etag:
 
-    > curl -X GET --dump - http://localhost:8529/collection/example/9496015:13658604
-    HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13658605"
+    > curl -X GET --dump - http://localhost:8529/document/161039/11173825
 
-    { "Hallo" : "World",
-      "_id" : "9496015:13658604",
-      "_rev" : 13658605 }
+    HTTP/1.1 304 Not Modified
+    content-type: text/plain;charset=utf-8
+    etag: "11173825"
 
-Unknown document identifier:
+Unknown document handle:
 
-    > curl --dump - http://localhost:8529/collection/145168/2176785
+    > curl -X GET --dump - http://localhost:8529/document/161039/234567
+
     HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
+    content-type: application/json; charset=utf-8
 
-    { "error" : true, 
-      "message" : "document /collection/145168/2176785 not found", 
-      "code" : 404 }
-
-Unknown collection identifier:
-
-    > curl --dump - http://localhost:8529/collection/145169/2176785
-    HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-
-    { "error" : true, 
-      "message" : "collection /collection/145169 not found", 
-      "code" : 404 }
+    {
+      "errorMessage": "document /document/161039 not found",
+      "errorNum": 1200,
+      "code": 404,
+      "error": true
+    }
 
 <hr>
 
@@ -246,7 +240,7 @@ will be equal, but there is no guaranty.
       "error": false
     }
 
-Create a document in collection where <tt>waitForSync</tt> is
+Create a document in a collection where <tt>waitForSync</tt> is
 <tt>false</tt>.
 
     > curl --data @- -X POST --dump - http://localhost:8529/document?collection=164100
