@@ -213,11 +213,11 @@ then a <tt>HTTP 400</tt> is returned and the body of the response
 contains an error document.
 
 <b>POST
-/document?collection=<em>collection-identifier</em>&createCollection=<em>create</em></b>
+/document?collection=<em>collection-name</em>&createCollection=<em>create</em></b>
 
-Instead of a <em>collection-identifier</em>, a collection name can be
-used. If <em>create</em> is true, then the collection is created if it
-does not exists.
+Instead of a <em>collection-identifier</em>, a <em>collection-name</em>
+can be used. If <em>createCollection</em> is true, then the collection
+is created if it does not exists.
 
 <b>Examples</b>
 
@@ -485,9 +485,9 @@ Alternative to ETag header field:
 <a name="1RestDocumentDelete"></a> <b>DELETE
 /document/<em>document-handle</em></b>
 
-Deletes the document identified by <em>document-handle</em> from the
-collection identified by <em>collection-identifier</em>. If the document
-exists and could be deleted, then a <tt>HTTP 204</tt> is returned.
+Deletes the document identified by <em>document-handle</em>. If the
+document exists and could be deleted, then a <tt>HTTP 204</tt> is
+returned.
 
 The body of the response contains a JSON object with the information
 about the handle and the revision. The attribute <tt>_id</tt> contains
@@ -498,8 +498,8 @@ If the document does not exists, then a <tt>HTTP 404</tt> is returned
 and the body of the response contains an error document.
 
 If an etag is supplied in the "If-Match" field, then the AvocadoDB
-checks that the revision of the document is equal to the tag. If there
-is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no
+checks that the revision of the document is equal to the etag. If there
+is a mismatch, then a <tt>HTTP 412</tt> conflict is returned and no
 delete is performed.
 
 <b>DELETE /document/<em>document-handle</em>?policy=<em>policy</em></b>
@@ -510,8 +510,8 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is
 <b>DELETE /document/<em>document-handle</em>?rev=<em>etag</em></b>
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of
-an "ETag" header. You must never supply both the "ETag" header and the
-<tt>rev</tt> parameter.
+an "If-Match" header. You must never supply both the "If-Match" header
+and the <tt>rev</tt> parameter.
 
 <b>Examples</b>
 

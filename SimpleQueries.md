@@ -15,7 +15,7 @@ can be split into pages.
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a>
 </li><li>
-<a href="SimpleQueries#wiki-1SimpleQuerySelect">db.<var>collection</var>.select()</a>
+<a href="SimpleQueries#wiki-1SimpleQueryByExample">db.<var>collection</var>.byExample()</a>
 </li><li>
 <a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a>
 </li></ol>
@@ -121,12 +121,12 @@ Use <tt>next</tt> to loop over all documents:
 
 
 
-<a name="1SimpleQuerySelect"></a> <b>select()</b>
+<a name="1SimpleQueryByExample"></a> <b>byExample(<em>example</em>)</b>
 
-Selects all documents of a collection that match the specified example.
-The example must be specified as an object, with the object attributes
-being the search values. Allowed attribute types for searching are
-numbers, strings, and boolean values.
+Selects all documents of a collection that match the specified
+<em>example</em>. The example must be specified as an object, with the
+object attributes being the search values. Allowed attribute types for
+searching are numbers, strings, and boolean values.
 
 You can use <tt>toArray</tt>, <tt>next</tt>, <tt>nextRef</tt>, or
 <tt>hasNext</tt> to access the result. The result can be limited using
@@ -211,11 +211,11 @@ of indexes should be used in a query.
 
 
 
-<a name="1SimpleQueryNear"></a> <b>near(<em>latitiude</em>,
+<a name="1SimpleQueryNear"></a> <b>near(<em>latitude</em>,
 <em>longitude</em>)</b>
 
 The default will find at most 100 documents near the coordinate
-(<em>latitiude</em>, <em>longitude</em>). The returned list is sorted
+(<em>latitude</em>, <em>longitude</em>). The returned list is sorted
 according to the distance, with the nearest document coming first. If
 there are near documents of equal distance, documents are chosen
 randomly from this set until the limit is reached. It is possible to
@@ -227,19 +227,18 @@ coordinates for the document. If you have more then one geo-spatial
 index, you can use the <tt>geo</tt> operator to select a particular
 index.
 
-<b>near(<em>latitiude</em>,
-<em>longitude</em>).limit(<em>limit</em>)</b>
+<b>near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b>
 
 Limits the result to <em>limit</em> documents. Note that <em>limit</em>
 can be more than 100, this will raise the default limit.
 
-<b>near(<em>latitiude</em>, <em>longitude</em>).distance()</b>
+<b>near(<em>latitude</em>, <em>longitude</em>).distance()</b>
 
 This will add an attribute <tt>distance</tt> to all documents returned,
 which contains the distance between the given point and the document in
 meter.
 
-<b>near(<em>latitiude</em>,
+<b>near(<em>latitude</em>,
 <em>longitude</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned,
@@ -275,12 +274,12 @@ If you need the distance as well, then you can use:
 
 
 
-<a name="1SimpleQueryWithin"></a> <b>within(<em>latitiude</em>,
+<a name="1SimpleQueryWithin"></a> <b>within(<em>latitude</em>,
 <em>longitude</em>, <em>radius</em>)</b>
 
 This will find all documents with in a given radius around the
-coordinate (<em>latitiude</em>, <em>longitude</em>). The returned list
-is sorted by distance.
+coordinate (<em>latitude</em>, <em>longitude</em>). The returned list is
+sorted by distance.
 
 In order to use the <tt>within</tt> operator, a geo index must be
 defined for the collection. This index also defines which attribute
@@ -288,14 +287,14 @@ holds the coordinates for the document. If you have more then one
 geo-spatial index, you can use the <tt>geo</tt> operator to select a
 particular index.
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
+<b>within(<em>latitude</em>, <em>longitude</em>,
 <em>radius</em>).distance()</b>
 
 This will add an attribute <tt>\_distance</tt> to all documents
 returned, which contains the distance between the given point and the
 document in meter.
 
-<b>within(<em>latitiude</em>, <em>longitude</em>,
+<b>within(<em>latitude</em>, <em>longitude</em>,
 <em>radius</em>).distance(<em>name</em>)</b>
 
 This will add an attribute <em>name</em> to all documents returned,
@@ -331,7 +330,7 @@ geo-spatial index.
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
 
-<b>geo(<em>latitiude</em>, <em>longitude</em>)</b>
+<b>geo(<em>latitude</em>, <em>longitude</em>)</b>
 
 The next <tt>near</tt> or <tt>within</tt> operator will use the specific
 geo-spatial index.
