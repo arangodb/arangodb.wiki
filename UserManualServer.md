@@ -14,14 +14,14 @@ Avocado Query Language
 <ol><li>
 <a href="AQLBasics">Query language basics</a>
 </li><li>
-ref Optimizer
+<a href="Optimizer">Query optimizer</a>
 </li><li>
 <a href="IndexUsage">Index usage</a>
 </li></ol>
 </li><li>
 <a href="AvocadoScript">Avocado Script</a>
 <ol><li>
-ref GeoCoordinates
+GeoCoordinates
 </li></ol>
 </li><li>
 Vertices, Edges, and Graphs
