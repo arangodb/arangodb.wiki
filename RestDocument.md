@@ -362,121 +362,71 @@ an "ETag" header. You must never supply both the "ETag" header and the
 
 <b>Examples</b>
 
-Using collection and document identifier:
+Using document handle:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/collection/9496015/13658604
-    { "Hallo" : "You" }
+    > curl -X GET  --dump - http://localhost:8529/document/169634/13080226
 
-    HTTP/1.1 204 No Content
-    content-type: text/plain;charset=utf-8
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13865832"
-    content-length: 0
-
-    > curl -X GET --dump - http://localhost:8529/collection/9496015/13658604
     HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13865832"
+    content-type: application/json; charset=utf-8
 
-    { "Hallo" : "You", 
-      "_id" : "9496015:13658604",
-      "_rev" : 13865832 }
+    {
+      "_rev": 13145762,
+      "_id": "169634/13080226",
+      "error": false
+    }
 
-Unknown document identifier:
+Unknown document handle:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/collection/9496015/13658605
-    {}
+    > curl -X GET  --dump - http://localhost:8529/document/169634/234567
 
     HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    content-length: 95
+    content-type: application/json; charset=utf-8
 
-    { "error" : true, 
-      "message" : "document /collection/9496015/13658605 not found",
-      "code" : 404 }
+    {
+      "errorMessage": "document /document/169634/234567 not found",
+      "errorNum": 1202,
+      "code": 404,
+      "error": true
+    }
 
 Produce a revision conflict:
 
-    > curl -X GET --dump - http://localhost:8529/collection/9496015/13658604
-    HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13865832"
+    > curl -X GET \'-H if-match: "13276833"\' --dump - http://localhost:8529/document/169634/13276834
 
-    { "Hallo" : "You",
-      "_id" : "9496015:13658604"
-      "_rev" : 13865832 }
+    HTTP/1.1 412 Precondition Failed
+    content-type: application/json; charset=utf-8
 
-    > curl --data @- -X PUT --header \'etag: "13865832"\'
-    >                       --dump - http://localhost:8529/collection/9496015/13658604
-    { "Hallo" : "World" }
-
-    HTTP/1.1 204 No Content
-    content-type: text/plain;charset=utf-8
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "14252313"
-    content-length: 0
-
-    > curl --data @- -X PUT --header \'etag: "13865832"\'
-    >                       --dump - http://localhost:8529/_document/9496015/13658604
-    { "Hallo" : "World" }
-
-    HTTP/1.1 409 Conflict
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-
-    { "error" : true,
-      "message" : "document /collection/9496015/13658604 has been altered",
-      "code" : 409 }
+    {
+      "_rev": 13276834,
+      "_id": "169634/13276834",
+      "error": true
+    }
 
 Last write wins:
 
-    > curl --data @- -X PUT --header \'etag: "13865833"\'
-    >      --dump - http://localhost:8529/collection/9496015/13658604
-    { "Hallo" : "Me" }
+    > curl -X GET \'-H if-match: "13407905"\' --dump - http://localhost:8529/document/169634/13407906?policy=last
 
-    HTTP/1.1 409 Conflict
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
 
-    { "error" : true,
-      "message" : "document /collection/9496015:13658604 has been altered",
-      "code" : 409}
+    {
+      "_rev": 13407906,
+      "_id": "169634/13407906",
+      "error": false
+    }
 
-    > curl --data @- -X PUT --header \'etag: "13865833"\'
-    >      --dump - http://localhost:8529/collection/9496015:13658604?policy=last
-    { "Hallo" : "Me" }
+Alternative to header field:
 
-    HTTP/1.1 204 No Content
-    content-type: text/plain;charset=utf-8
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "14384917"
-    content-length: 0
+    > curl -X GET  --dump - http://localhost:8529/document/183881/8900169?rev=8900168
 
-Alternative to ETag header field:
+    HTTP/1.1 412 Precondition Failed
+    content-type: application/json; charset=utf-8
 
-    > curl --data @- -X PUT
-    >      --dump - http://localhost:8529/collection/9496015:13658604?_rev=1234567
-    {}
-
-    HTTP/1.1 409 Conflict
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-
-    { "error" : true, 
-      "message" : "document /collection/9496015/13658604 is been altered",
-      "code" : 409 }
+    {
+      "_rev": 8900169,
+      "_id": "183881/8900169",
+      "error": true
+    }
 
 <hr>
 
@@ -515,39 +465,45 @@ and the <tt>rev</tt> parameter.
 
 <b>Examples</b>
 
-Using collection and document identifier:
+Using document handle:
 
-    > curl -X DELETE --dump - http://localhost:8529/collection/9496015/13658604
-    HTTP/1.1 204 No Content
-    content-type: text/plain;charset=utf-8
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    content-length: 0
+    > curl -X GET  --dump - http://localhost:8529/document/183881/9227849
 
-Unknown document identifier:
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
 
-    > curl -X DELETE --dump - http://localhost:8529/collection/9496015/13658604
+    {
+      "_rev": 9227849,
+      "_id": "183881/9227849",
+      "error": false
+    }
+
+Unknown document handle:
+
+    > curl -X GET  --dump - http://localhost:8529/document/183881/234567
+
     HTTP/1.1 404 Not Found
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
+    content-type: application/json; charset=utf-8
 
-    { "error" : true,
-      "message" : "document /collection/9496015/13658604 not found", 
-      "code" : 404 }
+    {
+      "errorMessage": "document /document/183881/234567 not found",
+      "errorNum": 1202,
+      "code": 404,
+      "error": true
+    }
 
 Revision conflict:
 
-    > curl -X DELETE --header \'etag: "13865833"\'
-    >                --dump - http://localhost:8529/collection/9496015/13658604
-    HTTP/1.1 409 Conflict
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
+    > curl -X GET \'-H if-match: "9358920"\' --dump - http://localhost:8529/document/183881/9358921
 
-    { "error" : true,
-      "message" : "document /collection/9496015/13658604 has been altered", 
-      "code" : 409 }
+    HTTP/1.1 412 Precondition Failed
+    content-type: application/json; charset=utf-8
+
+    {
+      "_rev": 9358921,
+      "_id": "183881/9358921",
+      "error": true
+    }
 
 <hr>
 
@@ -562,13 +518,11 @@ if the document was deleted.
 
 <b>Examples</b>
 
-    > curl -X HEAD --dump - http://localhost:8529/collection/9496015/13658604
+    > curl -X HEAD  --dump - http://localhost:8529/document/169634/12818082
+
     HTTP/1.1 200 OK
-    content-type: application/json
-    connection: Keep-Alive
-    server: triagens GmbH High-Performance HTTP Server
-    etag: "13658605"
-    content-length: 0
+    content-type: application/json; charset=utf-8
+    etag: "12818082"
 
 <hr>
 
@@ -585,17 +539,15 @@ given.
 
 <b>Examples</b>
 
-    > curl -X GET --dump - http://localhost:8529/collection/173560
-    HTTP/1.1 200 OK
-    connection: Keep-Alive
-    content-type: application/json
-    server: triagens GmbH High-Performance HTTP Server
+    > curl -X GET  --dump - http://localhost:8529/document?collection=5805730
 
-    { "documents" : [
-        "/collection/173560/1973117",
-        "/collection/173560/1854703",
-        "/collection/173560/1946150",
-        "/collection/173560/2075398",
-        "/collection/173560/1680888"
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+
+    {
+      "documents": [
+        "/document/5805730/7837346",
+        "/document/5805730/7706274",
+        "/document/5805730/7771810"
       ]
     }
