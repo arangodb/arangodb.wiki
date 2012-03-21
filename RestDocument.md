@@ -30,7 +30,7 @@ using REST</a>
 /document/<var>document-handle</var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentReadAll">GET
-/document/collection=<var>collection-identifier</var></a>
+/document?collection=<var>collection-identifier</var></a>
 </li></ol>
 </li></ol>
 

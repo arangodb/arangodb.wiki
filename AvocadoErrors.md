@@ -31,14 +31,14 @@ living process was found.
 9: <tt>not implemented</tt> Will be raised when hitting an unimplemented
 feature.
 </li><li>
-400: <tt>bad parameter</tt> Will be raised when the a bad does not
-fulfill the requirements.
+400: <tt>bad parameter</tt> Will be raised when the HTTP request does
+not fulfill the requirements.
 </li><li>
 405: <tt>method not supported</tt> Will be raised when an unsupported
 HTTP method is used for an operation.
 </li><li>
 600: <tt>invalid JSON object</tt> Will be raised when a string
-representation an JSON object is corrupt."
+representation an JSON object is corrupt.
 </li><li>
 601: <tt>superfluous URL suffices</tt> Will be raised when the URL
 contains superfluous suffices.
@@ -76,9 +76,9 @@ failed
 1105: <tt>no journal</tt> Will be raised when a journal cannot be
 created.
 </li><li>
-1106: {cannot rename, file ready exists} Will be raised when the
-datafile cannot be renamed because a file of the same name already
-exists.
+1106: <tt>cannot rename because file ready exists</tt> Will be raised
+when the datafile cannot be renamed because a file of the same name
+already exists.
 </li><li>
 1107: <tt>filesystem full</tt> Will be raised when the filesystem is
 full.
