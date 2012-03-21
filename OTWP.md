@@ -5,7 +5,7 @@
 <ol><li>
 Querying and Managing Documents
 <ol><li>
-Documents
+<a href="RestDocument">REST Interface for Documents</a>
 <ol><li>
 <a href="RestDocument#wiki-1RestDocumentRead">GET
 /document/<var>document-handle</var></a>

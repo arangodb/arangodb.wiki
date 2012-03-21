@@ -67,7 +67,7 @@ For example:
 All documents contain two special fields, the document handle in
 <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
 
-All examples in the document assume that you have created some example
+All examples in the manual assume that you have created some example
 collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
 
 <b>Document Handle</b>: A document handle uniquely identifies a document
@@ -114,7 +114,7 @@ header. If the document is unchanged, a <tt>HTTP 412</tt> is returned.
 
 If you want to update or delete a document, then you can use the
 "If-Match" header. If the document has changed, then the operation is
-aborted and a <tt>HTTP 409</tt> is returned.
+aborted and a <tt>HTTP 412</tt> is returned.
 
 <a name="1RestDocumentHttp"></a>
 ## Working with Documents using REST
@@ -159,11 +159,11 @@ Use a document handle:
 
 Use a document handle and an etag:
 
-    > curl -X GET --dump - http://localhost:8529/document/161039/11173825
+    > curl -X GET \'-H if-none-match: "13748168"\' --dump - http://localhost:8529/document/182216/13748168
 
     HTTP/1.1 304 Not Modified
     content-type: text/plain;charset=utf-8
-    etag: "11173825"
+    etag: "13748168"
 
 Unknown document handle:
 
@@ -173,7 +173,7 @@ Unknown document handle:
     content-type: application/json; charset=utf-8
 
     {
-      "errorMessage": "document /document/161039 not found",
+      "errorMessage": "document /document/161039/234567 not found",
       "errorNum": 1200,
       "code": 404,
       "error": true
