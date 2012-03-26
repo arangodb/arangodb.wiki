@@ -18,7 +18,7 @@ using REST</a>
 /document/<var>document-handle</var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentCreate">POST
-/document/collection=<var>collection-identifier</var></a>
+/document?collection=<var>collection-identifier</var></a>
 </li><li>
 <a href="RestDocument#wiki-1RestDocumentUpdate">PUT
 /document/<var>document-handle</var></a>
@@ -44,7 +44,8 @@ using REST</a>
 ## Documents, Identifiers, Handles
 
 <b>Document</b>: Documents in AvocadoDB are JSON objects. These objects
-can be nested (to any depth) and may contains lists.
+can be nested (to any depth) and may contains lists. Each document is
+unique identified by its document handle.
 
 For example:
 
@@ -99,9 +100,14 @@ HTTP method HEAD.
 ## Address and ETag of an Document
 
 All documents in AvocadoDB have a document handle. This handle uniquely
-defines a document and is managed by AvocadoDB. Assume that the document
-handle, which is stored in the <tt>\_id</tt> field of the document, is
-<tt>7254820/362549736</tt>, then the HTTP URI of that document is:
+defines a document and is managed by AvocadoDB. All documents are found
+under the URI
+
+<tt>document/<em>document-handle</em></tt>
+
+For exmaple: Assume that the document handle, which is stored in the
+<tt>\_id</tt> field of the document, is <tt>7254820/362549736</tt>, then
+the URL of that document is:
 
 <tt>[http://localhost:8529/document/7254820/362549736](http://localhost:8529/document/7254820/362549736)</tt>
 

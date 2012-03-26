@@ -58,6 +58,9 @@ unknown collection type is encountered.
 1004: <tt>ready only</tt> Internal error that will be raised when trying
 to write to a read-only datafile or collection.
 </li><li>
+1005: <tt>duplicate identifier</tt> Internal error that will be raised
+when a identifier duplicate is detected.
+</li><li>
 1100: <tt>corrupted datafile</tt> Will be raised when a corruption is
 detected in a datafile.
 </li><li>
@@ -70,18 +73,22 @@ contains one or more corrupted datafiles.
 1103: <tt>mmap failed</tt> Will be raised when the system call mmap
 failed.
 </li><li>
-1104: <tt>msync failed</tt> Will be raised when the system call msync
-failed
+1104: <tt>filesystem full</tt> Will be raised when the filesystem is
+full.
 </li><li>
 1105: <tt>no journal</tt> Will be raised when a journal cannot be
 created.
 </li><li>
-1106: <tt>cannot rename because file ready exists</tt> Will be raised
-when the datafile cannot be renamed because a file of the same name
-already exists.
+1106: <tt>cannot create/rename datafile because it ready exists</tt>
+Will be raised when the datafile cannot be created or renamed because a
+file of the same name already exists.
 </li><li>
-1107: <tt>filesystem full</tt> Will be raised when the filesystem is
-full.
+1107: <tt>database is locked</tt> Will be raised when the database is
+locked by a different process.
+</li><li>
+1108: <tt>cannot create/rename collection because directory ready
+exists</tt> Will be raised when the collection cannot be created because
+a directory of the same name already exists.
 </li><li>
 1200: <tt>conflict</tt> Will be raised when updating or deleting a
 document and a conflict has been detected.
@@ -104,6 +111,20 @@ handle is corrupt.
 1206: <tt>maixaml size of journal too small</tt> Will be raised when the
 maximal size of the journal is too small.
 </li><li>
+1207: <tt>duplicate name</tt> Will be raised when a name duplicate is
+detected.
+</li><li>
+1208: <tt>illegal name</tt> Will be raised when an illegal name is
+detected.
+</li><li>
+1209: <tt>no index known</tt> Will be raised when no index is known.
+</li><li>
+1210: <tt>unique constraint violated</tt> Will be raised when there is a
+unique constraint violation.
+</li><li>
+1211: <tt>geo index violated</tt> Will be raised when a illegale
+coordinate is used.
+</li><li>
 1300: <tt>datafile full</tt> Will be raised when the datafile reaches
 its limit.
 </li><li>
@@ -122,10 +143,6 @@ structure.
 </li><li>
 1504: <tt>number '%s' is out of range</tt> Will be raised when a numeric
 value inside a query is out of the allowed value range.
-</li><li>
-1521: <tt>limit value '%s' is out of range</tt> Will be raised when a
-limit value in the query is outside the allowed range (e. g. when
-passing a negative skip value).
 </li><li>
 1505: <tt>too many joins.</tt> Will be raised when the number of joins
 in a query is beyond the allowed value.
@@ -172,6 +189,13 @@ an invalid value is specified for one of the bind parameters.
 when the numeric index for a bind parameter of type
 
 is out of the allowed range.
+</li><li>
+1518: <tt>usage of unknown function '%s'</tt> Will be raised when an
+undefined function is called.
+</li><li>
+1521: <tt>limit value '%s' is out of range</tt> Will be raised when a
+limit value in the query is outside the allowed range (e. g. when
+passing a negative skip value).
 </li><li>
 1600: <tt>cursor not found</tt> Will be raised when a cursor is
 requested via its id but a cursor with that id cannot be found.
