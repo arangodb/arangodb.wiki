@@ -103,7 +103,7 @@ All documents in AvocadoDB have a document handle. This handle uniquely
 defines a document and is managed by AvocadoDB. All documents are found
 under the URI
 
-<tt>document/<em>document-handle</em></tt>
+<tt>[http://](http://)<em>server</em>:<em>port</em>/document/<em>document-handle</em></tt>
 
 For exmaple: Assume that the document handle, which is stored in the
 <tt>\_id</tt> field of the document, is <tt>7254820/362549736</tt>, then
