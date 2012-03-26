@@ -1,9 +1,13 @@
+<b>Collection</b>: A collection consists of documents. It is uniquely
+identified by it's collection identifier. It also has a unique name.
+
 <b>Collection Identifier</b>: A collection identifier identifies a
 collection in a database. It is an integer and is unique within the
 database.
 
 <b>Document</b>: Documents in AvocadoDB are JSON objects. These objects
-can be nested (to any depth) and may contains lists.
+can be nested (to any depth) and may contains lists. Each document is
+unique identified by its document handle.
 
 <b>Document Handle</b>: A document handle uniquely identifies a document
 in the database. It is a string and consists of a collection identifier

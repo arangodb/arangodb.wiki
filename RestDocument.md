@@ -1,6 +1,6 @@
 # REST Interface for Documents
 
-This is an introduction to AvocadoDB's REST interface to documents.
+This is an introduction to AvocadoDB's REST interface for documents.
 
 <hr>
 
