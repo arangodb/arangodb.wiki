@@ -1,10 +1,10 @@
-# Http Interface for Collections
+# HTTP Interface for Collections
 
 This is an introduction to AvocadoDB's Http interface to documents.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Dealing with Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of an Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li></ol>
+ <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of an Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li></ol>
 </li></ol>
 
 
@@ -15,7 +15,7 @@ This is an introduction to AvocadoDB's Http interface to documents.
 
 <a name="1HttpCollectionIntro"></a>
 
-## Dealing with Collections
+## Collections
 
 <b>Collection</b>: A collection consists of documents. It is uniquely identified by it's collection identifier. It also has a unique name. 
 
@@ -27,13 +27,18 @@ This is an introduction to AvocadoDB's Http interface to documents.
 
 
 
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letter, digits and the characters <tt>_</tt> and <tt>-</tt>. However, the first character must be a letter. 
+
+
+
+
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (POST, GET, PUT, DELETE).
 
 <a name="1HttpCollectionResource"></a>
 
 ## Address of an Collection
 
-All collections in AvocadoDB have a document indentifier. This collection identifier uniquely defines a collection and is managed by AvocadoDB. All collections are found under the URI
+All collections in AvocadoDB have an unique identifier. This collection identifier identifies a collection and is managed by AvocadoDB. All collections are found under the URI
 
 <tt>[http://](http://)<em>server</em>:<em>port</em>/_api/collection/<em>collection-identifier</em></tt>
 
@@ -50,26 +55,46 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 
 The result is an objects describing the collection with the following attributes:
 
-<em>id</em>
+<tt>id</tt>: The identifier of the collection.
 
-The identifier of the collection.
+<tt>name</tt>: The name of the collection.
 
-<em>name</em>
+<tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
 
-The name of the collection.
-
-<em>status</em>
-
-The status of the collection as number.
+<tt>status</tt>: The status of the collection as number.
 
 <ul><li>1: new born collection</li><li>2: unloaded</li><li>3: loaded</li><li>5: deleted</li><li>6: in the process of being unloaded</li></ul>
 
 
-Everything else indicates a corrupted collection.
+Every other status indicates a corrupted collection.
 
 If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 It is possible to specify a name instead of an identifier. In this case the response will contain a field "Location" which contains the correct location.
+
+<b>GET /_api/collection/<em>collection-identifier</em>/count</b>
+
+In addition to the above, the result also contains the number of documents. Note that this will always load the collection into memory.
+
+<tt>count</tt>: The number of documents inside the collection.
+
+<b>GET /_api/collection/<em>collection-identifier</em>/figures</b>
+
+In addition to the above, the result also contains the number of documents and additional statistical information about the collection. Note that this will always load the collection into memory.
+
+<tt>count</tt>: The number of documents inside the collection.
+
+<tt>figures.alive.count</tt>: The number of living documents.
+
+<tt>figures.alive.size</tt>: The total size in bytes used by all living documents.
+
+<tt>figures.dead.count</tt>: The number of dead documents.
+
+<tt>figures.dead.size</tt>: The total size in bytes used by all dead documents.
+
+<tt>figures.datafile.count</tt>: The number of active datafiles.
+
+<tt>journalSize</tt>: The maximal size of the journal in bytes.
 
 <b>Examples</b>
 
@@ -77,17 +102,18 @@ It is possible to specify a name instead of an identifier. In this case the resp
 
 Using an identifier:
 
-    > curl -X GET --dump - http://localhost:8529/_api/collection/128562
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482
     
     HTTP/1.1 200 OK
     content-type: application/json
-    location: /_api/collection/128562
+    location: /_api/collection/73482
     
     {
       "name": "UnitTestsCollectionBasics",
       "code": 200,
-      "id": 128562,
-      "status": 2,
+      "waitForSync": true,
+      "id": 73482,
+      "status": 3,
       "error": false
     }
 
@@ -98,13 +124,66 @@ Using a name:
     
     HTTP/1.1 200 OK
     content-type: application/json
-    location: /_api/collection/128562
+    location: /_api/collection/73482
     
     {
       "name": "UnitTestsCollectionBasics",
       "code": 200,
-      "id": 128562,
-      "status": 2,
+      "waitForSync": true,
+      "id": 73482,
+      "status": 3,
+      "error": false
+    }
+
+
+Using an identifier and requesting the number of documents:
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/count
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    location: /_api/collection/73482/count
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "waitForSync": true,
+      "id": 73482,
+      "count": 0,
+      "status": 3,
+      "error": false
+    }
+
+
+Using an identifier and requesting the figures of the collection:
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/figures
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    location: /_api/collection/73482/figures
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "figures": {
+        "datafiles": {
+          "count": 1
+        },
+        "alive": {
+          "size": 0,
+          "count": 0
+        },
+        "dead": {
+          "size": 2384,
+          "count": 149
+        }
+      },
+      "waitForSync": true,
+      "id": 73482,
+      "journalSize": 134217728,
+      "count": 0,
+      "status": 3,
       "error": false
     }
  
