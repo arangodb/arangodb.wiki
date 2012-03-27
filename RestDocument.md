@@ -1,6 +1,6 @@
 # REST Interface for Documents
 
-This is an introduction to AvocadoDB's REST interface to documents.
+This is an introduction to AvocadoDB's REST interface for documents.
 
 <hr>
 
@@ -103,7 +103,7 @@ All documents in AvocadoDB have a document handle. This handle uniquely
 defines a document and is managed by AvocadoDB. All documents are found
 under the URI
 
-<tt>document/<em>document-handle</em></tt>
+<tt>[http://](http://)<em>server</em>:<em>port</em>/document/<em>document-handle</em></tt>
 
 For exmaple: Assume that the document handle, which is stored in the
 <tt>\_id</tt> field of the document, is <tt>7254820/362549736</tt>, then
@@ -151,36 +151,36 @@ etag. Otherwise a <tt>HTTP 412</tt> is returned.
 
 Use a document handle:
 
-    > curl -X GET --dump - http://localhost:8529/document/161039/11108289
+    > curl -X GET --dump - http://localhost:8529/document/73482/28411694
 
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "11108289"
+    etag: "28411694"
 
     {
-      "_rev": 11108289,
-      "_id": "161039/11108289",
+      "_rev": 28411694,
+      "_id": "73482/28411694",
       "Hallo": "World"
     }
 
 Use a document handle and an etag:
 
-    > curl -X GET \'-H if-none-match: "13748168"\' --dump - http://localhost:8529/document/182216/13748168
+    > curl -X GET \'-H if-none-match: "28542766"\' --dump - http://localhost:8529/document/73482/28542766
 
     HTTP/1.1 304 Not Modified
     content-type: text/plain;charset=utf-8
-    etag: "13748168"
+    etag: "28542766"
 
 Unknown document handle:
 
-    > curl -X GET --dump - http://localhost:8529/document/161039/234567
+    > curl -X GET --dump - http://localhost:8529/document/73482/234567
 
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
 
     {
-      "errorMessage": "document /document/161039/234567 not found",
-      "errorNum": 1200,
+      "errorMessage": "document /document/73482/234567 not found",
+      "errorNum": 1202,
       "code": 404,
       "error": true
     }
@@ -232,86 +232,87 @@ collection named <tt>demo</tt>. Note that the revision identifier might
 or might by equal to the last part of the document handle. It generally
 will be equal, but there is no guaranty.
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=161039
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
     { "Hallo" : "World" }
 
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    location: /document/161039/2686242
-    etag: "2686242"
+    location: /document/73482/26445614
+    etag: "26445614"
 
     {
-      "_rev": 2686242,
-      "_id": "161039/2686242",
+      "_rev": 26445614,
+      "_id": "73482/26445614",
       "error": false
     }
 
 Create a document in a collection where <tt>waitForSync</tt> is
 <tt>false</tt>.
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=164100
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=2957066
     { "Hallo" : "World" }
 
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    location: /document/164100/2982148
-    etag: "2982148"
+    location: /document/2957066/26576686
+    etag: "26576686"
 
     {
-      "_rev": 2982148,
-      "_id": "164100/2982148",
+      "_rev": 26576686,
+      "_id": "2957066/26576686",
       "error": false
     }
 
 Create a document in a known, named collection
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=demo
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionBasics
     { "Hallo" : "World" }
 
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    location: /document/161039/3965188
-    etag: "3965188"
+    location: /document/73482/26707758
+    etag: "26707758"
 
     {
-      "_rev": 3965188,
-      "_id": "161039/3965188",
+      "_rev": 26707758,
+      "_id": "73482/26707758",
       "error": false
     }
 
 Create a document in a new, named collection
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=NewCollection&createCollection=true
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionNamed1332797687&createCollection=true
     { "Hallo" : "World" }
 
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    location: /document/33652169/35159497
-    etag: "35159497"
+    location: /document/26838830/28280622
+    etag: "28280622"
 
     {
-      "_rev": 35159497,
-      "_id": "33652169/35159497",
+      "_rev": 28280622,
+      "_id": "26838830/28280622",
       "error": false
     }
 
 Unknown collection identifier:
 
-    > curl -X POST --dump - http://localhost:8529/document?collection=123456
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=123456
+    {}
 
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
 
     {
       "errorMessage": "collection /collection/123456 not found",
-      "errorNum": 1201,
+      "errorNum": 1203,
       "code": 404,
       "error": true
     }
 
 Illegal document:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=173347
+    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
     { 1 : 2 }
 
     HTTP/1.1 400 Bad Request
@@ -319,7 +320,7 @@ Illegal document:
 
     {
       "errorMessage": "expecting attribute name",
-      "errorNum": 502,
+      "errorNum": 600,
       "code": 400,
       "error": true
     }
@@ -370,26 +371,28 @@ an "ETag" header. You must never supply both the "ETag" header and the
 
 Using document handle:
 
-    > curl -X GET  --dump - http://localhost:8529/document/169634/13080226
+    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/29853486
+    { "World" : "Hallo" }
 
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
 
     {
-      "_rev": 13145762,
-      "_id": "169634/13080226",
+      "_rev": 29919022,
+      "_id": "73482/29853486",
       "error": false
     }
 
 Unknown document handle:
 
-    > curl -X GET  --dump - http://localhost:8529/document/169634/234567
+    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/234567
+    {}
 
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
 
     {
-      "errorMessage": "document /document/169634/234567 not found",
+      "errorMessage": "document /document/73482/234567 not found",
       "errorNum": 1202,
       "code": 404,
       "error": true
@@ -397,40 +400,43 @@ Unknown document handle:
 
 Produce a revision conflict:
 
-    > curl -X GET \'-H if-match: "13276833"\' --dump - http://localhost:8529/document/169634/13276834
+    > curl --data @- -X PUT \'-H if-match: "30050093"\' --dump - http://localhost:8529/document/73482/30050094
+    { "World" : "Hallo" }
 
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
 
     {
-      "_rev": 13276834,
-      "_id": "169634/13276834",
+      "_rev": 30050094,
+      "_id": "73482/30050094",
       "error": true
     }
 
 Last write wins:
 
-    > curl -X GET \'-H if-match: "13407905"\' --dump - http://localhost:8529/document/169634/13407906?policy=last
+    > curl --data @- -X PUT \'-H if-match: "30246701"\' --dump - http://localhost:8529/document/73482/30246702?policy=last
+    { "World" : "Hallo" }
 
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
 
     {
-      "_rev": 13407906,
-      "_id": "169634/13407906",
+      "_rev": 30312238,
+      "_id": "73482/30246702",
       "error": false
     }
 
 Alternative to header field:
 
-    > curl -X GET  --dump - http://localhost:8529/document/183881/8900169?rev=8900168
+    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/30443310?rev=30443309
+    { "World" : "Hallo" }
 
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
 
     {
-      "_rev": 8900169,
-      "_id": "183881/8900169",
+      "_rev": 30443310,
+      "_id": "73482/30443310",
       "error": true
     }
 
@@ -473,26 +479,26 @@ and the <tt>rev</tt> parameter.
 
 Using document handle:
 
-    > curl -X GET  --dump - http://localhost:8529/document/183881/9227849
+    > curl -X DELETE --dump - http://localhost:8529/document/73482/30967598
 
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
 
     {
-      "_rev": 9227849,
-      "_id": "183881/9227849",
+      "_rev": 30967598,
+      "_id": "73482/30967598",
       "error": false
     }
 
 Unknown document handle:
 
-    > curl -X GET  --dump - http://localhost:8529/document/183881/234567
+    > curl -X DELETE --dump - http://localhost:8529/document/73482/234567
 
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
 
     {
-      "errorMessage": "document /document/183881/234567 not found",
+      "errorMessage": "document /document/73482/234567 not found",
       "errorNum": 1202,
       "code": 404,
       "error": true
@@ -500,14 +506,14 @@ Unknown document handle:
 
 Revision conflict:
 
-    > curl -X GET \'-H if-match: "9358920"\' --dump - http://localhost:8529/document/183881/9358921
+    > curl -X DELETE \'-H if-match: "31098669"\' --dump - http://localhost:8529/document/73482/31098670
 
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
 
     {
-      "_rev": 9358921,
-      "_id": "183881/9358921",
+      "_rev": 31098670,
+      "_id": "73482/31098670",
       "error": true
     }
 
@@ -524,11 +530,11 @@ if the document was deleted.
 
 <b>Examples</b>
 
-    > curl -X HEAD  --dump - http://localhost:8529/document/169634/12818082
+    > curl -X HEAD --dump - http://localhost:8529/document/73482/29591342
 
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "12818082"
+    etag: "29591342"
 
 <hr>
 
@@ -545,15 +551,15 @@ given.
 
 <b>Examples</b>
 
-    > curl -X GET  --dump - http://localhost:8529/document?collection=5805730
+    > curl -X GET --dump - http://localhost:8529/document?collection=6627082
 
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
 
     {
       "documents": [
-        "/document/5805730/7837346",
-        "/document/5805730/7706274",
-        "/document/5805730/7771810"
+        "/document/6627082/29198126",
+        "/document/6627082/29329198",
+        "/document/6627082/29263662"
       ]
     }

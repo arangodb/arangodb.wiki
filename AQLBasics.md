@@ -62,7 +62,9 @@ query.
 
 Allowed characters in collection names are the letters <tt>a</tt> to
 <tt>z</tt> (both in lower and upper case) and the numbers <tt>0</tt> to
-<tt>9</tt>. A collection name must always start with a letter.
+<tt>9</tt> and the the underscore (<tt>\_</tt>) symbol. A collection
+name must start with either a letter or a number, but not with an
+underscore.
 
 Allowed characters in aliases are the letters <tt>a</tt> to <tt>z</tt>
 (both in lower and upper case), the numbers <tt>0</tt> to <tt>9</tt> and
@@ -80,30 +82,103 @@ contain at least one letter (a-z or A-Z).
 #### Attribute names
 
 When referring to attributes of documents from a collection, the fully
-qualified (i.e. aliased) name must be used. It is not valid to use an
-attribute name without the collection alias.
+qualified (i.e. aliased) name must always be used. It is not valid to
+use an attribute name without the collection alias. The following
+examples are all valid fully qualified attribute names:
 
     u.name
     u.age
     locs.longitude
     v.when
+    u.name.first
+
+whereas the following examples are all invalid because the attribute
+names are not fully qualified:
+
+    name
+    username
+    firstname
+
+<a name="1AqlTypes"></a>
+### Data types
+
+The following data types exist in AQL:
+<ul><li>
+<tt>undefined</tt>: an unknown value
+</li><li>
+<tt>null</tt>: an empty value
+</li><li>
+bool: boolean value with possible values <tt>false</tt> and
+<tt>true</tt>
+</li><li>
+number: signed (real) numbers
+</li><li>
+strings: UTF-8 encoded text values
+</li><li>
+lists: sequences of values, referred to by their positions
+</li><li>
+documents: sequences of values, referred to by their names
+</li></ul>
+
 
 <a name="1AqlLiterals"></a>
 ### Literals
 
 Literals are fixed values in queries. There are
 <ul><li>
-string literals
-</li><li>
-numeric
-</li><li>
-the boolean literals <tt>true</tt> and <tt>false</tt>
+<tt>undefined</tt>
 </li><li>
 <tt>null</tt>
 </li><li>
-<tt>undefined</tt>
+the boolean literals <tt>true</tt> and <tt>false</tt>
+</li><li>
+numeric
+</li><li>
+string literals.
 </li></ul>
 
+
+<a name="1AqlLiteralsSpecial"></a>
+#### Special values
+
+There is a special predefined literal for expressing an unknown value
+(<tt>undefined</tt>). Using the <tt>undefined</tt> value in any context
+of a query will also produce a result of type <tt>undefined</tt>. Many
+of AQL's operators will also produce a value of <tt>undefined</tt> when
+the operation cannot be processed or would have an undefined result
+(e.g. division by zero). <tt>undefined</tt> is also returned when
+accessing a non-existing attribute in a document. Comparing
+<tt>undefined</tt> to itself will also return <tt>undefined</tt>.
+
+The other predefined literals are <tt>null</tt> for an empty value, and
+the boolean literals <tt>false</tt> and <tt>true</tt>.
+
+    true
+    false
+    null
+    undefined
+
+Note: all the predefined literals are case-insensitive.
+
+<a name="1AqlLiteralsNumber"></a>
+#### Numeric literals
+
+Numeric literals can be integers or real values. They can optionally be
+signed using the <tt>+</tt> or <tt>-</tt> symbols. The scientific
+notation is also supported.
+
+    1
+    42
+    -1
+    -42
+
+    1.23
+    -99.99
+    0.1
+    -4.87e103
+
+All numeric values are treated as 64-bit double-precision values
+internally. The format used is IEEE 754.
 
 <a name="1AqlLiteralsString"></a>
 #### String literals
@@ -129,48 +204,14 @@ binary data is to encode the data using base64 or other algorithms on
 the application side before storing, and decoding it on application side
 after retrieval.
 
-<a name="1AqlLiteralsNumber"></a>
-#### Numeric literals
-
-Numeric literals can be integers or real values. They can optionally be
-signed using the <tt>+</tt> or <tt>-</tt> symbols. The scientific
-notation is supported.
-
-    1
-    42
-    -1
-    -42
-
-    1.23
-    -99.99
-    0.1
-    -4.87e103
-
-All numeric values are treated as 64-bit double-precision values
-internally. The format used is IEEE 754.
-
-<a name="1AqlLiteralsSpecial"></a>
-#### Special values
-
-There are also special predefined literals for the boolean values
-<tt>true</tt> and <tt>false</tt>. There are also predefined
-<tt>null</tt> and <tt>undefined</tt> values.
-
-    true
-    false
-    null
-    undefined
-
-Note: the special predefined literals are case-insensitive.
-
 <a name="1AqlCompound"></a>
 ### Compound types
 
 AQL supports two compound types:
 <ul><li>
-documents: a composition of named values, accessible by name
+documents: a composition of named values, each accessible by name
 </li><li>
-array: a composition of unnamed values, accessible by position
+lists: a composition of unnamed values, each accessible by position
 </li></ul>
 
 
@@ -209,30 +250,30 @@ use a keyword as an <tt>attribute-name</tt>.
 
 The <tt>attribute-value</tt> can either be a <tt>collection-alias</tt>
 or an <tt>expression</tt>. <tt>expression</tt>s can be constructed using
-literals, names, (nested) documents, arrays, and operators.
+literals, names, (nested) documents, lists, and operators.
 
     { name : "Fox" }
     { name : "Fox", age : 15 }
     { name : "Fox", age : 15, is15: true, likes: { name : "Bird", type : "Robin" } }
 
-<a name="1AqlCompoundArray"></a>
-#### Arrays
+<a name="1AqlCompoundList"></a>
+#### Lists
 
-The other supported compound type is the array type. Arrays are
-effectively lists of (unnamed) values. Individual array elements can be
+The other supported compound type is the list type. Lists are
+effectively lists of (unnamed) values. Individual list elements can be
 accessed by their position.
 
-An <tt>array-declaration</tt> starts with the <tt>[</tt> symbol and ends
-with the <tt>]</tt> symbol. A <tt>array-declaration</tt> contains zero
-or many <tt>expression</tt>s, seperated from each other with the
-<tt>,</tt> symbol.
+An <tt>list-declaration</tt> starts with the <tt>[</tt> symbol and ends
+with the <tt>]</tt> symbol. A <tt>list-declaration</tt> contains zero or
+many <tt>expression</tt>s, seperated from each other with the <tt>,</tt>
+symbol.
 
-In the easiest case, an array is empty and thus looks like:
+In the easiest case, a list is empty and thus looks like:
 
     [ ]
 
-Array elements can be any legal <tt>expression</tt> values. Nesting of
-arrays is supported.
+List elements can be any legal <tt>expression</tt> values. Nesting of
+lists is supported.
 
     [ 1, 2, 3 ]
     [ -99, "yikes!", [ true, [ "no"], [ ] ], 1 ]
@@ -242,7 +283,8 @@ arrays is supported.
 ### Operators
 
 AQL supports a number of operators that can be used in expressions.
-There are comparison, logical, and arithmetic operators.
+There are comparison, logical, arithmetic, and string concatenation
+operators.
 
 <a name="1AqlOperatorsComp"></a>
 #### Comparison operators
@@ -250,29 +292,159 @@ There are comparison, logical, and arithmetic operators.
 The following comparison operators are supported:
 
 <ul><li>
-<tt>==</tt> equality (value equality, values might have different types)
+<tt>==</tt> equality
 </li><li>
-<tt>===</tt> strict equality (value and type equality)
+<tt>!=</tt> inequality
 </li><li>
-<tt>!=</tt> inequality (value inequality)
+<tt><</tt> less
 </li><li>
-<tt>!==</tt> strict inequality (value or type inequality)
+<tt><=</tt> less or equal
 </li><li>
-<tt><</tt>, <tt><=</tt>, <tt>\>=</tt>, <tt>\></tt> less than, less than
-or equal, greater than or equal, greater than
+<tt>\></tt> greater
 </li><li>
-<tt>in</tt> tests if a key exists
+<tt>\>=</tt> greater or equal
+</li><li>
+<tt>in</tt> test if a value is contained in a list
 </li></ul>
 
 
     1 > 0
-    true !== null
+    true != null
     45 <= "yikes!"
-    65 !== "65"
+    65 != "65"
     65 == 65
     1.23 < 1.32
+    1.5 IN [ 2, 3, 1.5 ]
 
-The result of each comparison is a boolean value.
+Each of the comparison operators returns a boolean value if the
+comparison can be evaluated and returns an exact result, or
+<tt>undefined</tt> if the comparison cannot be executed or would return
+an unknown result.
+
+When comparing two values of different data types, there will not be any
+implicit type conversions. That means it is crucial to either compare
+values of the same data type or to use AQL's type casting functions
+before performing the comparison.
+
+The result of the equality comparison <tt>==</tt> is true if the two
+values compared have the same data type and exactly the same value (or
+values). If the data types differ, false will be returned. If any of the
+operands is <tt>undefined</tt>, <tt>undefined</tt> will be returned.
+
+The result of the inequality comparison <tt>!=</tt> is true if the two
+values compared have a different data type or have a different value. If
+one of the operands is <tt>undefined</tt>, <tt>undefined</tt> will be
+returned.
+
+For the <tt><</tt>, <tt><=</tt>, <tt>\></tt>, and <tt>\>=</tt>
+comparisons, the following relative order of data types is used:
+<ul><li>
+<tt>undefined</tt>
+</li><li>
+<tt>null</tt>
+</li><li>
+<tt>false</tt>
+</li><li>
+<tt>true</tt>
+</li><li>
+numeric values,
+</li><li>
+string values
+</li><li>
+lists
+</li><li>
+documents
+</li></ul>
+
+
+The compared operands are first compared by data type, and only by value
+if the two operands have the same data type.
+
+For example, the boolean <tt>true</tt> value will always be less than
+any numeric or string value, any list (even an empty list) or any
+document. Additionally, any string value (even an empty string) will
+always be greater than any numeric value, a boolean value,
+<tt>true</tt>, or <tt>false</tt>. Comparing with <tt>undefined</tt> will
+result in a value of <tt>undefined</tt>
+
+    null < false
+    null < true
+    null < 0
+    null < ''
+    null < ' '
+    null < '0'
+    null < 'abc'
+    null < [ ]
+    null < { }
+
+    false < true
+    false < 0
+    false < ''
+    false < ' '
+    false < '0'
+    false < 'abc'
+    false < [ ]
+    false < { }
+
+    true < 0
+    true < ''
+    true < ' '
+    true < '0'
+    true < 'abc'
+    true < [ ]
+    true < { }
+
+    0 < ''
+    0 < ' '
+    0 < '0'
+    0 < 'abc'
+    0 < [ ]
+    0 < { }
+
+    '' < ' '
+    '' < '0'
+    '' < 'abc'
+    '' < [ ]
+    '' < { }
+
+    [ ] < { }
+
+Two list values are compared by comparing their individual elements
+position by position. If a list element itself is a list or a document,
+then the element's sub elements are compared recursively.
+
+    [ ] < [ 0 ]
+    [ 1 ] < [ 2 ]
+    [ 1, 2 ] < [ 2 ]
+    [ 99, 99 ] < [ 100 ]
+    [ false ] < [ true ]
+    [ false, 1 ] < [ false, '' ]
+
+Documents are compared by comparing their key names and their values.
+The key names are checked first. If one of the document operands does
+not have a key that the other operand has, it is considered to be less
+than the other document. That means the order in which keys are declared
+in a document is not relevant for ordering. Instead, the key names will
+always be sorted for the comparison.
+
+    { } < { 'a' : 1 }
+    { } < { 'a' : null }
+    { 'a' : 1 } < { 'a' : 2 }
+    { 'b' : 1 } < { 'a' : 0 }
+    { 'a' : { 'c' : true } } < { 'a' : { 'c' : 0 } }
+    { 'a' : { 'c' : true, 'a' : 0 } } < { 'a' : { 'c' : false, 'a' : 1 } }
+
+    { 'a' : 1, 'b' : 2 } == { 'b' : 2, 'a' : 1 }
+
+The <tt>in</tt> operator checks whether the left-hand operand is
+contained in the right-hand operand. Therefore, the right-hand operand
+is supposed to be a list. If the right-hand operand is not of type list,
+the result will be <tt>undefined</tt>. The result will also be
+<tt>undefined</tt> if the left-hand operand is of type
+<tt>undefined</tt>. If the right-hand operand is a list, the list values
+will be checked one by one and be compared to the left-hand operand. If
+the left-hand operand is equal to one of the list elements, the result
+will be <tt>true</tt>. Otherwise, the result will be <tt>false</tt>.
 
 <a name="1AqlOperatorsLog"></a>
 #### Logical operators
@@ -293,19 +465,18 @@ The following logical operators are supported:
     !u.isInvalid
     u.age in [0, 1, 2]
 
-The <tt>!</tt> operator returns boolean value.
-
-The <tt>&&</tt> operator returns the first operand if it evaluates to
-<tt>false</tt>. It returns the result of the evaluation of the second
-operand otherwise.
-
-The <tt>||</tt> operators returns the first operand if it evaluates to
-<tt>true</tt>. Otherwise it returns the result of the evaluation of the
-second operand.
+The <tt>&&</tt> and <tt>||</tt> operators expect their input operands to
+be boolean values. They will return <tt>undefined</tt> if any of the
+input operands is not a boolean value. If both input operands are
+booleans, the result of the operation will also be a boolean.
 
 Both <tt>&&</tt> and <tt>||</tt> use short-circuit evaluation and only
 evaluate the second operand if the result of the operation cannot be
 determined by the first operand alone.
+
+The <tt>!</tt> operator returns boolean value if the operation input
+operand is a boolean value, and <tt>undefined</tt> if the input operand
+is not of type boolean.
 
 <a name="1AqlOperatorsArit"></a>
 #### Arithmetic operators
@@ -325,7 +496,13 @@ The following arithmetic operators are supported:
 </li></ul>
 
 
-Unary plus and unary minus are supported as well.
+These operators work with numeric values only. Invoking any of the
+operators with non-numeric operands will result in a value of
+<tt>undefined</tt>. If both operands are numeric, the result will also
+be a numeric value, but <tt>undefined</tt> if the result value is
+<tt>undefined</tt> (e.g. for division by zero) or out of range.
+
+The unary plus and unary minus are supported as well.
 
     1 + 1
     33 - 99
@@ -345,12 +522,18 @@ conditional evaluation. The syntax is:
 
 If <tt>condition-expression</tt> evaluates to true, the result of the
 ternary operator is the <tt>true-expression</tt>, otherwise, the result
-is the <tt>false-expression</tt>.
+is the <tt>false-expression</tt>. If the condition result is
+<tt>undefined</tt>, the result of the ternary operator is also
+<tt>undefined</tt>
 
 <a name="1AQLOperatorsOther"></a>
-#### Other operators
+#### String concatenation
 
-The <tt>+</tt> sign can also be used for string concatenation.
+String concatenation can be achieved by using the <tt>concat</tt>
+function.
+
+    concat('a', 'b')
+    concat('Mr ', concat('Foxx', concat(' goes', ' fishing')))
 
 <a name="1AQLOperatorsPrec"></a>
 #### Operator precedence
@@ -364,8 +547,7 @@ The operator precedence is as follows (lowest precedence first):
 </li><li>
 <tt>&&</tt> logical and
 </li><li>
-<tt>===</tt>, <tt>!==</tt>, <tt>==</tt>, <tt>!=</tt> equality and
-inequality
+<tt>==</tt>, <tt>!=</tt> equality and inequality
 </li><li>
 <tt>IN</tt> in operator
 </li><li>
@@ -384,7 +566,7 @@ or equal, greater than or equal, greater than
 </li></ul>
 
 
-Parenthesis (<tt>(</tt> and <tt>)</tt>) can be used to enforce a
+Parentheses (<tt>(</tt> and <tt>)</tt>) can be used to enforce a
 different evaluation order.
 
 <a name="1AqlSelect"></a>
@@ -582,8 +764,8 @@ as reversed left joins (i.e. left joins with their operands swapped).
 
 A list join outputs all documents on the left hand side exactly once,
 and for each document, it produces a list of matching documents of the
-right hand side. The list is produced as an array of complete documents
-of the right hand side.
+right hand side. The list is produced as a list of complete documents of
+the right hand side.
 
     SELECT { name : u.name, latitude : locs.latitude ? locs.latitude : null, longitude : locs.longitude ? locs.longitude : null }
     FROM users u
@@ -626,17 +808,17 @@ Geo queries extend the FROM/JOIN syntax as follows:
 
 For the <tt>geo-alias</tt>, the same naming rules apply as for normal
 collections. It must be unique within the query. The
-<tt>document-coordinate</tt> can either be an array of two attribute
+<tt>document-coordinate</tt> can either be a list of two attribute
 names, or two separate attribute names, separated by a comma. The
 attribute names in <tt>document-coordinate</tt> must refer to the
 <tt>collection-alias</tt> specified directly before the geo query. The
 first attribute is interpreted as the latitude attribute name, the
 second as the longitude attribute name.
 
-The reference coordinate can either be an array of two numbers, or or
-two separate numbers, separated by a comma. The first number is
-interpreted as the latitude value, the second number as the longitude
-value of the reference point.
+The reference coordinate can either be a list of two numbers, or or two
+separate numbers, separated by a comma. The first number is interpreted
+as the latitude value, the second number as the longitude value of the
+reference point.
 
     FROM users u
     WITHIN d = ( [ users.x, users.y ], [ 10.3, 40.5 ], 10000 )

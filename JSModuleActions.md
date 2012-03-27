@@ -116,13 +116,6 @@ returned.
 
 
 <a name="1JSModuleActionsActionResultOK"></a>
-<tt><b>actionResultOK(<em>req</em>, <em>res</em>, <em>code</em>,
-<em>result</em>, <em>headers</em></b></tt>)}
-
-Works like <tt>actionResult</tt> but adds the attribute <tt>error</tt>
-with value <tt>false</tt> and <tt>code</tt> with value <em>code</em> to
-the <em>result</em>.
-
 <hr>
 
 

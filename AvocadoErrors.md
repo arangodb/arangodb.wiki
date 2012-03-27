@@ -193,6 +193,9 @@ is out of the allowed range.
 1518: <tt>usage of unknown function '%s'</tt> Will be raised when an
 undefined function is called.
 </li><li>
+1520: <tt>runtime error in query</tt> Will be raised when a Javascript
+runtime error occurs while executing a query.
+</li><li>
 1521: <tt>limit value '%s' is out of range</tt> Will be raised when a
 limit value in the query is outside the allowed range (e. g. when
 passing a negative skip value).

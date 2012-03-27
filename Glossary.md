@@ -1,3 +1,6 @@
+<b>Collection</b>: A collection consists of documents. It is uniquely
+identified by it's collection identifier. It also has a unique name.
+
 <b>Collection Identifier</b>: A collection identifier identifies a
 collection in a database. It is an integer and is unique within the
 database.
