@@ -5,32 +5,17 @@ This is an introduction to AvocadoDB's Http interface to documents.
 <hr>
 
 <ol><li>
-<a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers,
-Handles</a>
+<a href="HttpCollection#wiki-1HttpCollectionIntro">Dealing with
+Collections</a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an
-Document</a>
+<a href="HttpCollection#wiki-1HttpCollectionResource">Address of an
+Collection</a>
 </li><li>
-<a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents
-using REST</a>
+<a href="HttpCollection#wiki-1HttpCollectionHttp">Working with
+Collections using HTTP</a>
 <ol><li>
-<a href="RestDocument#wiki-1RestDocumentRead">GET
-/document/<var>document-handle</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentCreate">POST
-/document?collection=<var>collection-identifier</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentUpdate">PUT
-/document/<var>document-handle</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentDelete">DELETE
-/document/<var>document-handle</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentHead">HEAD
-/document/<var>document-handle</var></a>
-</li><li>
-<a href="RestDocument#wiki-1RestDocumentReadAll">GET
-/document?collection=<var>collection-identifier</var></a>
+<a href="HttpCollection#wiki-1HttpCollectionRead">GET
+/_api/collection/<var>collection-identifier</var></a>
 </li></ol>
 </li></ol>
 
@@ -70,65 +55,52 @@ then the URL of that collection is:
 <a name="1HttpCollectionHttp"></a>
 ## Working with Collections using HTTP
 
-<a name="1RestDocumentRead"></a> <b>GET
-/document/<em>document-handle</em></b>
+<a name="1HttpCollectionRead"></a> <b>GET
+/_api/collection/<em>collection-identifier</em></b>
 
-Returns the document identified by <em>document-handle</em>. The
-returned document contains two special attributes: <tt>_id</tt>
-containing the document handle and <tt>_rev</tt> containing the
-revision.
+The result is an objects describing the collection with the following
+attributes:
 
-If the document exists, then a <tt>HTTP 200</tt> is returned and the
-JSON representation of the document is the body of the response.
+<em>id</em>
 
-If the <em>document-handle</em> points to a non-existing document, then
-a <tt>HTTP 404</tt> is returned and the body contains an error document.
+The identifier of the collection.
 
-If the "If-None-Match" header is given, then it must contain exactly one
-etag. The document is returned, if it has a different revision than the
-given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+<em>name</em>
 
-If the "If-Match" header is given, then it must contain exactly one
-etag. The document is returned, if it has the same revision ad the given
-etag. Otherwise a <tt>HTTP 412</tt> is returned.
+The name of the collection.
+
+<em>status</em>
+
+The status of the collection as number. See
+<a href="group#wiki-#wiki-VocBase#wiki-1gae936bc5c35577b8dc4a4e16efba882cb">JS\_StatusVocbaseCol</a>.
+
+If the <em>collection-identifier</em> is missing, then a <tt>HTTP
+400</tt> is returned. If the <em>collection-identifier</em> is unknown,
+then a <tt>HTTP 404</tt> is returned.
+
+It is possible to specify a name instead of an identifier. In this case
+the response will contain a field "Location" which contains the correct
+location.
 
 <b>Examples</b>
 
-Use a document handle:
+Using an identifier:
 
-    > curl -X GET --dump - http://localhost:8529/document/73482/28411694
+    > curl -X GET --dump - http://localhost:8530/_api/database/collection/189990
 
     HTTP/1.1 200 OK
-    content-type: application/json; charset=utf-8
-    etag: "28411694"
+    content-type: application/json
 
-    {
-      "_rev": 28411694,
-      "_id": "73482/28411694",
-      "Hallo": "World"
-    }
+    {"id":189990,"name":"examples","error":false,"code":200}
 
-Use a document handle and an etag:
+Using a name:
 
-    > curl -X GET \'-H if-none-match: "28542766"\' --dump - http://localhost:8529/document/73482/28542766
+    > curl -X GET --dump - http://localhost:8530/_api/database/collection/examples
 
-    HTTP/1.1 304 Not Modified
-    content-type: text/plain;charset=utf-8
-    etag: "28542766"
+    HTTP/1.1 200 OK
+    content-type: application/json
 
-Unknown document handle:
-
-    > curl -X GET --dump - http://localhost:8529/document/73482/234567
-
-    HTTP/1.1 404 Not Found
-    content-type: application/json; charset=utf-8
-
-    {
-      "errorMessage": "document /document/73482/234567 not found",
-      "errorNum": 1202,
-      "code": 404,
-      "error": true
-    }
+    {"id":189990,"name":"examples","error":false,"code":200}
 
 <hr>
 
