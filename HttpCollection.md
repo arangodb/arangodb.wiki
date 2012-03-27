@@ -48,7 +48,7 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 <a name="1HttpCollectionRead"></a>
 <b>GET /_api/collection/<em>collection-identifier</em></b>
 
-The result is an object describing the collection with the following attributes:
+The result is an objects describing the collection with the following attributes:
 
 <em>id</em>
 
@@ -60,7 +60,12 @@ The name of the collection.
 
 <em>status</em>
 
-The status of the collection as number. See <a href="group#wiki-#wiki-VocBase#wiki-1gae936bc5c35577b8dc4a4e16efba882cb">JS_StatusVocbaseCol</a>.
+The status of the collection as number.
+
+<ul><li>1: new born collection</li><li>2: unloaded</li><li>3: loaded</li><li>5: deleted</li><li>6: in the process of being unloaded</li></ul>
+
+
+Everything else indicates a corrupted collection.
 
 If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
@@ -72,22 +77,36 @@ It is possible to specify a name instead of an identifier. In this case the resp
 
 Using an identifier:
 
-    > curl -X GET --dump - http://localhost:8530/_api/database/collection/189990
+    > curl -X GET --dump - http://localhost:8529/_api/collection/128562
     
     HTTP/1.1 200 OK
     content-type: application/json
+    location: /_api/collection/128562
     
-    {"id":189990,"name":"examples","error":false,"code":200}
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "id": 128562,
+      "status": 2,
+      "error": false
+    }
 
 
 Using a name:
 
-    > curl -X GET --dump - http://localhost:8530/_api/database/collection/examples
+    > curl -X GET --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
     
     HTTP/1.1 200 OK
     content-type: application/json
+    location: /_api/collection/128562
     
-    {"id":189990,"name":"examples","error":false,"code":200}
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "id": 128562,
+      "status": 2,
+      "error": false
+    }
  
 
 
