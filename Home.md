@@ -25,6 +25,9 @@ The AvocadoDB consists of a server, a separate shell, which allows you to admini
 
 ### PHP
 
+There is a PHP client available in a separate project:
+https://github.com/triAGENS/AvocadoDB-PHP
+
 ### Python
 
 ### REST
