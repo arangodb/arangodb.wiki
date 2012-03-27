@@ -1,10 +1,10 @@
 # HTTP Interface for Collections
 
-This is an introduction to AvocadoDB's Http interface to documents.
+This is an introduction to AvocadoDB's Http interface for collections.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of an Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li></ol>
+ <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of an Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li></ol>
 </li></ol>
 
 
@@ -183,6 +183,41 @@ Using an identifier and requesting the figures of the collection:
       "id": 73482,
       "journalSize": 134217728,
       "count": 0,
+      "status": 3,
+      "error": false
+    }
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionCreate"></a>
+<b>POST /_api/collection</b>
+
+Creates an new collection with a given name. The request must contain an object with the following attributes.
+
+<tt>name</tt>: The name of the collection.
+
+<tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.
+
+<b>Examples</b>
+
+
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/collection
+    { "name" : "UnitTestsCollectionBasics" }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    location: /_api/collection/179665369
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "waitForSync": false,
+      "id": 179665369,
       "status": 3,
       "error": false
     }
