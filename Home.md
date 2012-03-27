@@ -30,6 +30,8 @@ https://github.com/triAGENS/AvocadoDB-PHP
 
 ### Python
 
+Help wanted: http://www.avocadodb.org/2012/03/24/contributors-for-python-api-wanted-for-nosql-project
+
 ### REST
 
 ### Ruby
