@@ -257,10 +257,8 @@ It is possible to specify a name instead of an identifier.
     {
       "name": "UnitTestsCollectionBasics",
       "code": 200,
-      "waitForSync": true,
       "id": 55144253,
       "count": 0,
-      "journalSize": 32664,
       "status": 3,
       "error": false
     }
