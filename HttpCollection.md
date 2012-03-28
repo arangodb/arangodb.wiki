@@ -239,12 +239,31 @@ Loads a collection into memory. On success an object with the following
 
 <tt>count</tt>: The number of documents inside the collection.
 
+<tt>status</tt>: The status of the collection as number.
+
 If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 It is possible to specify a name instead of an identifier.
 
 <b>Examples</b>
 
+
+
+    > curl -X PUT --dump - http://localhost:8529/_api/collection/55144253/load
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "waitForSync": true,
+      "id": 55144253,
+      "count": 0,
+      "journalSize": 32664,
+      "status": 3,
+      "error": false
+    }
  
 
 
@@ -255,10 +274,32 @@ It is possible to specify a name instead of an identifier.
 <a name="1HttpCollectionUnload"></a>
 <b>PUT /_api/collection/<em>collection-identifier</em>/unload</b>
 
-Removes a collection from memory.
+Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following
+
+<tt>id</tt>: The identifier of the collection.
+
+<tt>name</tt>: The name of the collection.
+
+<tt>status</tt>: The status of the collection as number.
+
+If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 <b>Examples</b>
 
+
+
+    > curl -X PUT --dump - http://localhost:8529/_api/collection/57765693/unload
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "id": 57765693,
+      "status": 4,
+      "error": false
+    }
  
 
 
