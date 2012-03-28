@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's Http interface for collections.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
+ <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/<var>collection-identifier</var>/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/<var>collection-identifier</var>/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/<var>collection-identifier</var>/truncate</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionParameter">PUT /_api/collection/<var>collection-identifier</var>/parameter</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/<var>collection-identifier</var>/rename</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
 </li></ol>
 
 
@@ -68,7 +68,7 @@ The result is an objects describing the collection with the following attributes
 
 Every other status indicates a corrupted collection.
 
-If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 It is possible to specify a name instead of an identifier. In this case the response will contain a field "Location" which contains the correct location.
 
@@ -221,6 +221,100 @@ Creates an new collection with a given name. The request must contain an object 
       "status": 3,
       "error": false
     }
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionLoad"></a>
+ <tt>id</tt>: The identifier of the collection.
+
+<tt>name</tt>: The name of the collection.
+
+<tt>count</tt>: The number of documents inside the collection.
+
+If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+It is possible to specify a name instead of an identifier.
+
+<b>Examples</b>
+
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionUnload"></a>
+<b>PUT /_api/collection/<em>collection-identifier</em>/unload</b>
+
+Removes a collection from memory.
+
+<b>Examples</b>
+
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionTruncate"></a>
+<b>PUT /_api/collection/<em>collection-identifier</em>/truncate</b>
+
+Removes all documents from the collection, but leaves the indexes intact.
+
+<b>Examples</b>
+
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionParameter"></a>
+<b>PUT /_api/collection/<em>collection-identifier</em>/parameter</b>
+
+Changes the parameter of a collection. Expects an object with the attribute(s)
+
+<tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
+
+If returns an object with the attributes
+
+<tt>id</tt>: The identifier of the collection.
+
+<tt>name</tt>: The name of the collection.
+
+<tt>waitForSync</tt>: The new value.
+
+<b>Examples</b>
+
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionRename"></a>
+<b>PUT /_api/collection/<em>collection-identifier</em>/rename</b>
+
+Renames a collection. Expects an object with the attribute(s)
+
+<tt>name</tt>: The new name.
+
+If returns an object with the attributes
+
+<tt>id</tt>: The identifier of the collection.
+
+<tt>name</tt>: The new name of the collection.
+
+<b>Examples</b>
+
  
 
 
