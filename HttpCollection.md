@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's Http interface for collections.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of an Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li></ol>
+ <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li></ol>
 </li></ol>
 
 
@@ -36,7 +36,7 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 <a name="1HttpCollectionResource"></a>
 
-## Address of an Collection
+## Address of a Collection
 
 All collections in AvocadoDB have an unique identifier. This collection identifier identifies a collection and is managed by AvocadoDB. All collections are found under the URI
 
@@ -63,7 +63,7 @@ The result is an objects describing the collection with the following attributes
 
 <tt>status</tt>: The status of the collection as number.
 
-<ul><li>1: new born collection</li><li>2: unloaded</li><li>3: loaded</li><li>5: deleted</li><li>6: in the process of being unloaded</li></ul>
+<ul><li>1: new born collection</li><li>2: unloaded</li><li>3: loaded</li><li>4: in the process of being unloaded</li><li>5: deleted</li></ul>
 
 
 Every other status indicates a corrupted collection.
