@@ -229,7 +229,11 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 <a name="1HttpCollectionLoad"></a>
- <tt>id</tt>: The identifier of the collection.
+<b>PUT /_api/collection/<em>collection-identifier</em>/load</b>
+
+Loads a collection into memory. On success an object with the following
+
+<tt>id</tt>: The identifier of the collection.
 
 <tt>name</tt>: The name of the collection.
 
