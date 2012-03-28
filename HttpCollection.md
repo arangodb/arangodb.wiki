@@ -96,6 +96,10 @@ In addition to the above, the result also contains the number of documents and a
 
 <tt>journalSize</tt>: The maximal size of the journal in bytes.
 
+<b>GET /_api/collection</b>
+
+Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
+
 <b>Examples</b>
 
 
@@ -184,6 +188,47 @@ Using an identifier and requesting the figures of the collection:
       "journalSize": 134217728,
       "count": 0,
       "status": 3,
+      "error": false
+    }
+
+
+Return information about all collections:
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "collections": [
+        {
+          "name": "employees",
+          "waitForSync": true,
+          "id": 64091684,
+          "status": 3
+        },
+        {
+          "name": "units",
+          "waitForSync": true,
+          "id": 63043108,
+          "status": 3
+        }
+      ],
+      "code": 200,
+      "names": {
+        "units": {
+          "name": "units",
+          "waitForSync": true,
+          "id": 63043108,
+          "status": 3
+        },
+        "employees": {
+          "name": "employees",
+          "waitForSync": true,
+          "id": 64091684,
+          "status": 3
+        }
+      },
       "error": false
     }
  
