@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's Http interface for collections.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li></ol>
+ <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
 </li></ol>
 
 
@@ -96,10 +96,6 @@ In addition to the above, the result also contains the number of documents and a
 
 <tt>journalSize</tt>: The maximal size of the journal in bytes.
 
-<b>GET /_api/collection</b>
-
-Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
-
 <b>Examples</b>
 
 
@@ -190,47 +186,6 @@ Using an identifier and requesting the figures of the collection:
       "status": 3,
       "error": false
     }
-
-
-Return information about all collections:
-
-    > curl -X GET --dump - http://localhost:8529/_api/collection
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "collections": [
-        {
-          "name": "employees",
-          "waitForSync": true,
-          "id": 64091684,
-          "status": 3
-        },
-        {
-          "name": "units",
-          "waitForSync": true,
-          "id": 63043108,
-          "status": 3
-        }
-      ],
-      "code": 200,
-      "names": {
-        "units": {
-          "name": "units",
-          "waitForSync": true,
-          "id": 63043108,
-          "status": 3
-        },
-        "employees": {
-          "name": "employees",
-          "waitForSync": true,
-          "id": 64091684,
-          "status": 3
-        }
-      },
-      "error": false
-    }
  
 
 
@@ -316,6 +271,61 @@ Using a name:
     {
       "code": 200,
       "id": 103022145,
+      "error": false
+    }
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionReadAll"></a>
+<b>GET /_api/collection</b>
+
+Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
+
+<b>Examples</b>
+
+
+
+Return information about all collections:
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "collections": [
+        {
+          "name": "employees",
+          "waitForSync": true,
+          "id": 64091684,
+          "status": 3
+        },
+        {
+          "name": "units",
+          "waitForSync": true,
+          "id": 63043108,
+          "status": 3
+        }
+      ],
+      "code": 200,
+      "names": {
+        "units": {
+          "name": "units",
+          "waitForSync": true,
+          "id": 63043108,
+          "status": 3
+        },
+        "employees": {
+          "name": "employees",
+          "waitForSync": true,
+          "id": 64091684,
+          "status": 3
+        }
+      },
       "error": false
     }
  
