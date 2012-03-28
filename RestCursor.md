@@ -1,316 +1,244 @@
 # REST Interface for select queries and cursors
 
 <a name="1RestCursorExecute"></a>
+
 ## Executing a query
 
-To run a select query, the query details need to be shipped from the
-client to the server via a HTTP POST request.
+To run a select query, the query details need to be shipped from the client to the server via a HTTP POST request.
 
-<a name="1RestCursorPost"></a> <b>POST /_api/cursor</b>
+<a name="1RestCursorPost"></a>
+<b>POST /_api/cursor</b>
 
-The query details include the query string plus optional query options
-and bind parameters. These values need to be passed in a JSON
-representation in the body of the POST request.
+The query details include the query string plus optional query options and bind parameters. These values need to be passed in a JSON representation in the body of the POST request.
 
-The following attributes can be used inside the JSON object:
-<ul><li>
-query: contains the query string to be executed (mandatory)
-</li><li>
-count: boolean flag that indicates whether the number of documents found
-should be returned as "count" attribute in the result set (optional).
-Calculating the "count" attribute might have a performance penalty for
-some queries so this option is turned off by default.
-</li><li>
-batchSize: maximum number of result documents to be transferred from the
-server to the client in one roundtrip (optional). If this attribute is
-not set, a server-controlled default value will be used.
-</li><li>
-bindVars: key/value list of bind parameters (optional).
-</li></ul>
+The following attributes can be used inside the JSON object:<ul><li>query: contains the query string to be executed (mandatory)</li><li>count: boolean flag that indicates whether the number of documents found should be returned as "count" attribute in the result set (optional). Calculating the "count" attribute might have a performance penalty for some queries so this option is turned off by default.</li><li>batchSize: maximum number of result documents to be transferred from the server to the client in one roundtrip (optional). If this attribute is not set, a server-controlled default value will be used.</li><li>bindVars: key/value list of bind parameters (optional).</li></ul>
 
 
     { "query" : "SELECT u FROM users u LIMIT 15", "count" : true, "bindVars" : {}, "batchSize" : 2 }
 
-If the JSON representation is malformed or the query specification is
-missing from the request, the server will respond with <tt>HTTP 400</tt>
-or <tt>HTTP 404</tt>.
+
+If the JSON representation is malformed or the query specification is missing from the request, the server will respond with <tt>HTTP 400</tt> or <tt>HTTP 404</tt>.
 
     POST /_api/cursor HTTP/1.1
-
-
+    
+    
     HTTP/1.1 404 Not Found
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"error":true,"code":404,"errorNum":40304,"errorMessage":"Unexpected end of input"}
 
 
     POST /_api/cursor HTTP/1.1
-
+    
     { "some" : "rubbish" }
-
-
+    
+    
     HTTP/1.1 400 Bad Request
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"error":true,"code":400,"errorNum":40304,"errorMessage":"Invalid query data"}
 
-The body of the response will contain a JSON object with additional
-error details. The object has the following attributes:
-<ul><li>
-error: boolean flag to indicate that an error occurred (true in this
-case)
-</li><li>
-code: the HTTP status code
-</li><li>
-errorNum: the server error number
-</li><li>
-errorMessage: a descriptive error message
-</li></ul>
+
+The body of the response will contain a JSON object with additional error details. The object has the following attributes:<ul><li>error: boolean flag to indicate that an error occurred (true in this case)</li><li>code: the HTTP status code</li><li>errorNum: the server error number</li><li>errorMessage: a descriptive error message</li></ul>
 
 
-If the query specification is complete, the server will process the
-query. If an error occurs during query processing, the server will
-respond with <tt>HTTP 404</tt>. Again, the body of the response will
-contain details about the error.
+If the query specification is complete, the server will process the query. If an error occurs during query processing, the server will respond with <tt>HTTP 404</tt>. Again, the body of the response will contain details about the error.
 
     POST /_api/cursor HTTP/1.1
-
+    
     { "query" : "SELECT u FROM userz u" }
-
-
+    
+    
     HTTP/1.1 404 Not Found
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"error":true,"code":404,"errorNum":8060,"errorMessage":"unable to open collection \'userz\'"}
-
-
+    
+    
     POST /_api/cursor HTTP/1.1
-
+    
     { "query" : "SELECT u FROM users u WHERE " }
-
-
+    
+    
     HTTP/1.1 404 Not Found
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"error":true,"code":404,"errorNum":8010,"errorMessage":"parse error: syntax error, unexpected $end"}
 
-A list of query errors can be found <a href="AvocadoErrors">Error codes
-and meanings</a> here.
 
-If the result set can be created by the server, the server will respond
-with <tt>HTTP 201</tt>. The body of the response will contain a JSON
-object with the result set.
+A list of query errors can be found <a href="AvocadoErrors">Error codes and meanings</a> here.
 
-The JSON object has the following properties:
-<ul><li>
-error: boolean flag to indicate that an error occurred (false in this
-case)
-</li><li>
-code: the HTTP status code
-</li><li>
-result: an array of result documents (might be empty if query has no
-results)
-</li><li>
-hasMore: a boolean indicator whether there are more results available on
-the server
-</li><li>
-count: the total number of result documents available (only available if
-the query was executed with the <tt>count</tt> attribute set.
-</li><li>
-\_id: id of temporary cursor created on the server (optional, see below)
-</li></ul>
+If the result set can be created by the server, the server will respond with <tt>HTTP 201</tt>. The body of the response will contain a JSON object with the result set.
+
+The JSON object has the following properties:<ul><li>error: boolean flag to indicate that an error occurred (false in this case)</li><li>code: the HTTP status code</li><li>result: an array of result documents (might be empty if query has no results)</li><li>hasMore: a boolean indicator whether there are more results available on the server</li><li>count: the total number of result documents available (only available if the query was executed with the <tt>count</tt> attribute set.</li><li>_id: id of temporary cursor created on the server (optional, see below)</li></ul>
 
 
     HTTP/1.1 201 Created
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"result":[{"id":6,"name":"vlad","_id":"345055525:346890533"},{"id":25,"name":"Vladimir","_id":"345055525:550835661"}],"hasMore":false,"error":false,"code":201}
 
+
 <a name="1RestCursorResults"></a>
+
 ## Retrieving query results
 
-Select queries are executed on-the-fly on the server and the result set
-will be returned back to the client.
+Select queries are executed on-the-fly on the server and the result set will be returned back to the client.
 
-There are two ways the client can get the result set from the server:
-<ul><li>
-in a single roundtrip
-</li><li>
-using a cursor
-</li></ul>
+There are two ways the client can get the result set from the server:<ul><li>in a single roundtrip</li><li>using a cursor</li></ul>
 
 
 <a name="1RestCursorResultsSingle"></a>
+
 ### Single roundtrip
 
-The server will only transfer a certain number of result documents back
-to the client in one roundtrip. This number is controllable by the
-client by setting the <tt>batchSize</tt> attribute when issueing the
-query.
+The server will only transfer a certain number of result documents back to the client in one roundtrip. This number is controllable by the client by setting the <tt>batchSize</tt> attribute when issueing the query.
 
-If the complete result can be transferred to the client in one go, the
-client does not need to issue any further request. The client can check
-whether it has retrieved the complete result set by checking the
-<tt>hasMore</tt> attribute of the result set. If it is set to false,
-then the client has fetched the complete result set from the server.
+If the complete result can be transferred to the client in one go, the client does not need to issue any further request. The client can check whether it has retrieved the complete result set by checking the <tt>hasMore</tt> attribute of the result set. If it is set to false, then the client has fetched the complete result set from the server.
 
 <a name="1RestCursorResultsCursor"></a>
+
 ### Using a Cursor
 
-If the result set contains more documents than should be transferred in
-a single roundtrip (i.e. as set via the <tt>batchSize</tt> attribute),
-the server will return the first few documents and create a temporary
-cursor. The cursor id will also be returned to the client. The server
-will put the cursor id in the <tt>\_id</tt> attribute of the response
-object. Furthermore, the <tt>hasMore</tt> attribute of the response
-object will be set to <tt>true</tt>. This is an indication for the
-client that there are additional results to fetch from the server.
+If the result set contains more documents than should be transferred in a single roundtrip (i.e. as set via the <tt>batchSize</tt> attribute), the server will return the first few documents and create a temporary cursor. The cursor id will also be returned to the client. The server will put the cursor id in the <tt>_id</tt> attribute of the response object. Furthermore, the <tt>hasMore</tt> attribute of the response object will be set to <tt>true</tt>. This is an indication for the client that there are additional results to fetch from the server.
 
     POST /_api/cursor HTTP/1.1
-
+    
     {"query":"SELECT u FROM users u LIMIT 5","count":true,"batchSize":2}
-
-
+    
+    
     HTTP/1.1 201 Created
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"result":[{"id":6,"name":"vlad","_id":"345055525:346890533"},{"id":25,"name":"Vladimir","_id":"345055525:550835661"}],"hasMore":true,"_id":551774098,"count":5,"error":false,"code":201}
 
-<a name="1RestCursorPut"></a> <b>PUT
-/_api/cursor/<em>cursor-identifier</em></b>
 
-In this case, the client can use the cursor id to subsequently fetch the
-remaining result documents from the server until there are no more
-documents available. This is done by the client issueing additional HTTP
-PUT requests.
+<a name="1RestCursorPut"></a>
+<b>PUT /_api/cursor/<em>cursor-identifier</em></b>
+
+In this case, the client can use the cursor id to subsequently fetch the remaining result documents from the server until there are no more documents available. This is done by the client issueing additional HTTP PUT requests.
 
     PUT /_api/cursor/551774098 HTTP/1.1
-
-
+    
+    
     HTTP/1.1 200 OK
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"result":[{"id":535,"name":"Peter","_id":"345055525:550966733"},{"id":5,"name":"Craig","_id":"345055525:346824997"}],"hasMore":true,"_id":551774098,"count":5,"error":false,"code":200}
 
-The server will respond with <tt>HTTP 200</tt> in case of success. If
-the cursor id is ommitted or somehow invalid, the server will respond
-with <tt>HTTP 404</tt>.
+
+The server will respond with <tt>HTTP 200</tt> in case of success. If the cursor id is ommitted or somehow invalid, the server will respond with <tt>HTTP 404</tt>.
 
     PUT /_api/cursor/551839634 HTTP/1.1
-
-
+    
+    
     HTTP/1.1 404 Not Found
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"error":true,"code":404,"errorNum":40404,"errorMessage":"Cursor not found"}
 
-Once the <tt>hasMore</tt> attribute has a value of <tt>false</tt>, the
-client can stop.
+
+Once the <tt>hasMore</tt> attribute has a value of <tt>false</tt>, the client can stop.
 
     PUT /_api/cursor/551774098 HTTP/1.1
-
-
+    
+    
     HTTP/1.1 200 OK
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"result":[{"id":2,"name":"peter","_id":"345055525:346693925"}],"hasMore":false,"count":5,"error":false,"code":200}
 
-<a name="1RestCursorDelete"></a> <b>DELETE
-/_api/cursor/<em>cursor-identifier</em></b>
 
-The cursor will be destroyed on the server when the client has retrieved
-all documents from it. The client can also explicitly destroy the cursor
-at any earlier time using an HTTP DELETE request. The cursor id must be
-included as part of the URL.
+<a name="1RestCursorDelete"></a>
+<b>DELETE /_api/cursor/<em>cursor-identifier</em></b>
+
+The cursor will be destroyed on the server when the client has retrieved all documents from it. The client can also explicitly destroy the cursor at any earlier time using an HTTP DELETE request. The cursor id must be included as part of the URL.
 
     DELETE /_api/cursor/551065926 HTTP/1.1
-
-
+    
+    
     HTTP/1.1 202 Accepted
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
 
-In case the server is aware of the cursor, it will respond with <tt>HTTP
-202</tt>. Otherwise, it will respond with <tt>404</tt>.
 
-Cursors that have been explicitly destroyed must not be used afterwards.
-If a cursor is used after it has been destroyed, the server will respond
-with <tt>HTTP 404</tt> as well.
+In case the server is aware of the cursor, it will respond with <tt>HTTP 202</tt>. Otherwise, it will respond with <tt>404</tt>.
+
+Cursors that have been explicitly destroyed must not be used afterwards. If a cursor is used after it has been destroyed, the server will respond with <tt>HTTP 404</tt> as well.
 
     DELETE /_api/cursor/8551103430 HTTP/1.1
-
-
+    
+    
     HTTP/1.1 404 Not Found
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"error":true,"code":404,"errorNum":40404,"errorMessage":"Cursor not found"}
 
-Note: the server will also destroy abandoned cursors automatically after
-a certain server-controlled timeout to avoid resource leakage.
+
+Note: the server will also destroy abandoned cursors automatically after a certain server-controlled timeout to avoid resource leakage.
 
 <a name="1RestQueryValidate"></a>
+
 ## Validating a query
 
-To validate a query string without executing it, the query string can be
-passed to the server via an HTTP POST request.
+To validate a query string without executing it, the query string can be passed to the server via an HTTP POST request.
 
-<a name="1RestQueryPost"></a> <b>POST /_api/query</b>
+<a name="1RestQueryPost"></a>
+<b>POST /_api/query</b>
 
-These query string needs to be passed in the attribute <tt>query</tt> of
-a JSON object as the body of the POST request.
+These query string needs to be passed in the attribute <tt>query</tt> of a JSON object as the body of the POST request.
 
-The server will respond with <tt>HTTP 400</tt> or <tt>HTTP 500</tt> in
-case of a malformed request or a general error. If the query contains a
-parse error, the server will respond with an <tt>HTTP 404</tt> error.
+The server will respond with <tt>HTTP 400</tt> or <tt>HTTP 500</tt> in case of a malformed request or a general error. If the query contains a parse error, the server will respond with an <tt>HTTP 404</tt> error.
 
-The body of the response will contain the error details embedded in a
-JSON object.
+The body of the response will contain the error details embedded in a JSON object.
 
     POST /_api/query HTTP/1.1
-
+    
     { "query" : "SELECT u FROM users u WHERE" }
-
-
+    
+    
     HTTP/1.1 404 Not Found
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"error":true,"code":404,"errorNum":8010,"errorMessage":"parse error: syntax error, unexpected $end"}
 
-If the query is valid, the server will respond with <tt>HTTP 200</tt>
-and return the names of the bind parameters it found in the query (if
-any) in the <tt>"bindVars"</tt> attribute of the response.
+
+If the query is valid, the server will respond with <tt>HTTP 200</tt> and return the names of the bind parameters it found in the query (if any) in the <tt>"bindVars"</tt> attribute of the response.
 
     POST /_api/query HTTP/1.1
-
+    
     { "query" : "SELECT u FROM users u WHERE u.active == @active@ && u.name == @name@" }
-
-
+    
+    
     HTTP/1.1 200 OK
     connection: Keep-Alive
     content-type: application/json
     server: triagens GmbH High-Performance HTTP Server
-
+    
     {"bindVars":["active","name"],"error":false,"code":200}
+ 
+
+

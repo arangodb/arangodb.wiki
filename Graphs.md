@@ -1,36 +1,26 @@
 # First Steps with Graphs
 
-A Graph consists of vertices and edges. The vertex collection contains
-the documents forming the vertices. The edge collection contains the
-documents forming the edges. Together both collections form a graph.
-Assume that the vertex collection is called <tt>vertices</tt> and the
-edges collection <tt>edges</tt>, then you can build a graph using the
-<tt>Graph</tt> constructor.
+A Graph consists of vertices and edges. The vertex collection contains the documents forming the vertices. The edge collection contains the documents forming the edges. Together both collections form a graph. Assume that the vertex collection is called <tt>vertices</tt> and the edges collection <tt>edges</tt>, then you can build a graph using the <tt>Graph</tt> constructor.
 
     avocado> var Graph = require("graph").Graph;
-
+    
     avocado> g1 = new Graph("vertices", "edges");
     Graph("vertices", "edges")
 
-It is possible to use different edges with the same vertices. For
-instance, to build a new graph with a different edge collection use
+
+It is possible to use different edges with the same vertices. For instance, to build a new graph with a different edge collection use
 
     avocado> var Graph = require("graph").Graph;
-
+    
     avocado> g2 = new Graph("vertices", "alternativeEdges");
     Graph("vertices", "alternativeEdges")
 
-It is, however, impossible to use different vertices with the same
-edges. Edges are tied to the vertices.
+
+It is, however, impossible to use different vertices with the same edges. Edges are tied to the vertices.
 
 Next steps: learn more about
 
-<ul><li>
-<a href="JSModuleGraph">Module "graph"</a>
-</li></ul>
-
-
-
+<ul><li><a href="JSModuleGraph">Module "graph"</a> </li></ul>
 
 
 

@@ -2,29 +2,16 @@
 
 <hr>
 
-<ol><li>
-configuration
-</li><li>
-daemon
-</li><li>
-gid
-</li><li>
-help
-</li><li>
-pid-file
-</li><li>
-uid
-</li><li>
-version
-</li></ol>
+ <ol><li>configuration </li><li>daemon </li><li>gid </li><li>help </li><li>pid-file </li><li>uid </li><li>version </li></ol>
 
 
 
-<hr>
+ <hr>
 
 
 
 <a name="1GeneralOptions"></a>
+
 ## General Options
 
 <b>--configuration <em>filename</em></b>
@@ -33,147 +20,105 @@ version
 
 Specifies the name of the configuration file to use.
 
-If this command is not passed to the server, then by default, the server
-will attempt to first locate a file named <tt>\~/SERVER/SERVER.conf</tt>
-in the user's home directory, where <em>SERVER</em> is the name of the
-corresponding server.
+If this command is not passed to the server, then by default, the server will attempt to first locate a file named <tt>~/SERVER/SERVER.conf</tt> in the user's home directory, where <em>SERVER</em> is the name of the corresponding server.
 
-If no such file is found, the server will proceed to look for a file
-<tt>/etc/SERVER.conf</tt> in the system configuration directory. The
-default installation specifies the system configuration directory as
-/etc. Therefore, in case that no configuration file is found in the
-user's home directory, the server will proceed to look for a file named
-<tt>/etc/SERVER.conf</tt>.
+If no such file is found, the server will proceed to look for a file <tt>/etc/SERVER.conf</tt> in the system configuration directory. The default installation specifies the system configuration directory as /etc. Therefore, in case that no configuration file is found in the user's home directory, the server will proceed to look for a file named <tt>/etc/SERVER.conf</tt>.
 
-Only command line options with a value should be set within the
-configuration file. Command line options which act as flags should be
-entered on the command line when starting the server.
+Only command line options with a value should be set within the configuration file. Command line options which act as flags should be entered on the command line when starting the server.
 
-White space is ignored. Each option is specified on a separate line in
-the form
+White space is ignored. Each option is specified on a separate line in the form
 
     key = value 
 
-Alternatively, a header section can be specified and options pertaining
-to that section can be specified in a shorter form
+
+Alternatively, a header section can be specified and options pertaining to that section can be specified in a shorter form
 
     [log] 
     level = trace
+
 
 rather than specifying
 
     log.level = trace 
 
-Comments can be placed in the configuration file, only if the line
-begins with one or more hash symbols (\#).
 
-There may be occasions where a configuration file exists and the user
-wishes to override configuration settings stored in a configuration
-file. Any settings specified on the command line will overwrite the same
-setting when it appears in a configuration file. If the user wishes to
-completely ignore configuration files without necessarily deleting the
-file (or files), then add the command line option
+Comments can be placed in the configuration file, only if the line begins with one or more hash symbols (#).
+
+There may be occasions where a configuration file exists and the user wishes to override configuration settings stored in a configuration file. Any settings specified on the command line will overwrite the same setting when it appears in a configuration file. If the user wishes to completely ignore configuration files without necessarily deleting the file (or files), then add the command line option
 
     -c none 
+
 
 or
 
     --configuration none 
 
-when starting up the server. Note that, the word <tt>none</tt> is
-case-insensitive.
+
+when starting up the server. Note that, the word <tt>none</tt> is case-insensitive. 
+
+
+
 
 <b>--daemon</b>
 
-Runs the server as a daemon (as a background process). This parameter
-can only be set if the pid (process id) file is specified. That is,
-unless a value to the parameter pid-file is given, then the server will
-report an error and exit.
+Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <b>--gid <em>gid</em></b>
 
-The name (identity) of the group the server will run as. If this
-parameter is not specified, then the server will not attempt to change
-its GID, so that the GID the server runs as will be the primary group of
-the user who started the server. If this parameter is specified, then
-the server will change its GID after opening ports and reading
-configuration files, but before accepting connections or opening other
-files (such as recovery files).
+The name (identity) of the group the server will run as. If this parameter is not specified, then the server will not attempt to change its GID, so that the GID the server runs as will be the primary group of the user who started the server. If this parameter is specified, then the server will change its GID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files).
 
-This parameter is related to the parameter uid.
+This parameter is related to the parameter uid. 
+
+
+
 
 <b>--help</b>
 
 <b>-h</b>
 
-Prints a list of the most common options available and then exits. In
-order to see all options use <tt>--help-all</tt>.
+Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
+
+
+
 
 <b>--pid-file <em>filename</em></b>
 
-The name of the process ID file to use when running the server as a
-daemon. This parameter must be specified if either the flag
-<tt>daemon</tt> or <tt>supervisor</tt> is set.
+The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
+
+
+
 
 <b>--show-io-backends</b>
 
-If this option is specified, then the server will list available
-backends and exit. This option is useful only when used in conjunction
-with the option scheduler.backend. An integer is returned (which is
-platform dependent) which indicates available backends on your platform.
-See libev for further details and for the meaning of the integer
-returned. This describes the allowed integers for
-<tt>scheduler.backend</tt>, see <a href="CommandLineScheduler">here</a>
-for details.
+If this option is specified, then the server will list available backends and exit. This option is useful only when used in conjunction with the option scheduler.backend. An integer is returned (which is platform dependent) which indicates available backends on your platform. See libev for further details and for the meaning of the integer returned. This describes the allowed integers for <tt>scheduler.backend</tt>, see <a href="CommandLineScheduler">here</a> for details.
 
 <b>--supervisor</b>
 
-Executes the server in supervisor mode. In the event that the server
-unexpectedly terminates due to an internal error, the supervisor will
-automatically restart the server. Setting this flag automatically
-implies that the server will run as a daemon. Note that, as with the
-daemon flag, this flag requires that the pid-file parameter will set.
+Executes the server in supervisor mode. In the event that the server unexpectedly terminates due to an internal error, the supervisor will automatically restart the server. Setting this flag automatically implies that the server will run as a daemon. Note that, as with the daemon flag, this flag requires that the pid-file parameter will set.
 
 <b>--uid <em>uid</em></b>
 
-The name (identity) of the user the server will run as. If this
-parameter is not specified, the server will not attempt to change its
-UID, so that the UID used by the server will be the same as the UID of
-the user who started the server. If this parameter is specified, then
-the server will change its UID after opening ports and reading
-configuration files, but before accepting connections or opening other
-files (such as recovery files). This is useful when the server must be
-started with raised privileges (in certain environments) but security
-considerations require that these privileges be dropped once the server
-has started work.
+The name (identity) of the user the server will run as. If this parameter is not specified, the server will not attempt to change its UID, so that the UID used by the server will be the same as the UID of the user who started the server. If this parameter is specified, then the server will change its UID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files). This is useful when the server must be started with raised privileges (in certain environments) but security considerations require that these privileges be dropped once the server has started work.
 
-Observe that this parameter cannot be used to bypass operating system
-security. In general, this parameter (and its corresponding relative
-gid) can lower privileges but not raise them.
+Observe that this parameter cannot be used to bypass operating system security. In general, this parameter (and its corresponding relative gid) can lower privileges but not raise them. 
+
+
+
 
 <b>--version</b>
 
 <b>-v</b>
 
-Prints the version of the server and exits.
+Prints the version of the server and exits. 
+
+
+
 
 <hr>
 
-Next steps:
+ Next steps:
 
-<ul><li>
-<a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>
-</li><li>
-<a href="CommandLineScheduler">Command-Line Options for
-Communication</a>
-</li><li>
-<a href="CommandLineLogging">Command-Line Options for Logging</a>
-</li><li>
-<a href="CommandLineRandom">Command-Line Options for Random Numbers</a>
-</li></ul>
-
-
-
+<ul><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a></li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a></li><li><a href="CommandLineLogging">Command-Line Options for Logging</a></li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ul>
 
 
 
