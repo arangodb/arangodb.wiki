@@ -312,6 +312,20 @@ Removes all documents from the collection, but leaves the indexes intact.
 
 <b>Examples</b>
 
+
+
+    > curl -X PUT --dump - http://localhost:8529/_api/collection/56478340/truncate
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "id": 56478340,
+      "status": 3,
+      "error": false
+    }
  
 
 
@@ -336,6 +350,23 @@ If returns an object with the attributes
 
 <b>Examples</b>
 
+
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/70109828/parameter
+    { "waitForSync" : true }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "waitForSync": true,
+      "id": 70109828,
+      "journalSize": 134217728,
+      "status": 3,
+      "error": false
+    }
  
 
 
@@ -358,6 +389,21 @@ If returns an object with the attributes
 
 <b>Examples</b>
 
+
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/59230852/rename
+    { "name" : "UnitTestsCollectionBasics2" }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics2",
+      "code": 200,
+      "id": 59230852,
+      "status": 3,
+      "error": false
+    }
  
 
 
