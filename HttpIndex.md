@@ -5,7 +5,10 @@ This is an introduction to AvocadoDB's Http interface for indexes.
 <hr>
 
  <ol><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ol><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/<var>collection-identifier</var>/<var>index-identifier</var></a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index/<var>collection-identifier</var></a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/<var>collection-identifier</var>/<var>index-identifier</var></a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index/<var>collection-identifier</var></a> </li></ol>
-</li></ol>
+
+
+
+  </li></ol>
 
 
 
