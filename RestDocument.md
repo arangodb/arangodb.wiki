@@ -5,7 +5,10 @@ This is an introduction to AvocadoDB's REST interface for documents.
 <hr>
 
  <ol><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=<var>collection-identifier</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=<var>collection-identifier</var></a> </li></ol>
-</li></ol>
+
+
+
+  </li></ol>
 
 
 

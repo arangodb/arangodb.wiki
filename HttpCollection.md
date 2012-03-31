@@ -5,7 +5,10 @@ This is an introduction to AvocadoDB's Http interface for collections.
 <hr>
 
  <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/<var>collection-identifier</var>/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/<var>collection-identifier</var>/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/<var>collection-identifier</var>/truncate</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionParameter">PUT /_api/collection/<var>collection-identifier</var>/parameter</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/<var>collection-identifier</var>/rename</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/<var>collection-identifier</var></a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
-</li></ol>
+
+
+
+  </li></ol>
 
 
 
