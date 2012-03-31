@@ -235,9 +235,9 @@ Create an geo index for a hash array attribute:
 
 
 
-copydetails JS_EnsureHashIndexVocbaseCol
+copydetails JS_EnsureUniqueConstraintVocbaseCol
 
-<b>ensureMutliHashIndex(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b>
+<b>ensureHashIndex(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b>
 
 Creates a non-unique hash index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with one or more values that are not suitable, are ignored.
 

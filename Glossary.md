@@ -18,12 +18,37 @@
 
 
 
+<b>Document Etag</b>: The document revision enclosed in double quotes. 
+
+
+
+
 <b>Document Identifier</b>: A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. 
 
 
 
 
 <b>Document Revision</b>: As AvocaodDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revision of a document have smaller numbers. In order to find a particular revision of a document, you need the document handle and the document revision. 
+
+
+
+
+<b>Index</b>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
+
+
+
+
+<b>Geo Index</b>: A geo index is used to find places on the surface of the earth fast. 
+
+
+
+
+<b>Hash Index</b>: A hash index is used to find documents based on examples. 
+
+
+
+
+<b>Hash Index</b>: A skiplist is used to find ranges of documents. 
 
 
  
