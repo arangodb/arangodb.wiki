@@ -1,7 +1,8 @@
 # AvocadoDB Reference Manual
 
-<ol><li><a href="JSModules">JavaScript Modules</a> <ol><li><a href="JSModuleActions">Module "actions"</a>  </li><li><a href="JSModuleConsole">Module "console"</a>  </li><li><a href="JSModuleFs">Module "fs"</a>  </li><li><a href="JSModuleGraph">Module "graph"</a>  </li><li><a href="JSModuleInternal">Module "internal"</a>  </li></ol>
-</li><li><a href="CommandLine">Command-Line Options</a> <ol><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>  </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a>  </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a>  </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a>  </li></ol>
+<ol><li><a href="CommandLine">Command-Line Options</a> <ol><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a>  </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a>  </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a>  </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a>  </li></ol>
+</li><li><a href="JSModules">JavaScript Modules</a> <ol><li><a href="JSModuleActions">Module "actions"</a>  </li><li><a href="JSModuleConsole">Module "console"</a>  </li><li><a href="JSModuleFs">Module "fs"</a>  </li><li><a href="JSModuleGraph">Module "graph"</a>  </li><li><a href="JSModuleInternal">Module "internal"</a>  </li></ol>
+</li><li><a href="Indexes">Indexes</a> <ol><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
 </li><li><a href="OTWP">Over the Wire Protocol</a> <ol><li><a href="RestDocument">REST Interface for Documents</a> </li><li><a href="HttpCollection">HTTP Interface for Collections</a> </li><li><a href="HttpIndex">HTTP Interface for Indexes</a> </li></ol>
 </li></ol>
 

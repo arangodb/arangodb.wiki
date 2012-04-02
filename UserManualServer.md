@@ -1,4 +1,4 @@
-# User Manual for the AvocadoDB Server
+# AvocadoDB User Manual
 
 <ol><li><a href="UserManualServerBasics">Basics</a> <ol><li><a href="UserManualServerStartStop">Starting the AvocadoDB</a>  </li><li>AvocadoScript <ol><li><a href="SimpleQueries">Simple Queries</a>  </li></ol>
 </li><li>Avocado Query Language <ol><li><a href="AQLBasics">Query language basics</a>  </li><li><a href="Optimizer">Query optimizer</a>  </li><li><a href="IndexUsage">Index usage</a>  </li></ol>
