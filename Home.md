@@ -8,7 +8,7 @@ The AvocadoDB consists of a server, a separate shell, which allows you to admini
 
 ## AvocadoDB Server
 
-<ul><li><a href="wiki/InstallManual">AvocadoDB Installation Manual</a> </li><li><a href="UserManualServer">AvocadoDB User Manual</a> </li><li><a href="RefManual">AvocadoDB Reference Manual</a> </li><li><a href="Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/InstallManual">AvocadoDB Installation Manual</a> </li><li><a href="wiki/UserManualServer">AvocadoDB User Manual</a> </li><li><a href="wiki/RefManual">AvocadoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1AvocadoDB"></a>
