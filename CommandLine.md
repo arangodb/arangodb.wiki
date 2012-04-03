@@ -118,7 +118,10 @@ Prints the version of the server and exits.
 
  Next steps:
 
-<ul><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a></li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a></li><li><a href="CommandLineLogging">Command-Line Options for Logging</a></li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ul>
+<ol><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a> </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a> </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a> </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ol>
 
+
+
+ 
 
 

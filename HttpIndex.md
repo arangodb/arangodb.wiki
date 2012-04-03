@@ -35,7 +35,7 @@ This is an introduction to AvocadoDB's Http interface for indexes.
 
 
 
-<b>Hash Index</b>: A skiplist is used to find ranges of documents. 
+<b>Skiplist Index</b>: A skiplist is used to find ranges of documents. 
 
 
 

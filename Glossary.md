@@ -48,7 +48,7 @@
 
 
 
-<b>Hash Index</b>: A skiplist is used to find ranges of documents. 
+<b>Skiplist Index</b>: A skiplist is used to find ranges of documents. 
 
 
  
