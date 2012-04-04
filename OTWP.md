@@ -2,7 +2,7 @@
 
 <hr>
 
- <ol><li>Querying and Managing Documents <ol><li><a href="RestDocument">REST Interface for Documents</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=<var>collection-identifier</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=<var>collection-identifier</var></a> </li><li><a href="RestDocument#wiki-1RestEdgeCreate">POST /edge?collection=<var>collection-identifier</var>&from=<var>from-handle</var>&to=<var>to-handle</var></a> </li></ol>
+ <ol><li>Querying and Managing Documents <ol><li><a href="RestDocument">REST Interface for Documents</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=<var>collection-identifier</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=<var>collection-identifier</var></a> </li></ol>
 
 
 
