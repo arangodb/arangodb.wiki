@@ -1,4 +1,4 @@
-# REST Interface for Documents
+# REST Interface for Edges
 
 This is an introduction to AvocadoDB's REST interface for edges.
 
