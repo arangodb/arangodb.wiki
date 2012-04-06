@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's REST interface for edges.
 
 <hr>
 
- <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /document/<var>document-handle</var></a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=<var>collection-identifier</var>&from=<var>from-handle</var>&to=<var>to-handle</var></a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /document/<var>document-handle</var></a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /document/<var>document-handle</var></a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /document/<var>document-handle</var></a> </li></ol>
+ <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /document/<em>document-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=<em>collection-identifier</em>&from=<em>from-handle</em>&to=<em>to-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /document/<em>document-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /document/<em>document-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /document/<em>document-handle</em></a> </li></ol>
 
 
 
@@ -55,9 +55,7 @@ See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 
 <a name="1RestEdgeCreate"></a>
- creates a document
-
-<b>POST /document?collection=<em>collection-identifier</em>&from=<em>from-handle</em>&to=<em>to-handle</em></b>
+<b>POST /edge?collection=<em>collection-identifier</em>&from=<em>from-handle</em>&to=<em>to-handle</em></b>
 
 Creates a new edge in the collection identified by the <em>collection-identifier</em>. A JSON representation of the document must be passed as the body of the POST request. The object handle of the start point must be passed in <em>from-handle</em>. The object handle of the end point must be passed in <em>to-handle</em>.
 

@@ -4,11 +4,11 @@ Simple queries can be used if the query condition is straight forward simple, i.
 
 <hr>
 
- <ol><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<var>collection</var>.document(<var>document-reference</var>)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryAll">db.<var>collection</var>.all()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">db.<var>collection</var>.byExample()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount"><var>query</var>.count()</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryNear">db.<var>collection</var>.near()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">db.<var>collection</var>.within()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">db.<var>collection</var>.geo()</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesEdgesQueries">Edges Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<var>collection</var>.edges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges.<var>collection</var>.inEdges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges.<var>collection</var>.outEdges()</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryLimit"><var>query</var>.limit(<var>limit</var>)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip"><var>query</var>.skip(<var>skip</var>)</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesSequentialAccess">Sequential Access</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext"><var>query</var>.hasNext()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext"><var>query</var>.next()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNextRef"><var>query</var>.nextRef()</a> </li></ol>
+ <ol><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<em>collection</em>.document(<em>document-reference</em>)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryAll">db.<em>collection</em>.all()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">db.<em>collection</em>.byExample()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount"><em>query</em>.count()</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryNear">db.<em>collection</em>.near()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">db.<em>collection</em>.within()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">db.<em>collection</em>.geo()</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesEdgesQueries">Edges Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<em>collection</em>.edges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges.<em>collection</em>.inEdges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges.<em>collection</em>.outEdges()</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryLimit"><em>query</em>.limit(<em>limit</em>)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip"><em>query</em>.skip(<em>skip</em>)</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesSequentialAccess">Sequential Access</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext"><em>query</em>.hasNext()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext"><em>query</em>.next()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNextRef"><em>query</em>.nextRef()</a> </li></ol>
 </li></ol>
 
 
@@ -22,24 +22,7 @@ Simple queries can be used if the query condition is straight forward simple, i.
 ## Queries
 
 <a name="1SimpleQueryDocument"></a>
-<b>document(<em>document-identifier</em>)</b>
-
-The <tt>document</tt> operator finds a document given it's identifier. It returns the document. Undefined is returned if the document identifier is not valid.
-
-Note that the returned docuement contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the document reference and <tt>_rev</tt> contains the document revision.
-
-<b>Examples</b>
-
-
-
-    avocado> id = db.examples.save({ Hallo : "World" });
-    "148759:5437094"
-    
-    avocado> doc = db.examples.document(id);
-    { "Hallo" : "World", "_id" : "148759:5437094", "_rev" : 5437095 }
  
-
-
  <hr>
 
 

@@ -50,62 +50,90 @@ Change a parameter
 
 ### Database Document Functions
 
-<b>delete(<em>document-identifier</em>)</b>
+<b><em>collection</em>.delete(<em>document</em>)</b>
 
-Deletes a document with a given document identifier. If the document does not exists, then <tt>false</tt> is returned. If the document existed and was deleted, then <tt>true</tt> is returned. An exception is thrown in case of an error.
+Deletes a document. If there is revision mismatch, then an error is thrown.
 
-    eavocado> id = db.examples.save({ hallo : "world" });
-    "148759:4083274"
-    
-    avocado> db.examples.document(id);
-    { "hallo" : "world", "_id" : "148759:4083274" }
-    
-    avocado> db.examples.delete(id);
-    true
-    
-    avocado> db.examples.document(id);
-    
-    avocado> db.examples.delete(id);
-    false
-    
-    avocado> db.examples.delete("emil");
-    (shell):1: expecting a document identifier
-    db.examples.delete("emil");
-                ^
+<b>delete(<em>document</em>, true)</b>
+
+Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+
+<b><em>collection</em>.delete(<em>document-handle</em>, <em>data</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
  
 
 
 
 
-<b>replace(<em>document-identifier</em>, <em>document</em>)</b>
+<b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b>
 
-Replaces an existing document. The <em>document-identifier</em> must point to a document in the current collection. This document is than replaced with the value given as second argument and the <em>document-identifier</em> is returned.
+Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is than replaced with the value <em>data</em> given as second argument.
 
-    avocado> id = db.examples.save({ Hallo : "World" });
-    "148759:5437094"
-    
-    avocado> db.examples.document(id);
-    { "Hallo" : "World", "_id" : "148759:5437094" }
-    
-    avocado> db.examples.replace(id, { Hallo : "You" });
-    "148759:5437094"
-    
-    avocado> db.examples.document(id);
-    { "Hallo" : "You", "_id" : "148759:5437094" }
+The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+
+If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
+
+<b><em>collection</em>.replace(<em>document</em>, <em>data</em>, true)</b>
+
+As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+
+<b><em>collection</em>.replace(<em>document-handle</em>, <em>data</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "1432124/3706436", "_rev" : 3706436 }
+    avocado> a2 = db.example.replace(a1._id, { a : 2 });
+    { "_id" : "1432124/3706436", "_rev" : 3771972, "_oldRev" : 3706436 }
+    avocado> a3 = db.example.replace(a1._id, { a : 3 });
+    { "_id" : "1432124/3706436", "_rev" : 3837508, "_oldRev" : 3771972 }
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "1432124/3903044", "_rev" : 3903044 }
+    avocado> a2 = db.example.replace(a1, { a : 2 });
+    { "_id" : "1432124/3903044", "_rev" : 3968580, "_oldRev" : 3903044 }
+    avocado> a3 = db.example.replace(a1, { a : 3 });
+    JavaScript exception in file \'(avocado)\' at 1,17: [AvocadoError 1200: conflict: cannot replace document]
+    !a3 = db.example.replace(a1, { a : 3 })
+    !                ^
+    avocado> a4 = db.example.replace(a1, { a : 4 }, true);
+    { "_id" : "1432124/3903044", "_rev" : 4034116, "_oldRev" : 3968580 }
+
+
+Use a document handle:
+
+    avocado> a5 = db.example.replace("1432124/3903044", { a : 5 });
+    { "_id" : "1432124/3903044", "_rev" : 4099652, "_oldRev" : 4034116 }
  
 
 
 
 
-<b>save(<em>document</em>)</b>
+<b><em>collection</em>.save(<em>data</em>)</b>
 
-Saves a new document and returns the document-identifier.
+Creates a new document in the <em>collection</em> from the given <em>data</em>. The <em>data</em> must be an hash array. It must not contain attributes starting with <tt>_</tt>.
 
-    avocado> id = db.examples.save({ Hallo : "World" });
-    "148759:5437094"
-    
-    avocado> db.examples.document(id);
-    { "Hallo" : "World", "_id" : "148759:5437094" }
+The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the document handle of the newly created document, the attribute <tt>_rev</tt> contains the document revision.
+
+<b>Examples</b>
+
+
+
+    avocado> db.example.save({ Hallo : "World" })
+    { "_id" : "1432124/3175486", "_rev" : 3175486 }
  
 
 
@@ -113,7 +141,7 @@ Saves a new document and returns the document-identifier.
 
 <b>save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
 
-Saves a new edge and returns the document-identifier. <em>from</em> and <em>to</em> must be documents or document references.
+Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
     avocado> id = db.examples.save({ Hallo : "World" });
     "148759:5437094"
@@ -299,23 +327,6 @@ Returns a list of all indexes defined for the collection.
 ### Query Building Functions
 
 A complete list of the available query building functions can be found <a href="SimpleQueries">here</a>.
-
-<b>document(<em>document-identifier</em>)</b>
-
-The <tt>document</tt> operator finds a document given it's identifier. It returns the document. Undefined is returned if the document identifier is not valid.
-
-Note that the returned docuement contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the document reference and <tt>_rev</tt> contains the document revision.
-
-<b>Examples</b>
-
-
-
-    avocado> id = db.examples.save({ Hallo : "World" });
-    "148759:5437094"
-    
-    avocado> doc = db.examples.document(id);
-    { "Hallo" : "World", "_id" : "148759:5437094", "_rev" : 5437095 }
- 
 
 
 

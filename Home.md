@@ -18,15 +18,15 @@ The AvocadoDB consists of a server, a separate shell, which allows you to admini
 <ul><li><a href="wiki/UserManualShell">AvocadoDB Shell User Manual</a> </li></ul>
 
 
-<a name="1API"></a>
+<a name="1HomeApi"></a>
 
 ## API
 
-<a name="1CLINQ"></a>
+<a name="1HomeCLINQ"></a>
 
 ### C# / LINQ
 
-<a name="1PHP"></a>
+<a name="1HomePHP"></a>
 
 ### PHP
 
@@ -34,20 +34,30 @@ There is a PHP client available in a separate project: [https://github.com/triAG
 
 See also Packagist: [http://packagist.org/packages/triagens/Avocado](http://packagist.org/packages/triagens/Avocado)
 
-<a name="1Python"></a>
+<a name="1HomePython"></a>
 
 ### Python
 
 Help wanted: [http://www.avocadodb.org/2012/03/24/contributors-for-python-api-wanted-for-nosql-project](http://www.avocadodb.org/2012/03/24/contributors-for-python-api-wanted-for-nosql-project)
 
-<a name="1REST"></a>
+<a name="1HomeREST"></a>
 
 ### REST
 
-Ruby
+<a name="1HomeRuby"></a>
+
+### Ruby
 
 There is a Ruby client available in a separate project: [https://github.com/triAGENS/Ashikawa](https://github.com/triAGENS/Ashikawa)
 
-A discussion group can be found here: [https://groups.google.com/forum/#!forum/ashikawa](https://groups.google.com/forum/#!forum/ashikawa) 
+A discussion group can be found here: [https://groups.google.com/forum/#!forum/ashikawa](https://groups.google.com/forum/#!forum/ashikawa)
+
+<a name="1HomeStayInContact"></a>
+
+## Stay in Contact
+
+Frank is twittering for the project on Twitter using [@fceller](http://www.twitter.com/fceller). We\'ve also a "generic" twitter account mainly for announcements called [@avocadodb](http://www.twitter.com/avocadodb)
+
+You can also subscribe to a low traffic announcement list on the [connect page](http://www.avocadodb.org/connect). 
 
 

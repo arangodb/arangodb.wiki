@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's REST interface for documents.
 
 <hr>
 
- <ol><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=<var>collection-identifier</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/<var>document-handle</var></a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=<var>collection-identifier</var></a> </li></ol>
+ <ol><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=<em>collection-identifier</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=<em>collection-identifier</em></a> </li></ol>
 
 
 
@@ -74,7 +74,7 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 ## Address and ETag of an Document
 
-All documents in AvocadoDB have a document handle. This handle uniquely defines a document and is managed by AvocadoDB. All documents are found under the URI
+All documents in AvocadoDB have a document handle. This handle uniquely defines a document and is managed by AvocadoDB. All documents are found under the URI:
 
 <tt>[http://](http://)<em>server</em>:<em>port</em>/document/<em>document-handle</em></tt>
 
