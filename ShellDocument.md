@@ -107,13 +107,13 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 
 
-Return the document:
+Return the document for a document-handle:
 
     avocado> db.example.document("1432124/2873916");
     { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
 
 
-An error is raised of the document is unknown:
+An error is raised if the document is unknown:
 
     avocado> db.example.document("1432124/123456");
     JavaScript exception in file \'(avocado)\' at 1,12:
@@ -122,7 +122,7 @@ An error is raised of the document is unknown:
     !           ^
 
 
-An error is raised of the handle is invalid:
+An error is raised if the handle is invalid:
 
     avocado> db.example.document("12345");
     JavaScript exception in file \'(avocado)\' at 1,12:
@@ -159,7 +159,7 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
 <a name="1ShellDocumentUpdate"></a>
 <b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b>
 
-Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is than replaced with the value <em>data</em> given as second argument.
+Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is than replaced with the <em>data</em> given as second argument.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
@@ -245,6 +245,34 @@ Return the document:
 
     avocado> db._document("1432124/3053939");
     { "_id" : "1432124/3053939", "_rev" : 3053939, "Hallo" : "World" }
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellDocumentDbReplace"></a>
+<b><em>db</em>._replace(<em>document</em>, <em>data</em>)</b>
+
+The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+
+If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
+
+<b><em>db</em>._replace(<em>document</em>, <em>data</em>, true)</b>
+
+As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+
+<b><em>db</em>._replace(<em>document-handle</em>, <em>data</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
  
 
 
