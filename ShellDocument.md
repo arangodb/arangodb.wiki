@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's interface for documents.
 
 <hr>
 
- <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentHttp">Working with Documents</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">DELETE /document/<em>document-handle</em></a> </li><li><a href="ShellDocument#wiki-1ShellDocumentHead">HEAD /document/<em>document-handle</em></a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li></ol>
+ <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentHttp">Working with Documents</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.delete(document)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._delete(document-handle)</a> </li></ol>
 
 
 
@@ -203,19 +203,27 @@ Use a document handle:
 
 
 <a name="1ShellDocumentDelete"></a>
+<b><em>collection</em>.delete(<em>document</em>)</b>
+
+Deletes a document. If there is revision mismatch, then an error is thrown.
+
+<b>delete(<em>document</em>, true)</b>
+
+Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+
+<b><em>collection</em>.delete(<em>document-handle</em>, <em>data</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
  
- <hr>
 
 
-
-<a name="1ShellDocumentHead"></a>
- 
- <hr>
-
-
-
-<a name="1ShellDocumentReadAll"></a>
- 
  <hr>
 
 
@@ -246,7 +254,7 @@ Return the document:
 
 
 
-<a name="1ShellDocumentDbReplace"></a>
+<a name="1ShellDocumentDbUpdate"></a>
 <b><em>db</em>._replace(<em>document</em>, <em>data</em>)</b>
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
@@ -277,6 +285,32 @@ Create and update a document:
     !        ^
     avocado> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "116308/1717678", "_rev" : 1848750, "_oldRev" : 1783214 }
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellDocumentDbDelete"></a>
+<b><em>db</em>._delete(<em>document</em>)</b>
+
+Deletes a document. If there is revision mismatch, then an error is thrown.
+
+<b><em>db</em>._delete(<em>document</em>, true)</b>
+
+Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+
+<b><em>db</em>._delete(<em>document-handle</em>, <em>data</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
  
 
 
