@@ -30,7 +30,7 @@ This is an introduction to AvocadoDB's Http interface for collections.
 
 
 
-<b>Collection Name</b>: A collection name identifies a collection in a database. It is a string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> and <tt>-</tt>. However, the first character must be a letter. 
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> and <tt>-</tt>. However, the first character must be a letter. 
 
 
 
@@ -75,11 +75,11 @@ It is possible to specify a name instead of an identifier. In this case the resp
 
 <b>GET /_api/collection/<em>collection-identifier</em>/parameter</b>
 
-In addition to the above, the result will always contain the <tt>waitForSync</tt> parameter. This is achieved by forcing a load of the underlying collection.
+In addition to the above, the result will always contain the <tt>waitForSync</tt> and the <tt>journalSize</tt> parameters. This is achieved by forcing a load of the underlying collection.
 
 <tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
 
-<tt>count</tt>: The number of documents inside the collection.
+<tt>journalSize</tt>: The maximal size of a journal / datafile.
 
 <b>GET /_api/collection/<em>collection-identifier</em>/count</b>
 
