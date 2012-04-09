@@ -1,0 +1,253 @@
+# AvocadoDB Interface for Documents
+
+This is an introduction to AvocadoDB's interface for documents.
+
+<hr>
+
+ <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentHttp">Working with Documents</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">DELETE /document/<em>document-handle</em></a> </li><li><a href="ShellDocument#wiki-1ShellDocumentHead">HEAD /document/<em>document-handle</em></a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li></ol>
+
+
+
+  </li></ol>
+
+
+
+ <hr>
+
+
+
+<a name="1ShellDocumentIntro"></a>
+
+## Documents, Identifiers, Handles
+
+<b>Document</b>: Documents in AvocadoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
+
+
+
+
+For example:
+
+    {
+      "_id" : "1234567/2345678",
+      "_rev" : "3456789",
+      "firstName" : "Hugo",
+      "lastName" : "Schlonz",
+      "address" : {
+        "street" : "Strasse 1",
+        "city" : "Hier"
+      },
+      "hobbies" : [
+        "swimming",
+        "biking",
+        "programming"
+      ]
+    }
+
+
+All documents contain two special fields, the document handle in <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
+
+All examples in the manual assume that you have created some example collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
+
+<b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
+
+
+
+
+<b>Document Identifier</b>: A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. 
+
+
+
+
+<b>Document Revision</b>: As AvocaodDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revision of a document have smaller numbers. In order to find a particular revision of a document, you need the document handle and the document revision. 
+
+
+
+
+<b>Document Etag</b>: The document revision enclosed in double quotes. 
+
+
+
+
+<a name="1ShellDocumentResource"></a>
+
+## Address and ETag of an Document
+
+All documents in AvocadoDB have a document handle. This handle uniquely defines a document and is managed by AvocadoDB. The interface allows you to access the documents of a collection as:
+
+<tt>db.<em>collection</em>.documet(<em>document-handle</em>)</tt>
+
+For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>7254820/362549736</tt> and the document lives in a collection named <em>examples</em>, then that document can be accessed as:
+
+<tt>db.examples.document("7254820/362549736")</tt>
+
+Because the document handle is unique within the database, you can leave out the <em>collection</em> and use the shortcut:
+
+<tt>db._document("7254820/362549736")</tt>
+
+Each document also has a document revision or etag with is returned in the <tt>_rev</tt> field when requesting a document.
+
+<a name="1ShellDocumentHttp"></a>
+
+## Working with Documents
+
+<a name="1ShellDocumentRead"></a>
+<b><em>collection</em>.document(<em>document</em>)</b>
+
+The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned docuement contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the <em>docuement-handle</em> and <tt>_rev</tt> the revision of the document.
+
+An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
+
+The document must be part of the <em>collection</em>; otherwise, an error is thrown.
+
+<b><em>collection</em>.document(<em>document-handle</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Return the document:
+
+    avocado> db.example.document("1432124/2873916");
+    { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
+
+
+An error is raised of the document is unknown:
+
+    avocado> db.example.document("1432124/123456");
+    JavaScript exception in file \'(avocado)\' at 1,12:
+      [AvocadoError 1202: document not found: document not found]
+    !db.example.document("1432124/123456");
+    !           ^
+
+
+An error is raised of the handle is invalid:
+
+    avocado> db.example.document("12345");
+    JavaScript exception in file \'(avocado)\' at 1,12:
+      [AvocadoError 10: bad parameter: <document-idenifier> must be a document identifier]
+    !db.example.document("12345");
+    !           ^
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellDocumentCreate"></a>
+<b><em>collection</em>.save(<em>data</em>)</b>
+
+Creates a new document in the <em>collection</em> from the given <em>data</em>. The <em>data</em> must be an hash array. It must not contain attributes starting with <tt>_</tt>.
+
+The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the document handle of the newly created document, the attribute <tt>_rev</tt> contains the document revision.
+
+<b>Examples</b>
+
+
+
+    avocado> db.example.save({ Hallo : "World" })
+    { "_id" : "1432124/3175486", "_rev" : 3175486 }
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellDocumentUpdate"></a>
+<b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b>
+
+Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is than replaced with the value <em>data</em> given as second argument.
+
+The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+
+If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
+
+<b><em>collection</em>.replace(<em>document</em>, <em>data</em>, true)</b>
+
+As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+
+<b><em>collection</em>.replace(<em>document-handle</em>, <em>data</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "1432124/3706436", "_rev" : 3706436 }
+    avocado> a2 = db.example.replace(a1._id, { a : 2 });
+    { "_id" : "1432124/3706436", "_rev" : 3771972, "_oldRev" : 3706436 }
+    avocado> a3 = db.example.replace(a1._id, { a : 3 });
+    { "_id" : "1432124/3706436", "_rev" : 3837508, "_oldRev" : 3771972 }
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "1432124/3903044", "_rev" : 3903044 }
+    avocado> a2 = db.example.replace(a1, { a : 2 });
+    { "_id" : "1432124/3903044", "_rev" : 3968580, "_oldRev" : 3903044 }
+    avocado> a3 = db.example.replace(a1, { a : 3 });
+    JavaScript exception in file \'(avocado)\' at 1,17: [AvocadoError 1200: conflict: cannot replace document]
+    !a3 = db.example.replace(a1, { a : 3 })
+    !                ^
+    avocado> a4 = db.example.replace(a1, { a : 4 }, true);
+    { "_id" : "1432124/3903044", "_rev" : 4034116, "_oldRev" : 3968580 }
+
+
+Use a document handle:
+
+    avocado> a5 = db.example.replace("1432124/3903044", { a : 5 });
+    { "_id" : "1432124/3903044", "_rev" : 4099652, "_oldRev" : 4034116 }
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellDocumentDelete"></a>
+ 
+ <hr>
+
+
+
+<a name="1ShellDocumentHead"></a>
+ 
+ <hr>
+
+
+
+<a name="1ShellDocumentReadAll"></a>
+ 
+ <hr>
+
+
+
+<a name="1ShellDocumentDbRead"></a>
+<b><em>db</em>._document(<em>document</em>)</b>
+
+The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned docuement contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the <em>docuement-handle</em> and <tt>_rev</tt> the revision of the document.
+
+An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
+
+<b><em>db</em>._document(<em>document-handle</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Return the document:
+
+    avocado> db._document("1432124/3053939");
+    { "_id" : "1432124/3053939", "_rev" : 3053939, "Hallo" : "World" }
+ 
+
+
+ 
+
+
