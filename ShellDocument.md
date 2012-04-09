@@ -4,7 +4,9 @@ This is an introduction to AvocadoDB's interface for documents.
 
 <hr>
 
- <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentHttp">Working with Documents</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.delete(document)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._delete(document-handle)</a> </li></ol>
+ <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentHttp">Working with Documents</a> <ol><li>Collection Methods <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.delete(document)</a> </li></ol>
+</li><li>Database Methods <ol><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._delete(document-handle)</a> </li></ol>
+</li></ol>
 
 
 
