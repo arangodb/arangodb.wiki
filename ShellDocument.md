@@ -221,8 +221,36 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 
 
-Create and update a document:
+Delete a document:
 
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "116308/3449537", "_rev" : 3449537 }
+    avocado> db.example.document(a1);
+    { "_id" : "116308/3449537", "_rev" : 3449537, "a" : 1 }
+    avocado> db.example.delete(a1);
+    true
+    avocado> db.example.document(a1);
+    JavaScript exception in file \'(avocado)\' at 1,12: [AvocadoError 1202: document not found: document not found]
+    !db.example.document(a1);
+    !           ^
+
+
+Delete a document with a conflict:
+
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "116308/3857139", "_rev" : 3857139 }
+    avocado> a2 = db.example.replace(a1, { a : 2 });
+    { "_id" : "116308/3857139", "_rev" : 3922675, "_oldRev" : 3857139 }
+    avocado> db.example.delete(a1);
+    JavaScript exception in file \'(avocado)\' at 1,18: [AvocadoError 1200: conflict: cannot delete document]
+    !db.example.delete(a1);
+    !                 ^
+    avocado> db.example.delete(a1, true);
+    true
+    avocado> db.example.document(a1);
+    JavaScript exception in file \'(avocado)\' at 1,12: [AvocadoError 1202: document not found: document not found]
+    !db.example.document(a1);
+    !           ^
  
 
 
@@ -311,8 +339,36 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 
 
-Create and update a document:
+Delete a document:
 
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "116308/4214943", "_rev" : 4214943 }
+    avocado> db._delete(a1);
+    true
+    avocado> db._delete(a1);
+    JavaScript exception in file \'(avocado)\' at 1,4: [AvocadoError 1202: document not found: cannot delete document]
+    !db._delete(a1);
+    !   ^
+    avocado> db._delete(a1, true);
+    false
+
+
+Delete a document with a conflict:
+
+    avocado> a1 = db.example.save({ a : 1 });
+    { "_id" : "116308/4042634", "_rev" : 4042634 }
+    avocado> a2 = db._replace(a1, { a : 2 });
+    { "_id" : "116308/4042634", "_rev" : 4108170, "_oldRev" : 4042634 }
+    avocado> db._delete(a1);
+    JavaScript exception in file \'(avocado)\' at 1,4: [AvocadoError 1200: conflict: cannot delete document]
+    !db._delete(a1);
+    !   ^
+    avocado> db._delete(a1, true);
+    true
+    avocado> db._document(a1);
+    JavaScript exception in file \'(avocado)\' at 1,4: [AvocadoError 1202: document not found: document not found]
+    !db._document(a1);
+    !   ^
  
 
 
