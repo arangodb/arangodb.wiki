@@ -2,7 +2,7 @@
 
 <hr>
 
- <ol><li>database.directory </li><li>server.admin-port </li><li>server.http-port </li></ol>
+ <ol><li>database.directory </li><li>database.remove-on-drop </li><li>database.maximal-journal-size </li><li>server.admin-port </li><li>server.http-port </li></ol>
 
 
 
@@ -24,6 +24,20 @@ When using the command line version, you can simply supply the database director
     2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
     2011-12-05T09:58:31Z  [2690] INFO Have Fun!
  
+
+
+
+
+<b>--database.remove-on-drop <em>flag</em></b>
+
+If <tt>true</tt> and you drop a collection, then they directory and all associated datafiles will be removed from disk. If <tt>false</tt>, then they collection directory will be renamed to <tt>deleted-...</tt>, but remains on hard disk. To restore such a dropped collection, you can simple rename to the directory to <tt>collection-...</tt>. 
+
+
+
+
+<b>--database.maximal-journal-size <em>size</em></b>
+
+Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document. 
 
 
 

@@ -216,6 +216,8 @@ Creates an new collection with a given name. The request must contain an object 
 
 <tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.
 
+<tt>journalSize</tt> (optional, default 32MB): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.
+
 <b>Examples</b>
 
 
