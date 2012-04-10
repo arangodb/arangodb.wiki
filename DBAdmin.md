@@ -36,39 +36,6 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 
 ### Configuration
 
-<b>parameter()</b>
-
-Returns an object containing all collection parameters.
-
-<ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
-
-
-<b>parameter(<em>parameter-array</em>)</b>
-
-Changes the collection parameters.
-
-<b>Examples</b>
-
-
-
-Read all parameters
-
-    avocado> db.examples.parameter();
-    {
-     "waitForSync" : false,
-     "journalSize" : 134217728 
-    }
-
-
-Change a parameter
-
-    avocado> db.examples.parameter({ waitForSync : true });
-    {
-     "waitForSync" : true,
-     "journalSize" : 134217728
-    }
- 
-
 
 
 

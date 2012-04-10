@@ -73,9 +73,9 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 It is possible to specify a name instead of an identifier. In this case the response will contain a field "Location" which contains the correct location.
 
-<b>GET /_api/collection/<em>collection-identifier</em>/parameter</b>
+<b>GET /_api/collection/<em>collection-identifier</em>/properties</b></tt> DEPRECATED: <tt><b>GET /_api/collection/<em>collection-identifier</em>/parameter</b>
 
-In addition to the above, the result will always contain the <tt>waitForSync</tt> and the <tt>journalSize</tt> parameters. This is achieved by forcing a load of the underlying collection.
+In addition to the above, the result will always contain the <tt>waitForSync</tt> and the <tt>journalSize</tt> properties. This is achieved by forcing a load of the underlying collection.
 
 <tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
 
@@ -343,42 +343,7 @@ Removes all documents from the collection, but leaves the indexes intact.
 
 
 <a name="1HttpCollectionParameter"></a>
-<b>PUT /_api/collection/<em>collection-identifier</em>/parameter</b>
-
-Changes the parameter of a collection. Expects an object with the attribute(s)
-
-<tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
-
-If returns an object with the attributes
-
-<tt>id</tt>: The identifier of the collection.
-
-<tt>name</tt>: The name of the collection.
-
-<tt>waitForSync</tt>: The new value.
-
-<b>Examples</b>
-
-
-
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/70109828/parameter
-    { "waitForSync" : true }
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "name": "UnitTestsCollectionBasics",
-      "code": 200,
-      "waitForSync": true,
-      "id": 70109828,
-      "journalSize": 134217728,
-      "status": 3,
-      "error": false
-    }
  
-
-
  <hr>
 
 

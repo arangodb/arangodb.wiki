@@ -14,7 +14,7 @@
 
 ## Database Functions
 
-<ul><li><a href="group#wiki-#wiki-VocBase#wiki-1ga68aa032c3c46184bd815606cf6348254">parameter</a></li></ul>
+<ul><li>parameter</li></ul>
 
 
 <a name="1JSFDocument"></a>
