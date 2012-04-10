@@ -343,7 +343,42 @@ Removes all documents from the collection, but leaves the indexes intact.
 
 
 <a name="1HttpCollectionParameter"></a>
+<b>PUT /_api/collection/<em>collection-identifier</em>/properties</b></tt> DEPRECATED: <tt><b>PUT /_api/collection/<em>collection-identifier</em>/parameter</b>
+
+Changes the properties of a collection. Expects an object with the attribute(s)
+
+<tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
+
+If returns an object with the attributes
+
+<tt>id</tt>: The identifier of the collection.
+
+<tt>name</tt>: The name of the collection.
+
+<tt>waitForSync</tt>: The new value.
+
+<b>Examples</b>
+
+
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/70109828/properties
+    { "waitForSync" : true }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "waitForSync": true,
+      "id": 70109828,
+      "journalSize": 134217728,
+      "status": 3,
+      "error": false
+    }
  
+
+
  <hr>
 
 
