@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's Http interface for collections.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/parameter</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionParameter">PUT /_api/collection/collection-identifier/parameter</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
+ <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionProperties">PUT /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
 
 
 
@@ -73,7 +73,12 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 It is possible to specify a name instead of an identifier. In this case the response will contain a field "Location" which contains the correct location.
 
-<b>GET /_api/collection/<em>collection-identifier</em>/properties</b></tt> DEPRECATED: <tt><b>GET /_api/collection/<em>collection-identifier</em>/parameter</b>
+<b>GET /_api/collection/<em>collection-identifier</em>/properties</b>
+
+Deprecated
+<b>GET /_api/collection/<em>collection-identifier</em>/parameter</b>
+
+
 
 In addition to the above, the result will always contain the <tt>waitForSync</tt> and the <tt>journalSize</tt> properties. This is achieved by forcing a load of the underlying collection.
 
@@ -342,8 +347,13 @@ Removes all documents from the collection, but leaves the indexes intact.
 
 
 
-<a name="1HttpCollectionParameter"></a>
-<b>PUT /_api/collection/<em>collection-identifier</em>/properties</b></tt> DEPRECATED: <tt><b>PUT /_api/collection/<em>collection-identifier</em>/parameter</b>
+<a name="1HttpCollectionProperties"></a>
+<b>PUT /_api/collection/<em>collection-identifier</em>/properties</b>
+
+Deprecated
+<b>PUT /_api/collection/<em>collection-identifier</em>/parameter</b>
+
+
 
 Changes the properties of a collection. Expects an object with the attribute(s)
 
