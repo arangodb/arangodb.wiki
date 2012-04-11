@@ -58,13 +58,14 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 
 The result is an objects describing the collection with the following attributes:
 
-<tt>id</tt>: The identifier of the collection.
+<ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
-<tt>name</tt>: The name of the collection.
 
-<tt>status</tt>: The status of the collection as number.
+<ul><li><tt>name</tt>: The name of the collection.</li></ul>
 
-<ul><li>1: new born collection</li><li>2: unloaded</li><li>3: loaded</li><li>4: in the process of being unloaded</li><li>5: deleted</li></ul>
+
+<ul><li><tt>status</tt>: The status of the collection as number.<ul><li>1: new born collection</li><li>2: unloaded</li><li>3: loaded</li><li>4: in the process of being unloaded</li><li>5: deleted</li></ul>
+</li></ul>
 
 
 Every other status indicates a corrupted collection.
@@ -82,33 +83,43 @@ Deprecated
 
 In addition to the above, the result will always contain the <tt>waitForSync</tt> and the <tt>journalSize</tt> properties. This is achieved by forcing a load of the underlying collection.
 
-<tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.</li></ul>
 
-<tt>journalSize</tt>: The maximal size of a journal / datafile.
+
+<ul><li><tt>journalSize</tt>: The maximal size of a journal / datafile.</li></ul>
+
 
 <b>GET /_api/collection/<em>collection-identifier</em>/count</b>
 
 In addition to the above, the result also contains the number of documents. Note that this will always load the collection into memory.
 
-<tt>count</tt>: The number of documents inside the collection.
+<ul><li><tt>count</tt>: The number of documents inside the collection.</li></ul>
+
 
 <b>GET /_api/collection/<em>collection-identifier</em>/figures</b>
 
 In addition to the above, the result also contains the number of documents and additional statistical information about the collection. Note that this will always load the collection into memory.
 
-<tt>count</tt>: The number of documents inside the collection.
+<ul><li><tt>count</tt>: The number of documents inside the collection.</li></ul>
 
-<tt>figures.alive.count</tt>: The number of living documents.
 
-<tt>figures.alive.size</tt>: The total size in bytes used by all living documents.
+<ul><li><tt>figures.alive.count</tt>: The number of living documents.</li></ul>
 
-<tt>figures.dead.count</tt>: The number of dead documents.
 
-<tt>figures.dead.size</tt>: The total size in bytes used by all dead documents.
+<ul><li><tt>figures.alive.size</tt>: The total size in bytes used by all living documents.</li></ul>
 
-<tt>figures.datafile.count</tt>: The number of active datafiles.
 
-<tt>journalSize</tt>: The maximal size of the journal in bytes.
+<ul><li><tt>figures.dead.count</tt>: The number of dead documents.</li></ul>
+
+
+<ul><li><tt>figures.dead.size</tt>: The total size in bytes used by all dead documents.</li></ul>
+
+
+<ul><li><tt>figures.datafile.count</tt>: The number of active datafiles.</li></ul>
+
+
+<ul><li><tt>journalSize</tt>: The maximal size of the journal in bytes.</li></ul>
+
 
 <b>Examples</b>
 
@@ -212,11 +223,14 @@ Using an identifier and requesting the figures of the collection:
 
 Creates an new collection with a given name. The request must contain an object with the following attributes.
 
-<tt>name</tt>: The name of the collection.
+<ul><li><tt>name</tt>: The name of the collection.</li></ul>
 
-<tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.
 
-<tt>journalSize</tt> (optional, default 32MB): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.
+<ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.</li></ul>
+
+
+<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineAvocado">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+
 
 <b>Examples</b>
 
@@ -249,13 +263,17 @@ Creates an new collection with a given name. The request must contain an object 
 
 Loads a collection into memory. On success an object with the following
 
-<tt>id</tt>: The identifier of the collection.
+<ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
-<tt>name</tt>: The name of the collection.
 
-<tt>count</tt>: The number of documents inside the collection.
+<ul><li><tt>name</tt>: The name of the collection.</li></ul>
 
-<tt>status</tt>: The status of the collection as number.
+
+<ul><li><tt>count</tt>: The number of documents inside the collection.</li></ul>
+
+
+<ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
+
 
 If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
@@ -290,11 +308,14 @@ It is possible to specify a name instead of an identifier.
 
 Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following
 
-<tt>id</tt>: The identifier of the collection.
+<ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
-<tt>name</tt>: The name of the collection.
 
-<tt>status</tt>: The status of the collection as number.
+<ul><li><tt>name</tt>: The name of the collection.</li></ul>
+
+
+<ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
+
 
 If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
@@ -359,15 +380,19 @@ Deprecated
 
 Changes the properties of a collection. Expects an object with the attribute(s)
 
-<tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.</li></ul>
+
 
 If returns an object with the attributes
 
-<tt>id</tt>: The identifier of the collection.
+<ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
-<tt>name</tt>: The name of the collection.
 
-<tt>waitForSync</tt>: The new value.
+<ul><li><tt>name</tt>: The name of the collection.</li></ul>
+
+
+<ul><li><tt>waitForSync</tt>: The new value.</li></ul>
+
 
 <b>Examples</b>
 
@@ -400,13 +425,16 @@ If returns an object with the attributes
 
 Renames a collection. Expects an object with the attribute(s)
 
-<tt>name</tt>: The new name.
+<ul><li><tt>name</tt>: The new name.</li></ul>
+
 
 If returns an object with the attributes
 
-<tt>id</tt>: The identifier of the collection.
+<ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
-<tt>name</tt>: The new name of the collection.
+
+<ul><li><tt>name</tt>: The new name of the collection.</li></ul>
+
 
 <b>Examples</b>
 
@@ -439,9 +467,11 @@ Deletes a collection identified by <em>collection-identified</em>.
 
 If the collection was successfully deleted then, an object is returned with the following attributes:
 
-<tt>error</tt>: <tt>false</tt>
+<ul><li><tt>error</tt>: <tt>false</tt></li></ul>
 
-<tt>id</tt>: The identifier of the deleted collection.
+
+<ul><li><tt>id</tt>: The identifier of the deleted collection.</li></ul>
+
 
 If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 

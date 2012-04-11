@@ -14,9 +14,6 @@
 
 ## Database Functions
 
-<ul><li>parameter</li></ul>
-
-
 <a name="1JSFDocument"></a>
 
 ### Database Document Functions

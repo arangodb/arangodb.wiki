@@ -63,9 +63,11 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, and the 
 
 The result is an objects describing the index with the following attributes:
 
-<tt>id</tt>: The identifier of the collection.
+<ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
-<tt>type</tt>: The type of the collection.
+
+<ul><li><tt>type</tt>: The type of the collection.</li></ul>
+
 
 All other attributes are type-dependent.
 
