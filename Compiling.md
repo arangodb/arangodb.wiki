@@ -136,14 +136,16 @@ In addition you will need the following libraries
 <ul><li>libev in version 3 or 4</li><li>Google's V8 engine</li><li>the GNU readline library</li><li>the GNU ncurses library in version 5 or 6</li><li>boost header files, at least version 1.33</li></ul>
 
 
+To compile Google V8 yourself, you will also need SCons.
+
 Some distributions, for example Centos 5, provide only very out-dated versions of FLEX, BISON, and the V8 engine. In that case you need to compile newer versions of the programs and/or libraries.
 
 Install or download the prerequisites
 
-<ul><li>boost development package (see www.boost.org)</li><li>Google's V8 engine (see code.google.com/p/v8)</li><li>libev (see software.schmorp.de/pkg/libev.html)</li></ul>
+<ul><li>boost development package (see www.boost.org)</li><li>Google's V8 engine (see code.google.com/p/v8)</li><li>SCons for compiling V8 (see www.scons.org)</li><li>libev (see software.schmorp.de/pkg/libev.html)</li></ul>
 
 
-if neccessary. Most linux systems already supply RPM or DEP for there packages. Please note that you have to install the development packages.
+if neccessary. Most linux systems already supply RPM or DEP for these packages. Please note that you have to install the development packages.
 
 <a name="1DownloadSourceDevel"></a>
 

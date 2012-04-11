@@ -46,7 +46,7 @@ For example:
 
 All documents contain two special fields, the document handle in <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
 
-All examples in the manual assume that you have created some example collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
+Some examples in the manual assume that you have created some example collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
 
 <b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
 

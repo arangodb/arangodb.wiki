@@ -1,6 +1,6 @@
 # Preparing the Examples
 
-All examples in the manuals assume that you have created the following collections:
+Some examples in the manuals assume that you have created the following collections:
 
 <ul><li>demo</li><li>five</li><li>geo</li></ul>
 
