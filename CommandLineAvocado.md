@@ -30,14 +30,18 @@ When using the command line version, you can simply supply the database director
 
 <b>--database.remove-on-drop <em>flag</em></b>
 
-If <tt>true</tt> and you drop a collection, then they directory and all associated datafiles will be removed from disk. If <tt>false</tt>, then they collection directory will be renamed to <tt>deleted-...</tt>, but remains on hard disk. To restore such a dropped collection, you can simple rename to the directory to <tt>collection-...</tt>. 
+If <tt>true</tt> and you drop a collection, then they directory and all associated datafiles will be removed from disk. If <tt>false</tt>, then they collection directory will be renamed to <tt>deleted-...</tt>, but remains on hard disk. To restore such a dropped collection, you can simple rename to the directory to <tt>collection-...</tt>.
+
+The default is <tt>true</tt>. 
 
 
 
 
 <b>--database.maximal-journal-size <em>size</em></b>
 
-Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document. 
+Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
+
+The default is <tt>32MB</tt>. 
 
 
 
@@ -55,7 +59,7 @@ Specifies the <em>port</em> for HTTP requests by the administrator. This will bi
 
 <b>--server.http-port <em>port</em></b>
 
-Specifies the <em>port</em> for HTTP requests by clients. This will bind to any address available.
+Specifies the <em>port</em> for HTTP requests by clients. This will bind to any address available. If you do not specify an admin port, then the http port will serve both client and administration request. If you have higher security requirements, you can use a special administration port.
 
 <b>--server.http-port <em>address</em>:<em>port</em></b>
 

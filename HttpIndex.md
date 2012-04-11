@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's Http interface for indexes.
 
 <hr>
 
- <ol><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ol><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/<em>collection-identifier</em>/<em>index-identifier</em></a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index/<em>collection-identifier</em></a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/<em>collection-identifier</em>/<em>index-identifier</em></a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index/<em>collection-identifier</em></a> </li></ol>
+ <ol><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ol><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/collection-identifier/index-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index/collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/collection-identifier/index-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index/collection-identifier</a> </li></ol>
 
 
 

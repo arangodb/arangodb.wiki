@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's REST interface for edges.
 
 <hr>
 
- <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /document/<em>document-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=<em>collection-identifier</em>&from=<em>from-handle</em>&to=<em>to-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /document/<em>document-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /document/<em>document-handle</em></a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /document/<em>document-handle</em></a> </li></ol>
+ <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /document/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /document/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /document/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /document/document-handle</a> </li></ol>
 
 
 
