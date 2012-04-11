@@ -2,7 +2,7 @@
 
 <hr>
 
- <ol><li>Querying and Managing Documents <ol><li><a href="RestDocument">REST Interface for Documents</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=<em>collection-identifier</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/<em>document-handle</em></a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=<em>collection-identifier</em></a> </li></ol>
+ <ol><li>Querying and Managing Documents <ol><li><a href="RestDocument">REST Interface for Documents</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=collection-identifier</a> </li></ol>
 
 
 
