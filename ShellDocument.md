@@ -99,6 +99,8 @@ The <tt>document</tt> method finds a document given it's identifier. It returns 
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
+An error is thrown if the document does not exists.
+
 The document must be part of the <em>collection</em>; otherwise, an error is thrown.
 
 <b><em>collection</em>.document(<em>document-handle</em>)</b>

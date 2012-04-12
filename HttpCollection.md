@@ -115,7 +115,10 @@ In addition to the above, the result also contains the number of documents and a
 <ul><li><tt>figures.dead.size</tt>: The total size in bytes used by all dead documents.</li></ul>
 
 
-<ul><li><tt>figures.datafile.count</tt>: The number of active datafiles.</li></ul>
+<ul><li><tt>figures.dead.deletion</tt>: The total number of deletion markers.</li></ul>
+
+
+<ul><li><tt>figures.datafiles.count</tt>: The number of active datafiles.</li></ul>
 
 
 <ul><li><tt>journalSize</tt>: The maximal size of the journal in bytes.</li></ul>
