@@ -51,6 +51,10 @@ The directory containing the collections and data-files. Defaults to <tt>/var/li
 
 When using the command line version, you can simply supply the database directory as argument.
 
+<b>Examples</b>
+
+
+
     > ./avocado --port 8529 /tmp/vocbase
     2011-12-05T09:58:31Z  [2690] INFO AvocadoDB (version 1 (9711)) is ready for business
     2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
