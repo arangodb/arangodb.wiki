@@ -292,6 +292,10 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
 ## Edges Queries
 
 <a name="1SimpleQueryEdges"></a>
+<b><em>edge-collection</em>.edges(<em>vertex</em>)</b>
+
+The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <em>vertex</em>.
+
 <b><em>edge-collection</em>.edges(<em>vertices</em>)</b>
 
 The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <em>vertices</em>.
@@ -310,6 +314,10 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending i
 
 
 <a name="1SimpleQueryInEdges"></a>
+<b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b>
+
+The <tt>edges</tt> operator finds all edges ending in (inbound) <em>vertex</em>.
+
 <b><em>edge-collection</em>.inEdges(<em>vertices</em>)</b>
 
 The <tt>edges</tt> operator finds all edges ending in (inbound) a document from <em>vertices</em>.
@@ -330,6 +338,10 @@ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from 
 
 
 <a name="1SimpleQueryOutEdges"></a>
+<b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b>
+
+The <tt>edges</tt> operator finds all edges starting from (outbound) <em>vertices</em>.
+
 <b><em>edge-collection</em>.outEdges(<em>vertices</em>)</b>
 
 The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <em>vertices</em>.
