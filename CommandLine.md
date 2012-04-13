@@ -2,7 +2,7 @@
 
 <hr>
 
- <ol><li>configuration </li><li>daemon </li><li>gid </li><li>help </li><li>pid-file </li><li>uid </li><li>version </li></ol>
+ <ol><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li><li><a href="CommandLine#wiki-1CommandLineShowIoBackends">show-io-backends</a> </li></ol>
 
 
 
@@ -13,6 +13,37 @@
 <a name="1GeneralOptions"></a>
 
 ## General Options
+
+<a name="1CommandLineHelp"></a>
+
+
+<b>--help</b>
+
+<b>-h</b>
+
+Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
+
+
+ <hr>
+
+
+
+<a name="1CommandLineVersion"></a>
+
+
+<b>--version</b>
+
+<b>-v</b>
+
+Prints the version of the server and exits. 
+
+
+ <hr>
+
+
+
+<a name="1CommandLineConfiguration"></a>
+
 
 <b>--configuration <em>filename</em></b>
 
@@ -59,42 +90,28 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 
+<a name="1CommandLineDaemon"></a>
 <b>--daemon</b>
 
 Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
-<b>--gid <em>gid</em></b>
-
-The name (identity) of the group the server will run as. If this parameter is not specified, then the server will not attempt to change its GID, so that the GID the server runs as will be the primary group of the user who started the server. If this parameter is specified, then the server will change its GID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files).
-
-This parameter is related to the parameter uid. 
+<hr>
 
 
 
+<a name="1CommandLineSupervisor"></a>
 
-<b>--help</b>
-
-<b>-h</b>
-
-Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
-
-
-
-
-<b>--pid-file <em>filename</em></b>
-
-The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
-
-
-
-
-<b>--show-io-backends</b>
-
-If this option is specified, then the server will list available backends and exit. This option is useful only when used in conjunction with the option scheduler.backend. An integer is returned (which is platform dependent) which indicates available backends on your platform. See libev for further details and for the meaning of the integer returned. This describes the allowed integers for <tt>scheduler.backend</tt>, see <a href="CommandLineScheduler">here</a> for details.
 
 <b>--supervisor</b>
 
 Executes the server in supervisor mode. In the event that the server unexpectedly terminates due to an internal error, the supervisor will automatically restart the server. Setting this flag automatically implies that the server will run as a daemon. Note that, as with the daemon flag, this flag requires that the pid-file parameter will set.
+
+<hr>
+
+
+
+<a name="1CommandLineUid"></a>
+
 
 <b>--uid <em>uid</em></b>
 
@@ -105,18 +122,40 @@ Observe that this parameter cannot be used to bypass operating system security. 
 
 
 
-<b>--version</b>
-
-<b>-v</b>
-
-Prints the version of the server and exits. 
+<a name="1CommandLineGid"></a>
 
 
+<b>--gid <em>gid</em></b>
 
+The name (identity) of the group the server will run as. If this parameter is not specified, then the server will not attempt to change its GID, so that the GID the server runs as will be the primary group of the user who started the server. If this parameter is specified, then the server will change its GID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files).
+
+This parameter is related to the parameter uid. 
+
+
+
+
+<a name="1CommandLinePidFile"></a>
+
+
+<b>--pid-file <em>filename</em></b>
+
+The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
+
+
+
+
+<a name="1CommandLineShowIoBackends"></a>
+
+
+<b>--show-io-backends</b>
+
+If this option is specified, then the server will list available backends and exit. This option is useful only when used in conjunction with the option scheduler.backend. An integer is returned (which is platform dependent) which indicates available backends on your platform. See libev for further details and for the meaning of the integer returned. This describes the allowed integers for <tt>scheduler.backend</tt>, see <a href="CommandLineScheduler">here</a> for details.
 
 <hr>
 
- Next steps:
+
+
+Next steps:
 
 <ol><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a> </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a> </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a> </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ol>
 
