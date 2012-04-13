@@ -125,7 +125,7 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
 
 
 
-<b>save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
+<b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
 
 Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
