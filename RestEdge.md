@@ -4,7 +4,7 @@ This is an introduction to AvocadoDB's REST interface for edges.
 
 <hr>
 
- <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /document/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /document/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /document/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /document/document-handle</a> </li></ol>
+ <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeEdges">GET /edges/collection-identifier?vertex=vertex-handle&directory=direction</a> </li></ol>
 
 
 
@@ -20,7 +20,7 @@ This is an introduction to AvocadoDB's REST interface for edges.
 
 ## Documents, Identifiers, Handles
 
-<b>Edges</b>: Edges in AvocadoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_form</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
+<b>Edge</b>: Edges in AvocadoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_form</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
 
 
 
@@ -127,6 +127,26 @@ See <a href="RestDocument">REST Interface for Documents</a> for details.
 <a name="1RestEdgeHead"></a>
 <b>HEAD /document/<em>document-handle</em></b>
 
-See <a href="RestDocument">REST Interface for Documents</a> for details. 
+See <a href="RestDocument">REST Interface for Documents</a> for details.
+
+<hr>
+
+
+
+<a name="1RestEdgeEdges"></a>
+<b>GET /edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=any</b>
+
+Returns the list of edges starting or ending in the vertex identified by <em>vertex-handle</em>.
+
+<b>GET /edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=in</b>
+
+Returns the list of edges ending in the vertex identified by <em>vertex-handle</em>.
+
+<b>GET /edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=out</b>
+
+Returns the list of edges starting in the vertex identified by <em>vertex-handle</em>. 
+
+
+ 
 
 

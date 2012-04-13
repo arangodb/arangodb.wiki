@@ -10,9 +10,6 @@
 
 ## Database Functions
 
-
-
-
 <a name="1JSFDocument"></a>
 
 ### Database Document Functions
@@ -132,11 +129,14 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
 
 Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
-    avocado> id = db.examples.save({ Hallo : "World" });
-    "148759:5437094"
-    
-    avocado> db.examples.document(id);
-    { "Hallo" : "World", "_id" : "148759:5437094" }
+    avocado> v1 = db.vertex.save({ name : "vertex 1" });
+    { "_id" : "86294/1528086", "_rev" : 1528086 }
+    avocado> v2 = db.vertex.save({ name : "vertex 2" });
+    { "_id" : "86294/1593622", "_rev" : 1593622 }
+    avocado> e1 = edges.relation.save(v1, v2, { label : "knows" });
+    { "_id" : "1659158/3100950", "_rev" : 3100950 }
+    avocado> edges._document(e1);
+    { "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }
  
 
 
@@ -316,9 +316,6 @@ Returns a list of all indexes defined for the collection.
 ### Query Building Functions
 
 A complete list of the available query building functions can be found <a href="SimpleQueries">here</a>.
-
-
-
 
 <a name="1JSFQueryExecuting"></a>
 

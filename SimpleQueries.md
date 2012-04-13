@@ -22,7 +22,6 @@ Simple queries can be used if the query condition is straight forward simple, i.
 ## Queries
 
 <a name="1SimpleQueryDocument"></a>
- 
  <hr>
 
 
@@ -301,8 +300,8 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending i
 
 
 
-    avocado> edges.edges-collection.edges("195189:1702517");
-    [ { _id : 2030197:3537525, _rev : 3537525, _from : 195189:1702517, _to : 195189:1833589, label : knows } ]
+    avocado> edges.relation.edges("86294/1593622");
+    [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
  
 
 
@@ -319,8 +318,10 @@ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from 
 
 
 
-    avocado> edges.edges-collection.edges("195189:1702517");
-    [ { _id : 2030197:3537525, _rev : 3537525, _from : 195189:1702517, _to : 195189:1833589, label : knows } ]
+    avocado> edges.relation.inEdges("86294/1528086");
+    [ ]
+    avocado> edges.relation.inEdges("86294/1593622");
+    [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
  
 
 
@@ -337,8 +338,10 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) a document 
 
 
 
-    avocado> edges.edges-collection.inEdges("195189:1702517");
-    [ { _id : 2030197:3537525, _rev : 3537525, _from : 195189:1702517, _to : 195189:1833589, label : knows } ]
+    avocado> edges.relation.outEdges("86294/1528086");
+    [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
+    avocado> edges.relation.outEdges("86294/1593622");
+    [ ]
  
 
 

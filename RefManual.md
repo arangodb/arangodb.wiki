@@ -10,7 +10,7 @@
 
 
   </li><li><a href="OTWP">Over the Wire Protocol</a> <ol><li><a href="RestDocument">REST Interface for Documents</a> </li><li><a href="RestEdge">REST Interface for Edges</a> </li><li><a href="HttpCollection">HTTP Interface for Collections</a> </li><li><a href="HttpIndex">HTTP Interface for Indexes</a> </li><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> </li></ol>
-</li><li>Shell Commands <ol><li><a href="ShellDocument">AvocadoDB Interface for Documents</a> </li><li><a href="ShellCollection">AvocadoDB Interface for Collections</a> </li></ol>
+</li><li>Shell Commands <ol><li><a href="ShellDocument">AvocadoDB Interface for Documents</a> </li><li><a href="ShellEdge">AvocadoDB Interface for Edges</a> </li><li><a href="ShellCollection">AvocadoDB Interface for Collections</a> </li></ol>
 </li></ol>
 
 

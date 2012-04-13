@@ -36,6 +36,41 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 
 ### Configuration
 
+<b><em>collection</em>.properties()</b>
+
+Returns an object containing all collection properties.
+
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
+
+
+<ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
+
+
+<b><em>collection</em>.properties(<em>properties</em>)</b>
+
+Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
+
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
+
+
+Note that it is not possible to change the journal size after creation.
+
+<b>Examples</b>
+
+
+
+Read all properties
+
+    avocado> db.examples.properties()
+    { "waitForSync" : false, "journalSize" : 33554432 }
+
+
+Change a property
+
+    avocado> db.examples.properties({ waitForSync : false })
+    { "waitForSync" : false, "journalSize" : 33554432 }
+ 
+
 
 
 

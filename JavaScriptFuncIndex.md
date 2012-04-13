@@ -36,7 +36,7 @@
 
 ### Query Building Functions
 
-<ul><li><a href="group#wiki-#wiki-VocBase#wiki-1gaf75ec626c832ac0200e57265dc97693d">all</a></li><li>document</li><li>ref JS_SelectQuery "select"</li></ul>
+<ul><li><a href="group#wiki-#wiki-VocBase#wiki-1gaf75ec626c832ac0200e57265dc97693d">all</a></li><li>ref JS_SelectQuery "select"</li></ul>
 
 
 <a name="1JSFGlobal"></a>
