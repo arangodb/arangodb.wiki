@@ -23,6 +23,8 @@ String substitution patterns, which can be used in <em>format</em>.
 
 
 
+ <hr>
+
 
 
 <a name="1JSModuleConsoleError"></a>
@@ -30,6 +32,8 @@ String substitution patterns, which can be used in <em>format</em>.
 
 Formats the arguments according to <em>format</em> and logs the result as error message. 
 
+
+ <hr>
 
 
 
@@ -39,6 +43,8 @@ Formats the arguments according to <em>format</em> and logs the result as error 
 Formats the arguments according to <em>format</em> and logs the result as info message. 
 
 
+ <hr>
+
 
 
 <a name="1JSModuleConsoleLog"></a>
@@ -46,6 +52,8 @@ Formats the arguments according to <em>format</em> and logs the result as info m
 
 Formats the arguments according to <em>format</em> and logs the result as log message. 
 
+
+ <hr>
 
 
 

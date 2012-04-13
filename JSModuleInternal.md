@@ -4,7 +4,7 @@ The following functions are used internally.
 
 <hr>
 
- <ol><li><a href="JSModuleInternal#wiki-1JSModuleInternalExecute">internal.execute</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalLoad">internal.load</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalLog">internal.log</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalLogLevel">internal.logLevel</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalOutput">internal.output</a> </li><li>JSModuleInternalProcessStat "internal.processStat" </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalRead">internal.read</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalSPrintF">internal.sprintf</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalTime">internal.time</a> </li></ol>
+ <ol><li><a href="JSModuleInternal#wiki-1JSModuleInternalExecute">internal.execute</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalLoad">internal.load</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalLog">internal.log</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalLogLevel">internal.logLevel</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalOutput">internal.output</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalProcessStat">internal.processStat</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalRead">internal.read</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalSPrintF">internal.sprintf</a> </li><li><a href="JSModuleInternal#wiki-1JSModuleInternalTime">internal.time</a> </li></ol>
 
 
 
@@ -20,6 +20,8 @@ Executes the <em>script</em> with the <em>sandbox</em> as context. Global variab
 If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current context. 
 
 
+ <hr>
+
 
 
 <a name="1JSModuleInternalLoad"></a>
@@ -27,6 +29,8 @@ If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current context
 
 Reads in a files and executes the contents in the current context. 
 
+
+ <hr>
 
 
 
@@ -40,6 +44,8 @@ Valid log-level are:
 <ul><li>fatal</li><li>error</li><li>warning</li><li>info</li><li>debug</li><li>trace </li></ul>
 
 
+
+ <hr>
 
 
 
@@ -64,6 +70,8 @@ Changes the current log-level. Valid log-level are:
  
 
 
+ <hr>
+
 
 
 <a name="1JSModuleInternalOutput"></a>
@@ -76,6 +84,49 @@ Outputs the arguments to standard output.
  
 
 
+ <hr>
+
+
+
+<a name="1JSModuleInternalProcessStat"></a>
+<b>internal.processStat()</b>
+
+Returns information about the current process:
+
+<ul><li>minorPageFaults: The number of minor faults the process has made which have not required loading a memory page from disk.</li></ul>
+
+
+<ul><li>majorPageFaults: The number of major faults the process has made which have required loading a memory page from disk.</li></ul>
+
+
+<ul><li>userTime: Amount of time that this process has been scheduled in user mode, measured in clock ticks.</li></ul>
+
+
+<ul><li>systemTime: Amount of time that this process has been scheduled in kernel mode, measured in clock ticks.</li></ul>
+
+
+<ul><li>numberThreads: Number of threads in this process.</li></ul>
+
+
+<ul><li>residentSize: Resident Set Size: number of pages the process has in real memory. This is just the pages which count toward text, data, or stack space. This does not include pages which have not been demand-loaded in, or which are swapped out.</li></ul>
+
+
+<ul><li>virtualSize: Virtual memory size in bytes.</li></ul>
+
+
+    avocado> require("internal").processStat();
+    { minorPageFaults : 2683, \t
+      majorPageFaults : 0,
+      userTime : 26,
+      systemTime : 7,
+      numberThreads : 4,
+      residentSize : 2288,
+      virtualSize : 55861248 }
+ 
+
+
+ <hr>
+
 
 
 <a name="1JSModuleInternalRead"></a>
@@ -84,6 +135,8 @@ Outputs the arguments to standard output.
 Reads in a files and returns the content as string. 
 
 
+ <hr>
+
 
 
 <a name="1JSModuleInternalSPrintF"></a>
@@ -91,6 +144,8 @@ Reads in a files and returns the content as string.
 
 Formats the arguments according to the format string <em>format</em>. 
 
+
+ <hr>
 
 
 
