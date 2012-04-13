@@ -4,7 +4,10 @@ This is an introduction to AvocadoDB's Http interface for collections.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionProperties">PUT /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
+ <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionConstructor">Creating and Deleting Collections</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li></ol>
+</li><li><a href="HttpCollection#wiki-1HttpCollectionReading">Getting Information about a Collection</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a>  </li><li>HttpCollectionChanging <ol><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionProperties">PUT /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
+</li></ol>
+</li></ol>
 
 
 
@@ -52,6 +55,136 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 <a name="1HttpCollectionHttp"></a>
 
 ## Working with Collections using HTTP
+
+<a name="1HttpCollectionConstructor"></a>
+
+### Creating and Deleting Collections
+
+<a name="1HttpCollectionCreate"></a>
+<b>POST /_api/collection</b>
+
+Creates an new collection with a given name. The request must contain an object with the following attributes.
+
+<ul><li><tt>name</tt>: The name of the collection.</li></ul>
+
+
+<ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.</li></ul>
+
+
+<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineAvocado">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+
+
+<b>Examples</b>
+
+
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/collection
+    { "name" : "UnitTestsCollectionBasics" }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    location: /_api/collection/179665369
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "waitForSync": false,
+      "id": 179665369,
+      "status": 3,
+      "error": false
+    }
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionDelete"></a>
+<b>DELETE /_api/collection/<em>collection-identifier</em></b>
+
+Deletes a collection identified by <em>collection-identified</em>.
+
+If the collection was successfully deleted then, an object is returned with the following attributes:
+
+<ul><li><tt>error</tt>: <tt>false</tt></li></ul>
+
+
+<ul><li><tt>id</tt>: The identifier of the deleted collection.</li></ul>
+
+
+If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+It is possible to specify a name instead of an identifier.
+
+<b>Examples</b>
+
+
+
+Using an identifier:
+
+    > curl -X DELETE --dump - http://localhost:8529/_api/collection/101711425
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "code": 200,
+      "id": 101711425,
+      "error": false
+    }
+
+
+Using a name:
+
+    > curl -X DELETE --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "code": 200,
+      "id": 103022145,
+      "error": false
+    }
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionTruncate"></a>
+<b>PUT /_api/collection/<em>collection-identifier</em>/truncate</b>
+
+Removes all documents from the collection, but leaves the indexes intact.
+
+<b>Examples</b>
+
+
+
+    > curl -X PUT --dump - http://localhost:8529/_api/collection/56478340/truncate
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "id": 56478340,
+      "status": 3,
+      "error": false
+    }
+ 
+
+
+ <hr>
+
+
+
+<a name="1HttpCollectionReading"></a>
+
+### Getting Information about a Collection
 
 <a name="1HttpCollectionRead"></a>
 <b>GET /_api/collection/<em>collection-identifier</em></b>
@@ -221,45 +354,9 @@ Using an identifier and requesting the figures of the collection:
 
 
 
-<a name="1HttpCollectionCreate"></a>
-<b>POST /_api/collection</b>
+<a name="1HttpCollectionChange"></a>
 
-Creates an new collection with a given name. The request must contain an object with the following attributes.
-
-<ul><li><tt>name</tt>: The name of the collection.</li></ul>
-
-
-<ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.</li></ul>
-
-
-<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineAvocado">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
-
-
-<b>Examples</b>
-
-
-
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/collection
-    { "name" : "UnitTestsCollectionBasics" }
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    location: /_api/collection/179665369
-    
-    {
-      "name": "UnitTestsCollectionBasics",
-      "code": 200,
-      "waitForSync": false,
-      "id": 179665369,
-      "status": 3,
-      "error": false
-    }
- 
-
-
- <hr>
-
-
+### Modifying a Collection
 
 <a name="1HttpCollectionLoad"></a>
 <b>PUT /_api/collection/<em>collection-identifier</em>/load</b>
@@ -336,34 +433,6 @@ If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is re
       "code": 200,
       "id": 57765693,
       "status": 4,
-      "error": false
-    }
- 
-
-
- <hr>
-
-
-
-<a name="1HttpCollectionTruncate"></a>
-<b>PUT /_api/collection/<em>collection-identifier</em>/truncate</b>
-
-Removes all documents from the collection, but leaves the indexes intact.
-
-<b>Examples</b>
-
-
-
-    > curl -X PUT --dump - http://localhost:8529/_api/collection/56478340/truncate
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "name": "UnitTestsCollectionBasics",
-      "code": 200,
-      "id": 56478340,
-      "status": 3,
       "error": false
     }
  
@@ -454,60 +523,6 @@ If returns an object with the attributes
       "code": 200,
       "id": 59230852,
       "status": 3,
-      "error": false
-    }
- 
-
-
- <hr>
-
-
-
-<a name="1HttpCollectionDelete"></a>
-<b>DELETE /_api/collection/<em>collection-identifier</em></b>
-
-Deletes a collection identified by <em>collection-identified</em>.
-
-If the collection was successfully deleted then, an object is returned with the following attributes:
-
-<ul><li><tt>error</tt>: <tt>false</tt></li></ul>
-
-
-<ul><li><tt>id</tt>: The identifier of the deleted collection.</li></ul>
-
-
-If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
-
-It is possible to specify a name instead of an identifier.
-
-<b>Examples</b>
-
-
-
-Using an identifier:
-
-    > curl -X DELETE --dump - http://localhost:8529/_api/collection/101711425
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "code": 200,
-      "id": 101711425,
-      "error": false
-    }
-
-
-Using a name:
-
-    > curl -X DELETE --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "code": 200,
-      "id": 103022145,
       "error": false
     }
  
