@@ -88,9 +88,13 @@ or
 when starting up the server. Note that, the word <tt>none</tt> is case-insensitive. 
 
 
+ <hr>
+
 
 
 <a name="1CommandLineDaemon"></a>
+
+
 <b>--daemon</b>
 
 Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
@@ -120,6 +124,8 @@ The name (identity) of the user the server will run as. If this parameter is not
 Observe that this parameter cannot be used to bypass operating system security. In general, this parameter (and its corresponding relative gid) can lower privileges but not raise them. 
 
 
+ <hr>
+
 
 
 <a name="1CommandLineGid"></a>
@@ -132,6 +138,8 @@ The name (identity) of the group the server will run as. If this parameter is no
 This parameter is related to the parameter uid. 
 
 
+ <hr>
+
 
 
 <a name="1CommandLinePidFile"></a>
@@ -141,6 +149,8 @@ This parameter is related to the parameter uid.
 
 The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
 
+
+ <hr>
 
 
 
