@@ -62,7 +62,7 @@ Normally the paramaters are passed to the callback as strings. You can use the <
 <a name="1JSModuleActionsResultError"></a>
 <b>actions.resultError(<em>req</em>, <em>res</em>, <em>code</em>, <em>errorNum</em>, <em>errorMessage</em>, <em>headers</em>, <em>keyvals</em>)</b>
 
-The functions generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message <em>errorMessage</em>, <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing <em>code</em>, <tt>errorNum</tt> containing <em>errorNum</em>, and $LIT{errorMessage} containing the error message <em>errorMessage</em>. <em>keyvals</em> are mixed into the result. 
+The functions generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message <em>errorMessage</em>, <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing <em>code</em>, <tt>errorNum</tt> containing <em>errorNum</em>, and <tt>errorMessage</tt> containing the error message <em>errorMessage</em>. <em>keyvals</em> are mixed into the result. 
 
 
  <hr>
@@ -74,6 +74,8 @@ The functions generates an error response. The response body is an array with an
 
 Returns the error message for an error code. 
 
+
+ <hr>
 
 
 
