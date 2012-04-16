@@ -4,7 +4,9 @@
 
 
 
-  </li><li><a href="JSModules">JavaScript Modules</a> <ol><li><a href="JSModuleActions">Module "actions"</a> </li><li><a href="JSModuleConsole">Module "console"</a> </li><li><a href="JSModuleFs">Module "fs"</a> </li><li><a href="JSModuleGraph">Module "graph"</a> </li><li><a href="JSModuleInternal">Module "internal"</a> </li></ol>
+  </li><li><a href="JSModules">JavaScript Modules</a> <ol><li>User Modules <ol><li><a href="JSModuleGraph">Module "graph"</a> </li></ol>
+</li><li>System Modules <ol><li><a href="JSModuleActions">Module "actions"</a> </li><li><a href="JSModuleConsole">Module "console"</a> </li><li><a href="JSModuleFs">Module "fs"</a> </li><li><a href="JSModuleInternal">Module "internal"</a> </li></ol>
+</li></ol>
 </li><li><a href="Indexes">Indexes</a> <ol><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
 
 

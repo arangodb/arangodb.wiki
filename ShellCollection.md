@@ -1,0 +1,468 @@
+# AvocadoDB Interface for Collections
+
+This is an introduction to AvocadoDB's interface for collections.
+
+<hr>
+
+ <ol><li><a href="ShellCollection#wiki-1ShellCollectionIntro">Collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionResource">Address of a Collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionShell">Working with Collections</a> <ol><li><a href="ShellCollection#wiki-1ShellCollectionCollectionMethods">Collection Methods</a> <ol><li><a href="ShellCollection#wiki-1ShellCollectionDrop">collection.drop()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncate">collection.truncate()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionProperties">collection.properties()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionFigures">collection.figures()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionLoad">collection.load()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.unload()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.rename(new-name)</a> </li></ol>
+</li><li><a href="ShellCollection#wiki-1ShellCollectionDatabaseMethods">Database Methods</a> <ol><li><a href="ShellCollection#wiki-1ShellCollectionRead">db._collection(collection-identifier)</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionCreate">db._create(collection-name, properties)</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadAll">db._collections()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadShortCut">db.collection-name</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionDropDb">db._drop(collection)</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncateDb">db._truncate(collection)</a> </li></ol>
+</li></ol>
+
+
+
+  </li></ol>
+
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionIntro"></a>
+
+## Collections
+
+<b>Collection</b>: A collection consists of documents. It is uniquely identified by it's collection identifier. It also has a unique name. 
+
+
+
+
+<b>Collection Identifier</b>: A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
+
+
+
+
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> and <tt>-</tt>. However, the first character must be a letter. 
+
+
+
+
+<a name="1ShellCollectionResource"></a>
+
+## Address of a Collection
+
+All collections in AvocadoDB have an unique identifier. This collection identifier identifies a collection and is managed by AvocadoDB. Each collection, in addition, has a unique name. This name is managed by the user. The interface allows you to access the collections as:
+
+<tt>db._collection(<em>collection-identifier</em>)</tt>
+
+or
+
+<tt>db._collection(<em>collection-name</em>)</tt>
+
+For example: Assume that the collection identifier is <tt>7254820</tt> and the name is <tt>demo</tt>, then the collection can be accessed as:
+
+<tt>db._collection("demo")</tt>
+
+or
+
+<tt>db._collection(7254820)</tt>
+
+If no collection with such a name or identifier exists, then <tt>null</tt> is returned.
+
+There is a short-cut
+
+<tt>db.<em>collection-name</em></tt>
+
+This call will either return the collection named <em>collection-name</em> or create a new one which that name and a set of default properties.
+
+<a name="1ShellCollectionShell"></a>
+
+## Working with Collections
+
+<a name="1ShellCollectionCollectionMethods"></a>
+
+### Collection Methods
+
+<a name="1ShellCollectionDrop"></a>
+<b><em>collection</em>.drop()</b>
+
+Drops a <em>collection</em> and all its indexes.
+
+<b>Examples</b>
+
+
+
+Drops a collection:
+
+    avocado> col = db.examples;
+    [AvocadoCollection 109757, "examples" (status unloaded)]
+    avocado> col.drop()
+    avocado> col;
+    [AvocadoCollection 109757, "examples" (status deleted)]
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionTruncate"></a>
+<b><em>collection</em>.truncate()</b>
+
+Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
+
+<b>Examples</b>
+
+
+
+Truncates a collection:
+
+    avocado> col = db.examples;
+    [AvocadoCollection 91022, "examples" (status new born)]
+    avocado> col.save({ "Hallo" : "World" });
+    { "_id" : "91022/1532814", "_rev" : 1532814 }
+    avocado> col.count();
+    1
+    avocado> col.truncate();
+    avocado> col.count();
+    0
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionProperties"></a>
+<b><em>collection</em>.properties()</b>
+
+Returns an object containing all collection properties.
+
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
+
+
+<ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
+
+
+<b><em>collection</em>.properties(<em>properties</em>)</b>
+
+Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
+
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
+
+
+Note that it is not possible to change the journal size after creation.
+
+<b>Examples</b>
+
+
+
+Read all properties
+
+    avocado> db.examples.properties()
+    { "waitForSync" : false, "journalSize" : 33554432 }
+
+
+Change a property
+
+    avocado> db.examples.properties({ waitForSync : false })
+    { "waitForSync" : false, "journalSize" : 33554432 }
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionFigures"></a>
+<b><em>collection</em>.figures()</b>
+
+Returns an object containing all collection figures.
+
+<ul><li><tt>alive.count</tt>: The number of living documents.</li></ul>
+
+
+<ul><li><tt>alive.size</tt>: The total size in bytes used by all living documents.</li></ul>
+
+
+<ul><li><tt>dead.count</tt>: The number of dead documents.</li></ul>
+
+
+<ul><li><tt>dead.size</tt>: The total size in bytes used by all dead documents.</li></ul>
+
+
+<ul><li><tt>dead.deletion</tt>: The total number of deletion markers.</li></ul>
+
+
+<ul><li><tt>datafiles.count</tt>: The number of active datafiles. <b>Examples</b>
+
+</li></ul>
+
+
+    avocado> db.demo.figures()
+    { "numberDatafiles" : 1, "numberAlive" : 1, "numberDead" : 1, "sizeAlive" : 24, "sizeDead" : 24, "numberDeletion" : 1 }
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionLoad"></a>
+<b><em>collection</em>.load()</b>
+
+Loads a collection into memory.
+
+<b>Examples</b>
+
+
+
+    avocado> col = db.example;
+    [AvocadoCollection 164208316, "example" (status unloading)]
+    avocado> col.load();
+    avocado> col;
+    [AvocadoCollection 164208316, "example" (status loaded)]
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionUnload"></a>
+<b><em>collection</em>.unload()</b>
+
+Starts unloading a collection into memory. Note that unloading is deferred until all query have finished.
+
+<b>Examples</b>
+
+
+
+    avocado> col = db.example;
+    [AvocadoCollection 164208316, "example" (status loaded)]
+    avocado> col.unload();
+    avocado> col;
+    [AvocadoCollection 164208316, "example" (status unloaded)]
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionRename"></a>
+<b><em>collection</em>.rename(<em>new-name</em>)</b>
+
+Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. If it is an error is thrown.
+
+<b>Examples</b>
+
+
+
+    avocado> c = db.example;
+    [AvocadoCollection 68519, "example" (status new born)]
+    avocado> c.rename("better-example");
+    avocado> c;
+    [AvocadoCollection 68519, "better-example" (status new born)]
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionDatabaseMethods"></a>
+
+### Database Methods
+
+<a name="1ShellCollectionRead"></a>
+<b>db._collection(<em>collection-identifier</em>)</b>
+
+Returns the collection with the given identifier or null if no such collection exists.
+
+<b>db._collection(<em>collection-name</em>)</b>
+
+Returns the collection with the given name or null if no such collection exists.
+
+<b>Examples</b>
+
+
+
+Get a collection by name:
+
+    avocado> db._collection("demo");
+    [AvocadoCollection 145387, "demo" (status loaded)]
+
+
+Get a collection by id:
+
+    avocado> db._collection(145387);
+    [AvocadoCollection 145387, "demo" (status loaded)]
+
+
+Unknown collection:
+
+    avocado> db._collection("unknown")
+    null
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionCreate"></a>
+<b>db._create(<em>collection-name</em>)</b>
+
+Creates a new collection named <em>collection-name</em>. If the collection name already exists, than an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+
+<b>db._create(<em>collection-name</em>, <em>properties</em>)</b>
+
+<em>properties</em> must be an object, with the following attribues:
+
+<ul><li><tt>waitForSync</tt> (optional, default <tt>false</tt>): If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
+
+
+<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineAvocado">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+
+
+<b>Examples</b>
+
+
+
+With defaults:
+
+    avocado> c = db._create("cars");
+    [AvocadoCollection 111137, "cars" (status loaded)]
+    avocado> c.properties()
+    { "waitForSync" : false, "journalSize" : 33554432 }
+
+
+With properties:
+
+    avocado> c = db._create("cars", { waitForSync : true, journalSize : 1024 * 1204 });
+    [AvocadoCollection 96384, "cars" (status loaded)]
+    avocado> c.properties()
+    { "waitForSync" : true, "journalSize" : 1232896 }
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionReadAll"></a>
+<b>db._collections()</b>
+
+Returns all collections of the given database.
+
+<b>Examples</b>
+
+
+
+    avocado> db.examples.load();
+    avocado> var d = db.demo;
+    avocado> db._collections();
+    [[AvocadoCollection 96393, "examples" (status loaded)], [AvocadoCollection 1407113, "demo" (status new born)]]
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionReadShortCut"></a>
+<b>db.<em>collection-name</em></b>
+
+Returns the collection with the given <em>collection-name</em>. If no such collection exists, create a collection named <em>collection-name</em> with the default properties.
+
+<b>Examples</b>
+
+
+
+    avocado> db.examples;
+    [AvocadoCollection 110371, "examples" (status new born)]
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionDropDb"></a>
+<b>db._drop(<em>collection</em>)</b>
+
+Drops a <em>collection</em> and all its indexes.
+
+<b>db._drop(<em>collection-identifier</em>)</b>
+
+Drops a collection identified by <em>collection-identifier</em> and all its indexes. No error is thrown if there is no such collection.
+
+<b>db._drop(<em>collection-name</em>)</b>
+
+Drops a collection named <em>collection-name</em> and all its indexes. No error is thrown if there is no such collection.
+
+<b>Examples</b>
+
+
+
+Drops a collection:
+
+    avocado> col = db.examples;
+    [AvocadoCollection 109757, "examples" (status unloaded)]
+    avocado> db._drop(col)
+    avocado> col;
+    [AvocadoCollection 109757, "examples" (status deleted)]
+
+
+Drops a collection identified by name:
+
+    avocado> col = db.examples;
+    [AvocadoCollection 85198, "examples" (status new born)]
+    avocado> db._drop("examples");
+    avocado> col;
+    [AvocadoCollection 85198, "examples" (status deleted)]
+ 
+
+
+ <hr>
+
+
+
+<a name="1ShellCollectionTruncateDb"></a>
+<b>db._truncate(<em>collection</em>)</b>
+
+Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
+
+<b>db._truncate(<em>collection-identifier</em>)</b>
+
+Truncates a collection identified by <em>collection-identified</em>. No error is thrown if there is no such collection.
+
+<b>db._truncate(<em>collection-name</em>)</b>
+
+Truncates a collection named <em>collection-name</em>. No error is thrown if there is no such collection.
+
+<b>Examples</b>
+
+
+
+Truncates a collection:
+
+    avocado> col = db.examples;
+    [AvocadoCollection 91022, "examples" (status new born)]
+    avocado> col.save({ "Hallo" : "World" });
+    { "_id" : "91022/1532814", "_rev" : 1532814 }
+    avocado> col.count();
+    1
+    avocado> db._truncate(col);
+    avocado> col.count();
+    0
+
+
+Truncates a collection identified by name:
+
+    avocado> col = db.examples;
+    [AvocadoCollection 91022, "examples" (status new born)]
+    avocado> col.save({ "Hallo" : "World" });
+    { "_id" : "91022/1532814", "_rev" : 1532814 }
+    avocado> col.count();
+    1
+    avocado> db._truncate("examples");
+    avocado> col.count();
+    0
+ 
+
+
+ 
+
+

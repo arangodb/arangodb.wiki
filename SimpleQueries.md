@@ -62,9 +62,9 @@ Use <tt>next</tt> to loop over all documents:
 
 
 <a name="1SimpleQueryByExample"></a>
-<b>byExample(<em>example</em>)</b>
+<b><em>collection</em>.byExample(<em>path1</em>, <em>value1</em>, ...)</b>
 
-Selects all documents of a collection that match the specified <em>example</em>. The example must be specified as an object, with the object attributes being the search values. Allowed attribute types for searching are numbers, strings, and boolean values.
+Selects all documents of a collection that match the specified example. The example must be specified as paths and values. Allowed attribute types for searching are numbers, strings, and boolean values.
 
 You can use <tt>toArray</tt>, <tt>next</tt>, <tt>nextRef</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 

@@ -74,6 +74,9 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineAvocado">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore.</li></ul>
+
+
 <b>Examples</b>
 
 

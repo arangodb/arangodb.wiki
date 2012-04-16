@@ -25,11 +25,9 @@ Possible queues are:<ul><li>"CLIENT"</li><li>"SYSTEM"</li><li>"MONITORING" </li>
  copydetails JS_DefineSystemAction
 
 <a name="1DefineActionActionResult"></a>
- 
 
 
 <a name="1DefineActionActionError"></a>
- 
 
 
 <a name="1DefineActionQueryResult"></a>

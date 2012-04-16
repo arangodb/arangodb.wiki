@@ -2,6 +2,18 @@
 
 This is an introduction to AvocadoDB's REST interface for edges.
 
+AvocacadoDB offers also some graph functionality. A graph consists of nodes, edges and properties. AvocadoDB stores the information how the nodes relate to each other aside from the properties.
+
+So a graph data model always consists of two collections: the relations between the nodes in the graphs are stored in an "edges collection", the nodes in the graph are stored in documents in regular collections.
+
+Example:<ul><li>the edge collection stores the information that a company's reception is sub-unit to the services unit and the services unit is sub-unit to the CEO. You would express this relationship with the <tt>_from</tt> and <tt>_to</tt> property</li></ul>
+
+
+<ul><li>the "normal" collection stores all the properties about the reception, e.g. that 20 people are working there and the room number etc.</li></ul>
+
+
+<tt>_from</tt> is the document handle of the linked vertex (incoming relation), <tt>_to</tt> is the document handle of the linked vertex (outgoing relation).
+
 <hr>
 
  <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeEdges">GET /edges/collection-identifier?vertex=vertex-handle&directory=direction</a> </li></ol>
