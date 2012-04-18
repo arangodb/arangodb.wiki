@@ -4,7 +4,7 @@ My colleagues and I started developing a document-store, which focuses on durabi
 
 The AvocadoDB consists of a server, a separate shell, which allows you to administrate the server, and a set of client API for various languages.
 
-The HTML version of the manual can be found [here](http://www.avocadodb.org/manuals).
+ The HTML version of the manual can be found [here](http://www.avocadodb.org/manuals). 
 
 AvocadoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete.
 
