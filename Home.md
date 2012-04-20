@@ -6,7 +6,7 @@ The AvocadoDB consists of a server, a separate shell, which allows you to admini
 
  The HTML version of the manual can be found [here](http://www.avocadodb.org/manuals). 
 
-AvocadoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete.
+AvocadoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete. The most complete parts are <a href="wiki/RefManual">here</a>.
 
 
 

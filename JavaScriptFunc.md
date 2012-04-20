@@ -14,54 +14,6 @@
 
 ### Database Document Functions
 
-<b><em>collection</em>.delete(<em>document</em>)</b>
-
-Deletes a document. If there is revision mismatch, then an error is thrown.
-
-<b>delete(<em>document</em>, true)</b>
-
-Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
-
-<b><em>collection</em>.delete(<em>document-handle</em>, <em>data</em>)</b>
-
-As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
-
-
-
-Delete a document:
-
-    avocado> a1 = db.example.save({ a : 1 });
-    { "_id" : "116308/3449537", "_rev" : 3449537 }
-    avocado> db.example.document(a1);
-    { "_id" : "116308/3449537", "_rev" : 3449537, "a" : 1 }
-    avocado> db.example.delete(a1);
-    true
-    avocado> db.example.document(a1);
-    JavaScript exception in file \'(avocado)\' at 1,12: [AvocadoError 1202: document not found: document not found]
-    !db.example.document(a1);
-    !           ^
-
-
-Delete a document with a conflict:
-
-    avocado> a1 = db.example.save({ a : 1 });
-    { "_id" : "116308/3857139", "_rev" : 3857139 }
-    avocado> a2 = db.example.replace(a1, { a : 2 });
-    { "_id" : "116308/3857139", "_rev" : 3922675, "_oldRev" : 3857139 }
-    avocado> db.example.delete(a1);
-    JavaScript exception in file \'(avocado)\' at 1,18: [AvocadoError 1200: conflict: cannot delete document]
-    !db.example.delete(a1);
-    !                 ^
-    avocado> db.example.delete(a1, true);
-    true
-    avocado> db.example.document(a1);
-    JavaScript exception in file \'(avocado)\' at 1,12: [AvocadoError 1202: document not found: document not found]
-    !db.example.document(a1);
-    !           ^
- 
-
 
 
 

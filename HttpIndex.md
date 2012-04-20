@@ -1,10 +1,13 @@
 # HTTP Interface for Indexes
 
-This is an introduction to AvocadoDB's Http interface for indexes.
+This is an introduction to AvocadoDB's Http interface for indexes in general. There are special section for
+
+<ul><li><a href="IndexGeo">Geo Indexes</a></li><li><a href="IndexSkiplist">Skip-Lists</a></li><li><a href="IndexHash">Hash Indexes</a></li><li><a href="IndexPrioQueue">Priority Queues</a></li></ul>
+
 
 <hr>
 
- <ol><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ol><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/collection-identifier/index-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index/collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/collection-identifier/index-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index/collection-identifier</a> </li></ol>
+ <ol><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ol><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index?collection=collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index?collection=index-handle</a> </li></ol>
 
 
 
@@ -25,6 +28,11 @@ This is an introduction to AvocadoDB's Http interface for indexes.
 
 
 
+<b>Index Handle</b>: An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
+
+
+
+
 <b>Geo Index</b>: A geo index is used to find places on the surface of the earth fast. 
 
 
@@ -40,28 +48,33 @@ This is an introduction to AvocadoDB's Http interface for indexes.
 
 
 
+<b>Priority Queue</b>: A priority queue based on an attribute of the documents. 
+
+
+
+
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (POST, GET, PUT, DELETE).
 
 <a name="1HttpIndexResource"></a>
 
 ## Address of an Index
 
-All indexes in AvocadoDB have an unique identifier with a collection. This index identifier identifies an index and is managed by AvocadoDB. All indexes are found under the URI
+All indexes in AvocadoDB have an unique handle. This index handle identifies an index and is managed by AvocadoDB. All indexes are found under the URI
 
-<tt>[http://](http://)<em>server</em>:<em>port</em>/_api/index/<em>collection-identifier</em>/<em>index-identifier</em></tt>
+<tt>[http://](http://)<em>server</em>:<em>port</em>/_api/index/<em>index-handle</em></tt>
 
-For example: Assume that the collection identifier is <tt>7254820</tt>, and the index identifier is <tt>63563528</tt> then the URL of that index is:
+For example: Assume that the index handle is <tt>7254820/63563528</tt> then the URL of that index is:
 
-<tt>[http://localhost:8529/_api/collection/7254820/63563528](http://localhost:8529/_api/collection/7254820/63563528)</tt>
+<tt>[http://localhost:8529/_api/index/7254820/63563528](http://localhost:8529/_api/index/7254820/63563528)</tt>
 
 <a name="1HttpIndexHttp"></a>
 
 ## Working with Indexes using HTTP
 
 <a name="1HttpIndexRead"></a>
-<b>GET /_api/index/<em>collection-identifier</em>/<em>index-identifier</em></b>
+<b>GET /_api/index/<em>index-handle</em></b>
 
-The result is an objects describing the index with the following attributes:
+The result is an objects describing the index. It has at least the following attributes:
 
 <ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
@@ -85,7 +98,7 @@ All other attributes are type-dependent.
       "fields": [
         "_id"
       ],
-      "id": 0,
+      "id": "178409657/0",
       "type": "primary",
       "error": false
     }
@@ -97,7 +110,7 @@ All other attributes are type-dependent.
 
 
 <a name="1HttpIndexCreate"></a>
-<b>POST /_api/index/<em>collection-identifier</em></b>
+<b>POST /_api/index?collection=<em>collection-identifier</em></b>
 
 Creates a new index in the collection <em>collection-identifier</em>. Expects an object containing the index details.
 
@@ -125,7 +138,7 @@ Creating a geo index with a location attribute:
       "fields": [
         "b"
       ],
-      "id": 96609552,
+      "id": "161370297/162222265",
       "type": "geo",
       "isNewlyCreated": true,
       "error": false
@@ -146,7 +159,7 @@ Creating a geo index with latitude and longitude attributes:
         "e",
         "f"
       ],
-      "id": 101262608,
+      "id": "164647097/165564601",
       "type": "geo",
       "isNewlyCreated": true,
       "error": false
@@ -167,7 +180,7 @@ Creating an unique constraint:
         "a",
         "b"
       ],
-      "id": 104277264,
+      "id": "167137465/168054969",
       "type": "hash",
       "isNewlyCreated": true,
       "unique": true,
@@ -189,7 +202,7 @@ Creating a hash index:
         "a",
         "b"
       ],
-      "id": 107357456,
+      "id": "169693369/171069625",
       "type": "hash",
       "isNewlyCreated": true,
       "unique": false,
@@ -211,7 +224,7 @@ Creating a skip-list:
         "a",
         "b"
       ],
-      "id": 110437648,
+      "id": "172249273/173166777",
       "type": "skiplist",
       "isNewlyCreated": true,
       "unique": false,
@@ -233,7 +246,7 @@ Creating a unique skip-list:
         "a",
         "b"
       ],
-      "id": 113321232,
+      "id": "174805177/175722681",
       "type": "skiplist",
       "isNewlyCreated": true,
       "unique": true,
@@ -247,12 +260,24 @@ Creating a unique skip-list:
 
 
 <a name="1HttpIndexDelete"></a>
-<b>DELETE /_api/index/<em>collection-identifier</em>/<em>index-identifier</em></b>
+<b>DELETE /_api/index/<em>index-handle</em></b>
 
-Deletes an index with identifier <em>indexn-identifier</em> in the collection <em>collection-identifier</em>.
+Deletes an index with <em>index-handle</em>.
 
 <b>Examples</b>
 
+
+
+    > curl -X DELETE --dump - http://localhost:8529/_api/index/180506809/181424313
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "code": 200,
+      "id": "180506809/181424313",
+      "error": false
+    }
  
 
 
@@ -261,9 +286,9 @@ Deletes an index with identifier <em>indexn-identifier</em> in the collection <e
 
 
 <a name="1HttpIndexReadAll"></a>
-<b>GET /_api/index/<em>collection-identifier</em></b>
+<b>GET /_api/index?collection=<em>collection-identifier</em></b>
 
-Returns an object with an attribute <tt>indexes</tt> containing a list of all index descriptions for the given collection. The same information is also available in the <tt>identifiers</tt> as hash map with the index identifiers as keys.
+Returns an object with an attribute <tt>indexes</tt> containing a list of all index descriptions for the given collection. The same information is also available in the <tt>identifiers</tt> as hash map with the index handle as keys.
 
 <b>Examples</b>
 
@@ -283,17 +308,17 @@ Return information about all indexes:
           "fields": [
             "_id"
           ],
-          "id": 0,
+          "id": "176836793/0",
           "type": "primary"
         }
       ],
       "error": false,
       "identifiers": {
-        "0": {
+        "176836793/0": {
           "fields": [
             "_id"
           ],
-          "id": 0,
+          "id": "176836793/0",
           "type": "primary"
         }
       }

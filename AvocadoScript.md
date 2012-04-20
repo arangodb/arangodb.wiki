@@ -10,8 +10,6 @@ Advanced topics are
 <ul><li>geo coordinates</li></ul>
 
 
-A complete list of the available JavaScript functions can be found <a href="JavaScriptFunc">here</a>.
-
 <a name="1FirstStepsFI"></a>
 
 ## First Steps
@@ -107,7 +105,7 @@ A query can also be executed using <tt>hasNext</tt> and <tt>next</tt>.
 
 Next steps:
 
-<ul><li>learn about ref SelectionByExample</li><li>learn about ref FieldSelection</li><li>learn about ref Sorting</li><li>learn about ref Pagination</li><li>learn about ref GeoCoordinates</li><li>look at all the <a href="JavaScriptFunc">JavaScript Functions</a> </li></ul>
+<ul><li>learn about ref SelectionByExample</li><li>learn about ref FieldSelection</li><li>learn about ref Sorting</li><li>learn about ref Pagination</li><li>learn about ref GeoCoordinates</li><li>look at all the JavaScriptFunc </li></ul>
 
 
 

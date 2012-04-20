@@ -8,17 +8,22 @@
 
 
 
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> and <tt>-</tt>. However, the first character must be a letter. 
+
+
+
+
 <b>Document</b>: Documents in AvocadoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
 
 
 
 
-<b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
-
-
-
-
 <b>Document Etag</b>: The document revision enclosed in double quotes. 
+
+
+
+
+<b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
 
 
 
@@ -38,7 +43,7 @@
 
 
 
-<b>Index</b>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
+<b>Edge Collection</b>: Edge collections are special collection where edge documents live. Instead of using <tt>db</tt>, one must use <tt>edges</tt> to access the edge collection. 
 
 
 
@@ -49,6 +54,21 @@
 
 
 <b>Hash Index</b>: A hash index is used to find documents based on examples. 
+
+
+
+
+<b>Index</b>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
+
+
+
+
+<b>Index Handle</b>: An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
+
+
+
+
+<b>Priority Queue</b>: A priority queue based on an attribute of the documents. 
 
 
 

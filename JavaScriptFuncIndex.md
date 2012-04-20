@@ -18,7 +18,7 @@
 
 ### Database Document Functions
 
-<ul><li><a href="group#wiki-#wiki-VocBase#wiki-1ga9541fcdb5473de3912d12ab162c55ff8">delete</a></li><li><a href="group#wiki-#wiki-VocBase#wiki-1ga5cc382fd390aefc80c2bdd505ea04981">replace</a></li><li><a href="group#wiki-#wiki-VocBase#wiki-1ga49182395e0fe72f2ee7194ab36df988b">save</a></li><li><a href="group#wiki-#wiki-VocBase#wiki-1gae6b5c12d6ba2f740f2afd760fc6e8033">save</a> for edges</li></ul>
+<ul><li>delete</li><li><a href="group#wiki-#wiki-VocBase#wiki-1ga5cc382fd390aefc80c2bdd505ea04981">replace</a></li><li><a href="group#wiki-#wiki-VocBase#wiki-1ga49182395e0fe72f2ee7194ab36df988b">save</a></li><li><a href="group#wiki-#wiki-VocBase#wiki-1gae6b5c12d6ba2f740f2afd760fc6e8033">save</a> for edges</li></ul>
 
 
 <a name="1JSFIndex"></a>

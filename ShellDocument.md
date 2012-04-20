@@ -4,8 +4,8 @@ This is an introduction to AvocadoDB's interface for documents.
 
 <hr>
 
- <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.delete(document)</a> </li></ol>
-</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._delete(document-handle)</a> </li></ol>
+ <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove(document)</a> </li></ol>
+</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove(document-handle)</a> </li></ol>
 </li></ol>
 
 
@@ -78,9 +78,9 @@ All documents in AvocadoDB have a document handle. This handle uniquely defines 
 
 <tt>db.<em>collection</em>.documet(<em>document-handle</em>)</tt>
 
-For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>7254820/362549736</tt> and the document lives in a collection named <em>examples</em>, then that document can be accessed as:
+For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>7254820/362549736</tt> and the document lives in a collection named <em>demo</em>, then that document can be accessed as:
 
-<tt>db.examples.document("7254820/362549736")</tt>
+<tt>db.demo.document("7254820/362549736")</tt>
 
 Because the document handle is unique within the database, you can leave out the <em>collection</em> and use the shortcut:
 
@@ -211,15 +211,15 @@ Use a document handle:
 
 
 <a name="1ShellDocumentDelete"></a>
-<b><em>collection</em>.delete(<em>document</em>)</b>
+<b><em>collection</em>.remove(<em>document</em>)</b>
 
 Deletes a document. If there is revision mismatch, then an error is thrown.
 
-<b>delete(<em>document</em>, true)</b>
+<b><em>collection</em>.remove(<em>document</em>, true)</b>
 
 Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
 
-<b><em>collection</em>.delete(<em>document-handle</em>, <em>data</em>)</b>
+<b><em>collection</em>.remove(<em>document-handle</em>, <em>data</em>)</b>
 
 As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
@@ -333,15 +333,15 @@ Create and update a document:
 
 
 <a name="1ShellDocumentDbDelete"></a>
-<b><em>db</em>._delete(<em>document</em>)</b>
+<b><em>db</em>._remove(<em>document</em>)</b>
 
 Deletes a document. If there is revision mismatch, then an error is thrown.
 
-<b><em>db</em>._delete(<em>document</em>, true)</b>
+<b><em>db</em>._remove(<em>document</em>, true)</b>
 
 Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
 
-<b><em>db</em>._delete(<em>document-handle</em>, <em>data</em>)</b>
+<b><em>db</em>._remove(<em>document-handle</em>, <em>data</em>)</b>
 
 As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
