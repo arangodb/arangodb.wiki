@@ -156,7 +156,96 @@ Returns the list of edges ending in the vertex identified by <em>vertex-handle</
 
 <b>GET /edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=out</b>
 
-Returns the list of edges starting in the vertex identified by <em>vertex-handle</em>. 
+Returns the list of edges starting in the vertex identified by <em>vertex-handle</em>.
+
+<b>Examples</b>
+
+
+
+Any direction
+
+    > curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "edges": [
+        {
+          "_from": "17501660/18419164",
+          "_rev": 19140060,
+          "_to": "17501660/19008988",
+          "_id": "17501660/19140060"
+        },
+        {
+          "_from": "17501660/18419164",
+          "_rev": 19336668,
+          "_to": "17501660/19008988",
+          "_id": "17501660/19336668",
+          "e": 1
+        },
+        {
+          "_from": "17501660/19008988",
+          "_rev": 19402204,
+          "_to": "17501660/18419164",
+          "_id": "17501660/19402204",
+          "e": 2
+        }
+      ],
+      "code": 200,
+      "error": false
+    }
+
+
+In edges
+
+    > curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164&direction=in
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "edges": [
+        {
+          "_from": "17501660/19008988",
+          "_rev": 19402204,
+          "_to": "17501660/18419164",
+          "_id": "17501660/19402204",
+          "e": 2
+        }
+      ],
+      "code": 200,
+      "error": false
+    }
+
+
+Out edges
+
+    > curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164&direction=out
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "edges": [
+        {
+          "_from": "17501660/18419164",
+          "_rev": 19336668,
+          "_to": "17501660/19008988",
+          "_id": "17501660/19336668",
+          "e": 1
+        },
+        {
+          "_from": "17501660/18419164",
+          "_rev": 19140060,
+          "_to": "17501660/19008988",
+          "_id": "17501660/19140060"
+        }
+      ],
+      "code": 200,
+      "error": false
+    }
+ 
 
 
  
