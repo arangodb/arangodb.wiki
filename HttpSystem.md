@@ -4,7 +4,9 @@ This is an introduction to AvocadoDB's Http interface for administration and mon
 
 <hr>
 
- <ol><li><a href="HttpSystem#wiki-1HttpSystemLog">HttpSystemLog</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">HttpSystemStatus</a> </li><li><a href="HttpSystem#wiki-1HttpSystemUsers">HttpSystemUsers</a> </li><li><a href="HttpSystem#wiki-1HttpSystemUserGet">HttpSystemUserGet</a> </li><li><a href="HttpSystem#wiki-1HttpSystemUserPost">HttpSystemUserPost</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionGet">HttpSystemSessionGet</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionPost">HttpSystemSessionPost</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionLogin">HttpSystemSessionLogin</a> </li></ol>
+ <ol><li><a href="HttpSystem#wiki-1HttpSystemLog">HttpSystemLog</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">HttpSystemStatus</a> </li><li><a href="HttpSystem#wiki-1HtppSystemUserManagement">"Front-End User Management"</a> <ol><li><a href="HttpSystem#wiki-1HttpSystemUsers">HttpSystemUsers</a> </li><li><a href="HttpSystem#wiki-1HttpSystemUserGet">HttpSystemUserGet</a> </li><li><a href="HttpSystem#wiki-1HttpSystemUserPost">HttpSystemUserPost</a> </li></ol>
+</li><li><a href="HttpSystem#wiki-1HtppSystemSessionManagement">"Front-End Session Management"</a> <ol><li><a href="HttpSystem#wiki-1HttpSystemSessionGet">HttpSystemSessionGet</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionPost">HttpSystemSessionPost</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionLogin">HttpSystemSessionLogin</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionLogout">HttpSystemSessionLogout</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionPassword">HttpSystemSessionPassword</a> </li></ol>
+</li></ol>
 
 
 
@@ -97,6 +99,10 @@ The call returns an object with the following attributes:
 
 
 
+<a name="1HtppSystemUserManagement"></a>
+
+## "Front-End User Management"
+
 <a name="1HttpSystemUsers"></a>
 <b>GET /_admin/user-manager/users</b>
 
@@ -149,6 +155,10 @@ If the user was created a LIT{HTTP 200} is returned and the body contains a desc
 
 
 
+<a name="1HtppSystemSessionManagement"></a>
+
+## "Front-End Session Management"
+
 <a name="1HttpSystemSessionGet"></a>
 <b>GET /_admin/user-manager/session/<em>sid</em></b>
 
@@ -196,6 +206,27 @@ Logs an user into an existing session. Expects an object with the following attr
 
 
  <hr>
+
+
+
+<a name="1HttpSystemSessionLogout"></a>
+<b>PUT /_admin/user-manager/session/<em>sid</em>/logout</b>
+
+Logs out an user from the existing session. 
+
+
+ <hr>
+
+
+
+<a name="1HttpSystemSessionPassword"></a>
+<b>PUT /_admin/user-manager/session/<em>sid</em>/password</b>
+
+Changes the password of an user. Expects an object with the following attributes.
+
+<ul><li><tt>password</tt>: The password. The password must be a SHA256 hash of the real password. </li></ul>
+
+
 
  
 

@@ -1,12 +1,6 @@
 # Module "graph"
 
-The graph module provides basic functions dealing with graph structures. It exports the constructors for Graph, Vertex, and Edge. In the following examples, we assume the following
-
-    avocado> var Graph = require("graph").Graph;
-    
-    avocado> g = new Graph("graph", "vertices", "edges");
-    Graph("vertices", "edges")
-
+The graph module provides basic functions dealing with graph structures.
 
 <hr>
 
