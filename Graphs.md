@@ -4,7 +4,7 @@ A Graph consists of vertices and edges. The vertex collection contains the docum
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g1 = new Graph("vertices", "edges");
+    avocado> g1 = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
 
 
@@ -12,7 +12,7 @@ It is possible to use different edges with the same vertices. For instance, to b
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g2 = new Graph("vertices", "alternativeEdges");
+    avocado> g2 = new Graph("graph", "vertices", "alternativeEdges");
     Graph("vertices", "alternativeEdges")
 
 

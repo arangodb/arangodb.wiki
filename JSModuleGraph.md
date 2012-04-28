@@ -4,7 +4,7 @@ The graph module provides basic functions dealing with graph structures. It expo
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
 
 
@@ -40,10 +40,10 @@ Returns a known graph.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> new Graph(db.vertices, edges.edges);
+    avocado> new Graph("graph", db.vertices, edges.edges);
     Graph("vertices", "edges")
     
-    avocado> new Graph("vertices", "edges");
+    avocado> new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
  
 
@@ -53,19 +53,19 @@ Returns a known graph.
 
 
 <a name="1JSModuleGraphGraphAddEdge"></a>
-<b><em>graph</em>.addEdge(<em>id</em>, <em>out</em>, <em>in</em>)</b>
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>id</em>)</b>
 
 Creates a new edge from <em>out</em> to <em>in</em> and returns the edge object. The identifier <em>id</em> must be a unique identifier or null.
 
-<b><em>graph</em>.addEdge(<em>id</em>, <em>out</em>, <em>in</em>, <em>label</em>)</b>
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>id</em>, <em>label</em>)</b>
 
 Creates a new edge from <em>out</em> to <em>in</em> with <em>label</em> and returns the edge object.
 
-<b><em>graph</em>.addEdge(<em>id</em>, <em>out</em>, <em>in</em>, <em>data</em>)</b>
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>id</em>, <em>data</em>)</b>
 
 Creates a new edge and returns the edge object. The edge contains the properties defined in <em>data</em>.
 
-<b><em>graph</em>.addEdge(<em>id</em>, <em>out</em>, <em>in</em>, <em>label</em>, <em>data</em>)</b>
+<b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>id</em>, <em>label</em>, <em>data</em>)</b>
 
 Creates a new edge and returns the edge object. The edge has the label <em>label</em> and contains the properties defined in <em>data</em>.
 
@@ -75,7 +75,7 @@ Creates a new edge and returns the edge object. The edge has the label <em>label
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> v1 = g.addVertex();
@@ -88,21 +88,21 @@ Creates a new edge and returns the edge object. The edge has the label <em>label
     Edge(<graph>, "3999653:5570857")
 
 
-    avocado> e = g.addEdge(v1, v2, "knows");
+    avocado> e = g.addEdge(v1, v2, null, "knows");
     Edge(<graph>, "3999653:5570857")
     
     avocado> e.getLabel();
     knows
 
 
-    avocado> e = g.addEdge(v1, v2, { name : "Emil");
+    avocado> e = g.addEdge(v1, v2, null, "", { name : "Emil");
     Edge(<graph>, "3999653:5570857")
     
     avocado> e.getProperty("name");
     Emil
 
 
-    avocado> e = g.addEdge(v1, v2, "knows", { weight : 10 });
+    avocado> e = g.addEdge(v1, v2, null, "knows", { weight : 10 });
     Edge(<graph>, "3999653:5570857")
     
     avocado> e.getLabel();
@@ -134,7 +134,7 @@ Without any properties:
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> v = g.addVertex("hugo");
@@ -166,7 +166,7 @@ Returns an iterator for all edges of the graph. The iterator supports the method
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> f = g.getEdges();
@@ -195,7 +195,7 @@ Returns the vertex identified by <em>id</em> or <tt>null</tt>.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> g.addVertex(1);
@@ -221,7 +221,7 @@ Returns an iterator for all vertices of the graph. The iterator supports the met
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> f = g.getVertices();
@@ -250,7 +250,7 @@ Deletes the <em>vertex</em> and all its edges.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> v1 = g.addVertex();
@@ -284,7 +284,7 @@ Deletes the <em>edge</em>. Note that the in and out vertices are left untouched.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> v1 = g.addVertex();
@@ -320,15 +320,15 @@ Drops the graph, the vertices, and the edges. Handle with care.
 ## Vertex Methods
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
-<b><em>vertex</em>.addInEdge(<em>id</em>, <em>peer</em>)</b>
+<b><em>vertex</em>.addInEdge(<em>peer</em>, <em>id</em>)</b>
 
 Creates a new edge from <em>peer</em> to <em>vertex</em> and returns the edge object. The identifier <em>id</em> must be a unique identifier or null.
 
-<b><em>vertex</em>.addInEdge(<em>id</em>, <em>peer</em>, <em>label</em>)</b>
+<b><em>vertex</em>.addInEdge(<em>peer</em>, <em>id</em>, <em>label</em>)</b>
 
 Creates a new edge from <em>peer</em> to <em>vertex</em> with given label and returns the edge object.
 
-<b><em>vertex</em>.addInEdge(<em>id</em>, <em>peer</em>, <em>label</em>, <em>data</em>)</b>
+<b><em>vertex</em>.addInEdge(<em>peer</em>, <em>id</em>, <em>label</em>, <em>data</em>)</b>
 
 Creates a new edge from <em>peer</em> to <em>vertex</em> with given label and properties defined in <em>data</em>. Returns the edge object.
 
@@ -342,21 +342,21 @@ Creates a new edge from <em>peer</em> to <em>vertex</em> with given label and pr
     avocado> v2 = g.addVertex(2);
     Vertex(2)
     
-    avocado> v1.addInEdge("2 -> 1", v2);
+    avocado> v1.addInEdge(v2, null, "2 -> 1");
     Edge("2 -> 1")
     
     avocado> v1.getInEdges();
     [ Edge("2 -> 1") ]
 
 
-    avocado> v1.addInEdge("K", v2, "knows");
+    avocado> v1.addInEdge(v2, "K", "knows");
     Edge("K")
     
     avocado> v1.getInEdges();
     [ Edge("K"), Edge("2 -> 1") ]
 
 
-    avocado> v1.addInEdge("D", v2, "knows", { data : 1 });
+    avocado> v1.addInEdge(v2, "D", "knows", { data : 1 });
     Edge("D")
     
     avocado> v1.getInEdges();
@@ -387,7 +387,7 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given <em>label</e
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
     avocado> v1 = g.addVertex();
@@ -406,7 +406,7 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given <em>label</e
     avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:8712055")
     
-    avocado> v1.addOutEdge(v2, "knows");
+    avocado> v1.addOutEdge(v2, null, "knows");
     Edge(<graph>, "3999653:8974199")
     
     avocado> v1.getOutEdges();
@@ -419,7 +419,7 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given <em>label</e
     avocado> v2 = g.addVertex();
     Vertex(<graph>, "153246:8777591")
     
-    avocado> v1.addOutEdge(v2, "knows", { data : 1 });
+    avocado> v1.addOutEdge(v2, null, "knows", { data : 1 });
     Edge(<graph>, "3999653:8974199")
     
     avocado> v1.getOutEdges();
@@ -442,7 +442,7 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     
     avocado> v1 = g.addVertex();
     Vertex(<graph>, "153246:2310672")
@@ -476,10 +476,10 @@ Returns the identifier of the <em>vertex</em>. If the vertex was deleted, then <
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
-    avocado> v = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex(null, { name : "Hugo" });
     Vertex(<graph>, "153246:2310672")
     
     avocado> v.getId();
@@ -502,18 +502,18 @@ Returns a list of inbound edges of the <em>vertex</em> with given label(s).
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graphs", "vertices", "edges");
     
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v1 = g.addVertex(null, { name : "Hugo" });
     Vertex(<graph>, "153246:2310672")
     
-    avocado> v2 = g.addVertex({ name : "Emil" }); 
+    avocado> v2 = g.addVertex(null, { name : "Emil" }); 
     Vertex(<graph>, "153246:2310673")
     
-    avocado> e1 = g.addEdge(v1, v2, "knows");
+    avocado> e1 = g.addEdge(v1, v2, null, "knows");
     Edge(<graph>, "3999653:7360858")
     
-    avocado> e2 = g.addEdge(v1, v2, "hates");
+    avocado> e2 = g.addEdge(v1, v2, null, "hates");
     Edge(<graph>, "3999653:7426394")
     
     avocado> v2.getInEdges();
@@ -545,18 +545,18 @@ Returns a list of outbound edges of the <em>vertex</em> with given label(s).
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     
-    avocado> v1 = g.addVertex({ name : "Hugo" });
+    avocado> v1 = g.addVertex(null, { name : "Hugo" });
     Vertex(<graph>, "153246:2310672")
     
-    avocado> v2 = g.addVertex({ name : "Emil" }); 
+    avocado> v2 = g.addVertex(null, { name : "Emil" }); 
     Vertex(<graph>, "153246:2310673")
     
-    avocado> e1 = g.addEdge(v1, v2, "knows");
+    avocado> e1 = g.addEdge(v1, v2, null, "knows");
     Edge(<graph>, "3999653:7360858")
     
-    avocado> e2 = g.addEdge(v1, v2, "hates");
+    avocado> e2 = g.addEdge(v1, v2, null, "hates");
     Edge(<graph>, "3999653:7426394")
     
     avocado> v1.getOutEdges();
@@ -588,10 +588,10 @@ Returns the property <em>name</em> a <em>vertex</em>.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
-    avocado> v = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex(null, { name : "Hugo" });
     Vertex(<graph>, "153246:2310672")
     
     avocado> v.getProperty("name");
@@ -614,10 +614,10 @@ Returns all propety names a <em>vertex</em>.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
-    avocado> v = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex(null, { name : "Hugo" });
     Vertex(<graph>, "153246:2310672")
     
     avocado> v.getPropertyKeys();
@@ -646,10 +646,10 @@ Returns all properties and their values of a <em>vertex</em>
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
-    avocado> v = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex(null, { name : "Hugo" });
     Vertex(<graph>, "153246:2310672")
     
     avocado> v.properties();
@@ -672,10 +672,10 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to <em>value</em>.
 
     avocado> var Graph = require("graph").Graph;
     
-    avocado> g = new Graph("vertices", "edges");
+    avocado> g = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
     
-    avocado> v = g.addVertex({ name : "Hugo" });
+    avocado> v = g.addVertex(null, { name : "Hugo" });
     Vertex(<graph>, "153246:2310672")
     
     avocado> v.getProperty("name");
@@ -707,7 +707,7 @@ Returns the identifier of the <em>edge</em>.
     avocado> v = g.addVertex();
     Vertex(<graph>, "153246:2310672")
     
-    avocado> e = g.addEdge(1, v, v, "self");
+    avocado> e = g.addEdge(v, v, 1, "self");
     Edge(1)
     
     avocado> e.getId();
@@ -731,7 +731,7 @@ Returns the vertex at the head of the <em>edge</em>.
     avocado> v1 = g.addVertex(1);
     Vertex(1)
     
-    avocado> e = g.addEdge(2, v, v, "self");
+    avocado> e = g.addEdge(v, v, 2, "self");
     Edge(2)
     
     avocado> e.getInVertex();
@@ -755,7 +755,7 @@ Returns the label of the <em>edge</em>.
     avocado> v = g.addVertex(1);
     Vertex(1)
     
-    avocado> e = g.addEdge(2, v, v, "knows");
+    avocado> e = g.addEdge(v, v, 2, "knows");
     Edge(2)
     
     avocado> e.getLabel();
@@ -779,7 +779,7 @@ Returns the vertex at the tail of the <em>edge</em>.
     avocado> v = g.addVertex(1);
     Vertex(1)
     
-    avocado> e = g.addEdge(2, v, v, "self");
+    avocado> e = g.addEdge(v, v, 2, "self");
     Edge(2)
     
     avocado> e.getOutVertex();
@@ -803,7 +803,7 @@ Returns the property <em>name</em> an <em>edge</em>.
     avocado> v = g.addVertex(1);
     Vertex(1)
     
-    avocado> e = g.addEdge(2, v, v, "self", { "weight" : 10 });
+    avocado> e = g.addEdge(v, v, 2, "self", { "weight" : 10 });
     Edge(2)
     
     avocado> e.getProperty("weight");
@@ -827,7 +827,7 @@ Returns all propety names an <em>edge</em>.
     avocado> v = g.addVertex(1);
     Vertex(1)
     
-    avocado> e = g.addEdge(2, v, v, "self", { weight: 10 })
+    avocado> e = g.addEdge(v, v, 2, "self", { weight: 10 })
     Edge(2)
     
     avocado> e.getPropertyKeys()
@@ -881,7 +881,7 @@ Changes or sets the property <em>name</em> an <em>edges</em> to <em>value</em>.
     avocado> v = g.addVertex(1);
     Vertex(1)
     
-    avocado> e = g.addEdge(2, v, v, "self", { weight: 10 })
+    avocado> e = g.addEdge(v, v, 2, "self", { weight: 10 })
     Edge(2)
     
     avocado> e.getPropert("weight")
