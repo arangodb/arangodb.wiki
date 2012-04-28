@@ -13,7 +13,7 @@ AvocadoDB is currently pre-alpha. We want to have a version 1 ready by end of Ma
 
 <a name="1AvocadoDBServer"></a>
 
-## AvocadoDB Server (Version 0.3.13)
+## AvocadoDB Server (Version 0.4.0)
 
 <ul><li><a href="wiki/InstallManual">AvocadoDB Installation Manual</a> </li><li><a href="wiki/UserManualServer">AvocadoDB User Manual</a> </li><li><a href="wiki/RefManual">AvocadoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
