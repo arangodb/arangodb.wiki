@@ -29,7 +29,7 @@ Simple queries can be used if the query condition is straight forward simple, i.
 <a name="1SimpleQueryAll"></a>
 <b>all()</b>
 
-Selects all documents of a collection. You can use <tt>toArray</tt>, <tt>next</tt>, <tt>nextRef</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
+Selects all documents of a collection. You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
 <b>Examples</b>
 
@@ -66,7 +66,7 @@ Use <tt>next</tt> to loop over all documents:
 
 Selects all documents of a collection that match the specified example. The example must be specified as paths and values. Allowed attribute types for searching are numbers, strings, and boolean values.
 
-You can use <tt>toArray</tt>, <tt>next</tt>, <tt>nextRef</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
+You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
 <b>Examples</b>
 
@@ -106,11 +106,11 @@ Use <tt>next</tt> to loop over all documents:
 <a name="1SimpleQueryCount"></a>
 <b>count()</b>
 
-The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found.
+The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
 
 <b>count(<tt>true</tt>)</b>
 
-If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>.
+If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
 
 <b>Examples</b>
 
@@ -425,6 +425,10 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor still has documents. In this case the next document can be accessed using the <tt>next</tt> operator, which will advance the cursor.
 
+<b>Examples</b>
+
+
+
     avocado> var a = db.five.all();
     avocado> while (a.hasNext()) print(a.next());
     { _id : 159896:1798296, _rev : 1798296, doc : 3 }
@@ -444,6 +448,10 @@ The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor still has d
 
 If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying cursor of the simple query still has documents. In this case the next document can be accessed using the <tt>next</tt> operator, which will advance the underlying cursor. If you use <tt>next</tt> on an exhausted cursor, then <tt>undefined</tt> is returned.
 
+<b>Examples</b>
+
+
+
     avocado> db.five.all().next();
     { _id : 159896:1798296, _rev : 1798296, doc : 3 }
  
@@ -454,15 +462,7 @@ If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying curs
 
 
 <a name="1SimpleQueryNextRef"></a>
-<b>nextRef()</b>
-
-If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying cursor of the simple query still has documents. In this case the next document reference can be accessed using the <tt>nextRef</tt> operator, which will advance the cursor. If you use <tt>next</tt> on an exhausted cursor, then <tt>undefined</tt> is returned.
-
-    avocado> db.five.all().nextRef();
-    159896:1798296
  
-
-
  
 
 

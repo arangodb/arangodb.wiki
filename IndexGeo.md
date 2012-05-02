@@ -4,8 +4,9 @@ This is an introduction to AvocadoDB's geo indexes.
 
 <hr>
 
- <ol><li><a href="IndexGeo#wiki-1IndexGeoShell">Accessing Geo Indexes from the Shell</a> <ol><li><a href="IndexGeo#wiki-1IndexGeoShellEnsureGeoIndex">collection.ensureGeoIndex</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellGeo">collection.geo</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellNear">collection.near</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellWithin">collection.within</a> </li></ol>
-</li><li><a href="IndexGeo#wiki-1IndexGeoHttp">Accessing Geo Indexes via Http</a>  </li></ol>
+ <ol><li><a href="IndexGeo#wiki-1IndexGeoHttp">Accessing Geo Indexes via Http</a> <ol><li><a href="IndexGeo#wiki-1IndexGeoHttpEnsureGeo">Creating a Geo Index/Constraint POST /_api/index</a> </li></ol>
+</li><li><a href="IndexGeo#wiki-1IndexGeoShell">Accessing Geo Indexes from the Shell</a> <ol><li><a href="IndexGeo#wiki-1IndexGeoShellEnsureGeoIndex">collection.ensureGeoIndex</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellEnsureGeoConstraint">collection.ensureGeoConstraint</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellGeo">collection.geo</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellNear">collection.near</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellWithin">collection.within</a> </li></ol>
+</li></ol>
 
 
 
@@ -14,6 +15,103 @@ This is an introduction to AvocadoDB's geo indexes.
 
 
 AvocadoDB uses Hilbert curves to implement geo-spatial indexes. See this [blog](http://www.avocadodb.org/2012/03/31/using-hilbert-curves-and-polyhedrons-for-geo-indexing) for details.
+
+A geo-spatial index assumes that the latitude is between -90 and 90 degree and the longitude is between -180 and 180 degree. A geo index will ignore all documents which do not fulfill these requirements.
+
+A geo-spatial constraint makes the same assumptions, but documents not fulfilling these requirements are rejected.
+
+<a name="1IndexGeoHttp"></a>
+
+## Accessing Geo Indexes via Http
+
+<a name="1IndexGeoHttpEnsureGeo"></a>
+<b>POST /_api/index?collection=<em>collection-identifier</em></b>
+
+Creates a geo-spatial index in the collection <em>collection-identifier</em>, if it does not already exist. Expects an object containing the index details.
+
+<ul><li><tt>type</tt>: must be equal to <tt>"geo"</tt>.</li></ul>
+
+
+<ul><li><tt>fields</tt>: A list with one or two attribute paths. 
+
+ 
+
+ If it is a list with one attribute path <em>location</em>, then a geo-spatial index on all documents is created using <em>location</em> as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
+
+ 
+
+ If it is a list with two attribute paths <em>latitude</em> and <em>longitude</em>, then a geo-spatial index on all documents is created using <em>latitude</em> and <em>longitude</em> as paths the latitude and the longitude. The value of the attribute <em>latitude</em> and of the attribute <em>longitude</em> must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.</li></ul>
+
+
+<ul><li><tt>geoJson</tt>: If a geo-spatial index on a <em>location</em> is constructed and <tt>geoJson</tt> is <tt>true</tt>, then the order within the list is longitude followed by latitude. This corresponds to the format described in 
+
+ 
+
+ [http://geojson.org/geojson-spec.html#positions](http://geojson.org/geojson-spec.html#positions)</li></ul>
+
+
+<ul><li><tt>constraint</tt>: If <tt>constraint</tt> is <tt>true</tt>, then a geo-spatial constraint instead of an index is created.</li></ul>
+
+
+<ul><li><tt>ignoreNull</tt>: If a geo-spatial constraint is created and <em>ignoreNull</em> is true, then documents with a null in <em>location</em> or at least one null in <em>latitude</em> or <em>longitude</em> are ignored.</li></ul>
+
+
+If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
+
+If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+
+<b>Examples</b>
+
+
+
+Creating a geo index with a location attribute:
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/95560976
+    { "type" : "geo", "fields" : [ "b" ] }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "code": 201,
+      "geoJson": false,
+      "fields": [
+        "b"
+      ],
+      "id": "161370297/162222265",
+      "type": "geo1",
+      "constraint" : false,
+      "isNewlyCreated": true,
+      "error": false
+    }
+
+
+Creating a geo index with latitude and longitude attributes:
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/99886352
+    { "type" : "geo", "fields" : [ "e", "f" ] }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "code": 201,
+      "fields": [
+        "e",
+        "f"
+      ],
+      "id": "164647097/165564601",
+      "type": "geo2",
+      "constraint" : false,
+      "isNewlyCreated": true,
+      "error": false
+    }
+ 
+
+
+ <hr>
+
+
 
 <a name="1IndexGeoShell"></a>
 
@@ -45,7 +143,7 @@ In case that the index was successfully created, the index identifier is returne
 Create an geo index for a list attribute:
 
     avocado> db.geo.ensureGeoIndex("loc");
-    { "id" : "127629/47772301", "type" : "geo", "geoJson" : false, "fields" : ["loc"], "isNewlyCreated" : true }
+    { "id" : "127629/47772301", "type" : "geo1", "geoJson" : false, "fields" : ["loc"], "isNewlyCreated" : true }
     
     avocado> for (i = -90;  i <= 90;  i += 10) {
     .......>   for (j = -180; j <= 180; j += 10) {
@@ -69,7 +167,7 @@ Create an geo index for a list attribute:
 Create an geo index for a hash array attribute:
 
     avocado> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
-    23735273
+    { "id" : "87612/1070652", "type" : "geo2", "fields" : ["location.latitude", "location.longitude"], "isNewlyCreated" : true }
     
     avocado> for (i = -90;  i <= 90;  i += 10) {
     .......>   for (j = -180; j <= 180; j += 10) {
@@ -99,6 +197,20 @@ Create an geo index for a hash array attribute:
        "name" : "Name/-10/0"
      }]
  
+
+
+ <hr>
+
+
+
+<a name="1IndexGeoShellEnsureGeoConstraint"></a>
+<b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <em>ignore-null</em>)</b>
+
+<b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <tt>true</tt>, <em>ignore-null</em>)</b>
+
+<b><em>collection</em>.ensureGeoConstraint(<em>latitude</em>, <em>longitude</em>, <em>ignore-null</em>)</b>
+
+Works like <tt>ensureGeoIndex</tt> but requires that the documents contain a valid geo definition. If <em>ignore-null</em> is true, then documents with a null in <em>location</em> or at least one null in <em>latitude</em> or <em>longitude</em> are ignored. 
 
 
  <hr>
@@ -236,10 +348,6 @@ To find all documents within a radius of 2000 km use:
  
 
 
-
-
-<a name="1IndexGeoHttp"></a>
-
-## Accessing Geo Indexes via Http
+ 
 
 

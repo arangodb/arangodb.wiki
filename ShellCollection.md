@@ -304,7 +304,7 @@ Unknown collection:
 <a name="1ShellCollectionCreate"></a>
 <b>db._create(<em>collection-name</em>)</b>
 
-Creates a new collection named <em>collection-name</em>. If the collection name already exists, than an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
 
 <b>db._create(<em>collection-name</em>, <em>properties</em>)</b>
 

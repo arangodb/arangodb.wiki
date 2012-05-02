@@ -167,7 +167,7 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
 <a name="1ShellDocumentUpdate"></a>
 <b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b>
 
-Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is than replaced with the <em>data</em> given as second argument.
+Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then replaced with the <em>data</em> given as second argument.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
