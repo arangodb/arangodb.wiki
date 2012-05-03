@@ -5,8 +5,11 @@ This is an introduction to AvocadoDB's Http interface for Queries. Results of AQ
 <hr>
 
  <ol><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ol><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ol>
-</li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via Http</a> <ol><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ol>
-</li></ol>
+</li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ol><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ol>
+
+
+
+  </li></ol>
 
 
 
@@ -174,7 +177,7 @@ Do not do this:
 
 <a name="1HttpCursorHttp"></a>
 
-## Accessing Cursors via Http
+## Accessing Cursors via HTTP
 
 <a name="1HttpCursorPost"></a>
 <b>POST /_api/cursor</b>

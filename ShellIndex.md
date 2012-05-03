@@ -1,4 +1,4 @@
-# AvocadoDB Interface for Indexs
+# AvocadoDB Interface for Indexes
 
 This is an introduction to AvocadoDB's interface for indexs in general. There are special sections for
 
@@ -7,7 +7,7 @@ This is an introduction to AvocadoDB's interface for indexs in general. There ar
 
 <hr>
 
- <ol><li><a href="ShellIndex#wiki-1ShellIndexIntro">Indexs, Identifiers, Handles</a> </li><li><a href="ShellIndex#wiki-1ShellIndexResource">Address and ETag of an Index</a> </li><li><a href="ShellIndex#wiki-1ShellIndexShell">Working with Indexs</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexCollectionMethods">Collection Methods</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexRead">collection.index(index-handle)</a> </li><li><a href="ShellIndex#wiki-1ShellIndexReadAll">collection.getIndexes()</a> </li><li><a href="ShellIndex#wiki-1ShellIndexDelete">collection.dropIndex(index)</a> </li></ol>
+ <ol><li><a href="ShellIndex#wiki-1ShellIndexIntro">Indexes, Identifiers, Handles</a> </li><li><a href="ShellIndex#wiki-1ShellIndexResource">Address and ETag of an Index</a> </li><li><a href="ShellIndex#wiki-1ShellIndexShell">Working with Indexes</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexCollectionMethods">Collection Methods</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexRead">collection.index(index-handle)</a> </li><li><a href="ShellIndex#wiki-1ShellIndexReadAll">collection.getIndexes()</a> </li><li><a href="ShellIndex#wiki-1ShellIndexDelete">collection.dropIndex(index)</a> </li></ol>
 </li><li><a href="ShellIndex#wiki-1ShellIndexDatabaseMethods">Database Methods</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexDbRead">db._index(index-handle)</a> </li><li><a href="ShellIndex#wiki-1ShellIndexDbDelete">db._dropIndex(index)</a> </li></ol>
 </li></ol>
 
@@ -23,7 +23,7 @@ This is an introduction to AvocadoDB's interface for indexs in general. There ar
 
 <a name="1ShellIndexIntro"></a>
 
-## Indexs, Identifiers, Handles
+## Indexes, Identifiers, Handles
 
 <b>Index</b>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
 
@@ -68,7 +68,7 @@ Because the index handle is unique within the database, you can leave out the <e
 
 <a name="1ShellIndexShell"></a>
 
-## Working with Indexs
+## Working with Indexes
 
 <a name="1ShellIndexCollectionMethods"></a>
 
