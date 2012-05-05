@@ -12,7 +12,7 @@
 </li><li>Light-Weight HTTP for Administration <ol><li><a href="HttpCollection">HTTP Interface for Collections</a> </li><li><a href="HttpIndex">HTTP Interface for Indexes</a> </li><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> </li></ol>
 </li></ol>
 </li><li>Shell Commands <ol><li><a href="ShellDocument">AvocadoDB Interface for Documents</a> </li><li><a href="ShellEdge">AvocadoDB Interface for Edges</a> </li><li><a href="ShellCollection">AvocadoDB Interface for Collections</a> </li><li><a href="ShellIndex">AvocadoDB Interface for Indexes</a> </li></ol>
-</li><li>Indexes <ol><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
+</li><li>Indexes <ol><li><a href="IndexCap">Cap Constraint</a> </li><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
 
 
 

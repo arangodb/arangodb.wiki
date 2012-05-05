@@ -8,7 +8,7 @@ Simple queries can be used if the query condition is straight forward simple, i.
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryNear">db.<em>collection</em>.near()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">db.<em>collection</em>.within()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">db.<em>collection</em>.geo()</a> </li></ol>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesEdgesQueries">Edges Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<em>collection</em>.edges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges.<em>collection</em>.inEdges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges.<em>collection</em>.outEdges()</a> </li></ol>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryLimit"><em>query</em>.limit(<em>limit</em>)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip"><em>query</em>.skip(<em>skip</em>)</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesSequentialAccess">Sequential Access</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext"><em>query</em>.hasNext()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext"><em>query</em>.next()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNextRef"><em>query</em>.nextRef()</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesSequentialAccess">Sequential Access</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext"><em>query</em>.hasNext()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext"><em>query</em>.next()</a> </li></ol>
 </li></ol>
 
 
@@ -457,12 +457,6 @@ If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying curs
  
 
 
- <hr>
-
-
-
-<a name="1SimpleQueryNextRef"></a>
- 
  
 
 
