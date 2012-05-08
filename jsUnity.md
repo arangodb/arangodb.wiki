@@ -9,12 +9,15 @@ The AvocadoDB contains a wrapper for [jsUnity](http://jsunity.com/), a lightywei
 Assume that you have a test file containing
 
     function aqlTestSuite () {
-      function testSizeOfTestCollection () {
-        assertEqual(5, 5);
-      }
+      return {
+        testSizeOfTestCollection : function () {
+          assertEqual(5, 5);
+      };
     }
     
     jsUnity.run(aqlTestSuite);
+    
+    return jsunity.done();
 
 
 Then you can run the test suite using <tt>jsunity.runTest</tt>

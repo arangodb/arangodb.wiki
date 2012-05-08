@@ -2,8 +2,7 @@
 
 <hr>
 
- <ol><li><a href="DBAdmin#wiki-1DBAdminDurability">Durability</a>  </li><li><a href="DBAdmin#wiki-1DBAdminIndex">Index Management</a> <ol><li><a href="DBAdmin#wiki-1DBAdminIndexGeo">Geo Indexes</a> </li></ol>
-</li></ol>
+ <ol><li><a href="DBAdmin#wiki-1DBAdminDurability">Durability</a>  </li></ol>
 
 
 
@@ -72,22 +71,6 @@ Change a property
  
 
 
-
-
-<a name="1DBAdminIndex"></a>
-
-## Index Management
-
-<a name="1DBAdminIndexHash"></a>
-
-### Hash Indexes
-
-copydetails JS_EnsureHashIndexVocbaseCol
-
-<a name="1DBAdminIndexGeo"></a>
-
-### Geo Indexes
-
-copydetails JS_EnsureGeoIndexVocbaseCol 
+ 
 
 

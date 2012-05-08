@@ -45,8 +45,6 @@ See also Packagist: [http://packagist.org/packages/triagens/Avocado](http://pack
 
 ### Python
 
-Help wanted: [http://www.avocadodb.org/2012/03/24/contributors-for-python-api-wanted-for-nosql-project](http://www.avocadodb.org/2012/03/24/contributors-for-python-api-wanted-for-nosql-project)
-
 <a name="1HomeREST"></a>
 
 ### REST

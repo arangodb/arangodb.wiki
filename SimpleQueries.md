@@ -1,14 +1,14 @@
 # Simple Queries
 
-Simple queries can be used if the query condition is straight forward simple, i. e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one condition. The result can then be sorted and result can be split into pages.
+Simple queries can be used if the query condition is straight forward simple, i. e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one condition.
 
 <hr>
 
- <ol><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryDocument">db.<em>collection</em>.document(<em>document-reference</em>)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryAll">db.<em>collection</em>.all()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">db.<em>collection</em>.byExample()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount"><em>query</em>.count()</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryNear">db.<em>collection</em>.near()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">db.<em>collection</em>.within()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">db.<em>collection</em>.geo()</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesEdgesQueries">Edges Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryEdges">edges.<em>collection</em>.edges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges.<em>collection</em>.inEdges()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges.<em>collection</em>.outEdges()</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryLimit"><em>query</em>.limit(<em>limit</em>)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip"><em>query</em>.skip(<em>skip</em>)</a> </li></ol>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesSequentialAccess">Sequential Access</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext"><em>query</em>.hasNext()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext"><em>query</em>.next()</a> </li></ol>
+ <ol><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryDocument">collection.document(document-reference)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample(example)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample(example)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray()</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryNear">collection.near(latitude, longitude)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">collection.within(latitude, longitude)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">collection.geo(location)</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesEdgesQueries">Edges Queries</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryEdges">edges-collection.edges(vertex)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges-collection.inEdges(vertex)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges-collection.outEdges(vertex)</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryLimit">query.limit(limit)</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip">query.skip(skip)</a> </li></ol>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesSequentialAccess">Sequential Access</a> <ol><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext">query.hasNext()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext">query.next()</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount">query.count()</a> </li></ol>
 </li></ol>
 
 
@@ -17,11 +17,56 @@ Simple queries can be used if the query condition is straight forward simple, i.
 
 
 
+If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt> to iterate over the result set or <tt>toArray</tt> to convert it to an array.
+
 <a name="1SimpleQueriesQueries"></a>
 
 ## Queries
 
 <a name="1SimpleQueryDocument"></a>
+<b><em>collection</em>.document(<em>document</em>)</b>
+
+The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned docuement contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the <em>docuement-handle</em> and <tt>_rev</tt> the revision of the document.
+
+An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
+
+An error is thrown if the document does not exists.
+
+The document must be part of the <em>collection</em>; otherwise, an error is thrown.
+
+<b><em>collection</em>.document(<em>document-handle</em>)</b>
+
+As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Return the document for a document-handle:
+
+    avocado> db.example.document("1432124/2873916");
+    { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
+
+
+An error is raised if the document is unknown:
+
+    avocado> db.example.document("1432124/123456");
+    JavaScript exception in file \'(avocado)\' at 1,12:
+      [AvocadoError 1202: document not found: document not found]
+    !db.example.document("1432124/123456");
+    !           ^
+
+
+An error is raised if the handle is invalid:
+
+    avocado> db.example.document("12345");
+    JavaScript exception in file \'(avocado)\' at 1,12:
+      [AvocadoError 10: bad parameter: <document-idenifier> must be a document identifier]
+    !db.example.document("12345");
+    !           ^
+ 
+
+
  <hr>
 
 
@@ -29,7 +74,7 @@ Simple queries can be used if the query condition is straight forward simple, i.
 <a name="1SimpleQueryAll"></a>
 <b>all()</b>
 
-Selects all documents of a collection. You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
+Selects all documents of a collection and returns a cursor. You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
 <b>Examples</b>
 
@@ -64,9 +109,13 @@ Use <tt>next</tt> to loop over all documents:
 <a name="1SimpleQueryByExample"></a>
 <b><em>collection</em>.byExample(<em>path1</em>, <em>value1</em>, ...)</b>
 
-Selects all documents of a collection that match the specified example. The example must be specified as paths and values. Allowed attribute types for searching are numbers, strings, and boolean values.
+Selects all documents of a collection that match the specified example and returns a cursor. The example must be specified as paths and values. Allowed attribute types for searching are numbers, strings, and boolean values.
 
 You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
+
+<b><em>collection</em>.byExample(<em>example</em>)</b>
+
+As alternative you can supply an example as single argument. Note that an attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
 
 <b>Examples</b>
 
@@ -103,30 +152,50 @@ Use <tt>next</tt> to loop over all documents:
 
 
 
-<a name="1SimpleQueryCount"></a>
-<b>count()</b>
+<a name="1SimpleQueryFirstExample"></a>
+<b><em>collection</em>.firstExample(<em>path1</em>, <em>value1</em>, ...)</b>
 
-The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
+Returns the first documents of a collection that match the specified example or <tt>null</tt>. The example must be specified as paths and values. Allowed attribute types for searching are numbers, strings, and boolean values.
 
-<b>count(<tt>true</tt>)</b>
+<b><em>collection</em>.firstExample(<em>example</em>)</b>
 
-If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
+As alternative you can supply an example as single argument. Note that an attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
 
 <b>Examples</b>
 
 
 
-Ignore any limit:
-
-    avocado> db.five.all().limit(2).count();
-    5
-
-
-Counting any limit or skip:
-
-    avocado> db.five.all().limit(2).count(true);
-    2
+    avocado> db.users.firstExample("name", 1237);
+    { "_id" : "100225/83049373", "_rev" : 83049373, "name" : 1237 }
  
+
+
+ <hr>
+
+
+
+<a name="1SimpleQueryCollectionCount"></a>
+<b><em>collection</em>.count()</b>
+
+Returns the number of living documents in the collection.
+
+<b>Examples</b>
+
+
+
+    avocado> db.users.count();
+    10001
+ 
+
+
+ <hr>
+
+
+
+<a name="1SimpleQueryToArray"></a>
+<b><em>collection</em>.toArray()</b>
+
+Converts the collection into an array of documents. Never use this call in a production environment. 
 
 
 
@@ -354,7 +423,7 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) a document 
 
 ## Pagination
 
-If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 or so documents. Or maybe the next 10 documents for the second page. In this case, you can the <tt>skip</tt> and <tt>limit</tt> operators. These operators works like LIMIT in MySQL.
+If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 or so documents. Or maybe the next 10 documents for the second page. In this case, you can the <tt>skip</tt> and <tt>limit</tt> operators. These operators work like LIMIT in MySQL.
 
 <tt>skip</tt> used together with <tt>limit</tt> can be used to implement pagination. The <tt>skip</tt> operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use <tt>skip(n * 10).limit(10)</tt> to access the 10 documents on the n.th page. This result should be sorted, so that the pagination works in a predicable way.
 
@@ -454,6 +523,36 @@ If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying curs
 
     avocado> db.five.all().next();
     { _id : 159896:1798296, _rev : 1798296, doc : 3 }
+ 
+
+
+ <hr>
+
+
+
+<a name="1SimpleQueryCount"></a>
+<b>count()</b>
+
+The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
+
+<b>count(<tt>true</tt>)</b>
+
+If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
+
+<b>Examples</b>
+
+
+
+Ignore any limit:
+
+    avocado> db.five.all().limit(2).count();
+    5
+
+
+Counting any limit or skip:
+
+    avocado> db.five.all().limit(2).count(true);
+    2
  
 
 

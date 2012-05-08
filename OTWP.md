@@ -62,105 +62,10 @@
 
 
 
-  </li><li><a href="Key-Value">REST Interface for storing key-value pairs</a> <ol><li><a href="Key-Value#wiki-1Key-ValuePost">POST /_api/key/<em>collection-name</em>/<em>key</em></a> </li><li><a href="Key-Value#wiki-1Key-ValuePut">PUT /_api/key/<em>collection-name</em>/<em>key</em></a> </li><li><a href="Key-Value#wiki-1Key-ValueGet">GET /_api/key/<em>collection-name</em>/<em>key</em></a> </li><li><a href="Key-Value#wiki-1Key-ValueDelete">DELETE /_api/key/<em>collection-name</em>/<em>key</em></a> </li><li><a href="Key-Value#wiki-1Key-ValueSearch">GET /_api/keys/<em>collection-name</em>/<em>prefix</em></a> </li></ol>
+   </li></ol>
+</li><li><a href="Key-Value">REST Interface for storing key-value pairs</a> (Under Construction) <ol><li><a href="Key-Value#wiki-1Key-ValuePost">POST /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValuePut">PUT /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueGet">GET /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueDelete">DELETE /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueSearch">GET /_api/keys/collection-name/prefix</a> </li></ol>
 </li></ol>
-</li></ol>
 
-
-
- <hr>
-
-
-
-<a name="1OTWPSimpleQueries"></a>
-
-## Simple Queries
-
-<a name="1OTWPSimpleQueriesByExample"></a>
-<b>PUT /_api/simple/by-example</b>
-
-This will find all documents matching a given example.
-
-The call expects a JSON hash array as body with the following attributes:
-
-<ul><li><tt>collection</tt>: The identifier or name of the collection to query.</li></ul>
-
-
-<ul><li><tt>example</tt>: The example.</li></ul>
-
-
-<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
-
-
-<ul><li><tt>limit</tt>: The maximal amount of documents to return. (optional)</li></ul>
-
-
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
-
-<b>Examples</b>
-
-
-
-Matching an attribute:
-
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
-    { "collection" : "3179705695", "example" : [ { "i" : 1 } ] }
-    
-    HTTP/1.1 201 Created
-    content-type: application/json
-    
-    {
-      "result": [
-        { "a": { "k": 2, "j": 2 }, "i": 1, "_rev": 3181802847, "_id": "3179705695/3181802847" },
-        { "a": { "j": 1 }, "i": 1, "_rev": 3181475167, "_id": "3179705695/3181475167" },
-        { "a": { "k": 1, "j": 1 }, "i": 1, "_rev": 3181737311, "_id": "3179705695/3181737311" },
-        { "i": 1, "_rev": 3181147487, "_id": "3179705695/3181147487" }
-      ],
-      "count": 4,
-      "error": false,
-      "hasMore": false,
-      "code": 201
-    }
-
-
-Matching an attribute which is a sub-document:
-
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
-    { "collection" : "3179705695", "example" : [ { "a" : { "j" : 1 } } ] }
-    
-    HTTP/1.1 201 Created
-    content-type: application/json
-    
-    {
-      "result": [
-        { "a": { "j": 1 }, "i": 1, "_rev": 3181475167, "_id": "3179705695/3181475167" }
-      ],
-      "count": 1,
-      "error": false,
-      "hasMore": false,
-      "code": 201
-    }
-
-
-Matching an attribute within a sub-document:
-
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
-    { "collection" : "3179705695", "example" : [ "a.j", 1 ] }
-    
-    HTTP/1.1 201 Created
-    content-type: application/json
-    
-    {
-      "result": [
-        { "a": { "j": 1 }, "i": 1, "_rev": 3181475167, "_id": "3179705695/3181475167" },
-        { "a": { "k": 1, "j": 1 }, "i": 1, "_rev": 3181737311, "_id": "3179705695/3181737311" }
-      ],
-      "count": 2,
-      "error": false,
-      "hasMore": false,
-      "code": 201
-    }
- 
 
 
  <hr>
