@@ -105,6 +105,9 @@ If the "If-None-Match" header is given, then it must contain exactly one etag. T
 
 If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
+If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+
+
 <b>Examples</b>
 
 
@@ -171,6 +174,9 @@ If the body does not contain a valid JSON representation of an document, then a 
 <b>POST /document?collection=<em>collection-name</em>&createCollection=<em>create</em></b>
 
 Instead of a <em>collection-identifier</em>, a <em>collection-name</em> can be used. If <em>createCollection</em> is true, then the collection is created if it does not exists.
+
+If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+
 
 <b>Examples</b>
 
@@ -302,6 +308,9 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last<
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of an "ETag" header. You must never supply both the "ETag" header and the <tt>rev</tt> parameter.
 
+If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+
+
 <b>Examples</b>
 
 
@@ -406,6 +415,9 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last<
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of an "If-Match" header. You must never supply both the "If-Match" header and the <tt>rev</tt> parameter.
 
+If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+
+
 <b>Examples</b>
 
 
@@ -463,6 +475,9 @@ Revision conflict:
 
 Like <tt>GET</tt>, but only returns the header fields and not the body. You can use this call to get the current revision of a document or check if the document was deleted.
 
+If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+
+
 <b>Examples</b>
 
 
@@ -485,6 +500,9 @@ Like <tt>GET</tt>, but only returns the header fields and not the body. You can 
 Returns a list of all URI for all documents from the collection identified by <em>collection-identifier</em>.
 
 Instead of a <em>collection-identifier</em>, a collection name can be given.
+
+If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+
 
 <b>Examples</b>
 

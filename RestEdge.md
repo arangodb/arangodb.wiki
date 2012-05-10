@@ -75,6 +75,9 @@ In all other respects the method works like <tt>POST /document</tt>, see <a href
 
 If you request such an edge, the returned document will also contain the attributes <tt>_from</tt> and <tt>_to</tt>.
 
+If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+
+
 <b>Examples</b>
 
 

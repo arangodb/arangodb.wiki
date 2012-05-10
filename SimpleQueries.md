@@ -107,15 +107,18 @@ Use <tt>next</tt> to loop over all documents:
 
 
 <a name="1SimpleQueryByExample"></a>
-<b><em>collection</em>.byExample(<em>path1</em>, <em>value1</em>, ...)</b>
+<b><em>collection</em>.byExample(<em>example</em>)</b>
 
-Selects all documents of a collection that match the specified example and returns a cursor. The example must be specified as paths and values. Allowed attribute types for searching are numbers, strings, and boolean values.
+Selects all documents of a collection that match the specified example and returns a cursor. Allowed attribute types for searching are numbers, strings, and boolean values.
 
 You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
-<b><em>collection</em>.byExample(<em>example</em>)</b>
+An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
 
-As alternative you can supply an example as single argument. Note that an attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
+
+<b><em>collection</em>.byExample(<em>path1</em>, <em>value1</em>, ...)</b>
+
+As alternative you can supply a list of paths and values.
 
 <b>Examples</b>
 
@@ -221,9 +224,15 @@ The default will find at most 100 documents near the coordinate (<em>latitude</e
 
 In order to use the <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
 
+<tt>near</tt> does not support negative skips.
+
+
 <b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b>
 
-Limits the result to <em>limit</em> documents. Note that <em>limit</em> can be more than 100, this will raise the default limit.
+Limits the result to <em>limit</em> documents instead of the default 100.
+
+<em>limit</em> can be more than 100, this will raise the default limit.
+
 
 <b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance()</b>
 
@@ -428,9 +437,9 @@ If, for example, you display the result of a user search, then you are in genera
 <tt>skip</tt> used together with <tt>limit</tt> can be used to implement pagination. The <tt>skip</tt> operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use <tt>skip(n * 10).limit(10)</tt> to access the 10 documents on the n.th page. This result should be sorted, so that the pagination works in a predicable way.
 
 <a name="1SimpleQueryLimit"></a>
-<b>limit(<em>number</em>)</b>
+<b><em>query</em>.limit(<em>number</em>)</b>
 
-Limits a result to the first <em>number</em> documents. Specifying a limit of <tt>0</tt> returns no documents at all. If you do not need a limit, just do not add the limit operator. If you specifiy a negtive limit of <tt>-n</tt>, this will return the last <tt>n</tt> documents instead.
+Limits a result to the first <em>number</em> documents. Specifying a limit of <tt>0</tt> returns no documents at all. If you do not need a limit, just do not add the limit operator. The limit must be non-negative.
 
 In general the input to <tt>limit</tt> should be sorted. Otherwise it will be unclear which documents are used in the result set.
 
@@ -460,9 +469,9 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 <a name="1SimpleQuerySkip"></a>
-<b>skip(<em>number</em>)</b>
+<b><em>query</em>.skip(<em>number</em>)</b>
 
-Skips the first <em>number</em> documents.
+Skips the first <em>number</em> documents. If <em>number</em> is positive, then skip the number of documents. If <em>number</em> is negative, then the total amount N of documents must be known and the results starts at position (N + <em>number</em>).
 
 In general the input to <tt>limit</tt> should be sorted. Otherwise it will be unclear which documents are used in the result set.
 
@@ -533,11 +542,17 @@ If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying curs
 <a name="1SimpleQueryCount"></a>
 <b>count()</b>
 
-The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
+The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found.
+
+Not all simple queries support counting. In this case <tt>null</tt> is returned.
+
 
 <b>count(<tt>true</tt>)</b>
 
-If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>. Note that not all simple queries support counting. In this case <tt>null</tt> is returned.
+If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>.
+
+Not all simple queries support counting. In this case <tt>null</tt> is returned.
+
 
 <b>Examples</b>
 

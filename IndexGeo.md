@@ -508,9 +508,15 @@ The default will find at most 100 documents near the coordinate (<em>latitude</e
 
 In order to use the <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
 
+<tt>near</tt> does not support negative skips.
+
+
 <b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b>
 
-Limits the result to <em>limit</em> documents. Note that <em>limit</em> can be more than 100, this will raise the default limit.
+Limits the result to <em>limit</em> documents instead of the default 100.
+
+<em>limit</em> can be more than 100, this will raise the default limit.
+
 
 <b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance()</b>
 
