@@ -37,7 +37,7 @@ AvocadoDB is currently pre-alpha. We want to have a version 1 ready by end of Ma
 
 ### PHP
 
-There is a PHP client available in a separate project: [https://github.com/triAGENS/AvocadoDB-PHP](https://github.com/triAGENS/AvocadoDB-PHP)
+There is a PHP client available in a separate project: [https://github.com/triAGENS/ArangoDB-PHP](https://github.com/triAGENS/ArangoDB-PHP)
 
 See also Packagist: [http://packagist.org/packages/triagens/Avocado](http://packagist.org/packages/triagens/Avocado)
 
