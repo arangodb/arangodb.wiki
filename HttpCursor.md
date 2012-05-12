@@ -4,20 +4,19 @@ This is an introduction to AvocadoDB's Http interface for Queries. Results of AQ
 
 <hr>
 
- <ol><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ol><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ol>
-</li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ol><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ol>
+<ul><li><a href="HttpCursor">HTTP Interface for Cursors</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ul>
+</li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
-
-To run a select query, the query details need to be shipped from the client to the server via a HTTP POST request.
+ To run a select query, the query details need to be shipped from the client to the server via a HTTP POST request.
 
 <a name="1HttpCursorResults"></a>
 
@@ -180,6 +179,12 @@ Do not do this:
 ## Accessing Cursors via HTTP
 
 <a name="1HttpCursorPost"></a>
+ <hr>
+
+<em>POST /_api/cursor</em> (creates a cursor)<hr>
+
+
+
 <b>POST /_api/cursor</b>
 
 The query details include the query string plus optional query options and bind parameters. These values need to be passed in a JSON representation in the body of the POST request.
@@ -302,11 +307,15 @@ Bad queries:
  
 
 
- <hr>
-
 
 
 <a name="1HttpCursorPostQuery"></a>
+ <hr>
+
+<em>POST /_api/query</em> (parses a query)<hr>
+
+
+
 <b>POST /_api/query</b>
 
 To validate a query string without executing it, the query string can be passed to the server via an HTTP POST request.
@@ -355,11 +364,15 @@ Invalid query:
  
 
 
- <hr>
-
 
 
 <a name="1HttpCursorPut"></a>
+ <hr>
+
+<em>PUT /_api/cursor</em> (reads next batch from a cursor)<hr>
+
+
+
 <b>PUT /_api/cursor/<em>cursor-identifier</em></b>
 
 If the cursor is still alive, returns an object with the following attributes.
@@ -434,11 +447,15 @@ Unknown identifier
  
 
 
- <hr>
-
 
 
 <a name="1HttpCursorDelete"></a>
+ <hr>
+
+<em>DELETE /_api/cursor</em> (deletes a cursor)<hr>
+
+
+
 <b>DELETE /_api/cursor/<em>cursor-identifier</em></b>
 
 Deletes the cursor and frees the resources associated with it.

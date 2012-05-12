@@ -1,0 +1,93 @@
+# AvocadoDB's Reference Manual for API Implementors
+
+<ul><li>REST Interface <ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=collection-identifier</a> </li></ul>
+
+
+
+  </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="RestEdge">REST Interface for Edges</a> <ul><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ul><li><a href="RestEdge#wiki-1RestEdgeRead">GET /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeEdges">GET /edges/collection-identifier?vertex=vertex-handle&directory=direction</a> </li></ul>
+
+
+
+  </li></ul>
+</li></ul>
+
+
+
+  </li><li>Light-Weight HTTP for Queries <ul><li><a href="HttpCursor">HTTP Interface for Cursors</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ul>
+</li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ul>
+
+
+
+  </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
+
+
+
+  </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="IndexCapHttp">Accessing Cap Constraints via Http</a> <ul><li><a href="IndexCapHttp#wiki-1IndexCapHttpEnsureCapConstraint">POST /_api/index</a> </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="IndexGeoHttp">Accessing Geo Indexes via Http</a> <ul><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpEnsureGeo">POST /_api/index</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpNear">POST /_api/simple/near</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpWithin">POST /_api/simple/within</a> </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureUniqueConstraint">POST /_api/index</a> </li></ul>
+</li></ul>
+
+
+
+  </li><li>Light-Weight HTTP for Administration <ul><li><a href="HttpCollection">HTTP Interface for Collections</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionConstructor">Creating and Deleting Collections</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li></ul>
+</li><li><a href="HttpCollection#wiki-1HttpCollectionReading">Getting Information about a Collection</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ul>
+</li><li><a href="HttpCollection#wiki-1HttpCollectionChanging">Modifying a Collection</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionProperties">PUT /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li></ul>
+</li></ul>
+
+
+
+  </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="HttpIndex">HTTP Interface for Indexes</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index?collection=collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index?collection=index-handle</a> </li></ul>
+
+
+
+  </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConfigDescription">GET /_admin/config/description</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConfigConfiguration">GET /_admin/config/configuration</a> </li><li><a href="HttpSystem#wiki-1HtppSystemUserManagement">Front-End User Management</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemUsers">GET /_admin/user-manager/users</a> </li><li><a href="HttpSystem#wiki-1HttpSystemUserGet">GET /_admin/user-manager/user/user-name</a> </li><li><a href="HttpSystem#wiki-1HttpSystemUserPost">POST /_admin/user-manager/user/user-name</a> </li></ul>
+</li><li><a href="HttpSystem#wiki-1HtppSystemSessionManagement">Front-End Session Management</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemSessionGet">POST /_admin/user-manager/session/sid</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionPost">POST /_admin/user-manager/session</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionLogin">PUT /_admin/user-manager/session/sid/login</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionLogout">PUT /_admin/user-manager/session/sid/logout</a> </li><li><a href="HttpSystem#wiki-1HttpSystemSessionPassword">PUT /_admin/user-manager/session/sid/password</a> </li></ul>
+</li></ul>
+</li></ul>
+
+
+
+  </li><li>Advanced Topics <ul><li><a href="AvocadoErrors">Error codes and meanings</a> </li></ul>
+</li><li>Under Construction <ul><li>Skip-Lists are MISSING </li></ul>
+
+
+
+ <ul><li><a href="Key-Value">REST Interface for storing key-value pairs</a> <ul><li><a href="Key-Value#wiki-1Key-ValuePost">POST /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValuePut">PUT /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueGet">GET /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueDelete">DELETE /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueSearch">GET /_api/keys/collection-name/prefix</a> </li></ul>
+</li></ul>
+</li></ul>
+
+
+

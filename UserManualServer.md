@@ -1,10 +1,12 @@
-# AvocadoDB User Manual
+# AvocadoDB's User Manual
 
-<ol><li><a href="UserManualServerBasics">Basics</a> <ol><li><a href="UserManualServerStartStop">Starting the AvocadoDB</a>  </li><li>Avocado Query Language  </li><li><a href="AvocadoErrors">Error codes and meanings</a>  </li></ol>
-</li><li>Advanced Topics <ol><li><a href="DBAdmin">Database Administration</a> <ol><li><a href="DBAdmin#wiki-1DBAdminDurability">Durability</a>  </li></ol>
-</li><li>Actions <ol><li><a href="Actions">First Steps with Actions</a>  </li><li><a href="DefineAction">Defining an Action</a>  </li></ol>
-</li><li><a href="jsUnity">Using jsUnity and node-jscoverage</a>  </li></ol>
-</li></ol>
+<ul><li><a href="UserManualServerBasics">Basics</a> <ul><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStop">Starting the AvocadoDB</a> <ul><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopHttp">Starting the HTTP Server</a> </li><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopDebug">Starting the Emergency Console</a> </li><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopOptions">Frequently Used Options</a> </li></ul>
+</li></ul>
+</li></ul>
+
+
+
+ <ul><li>Avocado Query Language </li></ul>
 
 
 

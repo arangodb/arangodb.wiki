@@ -14,15 +14,16 @@ The devel version requires a complete development environment, while the all-in-
 
 <hr>
 
- <ol><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ol><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ol>
-</li><li><a href="Compiling#wiki-1CompilingDevel">Devel Version</a> <ol><li><a href="Compiling#wiki-1CompilingDevelPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceDevel">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingDevelSetup">Setup</a>  </li><li><a href="Compiling#wiki-1CompilingDevelConfigure">Configure</a>  </li></ol>
-</li></ol>
+<ul><li><a href="Compiling">Compiling the AvocadoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
+</li><li><a href="Compiling#wiki-1CompilingDevel">Devel Version</a> <ul><li><a href="Compiling#wiki-1CompilingDevelPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceDevel">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingDevelSetup">Setup</a>  </li><li><a href="Compiling#wiki-1CompilingDevelConfigure">Configure</a>  </li></ul>
+</li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1CompilingAIO"></a>
 

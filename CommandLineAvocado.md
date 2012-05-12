@@ -2,7 +2,7 @@
 
 <hr>
 
- <ol><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoHttpPort">server.http-port</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoAdminPort">server.admin-port</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoDirectory">database.directory</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoRemoveOnDrop">database.remove-on-drop</a> </li></ol>
+ <ul><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoHttpPort">server.http-port</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoAdminPort">server.admin-port</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoDirectory">database.directory</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLineAvocado#wiki-1CommandLineAvocadoRemoveOnDrop">database.remove-on-drop</a> </li></ul>
 
 
 

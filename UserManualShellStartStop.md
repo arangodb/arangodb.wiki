@@ -16,7 +16,7 @@ After starting the AvocadoDB server, you can access the server using the avocsh 
 
 ## avocsh
 
-After the server has been <a href="UserManualServerStartStop">started</a>, you can use the AvocadoDB shell to administrate the server. Without any arguments, the AvocadoDB shell will try to contact the server on port 8529 on the localhost.
+After the server has been <a href="UserManualServerBasics#wiki-1UserManualServerStartStop">started</a>, you can use the AvocadoDB shell to administrate the server. Without any arguments, the AvocadoDB shell will try to contact the server on port 8529 on the localhost.
 
     > ./avocsh 
                                 _         

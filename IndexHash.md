@@ -4,92 +4,21 @@ This is an introduction to AvocadoDB's hash indexes.
 
 <hr>
 
- <ol><li><a href="IndexHash#wiki-1IndexHashHttp">Accessing Hash Indexes via Http</a> <ol><li><a href="IndexHash#wiki-1IndexHashHttpEnsureUniqueConstraint">POST /_api/index</a> </li></ol>
-</li><li><a href="IndexHash#wiki-1IndexHashShell">Accessing hash Indexes from the Shell</a> <ol><li><a href="IndexHash#wiki-1IndexHashShellEnsureUniqueConstraint">collection.ensureUniqueConstraint</a> </li><li><a href="IndexHash#wiki-1IndexHashShellEnsureHashIndex">collection.ensureHashIndex</a> </li></ol>
-</li></ol>
+<ul><li><a href="IndexHash">Hash Indexes</a> <ul><li><a href="IndexHash#wiki-1IndexHashIntro">Hash Indexes</a>  </li><li><a href="IndexHash#wiki-1IndexHashShell">Accessing hash Indexes from the Shell</a> <ul><li><a href="IndexHash#wiki-1IndexHashShellEnsureUniqueConstraint">collection.ensureUniqueConstraint</a> </li><li><a href="IndexHash#wiki-1IndexHashShellEnsureHashIndex">collection.ensureHashIndex</a> </li></ul>
+</li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
-
-It is possible to define a hash index on one or more attributes (or paths) of a documents. This hash is then used in queries to locate documents in O(1) operations. If the hash is unique, then no two documents are allowed to have the same set of attribute values.
-
-<a name="1IndexHashHttp"></a>
-
-## Accessing Hash Indexes via Http
-
-<a name="1IndexHashHttpEnsureUniqueConstraint"></a>
-<b>POST /_api/index?collection=<em>collection-identifier</em></b>
-
-Creates a hash index for the collection <em>collection-identifier</em>, if it does not already exist. The call expects an object containing the index details.
-
-<ul><li><tt>type</tt>: must be equal to <tt>"hash"</tt>.</li></ul>
-
-
-<ul><li><tt>fields</tt>: A list of attribute paths.</li></ul>
-
-
-<ul><li><tt>unique</tt>: If <tt>true</tt>, then create a unique index.</li></ul>
-
-
-If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
-
-If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
-
-If the collection already contains documents and you try to create a unique hash index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
-
-<b>Examples</b>
-
-
-
-Creating an unique constraint:
-
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/102901008
-    { "type" : "hash", "unique" : true, "fields" : [ "a", "b" ] }
-    
-    HTTP/1.1 201 Created
-    content-type: application/json
-    
-    {
-      "code": 201,
-      "fields": [
-        "a",
-        "b"
-      ],
-      "id": "167137465/168054969",
-      "type": "hash",
-      "isNewlyCreated": true,
-      "unique": true,
-      "error": false
-    }
-
-
-Creating a hash index:
-
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/105981200
-    { "type" : "hash", "unique" : false, "fields" : [ "a", "b" ] }
-    
-    HTTP/1.1 201 Created
-    content-type: application/json
-    
-    {
-      "code": 201,
-      "fields": [
-        "a",
-        "b"
-      ],
-      "id": "169693369/171069625",
-      "type": "hash",
-      "isNewlyCreated": true,
-      "unique": false,
-      "error": false
-    }
  
 
+<a name="1IndexHashIntro"></a>
 
+## Hash Indexes
 
+It is possible to define a hash index on one or more attributes (or paths) of a documents. This hash is then used in queries to locate documents in O(1) operations. If the hash is unique, then no two documents are allowed to have the same set of attribute values.
 
 <a name="1IndexHashShell"></a>
 

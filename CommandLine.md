@@ -2,7 +2,7 @@
 
 <hr>
 
- <ol><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ol>
+ <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
 
 
 
@@ -156,7 +156,7 @@ The name of the process ID file to use when running the server as a daemon. This
 
 Next steps:
 
-<ol><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a> </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a> </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a> </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ol>
+<ul><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a> </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a> </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a> </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ul>
 
 
 

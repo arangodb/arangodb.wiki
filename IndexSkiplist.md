@@ -4,11 +4,11 @@ This is an introduction to AvocadoDB's skip-lists.
 
 <hr>
 
- <ol><li>MISSING </li></ol>
+<ul><li>Skip-Lists are MISSING </li></ul>
 
 
 
- <hr>
+<hr>
 
  
 

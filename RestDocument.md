@@ -4,17 +4,18 @@ This is an introduction to AvocadoDB's REST interface for documents.
 
 <hr>
 
- <ol><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ol><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=collection-identifier</a> </li></ol>
+<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=collection-identifier</a> </li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1RestDocumentIntro"></a>
 
@@ -93,6 +94,12 @@ If you want to update or delete a document, then you can use the "If-Match" head
 ## Working with Documents using REST
 
 <a name="1RestDocumentRead"></a>
+ <hr>
+
+<em>GET /document</em> (reads a document)<hr>
+
+
+
 <b>GET /document/<em>document-handle</em></b>
 
 Returns the document identified by <em>document-handle</em>. The returned document contains two special attributes: <tt>_id</tt> containing the document handle and <tt>_rev</tt> containing the revision.
@@ -105,7 +112,7 @@ If the "If-None-Match" header is given, then it must contain exactly one etag. T
 
 If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
-If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
 
 
 <b>Examples</b>
@@ -152,11 +159,15 @@ Unknown document handle:
  
 
 
- <hr>
-
 
 
 <a name="1RestDocumentCreate"></a>
+ <hr>
+
+<em>POST /document</em> (creates a document)<hr>
+
+
+
 <b>POST /document?collection=<em>collection-identifier</em></b>
 
 Creates a new document in the collection identified by the <em>collection-identifier</em>. A JSON representation of the document must be passed as the body of the POST request.
@@ -171,11 +182,11 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 If the body does not contain a valid JSON representation of an document, then a <tt>HTTP 400</tt> is returned and the body of the response contains an error document.
 
-<b>POST /document?collection=<em>collection-name</em>&createCollection=<em>create</em></b>
+<b>POST /document?collection=<em>collection-name</em> &createCollection=<em>create</em></b>
 
 Instead of a <em>collection-identifier</em>, a <em>collection-name</em> can be used. If <em>createCollection</em> is true, then the collection is created if it does not exists.
 
-If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
 
 
 <b>Examples</b>
@@ -197,7 +208,7 @@ Create a document given a collection identifier <tt>161039</tt> for the collecti
       "_id": "73482/26445614",
       "error": false
     }
-
+ 
 
 Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
 
@@ -214,7 +225,7 @@ Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
       "_id": "2957066/26576686",
       "error": false
     }
-
+ 
 
 Create a document in a known, named collection
 
@@ -283,11 +294,15 @@ Illegal document:
  
 
 
- <hr>
-
 
 
 <a name="1RestDocumentUpdate"></a>
+ <hr>
+
+<em>PUT /document</em> (updates a document)<hr>
+
+
+
 <b>PUT /document/<em>document-handle</em></b>
 
 Updates the document identified by <em>document-handle</em>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
@@ -308,7 +323,7 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last<
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of an "ETag" header. You must never supply both the "ETag" header and the <tt>rev</tt> parameter.
 
-If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
 
 
 <b>Examples</b>
@@ -392,11 +407,15 @@ Alternative to header field:
  
 
 
- <hr>
-
 
 
 <a name="1RestDocumentDelete"></a>
+ <hr>
+
+<em>DELETE /document</em> (deletes a document)<hr>
+
+
+
 <b>DELETE /document/<em>document-handle</em></b>
 
 Deletes the document identified by <em>document-handle</em>. If the document exists and could be deleted, then a <tt>HTTP 204</tt> is returned.
@@ -415,7 +434,7 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last<
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of an "If-Match" header. You must never supply both the "If-Match" header and the <tt>rev</tt> parameter.
 
-If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
 
 
 <b>Examples</b>
@@ -466,16 +485,20 @@ Revision conflict:
  
 
 
- <hr>
-
 
 
 <a name="1RestDocumentHead"></a>
+ <hr>
+
+<em>HEAD /document</em> (reads a document header)<hr>
+
+
+
 <b>HEAD /document/<em>document-handle</em></b>
 
 Like <tt>GET</tt>, but only returns the header fields and not the body. You can use this call to get the current revision of a document or check if the document was deleted.
 
-If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
 
 
 <b>Examples</b>
@@ -490,18 +513,22 @@ If you are implementing a client api then you should use the path <tt>/_api/docu
  
 
 
- <hr>
-
 
 
 <a name="1RestDocumentReadAll"></a>
+ <hr>
+
+<em>GET /document</em> (reads all document)<hr>
+
+
+
 <b>GET /document?collection=<em>collection-identifier</em></b>
 
 Returns a list of all URI for all documents from the collection identified by <em>collection-identifier</em>.
 
 Instead of a <em>collection-identifier</em>, a collection name can be given.
 
-If you are implementing a client api then you should use the path <tt>/_api/document</tt>.
+If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
 
 
 <b>Examples</b>

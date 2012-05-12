@@ -4,20 +4,21 @@ This is an introduction to AvocadoDB's Http interface for collections.
 
 <hr>
 
- <ol><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionConstructor">Creating and Deleting Collections</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li></ol>
-</li><li><a href="HttpCollection#wiki-1HttpCollectionReading">Getting Information about a Collection</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ol>
-</li><li><a href="HttpCollection#wiki-1HttpCollectionChanging">Modifying a Collection</a> <ol><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionProperties">PUT /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li></ol>
-</li></ol>
+<ul><li><a href="HttpCollection">HTTP Interface for Collections</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionConstructor">Creating and Deleting Collections</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li></ul>
+</li><li><a href="HttpCollection#wiki-1HttpCollectionReading">Getting Information about a Collection</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ul>
+</li><li><a href="HttpCollection#wiki-1HttpCollectionChanging">Modifying a Collection</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionProperties">PUT /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li></ul>
+</li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1HttpCollectionIntro"></a>
 
@@ -61,6 +62,12 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 ### Creating and Deleting Collections
 
 <a name="1HttpCollectionCreate"></a>
+ <hr>
+
+<em>POST /_api/collection</em> (creates a collection)<hr>
+
+
+
 <b>POST /_api/collection</b>
 
 Creates an new collection with a given name. The request must contain an object with the following attributes.
@@ -99,11 +106,15 @@ Creates an new collection with a given name. The request must contain an object 
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionDelete"></a>
+ <hr>
+
+<em>DELETE /_api/collection</em> (deletes a collection)<hr>
+
+
+
 <b>DELETE /_api/collection/<em>collection-identifier</em></b>
 
 Deletes a collection identified by <em>collection-identified</em>.
@@ -153,11 +164,15 @@ Using a name:
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionTruncate"></a>
+ <hr>
+
+<em>PUT /_api/collection/.../truncate</em> (truncates a collection)<hr>
+
+
+
 <b>PUT /_api/collection/<em>collection-identifier</em>/truncate</b>
 
 Removes all documents from the collection, but leaves the indexes intact.
@@ -181,8 +196,6 @@ Removes all documents from the collection, but leaves the indexes intact.
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionReading"></a>
@@ -190,6 +203,12 @@ Removes all documents from the collection, but leaves the indexes intact.
 ### Getting Information about a Collection
 
 <a name="1HttpCollectionRead"></a>
+ <hr>
+
+<em>GET /_api/collection</em> (reads a collection)<hr>
+
+
+
 <b>GET /_api/collection/<em>collection-identifier</em></b>
 
 The result is an objects describing the collection with the following attributes:
@@ -353,11 +372,15 @@ Using an identifier and requesting the figures of the collection:
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionReadAll"></a>
+ <hr>
+
+<em>GET /_api/collection</em> (reads all collections)<hr>
+
+
+
 <b>GET /_api/collection</b>
 
 Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
@@ -408,8 +431,6 @@ Return information about all collections:
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionChanging"></a>
@@ -417,6 +438,12 @@ Return information about all collections:
 ### Modifying a Collection
 
 <a name="1HttpCollectionLoad"></a>
+ <hr>
+
+<em>PUT /_api/collection/.../load</em> (loads a collection)<hr>
+
+
+
 <b>PUT /_api/collection/<em>collection-identifier</em>/load</b>
 
 Loads a collection into memory. On success an object with the following
@@ -457,11 +484,15 @@ It is possible to specify a name instead of an identifier.
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionUnload"></a>
+ <hr>
+
+<em>PUT /_api/collection/.../unload</em> (unloads a collection)<hr>
+
+
+
 <b>PUT /_api/collection/<em>collection-identifier</em>/unload</b>
 
 Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following
@@ -496,11 +527,15 @@ If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is re
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionProperties"></a>
+ <hr>
+
+<em>PUT /_api/collection/.../properties</em> (changes the properties of a collection)<hr>
+
+
+
 <b>PUT /_api/collection/<em>collection-identifier</em>/properties</b>
 
 Deprecated
@@ -546,11 +581,15 @@ If returns an object with the attributes
  
 
 
- <hr>
-
 
 
 <a name="1HttpCollectionRename"></a>
+ <hr>
+
+<em>PUT /_api/collection/.../rename</em> (renames a collection)<hr>
+
+
+
 <b>PUT /_api/collection/<em>collection-identifier</em>/rename</b>
 
 Renames a collection. Expects an object with the attribute(s)

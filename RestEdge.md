@@ -16,17 +16,18 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 <hr>
 
- <ol><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ol><li><a href="RestEdge#wiki-1RestEdgeRead">GET /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeEdges">GET /edges/collection-identifier?vertex=vertex-handle&directory=direction</a> </li></ol>
+<ul><li><a href="RestEdge">REST Interface for Edges</a> <ul><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ul><li><a href="RestEdge#wiki-1RestEdgeRead">GET /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeEdges">GET /edges/collection-identifier?vertex=vertex-handle&directory=direction</a> </li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1RestEdgeIntro"></a>
 
@@ -58,15 +59,27 @@ For example: Assume that the document handle, which is stored in the <tt>_id</tt
 ## Working with Edges using REST
 
 <a name="1RestEdgeRead"></a>
+
+
+<hr>
+
+<em>GET /edge</em> (reads an edge)<hr>
+
+
+
 <b>GET /edge/<em>document-handle</em></b>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
+<a name="1RestEdgeCreate"></a>
+
+
 <hr>
 
+<em>POST /edge</em> (creates an edge)<hr>
 
 
-<a name="1RestEdgeCreate"></a>
+
 <b>POST /edge?collection=<em>collection-identifier</em>&from=<em>from-handle</em>&to=<em>to-handle</em></b>
 
 Creates a new edge in the collection identified by the <em>collection-identifier</em>. A JSON representation of the document must be passed as the body of the POST request. The object handle of the start point must be passed in <em>from-handle</em>. The object handle of the end point must be passed in <em>to-handle</em>.
@@ -117,38 +130,56 @@ Read an edge:
  
 
 
- <hr>
-
 
 
 <a name="1RestEdgeUpdate"></a>
+
+
+<hr>
+
+<em>PUT /edge</em> (updates an edge)<hr>
+
+
+
 <b>PUT /edge/<em>document-handle</em></b>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
+<a name="1RestEdgeDelete"></a>
+
+
 <hr>
 
+<em>DELETE /edge</em> (deletes an edge)<hr>
 
 
-<a name="1RestEdgeDelete"></a>
+
 <b>DELETE /edge/<em>document-handle</em></b>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
+<a name="1RestEdgeHead"></a>
+
+
 <hr>
 
+<em>GET /edge</em> (reads an edge header)<hr>
 
 
-<a name="1RestEdgeHead"></a>
+
 <b>HEAD /document/<em>document-handle</em></b>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
+<a name="1RestEdgeEdges"></a>
+
+
 <hr>
 
+<em>GET /edges</em> (reads in- or outbound edges)<hr>
 
 
-<a name="1RestEdgeEdges"></a>
+
 <b>GET /edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=any</b>
 
 Returns the list of edges starting or ending in the vertex identified by <em>vertex-handle</em>.

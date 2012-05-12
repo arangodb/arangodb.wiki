@@ -1,26 +1,21 @@
 # HTTP Interface for Indexes
 
-This is an introduction to AvocadoDB's Http interface for indexes in general. There are special sections for
+This is an introduction to AvocadoDB's Http interface for indexes in general. There are special sections for various index types.
 
-<ol><li><a href="IndexCap">Cap Constraint</a> </li><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
+<hr>
+
+<ul><li><a href="HttpIndex">HTTP Interface for Indexes</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index?collection=collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index?collection=index-handle</a> </li></ul>
 
 
+
+  </li></ul>
+</li></ul>
 
 
 
 <hr>
 
- <ol><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ol><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index?collection=collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index?collection=index-handle</a> </li></ol>
-
-
-
-  </li></ol>
-
-
-
- <hr>
-
-
+ 
 
 <a name="1HttpIndexIntro"></a>
 
@@ -75,6 +70,12 @@ For example: Assume that the index handle is <tt>7254820/63563528</tt> then the 
 ## Working with Indexes using HTTP
 
 <a name="1HttpIndexRead"></a>
+ <hr>
+
+<em>GET /_api/index</em> (reads an index)<hr>
+
+
+
 <b>GET /_api/index/<em>index-handle</em></b>
 
 The result is an objects describing the index. It has at least the following attributes:
@@ -108,16 +109,20 @@ All other attributes are type-dependent.
  
 
 
- <hr>
-
 
 
 <a name="1HttpIndexCreate"></a>
+ <hr>
+
+<em>POST /_api/index</em> (creates an index)<hr>
+
+
+
 <b>POST /_api/index?collection=<em>collection-identifier</em></b>
 
 Creates a new index in the collection <em>collection-identifier</em>. Expects an object containing the index details.
 
-See <a href="IndexGeo">Geo Indexes</a>, <a href="IndexHash">Hash Indexes</a>, and <a href="IndexSkiplist">Skip-Lists</a> for details.
+See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details.
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
@@ -216,11 +221,15 @@ Creating a unique skip-list:
  
 
 
- <hr>
-
 
 
 <a name="1HttpIndexDelete"></a>
+ <hr>
+
+<em>DELETE /_api/index</em> (deletes an index)<hr>
+
+
+
 <b>DELETE /_api/index/<em>index-handle</em></b>
 
 Deletes an index with <em>index-handle</em>.
@@ -242,11 +251,15 @@ Deletes an index with <em>index-handle</em>.
  
 
 
- <hr>
-
 
 
 <a name="1HttpIndexReadAll"></a>
+ <hr>
+
+<em>GET /_api/index</em> (reads all indexes of a collection)<hr>
+
+
+
 <b>GET /_api/index?collection=<em>collection-identifier</em></b>
 
 Returns an object with an attribute <tt>indexes</tt> containing a list of all index descriptions for the given collection. The same information is also available in the <tt>identifiers</tt> as hash map with the index handle as keys.
@@ -257,7 +270,7 @@ Returns an object with an attribute <tt>indexes</tt> containing a list of all in
 
 Return information about all indexes:
 
-    > curl -X GET --dump - http://localhost:8529/_api/index/115221776
+    > curl -X GET --dump - http://localhost:8529/_api/index?collection=115221776
     
     HTTP/1.1 200 OK
     content-type: application/json

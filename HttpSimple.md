@@ -4,17 +4,18 @@ This is an introduction to AvocadoDB's Http interface for simple queries.
 
 <hr>
 
- <ol><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ol><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ol>
+<ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1HttpSimpleIntro"></a>
 
@@ -27,6 +28,12 @@ Simple queries can be used if the query condition is straight forward simple, i.
 ## Working with Simples Queries using HTTP
 
 <a name="1HttpSimpleAll"></a>
+ <hr>
+
+<em>PUT /_api/simple/all</em> (executes simple query "all")<hr>
+
+
+
 <b>PUT /_api/simple/all</b>
 
 Returns all documents of a collections. The call expects an JSON object as body with the following attributes:
@@ -75,11 +82,15 @@ Limit the amount of documents using
  
 
 
- <hr>
-
 
 
 <a name="1HttpSimpleByExample"></a>
+ <hr>
+
+<em>PUT /_api/simple/by-example</em> (executes simple query "by-example")<hr>
+
+
+
 <b>PUT /_api/simple/by-example</b>
 
 This will find all documents matching a given example.
@@ -166,11 +177,15 @@ Matching an attribute within a sub-document:
  
 
 
- <hr>
-
 
 
 <a name="1HttpSimpleFirstExample"></a>
+ <hr>
+
+<em>PUT /_api/simple/first-example</em> (executes simple query "first-example")<hr>
+
+
+
 <b>PUT /_api/simple/first-example</b>
 
 This will return the first document matching a given example.
@@ -227,11 +242,15 @@ If no document was found:
  
 
 
- <hr>
-
 
 
 <a name="1HttpSimpleNear"></a>
+ <hr>
+
+<em>PUT /_api/simple/near</em> (executes simple query "near")<hr>
+
+
+
 <b>PUT /_api/simple/near</b>
 
 The default will find at most 100 documents near a given coordinate. The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached.
@@ -326,11 +345,15 @@ With distance:
  
 
 
- <hr>
-
 
 
 <a name="1HttpSimpleWithin"></a>
+ <hr>
+
+<em>PUT /_api/simple/within</em> (executes simple query "within")<hr>
+
+
+
 <b>PUT /_api/simple/within</b>
 
 This will find all documents with in a given radius around the coordinate (<em>latitude</em>, <em>longitude</em>). The returned list is sorted by distance.

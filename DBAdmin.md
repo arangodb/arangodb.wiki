@@ -2,7 +2,7 @@
 
 <hr>
 
- <ol><li><a href="DBAdmin#wiki-1DBAdminDurability">Durability</a>  </li></ol>
+ <ul><li><a href="DBAdmin#wiki-1DBAdminDurability">Durability</a>  </li></ul>
 
 
 
