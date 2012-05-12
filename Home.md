@@ -6,7 +6,7 @@ The ArangoDB consists of a server, a separate shell, which allows you to adminis
 
  The HTML version of the manual can be found [here](http://www.arangodb.org/manuals). 
 
-ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete. The most complete parts are <a href="wiki/RefManual">here</a>.
+ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete.
 
 
 
