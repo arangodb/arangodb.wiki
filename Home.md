@@ -4,7 +4,7 @@ My colleagues and I started developing a document-store, which focuses on durabi
 
 The ArangoDB consists of a server, a separate shell, which allows you to administrate the server, and a set of client API for various languages.
 
- The HTML version of the manual can be found [here](/manuals). 
+ The HTML version of the manual can be found [here](http://www.arangodb.org/manuals). 
 
 ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete. The most complete parts are <a href="wiki/RefManual">here</a>.
 
@@ -15,7 +15,7 @@ ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May
 
 ## ArangoDB Server (Version 0.5.0)
 
-<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual</a> ([pdf](/manuals/install-manual.pdf)) </li><li><a href="wiki/UserManualServer">ArangoDB's User Manual</a> ([pdf](/manuals/user-manual-server.pdf)) </li><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors</a> ([pdf](/manuals/implementor-manual.pdf)) </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual</a> (<ulink url="http://www.arangodb.org/manuals/install-manual.pdf">pdf</ulink>) </li><li><a href="wiki/UserManualServer">ArangoDB's User Manual</a> (<ulink url="http://www.arangodb.org/manuals/user-manual-server.pdf">pdf</ulink>) </li><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors</a> (<ulink url="http://www.arangodb.org/manuals/implementor-manual.pdf">pdf</ulink>) </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1ArangoDB"></a>
