@@ -1,6 +1,6 @@
-# AvocadoDB Interface for Indexes
+# ArangoDB Interface for Indexes
 
-This is an introduction to AvocadoDB's interface for indexs in general. There are special sections for
+This is an introduction to ArangoDB's interface for indexs in general. There are special sections for
 
 <ol><li><a href="IndexCap">Cap Constraint</a> </li><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
 
@@ -57,7 +57,7 @@ This is an introduction to AvocadoDB's interface for indexs in general. There ar
 
 ## Address and ETag of an Index
 
-All indexs in AvocadoDB have an index handle. This handle uniquely defines an index and is managed by AvocadoDB. The interface allows you to access the indexs of a collection as:
+All indexs in ArangoDB have an index handle. This handle uniquely defines an index and is managed by ArangoDB. The interface allows you to access the indexs of a collection as:
 
 <tt>db.<em>collection</em>.index(<em>index-handle</em>)</tt>
 
@@ -86,9 +86,9 @@ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 
 
-    avocado> db.example.getIndexes().map(function(x) { return x.id; });
+    arango> db.example.getIndexes().map(function(x) { return x.id; });
     ["93013/0"]
-    avocado> db.example.index("93013/0");
+    arango> db.example.index("93013/0");
     { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
  
 
@@ -106,7 +106,7 @@ Returns a list of all indexes defined for the collection.
 
 
 
-    avocado> db.demo.getIndexes()
+    arango> db.demo.getIndexes()
     [
       { "id" : "1439003/0", 
         "type" : "primary",
@@ -151,20 +151,20 @@ Same as above. Instead of an index an index handle can be given.
 
 
 
-    avocado> db.example.ensureSkiplist("a", "b");
+    arango> db.example.ensureSkiplist("a", "b");
     { "id" : "73650/991154", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"], "isNewlyCreated" : true }
     
-    avocado> i = db.example.getIndexes();
+    arango> i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] },
      { "id" : "73650/991154", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"] }]
     
-    avocado> db.example.dropIndex(i[0])
+    arango> db.example.dropIndex(i[0])
     false
     
-    avocado> db.example.dropIndex(i[1].id)
+    arango> db.example.dropIndex(i[1].id)
     true
     
-    avocado> i = db.example.getIndexes();
+    arango> i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] }]
  
 
@@ -186,9 +186,9 @@ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 
 
-    avocado> db.example.getIndexes().map(function(x) { return x.id; });
+    arango> db.example.getIndexes().map(function(x) { return x.id; });
     ["93013/0"]
-    avocado> db._index("93013/0");
+    arango> db._index("93013/0");
     { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
  
 
@@ -210,20 +210,20 @@ Drops the index with <em>index-handle</em>.
 
 
 
-    avocado> db.example.ensureSkiplist("a", "b");
+    arango> db.example.ensureSkiplist("a", "b");
     { "id" : "73650/1577138", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"], "isNewlyCreated" : true }
     
-    avocado> i = db.example.getIndexes();
+    arango> i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] },
      { "id" : "73650/1577138", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"] }]
     
-    avocado> db._dropIndex(i[0]);
+    arango> db._dropIndex(i[0]);
     false
     
-    avocado> db._dropIndex(i[1].id);
+    arango> db._dropIndex(i[1].id);
     true
     
-    avocado> i = db.example.getIndexes();
+    arango> i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] }]
  
 

@@ -1,6 +1,6 @@
 # Skip-Lists
 
-This is an introduction to AvocadoDB's skip-lists.
+This is an introduction to ArangoDB's skip-lists.
 
 <hr>
 

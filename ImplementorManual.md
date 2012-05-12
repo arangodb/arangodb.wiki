@@ -1,4 +1,4 @@
-# AvocadoDB's Reference Manual for API Implementors
+# ArangoDB's Reference Manual for API Implementors
 
 <ul><li>REST Interface <ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=collection-identifier</a> </li></ul>
 
@@ -80,7 +80,7 @@
 
 
 
-  </li><li>Advanced Topics <ul><li><a href="AvocadoErrors">Error codes and meanings</a> </li></ul>
+  </li><li>Advanced Topics <ul><li><a href="ArangoErrors">Error codes and meanings</a> </li></ul>
 </li><li>Under Construction <ul><li>Skip-Lists are MISSING </li></ul>
 
 

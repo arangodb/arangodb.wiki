@@ -7,7 +7,7 @@ Some examples in the manuals assume that you have created the following collecti
 
 Some of the examples may destroy the collection. In that case you can use one of the following script to restore the collection.
 
-<tt>examples.js</tt>: A JavaScript script usable within the AvocadoDB shell to regenerate the above collections.
+<tt>examples.js</tt>: A JavaScript script usable within the ArangoDB shell to regenerate the above collections.
 
 <tt>examples.sh</tt>: A shell script using curl to setup the collections. The script works without any additional client, but will not be able to detect any errors.
 

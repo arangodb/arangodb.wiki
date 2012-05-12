@@ -1,6 +1,6 @@
 # Using jsUnity and node-jscoverage
 
-The AvocadoDB contains a wrapper for [jsUnity](http://jsunity.com/), a lightyweight universal JavAScript unit testing framework.
+The ArangoDB contains a wrapper for [jsUnity](http://jsunity.com/), a lightyweight universal JavAScript unit testing framework.
 
 <a name="1jsUnityRunningTest"></a>
 
@@ -22,7 +22,7 @@ Assume that you have a test file containing
 
 Then you can run the test suite using <tt>jsunity.runTest</tt>
 
-    avocado> ju.runTest("test.js");
+    arango> ju.runTest("test.js");
     2012-01-28T19:10:23Z [10671] INFO Running aqlTestSuite
     2012-01-28T19:10:23Z [10671] INFO 1 test found
     2012-01-28T19:10:23Z [10671] INFO [PASSED] testSizeOfTestCollection
@@ -41,6 +41,6 @@ Assume that your file live in a directory called <tt>lib</tt>. Use
 
 <tt>node-jscoverage lib lib-cov</tt>
 
-to create a copy of the JavaScript files with coverage information. Start the AvocadoDB with these files and use <tt>jsunity.runCoverage</tt> instead of <tt>jsunity.runTest</tt>. 
+to create a copy of the JavaScript files with coverage information. Start the ArangoDB with these files and use <tt>jsunity.runCoverage</tt> instead of <tt>jsunity.runTest</tt>. 
 
 

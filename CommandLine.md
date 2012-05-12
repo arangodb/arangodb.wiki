@@ -156,7 +156,7 @@ The name of the process ID file to use when running the server as a daemon. This
 
 Next steps:
 
-<ul><li><a href="CommandLineAvocado">Command-Line Options for the AvocadoDB</a> </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a> </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a> </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ul>
+<ul><li><a href="CommandLineArango">Command-Line Options for the ArangoDB</a> </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a> </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a> </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ul>
 
 
 

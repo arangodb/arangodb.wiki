@@ -1,10 +1,10 @@
 # Basics
 
-The AvocadoDB groups documents into collections. Each collection can be accessed using queries. For simple queries involving just one collection, you can use a simple interface from within JavaScript code, see AvocadoDB shell user manual. This interface allows you to select documents from one collection based on simple search criteria. For more complex queries, you can use the Avocado Query Language, which is an evolution of SQL resp. UNQL.
+The ArangoDB groups documents into collections. Each collection can be accessed using queries. For simple queries involving just one collection, you can use a simple interface from within JavaScript code, see ArangoDB shell user manual. This interface allows you to select documents from one collection based on simple search criteria. For more complex queries, you can use the Arango Query Language, which is an evolution of SQL resp. UNQL.
 
 <hr>
 
-<ul><li><a href="UserManualServerBasics">Basics</a> <ul><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStop">Starting the AvocadoDB</a> <ul><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopHttp">Starting the HTTP Server</a> </li><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopDebug">Starting the Emergency Console</a> </li><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopOptions">Frequently Used Options</a> </li></ul>
+<ul><li><a href="UserManualServerBasics">Basics</a> <ul><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStop">Starting the ArangoDB</a> <ul><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopHttp">Starting the HTTP Server</a> </li><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopDebug">Starting the Emergency Console</a> </li><li><a href="UserManualServerBasics#wiki-1UserManualServerStartStopOptions">Frequently Used Options</a> </li></ul>
 </li></ul>
 </li></ul>
 
@@ -16,9 +16,9 @@ The AvocadoDB groups documents into collections. Each collection can be accessed
 
 <a name="1UserManualServerStartStop"></a>
 
-## Starting the AvocadoDB
+## Starting the ArangoDB
 
-The AvocadoDB has two modes of operation: as server, where it will answer to client requests and an emergency console, where you can access the database directly. The latter should - as the name suggests - only be used in case of an emergency, for example, a corrupted collection. Using the emergency console allows you to issue all commands normally available in actions and transactions.
+The ArangoDB has two modes of operation: as server, where it will answer to client requests and an emergency console, where you can access the database directly. The latter should - as the name suggests - only be used in case of an emergency, for example, a corrupted collection. Using the emergency console allows you to issue all commands normally available in actions and transactions.
 
 You should never start more than one server for the same database, independent from the mode of operation.
 
@@ -26,10 +26,10 @@ You should never start more than one server for the same database, independent f
 
 ### Starting the HTTP Server
 
-The following command starts the AvocadoDB in server mode. You will be able to access the server using HTTP request on port 8529. See below for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.
+The following command starts the ArangoDB in server mode. You will be able to access the server using HTTP request on port 8529. See below for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.
 
-    > ./avocado --port 8529 /tmp/vocbase
-    2011-12-05T09:58:31Z  [2690] INFO AvocadoDB (version 1 (9711)) is ready for business
+    > ./arango --port 8529 /tmp/vocbase
+    2011-12-05T09:58:31Z  [2690] INFO ArangoDB (version 1 (9711)) is ready for business
     2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
     2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
     2011-12-05T09:58:31Z  [2690] INFO Have Fun!
@@ -41,13 +41,13 @@ The following command starts the AvocadoDB in server mode. You will be able to a
 
 The following command starts a emergency console. See below for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.
 
-    > ./avocado --shell --log error /tmp/vocbase
-    AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
+    > ./arango --shell --log error /tmp/vocbase
+    ArangoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
     
-    avocado> 1 + 2;
+    arango> 1 + 2;
     3
     
-    avocado> db.geo.count();
+    arango> db.geo.count();
     703
 
 
@@ -59,7 +59,7 @@ The following command-line options are frequently used. For a full list of optio
 
 <b><em>database-directory</em></b>
 
-Uses the <em>database-directory</em> as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLineAvocado">here</a>.
+Uses the <em>database-directory</em> as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLineArango">here</a>.
 
 <b>--help</b>
 

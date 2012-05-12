@@ -54,7 +54,7 @@ Valid log-level are:
 
 Returns the current log-level as string.
 
-    avocado> logLevel();
+    arango> logLevel();
     "info"
 
 
@@ -65,7 +65,7 @@ Changes the current log-level. Valid log-level are:
 <ul><li>fatal</li><li>error</li><li>warning</li><li>info</li><li>debug</li><li>trace</li></ul>
 
 
-    avocado> logLevel("debug");
+    arango> logLevel("debug");
     "debug"
  
 
@@ -79,7 +79,7 @@ Changes the current log-level. Valid log-level are:
 
 Outputs the arguments to standard output.
 
-    avocado> output("Hallo", " ", "World", "\\n");
+    arango> output("Hallo", " ", "World", "\\n");
     Hallo World
  
 
@@ -114,7 +114,7 @@ Returns information about the current process:
 <ul><li>virtualSize: Virtual memory size in bytes.</li></ul>
 
 
-    avocado> require("internal").processStat();
+    arango> require("internal").processStat();
     { minorPageFaults : 2683, \t
       majorPageFaults : 0,
       userTime : 26,
@@ -154,10 +154,10 @@ Formats the arguments according to the format string <em>format</em>.
 
 Returns the current time in seconds.
 
-    avocado> time();
+    arango> time();
     1320574890.733971
     
-    avocado> time();
+    arango> time();
     1320574901.318164
  
 

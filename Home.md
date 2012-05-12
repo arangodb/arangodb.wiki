@@ -1,28 +1,28 @@
-# AvocadoDB
+# ArangoDB
 
-My colleagues and I started developing a document-store, which focuses on durability of the data taking advantage of new technologies like SSD, support for graph and geo algorithms needed in social networks, ease of use for the developer and minimal effort to operate for the administrator. The design goals are described [here](http://www.avocadodb.org/).
+My colleagues and I started developing a document-store, which focuses on durability of the data taking advantage of new technologies like SSD, support for graph and geo algorithms needed in social networks, ease of use for the developer and minimal effort to operate for the administrator. The design goals are described [here](http://www.arangodb.org/).
 
-The AvocadoDB consists of a server, a separate shell, which allows you to administrate the server, and a set of client API for various languages.
+The ArangoDB consists of a server, a separate shell, which allows you to administrate the server, and a set of client API for various languages.
 
  The HTML version of the manual can be found [here](/manuals). 
 
-AvocadoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete. The most complete parts are <a href="wiki/RefManual">here</a>.
+ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is far from complete. The most complete parts are <a href="wiki/RefManual">here</a>.
 
 
 
 
-<a name="1AvocadoDBServer"></a>
+<a name="1ArangoDBServer"></a>
 
-## AvocadoDB Server (Version 0.4.2)
+## ArangoDB Server (Version 0.5.0)
 
-<ul><li><a href="wiki/InstallManual">AvocadoDB's Installation Manual</a> ([pdf](/manuals/install-manual.pdf)) </li><li><a href="wiki/UserManualServer">AvocadoDB's User Manual</a> ([pdf](/manuals/user-manual-server.pdf)) </li><li><a href="wiki/ImplementorManual">AvocadoDB's Reference Manual for API Implementors</a> ([pdf](/manuals/implementor-manual.pdf)) </li><li><a href="wiki/RefManual">AvocadoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual</a> ([pdf](/manuals/install-manual.pdf)) </li><li><a href="wiki/UserManualServer">ArangoDB's User Manual</a> ([pdf](/manuals/user-manual-server.pdf)) </li><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors</a> ([pdf](/manuals/implementor-manual.pdf)) </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
-<a name="1AvocadoDB"></a>
+<a name="1ArangoDB"></a>
 
-## AvocadoDB Shell
+## ArangoDB Shell
 
-<ul><li><a href="wiki/UserManualShell">AvocadoDB Shell User Manual</a> </li></ul>
+<ul><li><a href="wiki/UserManualShell">ArangoDB Shell User Manual</a> </li></ul>
 
 
 <a name="1HomeApi"></a>
@@ -61,8 +61,8 @@ A discussion group can be found here: [https://groups.google.com/forum/#!forum/a
 
 ## Stay in Contact
 
-Frank is twittering for the project on Twitter using [@fceller](http://www.twitter.com/fceller). We\'ve also a "generic" twitter account mainly for announcements called [@avocadodb](http://www.twitter.com/avocadodb)
+Frank is twittering for the project on Twitter using [@fceller](http://www.twitter.com/fceller). We\'ve also a "generic" twitter account mainly for announcements called [@arangodb](http://www.twitter.com/arangodb)
 
-You can also subscribe to a low traffic announcement list on the [connect page](http://www.avocadodb.org/connect). 
+You can also subscribe to a low traffic announcement list on the [connect page](http://www.arangodb.org/connect). 
 
 

@@ -6,7 +6,7 @@ The action module provides the infrastructure for defining HTTP actions.
 
  <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsBasics">Basics</a> <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsDefineHttp">actions.defineHttp</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultError">actions.resultError</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsGetErrorMessage">actions.getErrorMessage</a> </li></ol>
 </li><li><a href="JSModuleActions#wiki-1JSModuleActionsHTTP">Standard HTTP Result Generators</a> <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsResultOk">actions.resultOK</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultBad">actions.resultBad</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultNotFound">actions.resultNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultUnsupported">actions.resultUnsupported</a> </li></ol>
-</li><li><a href="JSModuleActions#wiki-1JSModuleActionsAvocadoDB">AvocadoDB Result Generators</a> <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsCollectionNotFound">actions.collectionNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsIndexNotFound">actions.indexNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultException">actions.resultException</a> </li></ol>
+</li><li><a href="JSModuleActions#wiki-1JSModuleActionsArangoDB">ArangoDB Result Generators</a> <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsCollectionNotFound">actions.collectionNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsIndexNotFound">actions.indexNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultException">actions.resultException</a> </li></ol>
 </li></ol>
 
 
@@ -30,7 +30,7 @@ The URL, which can be used to access the action. This path might contain slashes
 
 <em>options.context</em>
 
-The context to which this actions belongs. Possible values are "admin", "monitoring", "api", and "user". All contexts apart from "user" are reserved for system actions and are database independent. All actions except "user" and "api" are executed in a different worker queue than the normal queue for clients. The "api" actions are used by the client api to communicate with the AvocadoDB server. Both the "api" and "user" actions are using the same worker queue.
+The context to which this actions belongs. Possible values are "admin", "monitoring", "api", and "user". All contexts apart from "user" are reserved for system actions and are database independent. All actions except "user" and "api" are executed in a different worker queue than the normal queue for clients. The "api" actions are used by the client api to communicate with the ArangoDB server. Both the "api" and "user" actions are using the same worker queue.
 
 It is possible to specify a list of contexts, in case an actions belongs to more than one context.
 
@@ -123,9 +123,9 @@ The functions generates an error response.
 
 
 
-<a name="1JSModuleActionsAvocadoDB"></a>
+<a name="1JSModuleActionsArangoDB"></a>
 
-## AvocadoDB Result Generators
+## ArangoDB Result Generators
 
 <a name="1JSModuleActionsCollectionNotFound"></a>
 <b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>headers</em>)</b>

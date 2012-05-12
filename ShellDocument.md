@@ -1,6 +1,6 @@
-# AvocadoDB Interface for Documents
+# ArangoDB Interface for Documents
 
-This is an introduction to AvocadoDB's interface for documents.
+This is an introduction to ArangoDB's interface for documents.
 
 <hr>
 
@@ -22,7 +22,7 @@ This is an introduction to AvocadoDB's interface for documents.
 
 ## Documents, Identifiers, Handles
 
-<b>Document</b>: Documents in AvocadoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
+<b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
 
 
 
@@ -74,7 +74,7 @@ Some examples in the manual assume that you have created some example collection
 
 ## Address and ETag of an Document
 
-All documents in AvocadoDB have a document handle. This handle uniquely defines a document and is managed by AvocadoDB. The interface allows you to access the documents of a collection as:
+All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. The interface allows you to access the documents of a collection as:
 
 <tt>db.<em>collection</em>.documet(<em>document-handle</em>)</tt>
 
@@ -117,24 +117,24 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Return the document for a document-handle:
 
-    avocado> db.example.document("1432124/2873916");
+    arango> db.example.document("1432124/2873916");
     { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
 
 
 An error is raised if the document is unknown:
 
-    avocado> db.example.document("1432124/123456");
-    JavaScript exception in file \'(avocado)\' at 1,12:
-      [AvocadoError 1202: document not found: document not found]
+    arango> db.example.document("1432124/123456");
+    JavaScript exception in file \'(arango)\' at 1,12:
+      [ArangoError 1202: document not found: document not found]
     !db.example.document("1432124/123456");
     !           ^
 
 
 An error is raised if the handle is invalid:
 
-    avocado> db.example.document("12345");
-    JavaScript exception in file \'(avocado)\' at 1,12:
-      [AvocadoError 10: bad parameter: <document-idenifier> must be a document identifier]
+    arango> db.example.document("12345");
+    JavaScript exception in file \'(arango)\' at 1,12:
+      [ArangoError 10: bad parameter: <document-idenifier> must be a document identifier]
     !db.example.document("12345");
     !           ^
  
@@ -155,7 +155,7 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
 
 
 
-    avocado> db.example.save({ Hallo : "World" })
+    arango> db.example.save({ Hallo : "World" })
     { "_id" : "1432124/3175486", "_rev" : 3175486 }
  
 
@@ -187,21 +187,21 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Create and update a document:
 
-    avocado> a1 = db.example.save({ a : 1 });
+    arango> a1 = db.example.save({ a : 1 });
     { "_id" : "1432124/3903044", "_rev" : 3903044 }
-    avocado> a2 = db.example.replace(a1, { a : 2 });
+    arango> a2 = db.example.replace(a1, { a : 2 });
     { "_id" : "1432124/3903044", "_rev" : 3968580, "_oldRev" : 3903044 }
-    avocado> a3 = db.example.replace(a1, { a : 3 });
-    JavaScript exception in file \'(avocado)\' at 1,17: [AvocadoError 1200: conflict: cannot replace document]
+    arango> a3 = db.example.replace(a1, { a : 3 });
+    JavaScript exception in file \'(arango)\' at 1,17: [ArangoError 1200: conflict: cannot replace document]
     !a3 = db.example.replace(a1, { a : 3 })
     !                ^
-    avocado> a4 = db.example.replace(a1, { a : 4 }, true);
+    arango> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "1432124/3903044", "_rev" : 4034116, "_oldRev" : 3968580 }
 
 
 Use a document handle:
 
-    avocado> a5 = db.example.replace("1432124/3903044", { a : 5 });
+    arango> a5 = db.example.replace("1432124/3903044", { a : 5 });
     { "_id" : "1432124/3903044", "_rev" : 4099652, "_oldRev" : 4034116 }
  
 
@@ -229,32 +229,32 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Delete a document:
 
-    avocado> a1 = db.example.save({ a : 1 });
+    arango> a1 = db.example.save({ a : 1 });
     { "_id" : "116308/3449537", "_rev" : 3449537 }
-    avocado> db.example.document(a1);
+    arango> db.example.document(a1);
     { "_id" : "116308/3449537", "_rev" : 3449537, "a" : 1 }
-    avocado> db.example.delete(a1);
+    arango> db.example.delete(a1);
     true
-    avocado> db.example.document(a1);
-    JavaScript exception in file \'(avocado)\' at 1,12: [AvocadoError 1202: document not found: document not found]
+    arango> db.example.document(a1);
+    JavaScript exception in file \'(arango)\' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
 
 
 Delete a document with a conflict:
 
-    avocado> a1 = db.example.save({ a : 1 });
+    arango> a1 = db.example.save({ a : 1 });
     { "_id" : "116308/3857139", "_rev" : 3857139 }
-    avocado> a2 = db.example.replace(a1, { a : 2 });
+    arango> a2 = db.example.replace(a1, { a : 2 });
     { "_id" : "116308/3857139", "_rev" : 3922675, "_oldRev" : 3857139 }
-    avocado> db.example.delete(a1);
-    JavaScript exception in file \'(avocado)\' at 1,18: [AvocadoError 1200: conflict: cannot delete document]
+    arango> db.example.delete(a1);
+    JavaScript exception in file \'(arango)\' at 1,18: [ArangoError 1200: conflict: cannot delete document]
     !db.example.delete(a1);
     !                 ^
-    avocado> db.example.delete(a1, true);
+    arango> db.example.delete(a1, true);
     true
-    avocado> db.example.document(a1);
-    JavaScript exception in file \'(avocado)\' at 1,12: [AvocadoError 1202: document not found: document not found]
+    arango> db.example.document(a1);
+    JavaScript exception in file \'(arango)\' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
  
@@ -285,7 +285,7 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Return the document:
 
-    avocado> db._document("1432124/3053939");
+    arango> db._document("1432124/3053939");
     { "_id" : "1432124/3053939", "_rev" : 3053939, "Hallo" : "World" }
  
 
@@ -315,15 +315,15 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Create and update a document:
 
-    avocado> a1 = db.example.save({ a : 1 });
+    arango> a1 = db.example.save({ a : 1 });
     { "_id" : "116308/1717678", "_rev" : 1717678 }
-    avocado> a2 = db._replace(a1, { a : 2 });
+    arango> a2 = db._replace(a1, { a : 2 });
     { "_id" : "116308/1717678", "_rev" : 1783214, "_oldRev" : 1717678 }
-    avocado> a3 = db._replace(a1, { a : 3 });
-    JavaScript exception in file \'(avocado)\' at 1,9: [AvocadoError 1200: conflict: cannot replace document]
+    arango> a3 = db._replace(a1, { a : 3 });
+    JavaScript exception in file \'(arango)\' at 1,9: [ArangoError 1200: conflict: cannot replace document]
     !a3 = db._replace(a1, { a : 3 });
     !        ^
-    avocado> a4 = db.example.replace(a1, { a : 4 }, true);
+    arango> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "116308/1717678", "_rev" : 1848750, "_oldRev" : 1783214 }
  
 
@@ -351,32 +351,32 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Delete a document:
 
-    avocado> a1 = db.example.save({ a : 1 });
+    arango> a1 = db.example.save({ a : 1 });
     { "_id" : "116308/4214943", "_rev" : 4214943 }
-    avocado> db._delete(a1);
+    arango> db._delete(a1);
     true
-    avocado> db._delete(a1);
-    JavaScript exception in file \'(avocado)\' at 1,4: [AvocadoError 1202: document not found: cannot delete document]
+    arango> db._delete(a1);
+    JavaScript exception in file \'(arango)\' at 1,4: [ArangoError 1202: document not found: cannot delete document]
     !db._delete(a1);
     !   ^
-    avocado> db._delete(a1, true);
+    arango> db._delete(a1, true);
     false
 
 
 Delete a document with a conflict:
 
-    avocado> a1 = db.example.save({ a : 1 });
+    arango> a1 = db.example.save({ a : 1 });
     { "_id" : "116308/4042634", "_rev" : 4042634 }
-    avocado> a2 = db._replace(a1, { a : 2 });
+    arango> a2 = db._replace(a1, { a : 2 });
     { "_id" : "116308/4042634", "_rev" : 4108170, "_oldRev" : 4042634 }
-    avocado> db._delete(a1);
-    JavaScript exception in file \'(avocado)\' at 1,4: [AvocadoError 1200: conflict: cannot delete document]
+    arango> db._delete(a1);
+    JavaScript exception in file \'(arango)\' at 1,4: [ArangoError 1200: conflict: cannot delete document]
     !db._delete(a1);
     !   ^
-    avocado> db._delete(a1, true);
+    arango> db._delete(a1, true);
     true
-    avocado> db._document(a1);
-    JavaScript exception in file \'(avocado)\' at 1,4: [AvocadoError 1202: document not found: document not found]
+    arango> db._document(a1);
+    JavaScript exception in file \'(arango)\' at 1,4: [ArangoError 1202: document not found: document not found]
     !db._document(a1);
     !   ^
  

@@ -1,8 +1,8 @@
 # REST Interface for Edges
 
-This is an introduction to AvocadoDB's REST interface for edges.
+This is an introduction to ArangoDB's REST interface for edges.
 
-AvocacadoDB offers also some graph functionality. A graph consists of nodes, edges and properties. AvocadoDB stores the information how the nodes relate to each other aside from the properties.
+AvocacadoDB offers also some graph functionality. A graph consists of nodes, edges and properties. ArangoDB stores the information how the nodes relate to each other aside from the properties.
 
 So a graph data model always consists of two collections: the relations between the nodes in the graphs are stored in an "edges collection", the nodes in the graph are stored in documents in regular collections.
 
@@ -33,7 +33,7 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 ## Documents, Identifiers, Handles
 
-<b>Edge</b>: Edges in AvocadoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_form</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
+<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_form</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
 
 
 
@@ -42,7 +42,7 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 ## Address and ETag of an Edge
 
-All documents in AvocadoDB have a document handle. This handle uniquely defines a document and is managed by AvocadoDB. All documents are found under the URI
+All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. All documents are found under the URI
 
 <tt>[http://](http://)<em>server</em>:<em>port</em>/document/<em>document-handle</em></tt>
 

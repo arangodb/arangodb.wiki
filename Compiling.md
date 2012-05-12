@@ -1,20 +1,20 @@
-# Compiling the AvocadoDB from scratch
+# Compiling the ArangoDB from scratch
 
-The following sections describe how to compile and build the AvocadoDB from scratch. The AvocadoDB will compile on most Linux and Mac OS X systems. It assumes that you use the GNU C++ compiler to compile the source. The AvocadoDB has been tested with the GNU C++ compiler, but should compile with any Posix compliant compiler. Please let us know, whether you successfully compiled it with another C++ compiler.
+The following sections describe how to compile and build the ArangoDB from scratch. The ArangoDB will compile on most Linux and Mac OS X systems. It assumes that you use the GNU C++ compiler to compile the source. The ArangoDB has been tested with the GNU C++ compiler, but should compile with any Posix compliant compiler. Please let us know, whether you successfully compiled it with another C++ compiler.
 
 There are possibilities:
 
-<ul><li>all-in-one: this version contains the source code of the AvocadoDB, all generated files from the autotools, FLEX, and BISON as well as a version of V8, libev and boost</li></ul>
+<ul><li>all-in-one: this version contains the source code of the ArangoDB, all generated files from the autotools, FLEX, and BISON as well as a version of V8, libev and boost</li></ul>
 
 
-<ul><li>devel: this version contains the development version of the AvocadoDB. Use this branch, if you want to make changes to AvocadoDB source.</li></ul>
+<ul><li>devel: this version contains the development version of the ArangoDB. Use this branch, if you want to make changes to ArangoDB source.</li></ul>
 
 
-The devel version requires a complete development environment, while the all-in-one version allows you to compile the AvocadoDB without installing all the prerequisites. The disadvantage is that it takes longer to compile and you cannot make changes to the flex or bison files.
+The devel version requires a complete development environment, while the all-in-one version allows you to compile the ArangoDB without installing all the prerequisites. The disadvantage is that it takes longer to compile and you cannot make changes to the flex or bison files.
 
 <hr>
 
-<ul><li><a href="Compiling">Compiling the AvocadoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
+<ul><li><a href="Compiling">Compiling the ArangoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
 </li><li><a href="Compiling#wiki-1CompilingDevel">Devel Version</a> <ul><li><a href="Compiling#wiki-1CompilingDevelPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceDevel">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingDevelSetup">Setup</a>  </li><li><a href="Compiling#wiki-1CompilingDevelConfigure">Configure</a>  </li></ul>
 </li></ul>
 </li></ul>
@@ -54,15 +54,15 @@ Under Mac OS X you also need to install:
 
 Download the latest source using GIT:
 
-<tt>git clone git://github.com/triAGENS/AvocadoDB.git</tt>
+<tt>git clone git://github.com/triAGENS/ArangoDB.git</tt>
 
 <a name="1CompilingAIOConfigure"></a>
 
 ### Configure
 
-Switch into the AvocadoDB directory
+Switch into the ArangoDB directory
 
-<tt>cd AvocadoDB</tt>
+<tt>cd ArangoDB</tt>
 
 In order to configure the build environment execute
 
@@ -78,9 +78,9 @@ Compile the program by executing
 
 <tt>make</tt>
 
-This will compile the AvocadoDB and create a binary of the server in
+This will compile the ArangoDB and create a binary of the server in
 
-<tt>./avocadodb</tt>
+<tt>./arangodb</tt>
 
 <a name="1CompilingAIOTest"></a>
 
@@ -88,12 +88,12 @@ This will compile the AvocadoDB and create a binary of the server in
 
 Check the binary by starting it using the command line.
 
-<tt>./avocado --server.http-port 12345 /tmp/vocbase</tt>
+<tt>./arango --server.http-port 12345 /tmp/vocbase</tt>
 
-This will start up the AvocadoDB and listen for HTTP requests on port 12345 bound to any address. You should see the startup messages
+This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to any address. You should see the startup messages
 
-    > ./avocado --server.http-port 12345 /tmp/vocbase
-    2012-02-05T13:23:52Z  [455] INFO AvocadoDB (version 0.0.8 [exported]) is ready for business
+    > ./arango --server.http-port 12345 /tmp/vocbase
+    2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 0.0.8 [exported]) is ready for business
     2012-02-05T13:23:52Z  [455] INFO HTTP client port: 12345
     2012-02-05T13:23:52Z  [455] INFO HTTP admin port: localhost:8530
     2012-02-05T13:23:52Z  [455] INFO Have Fun!
@@ -105,7 +105,7 @@ Use your favorite browser to access the URL
 
 This should produce a JSON object like
 
-<tt>{"server":"avocado","version":"0.0.8 [exported]"}</tt>
+<tt>{"server":"arango","version":"0.0.8 [exported]"}</tt>
 
 as result.
 
@@ -154,15 +154,15 @@ if neccessary. Most linux systems already supply RPM or DEP for these packages. 
 
 Download the latest source using GIT:
 
-<tt>git clone git://github.com/triAGENS/AvocadoDB.git</tt>
+<tt>git clone git://github.com/triAGENS/ArangoDB.git</tt>
 
 <a name="1CompilingDevelSetup"></a>
 
 ### Setup
 
-Switch into the AvocadoDB directory
+Switch into the ArangoDB directory
 
-<tt>cd AvocadoDB</tt>
+<tt>cd ArangoDB</tt>
 
 The source tarball contains a pre-generated "configure" script. You can regenerate this script by using the GNU auto tools. In order to do so, execute
 

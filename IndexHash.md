@@ -1,6 +1,6 @@
 # Hash Indexes
 
-This is an introduction to AvocadoDB's hash indexes.
+This is an introduction to ArangoDB's hash indexes.
 
 <hr>
 
@@ -39,23 +39,23 @@ In case that the index was successfully created, the index identifier is returne
 
 
 
-    avocado> db.four.ensureUniqueConstraint("a", "b.c");
+    arango> db.four.ensureUniqueConstraint("a", "b.c");
     { "id" : "164405/1147445", "unique" : true, "type" : "hash", "fields" : ["a", "b.c"], "isNewlyCreated" : true }
     
-    avocado> db.four.save({ a : 1, b : { c : 1 } });
+    arango> db.four.save({ a : 1, b : { c : 1 } });
     { "_id" : "164405/1868341", "_rev" : 1868341 }
     
-    avocado> db.four.save({ a : 1, b : { c : 1 } });
-    JavaScript exception in file \'(avocado)\' at 1,9: [AvocadoError 1210: cannot save document]
+    arango> db.four.save({ a : 1, b : { c : 1 } });
+    JavaScript exception in file \'(arango)\' at 1,9: [ArangoError 1210: cannot save document]
     !db.four.save({ a : 1, b : { c : 1 } });
     !        ^
-    stacktrace: [AvocadoError 1210: cannot save document]
-        at (avocado):1:9
+    stacktrace: [ArangoError 1210: cannot save document]
+        at (arango):1:9
     
-    avocado> db.four.save({ a : 1, b : { c : null } });
+    arango> db.four.save({ a : 1, b : { c : null } });
     { "_id" : "164405/2196021", "_rev" : 2196021 }
     
-    avocado> db.four.save({ a : 1 });
+    arango> db.four.save({ a : 1 });
     { "_id" : "164405/2196023", "_rev" : 2196023 }
  
 
@@ -77,16 +77,16 @@ In case that the index was successfully created, the index identifier is returne
 
 
 
-    avocado> db.test.ensureHashIndex("a");
+    arango> db.test.ensureHashIndex("a");
     { "id" : "4873815/5922391", "unique" : false, "type" : "hash", "fields" : ["a"], "isNewlyCreated" : true }
     
-    avocado> db.test.save({ a : 1 });
+    arango> db.test.save({ a : 1 });
     { "_id" : "4873815/6381143", "_rev" : 6381143 }
     
-    avocado> db.test.save({ a : 1 });
+    arango> db.test.save({ a : 1 });
     { "_id" : "4873815/6446679", "_rev" : 6446679 }
     
-    avocado> db.test.save({ a : null });
+    arango> db.test.save({ a : null });
     { "_id" : "4873815/6708823", "_rev" : 6708823 }
  
 

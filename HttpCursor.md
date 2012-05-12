@@ -1,6 +1,6 @@
 # HTTP Interface for Cursors
 
-This is an introduction to AvocadoDB's Http interface for Queries. Results of AQL and simple queries are returned as cursors in order to batch the communication between server and client. Each call returns a number of documents in a batch and an indication, if these was the last batch. Depending on the query the total number of documents in the result might or might not be known. In order to free server resources the client should delete the cursor as soon as it is no longer needed.
+This is an introduction to ArangoDB's Http interface for Queries. Results of AQL and simple queries are returned as cursors in order to batch the communication between server and client. Each call returns a number of documents in a batch and an indication, if these was the last batch. Depending on the query the total number of documents in the result might or might not be known. In order to free server resources the client should delete the cursor as soon as it is no longer needed.
 
 <hr>
 
@@ -243,7 +243,7 @@ The body of the response will contain a JSON object with additional error detail
 
 If the query specification is complete, the server will process the query. If an error occurs during query processing, the server will respond with <tt>HTTP 400</tt>. Again, the body of the response will contain details about the error.
 
-A list of query errors can be found <a href="AvocadoErrors">Error codes and meanings</a> here.
+A list of query errors can be found <a href="ArangoErrors">Error codes and meanings</a> here.
 
 <b>Examples</b>
 

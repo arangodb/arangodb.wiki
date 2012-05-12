@@ -1,6 +1,6 @@
 # Lightweight HTTP Interface
 
-The AvocadoDB has a REST interface for accessing the resources. It also provides a lightweight HTTP interface to execute actions. Actions are small JavaScript functions which encapsulate business logic.
+The ArangoDB has a REST interface for accessing the resources. It also provides a lightweight HTTP interface to execute actions. Actions are small JavaScript functions which encapsulate business logic.
 
 Each resource has an identifier, which allows to access the given resource.
 

@@ -44,24 +44,24 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Return the document for a document-handle:
 
-    avocado> db.example.document("1432124/2873916");
+    arango> db.example.document("1432124/2873916");
     { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
 
 
 An error is raised if the document is unknown:
 
-    avocado> db.example.document("1432124/123456");
-    JavaScript exception in file \'(avocado)\' at 1,12:
-      [AvocadoError 1202: document not found: document not found]
+    arango> db.example.document("1432124/123456");
+    JavaScript exception in file \'(arango)\' at 1,12:
+      [ArangoError 1202: document not found: document not found]
     !db.example.document("1432124/123456");
     !           ^
 
 
 An error is raised if the handle is invalid:
 
-    avocado> db.example.document("12345");
-    JavaScript exception in file \'(avocado)\' at 1,12:
-      [AvocadoError 10: bad parameter: <document-idenifier> must be a document identifier]
+    arango> db.example.document("12345");
+    JavaScript exception in file \'(arango)\' at 1,12:
+      [ArangoError 10: bad parameter: <document-idenifier> must be a document identifier]
     !db.example.document("12345");
     !           ^
  
@@ -82,7 +82,7 @@ Selects all documents of a collection and returns a cursor. You can use <tt>toAr
 
 Use <tt>toArray</tt> to get all documents at once:
 
-    avocado> db.five.all().toArray();
+    arango> db.five.all().toArray();
     [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
       { _id : 159896:1732760, _rev : 1732760, doc : 2 },
       { _id : 159896:1863832, _rev : 1863832, doc : 4 },
@@ -92,8 +92,8 @@ Use <tt>toArray</tt> to get all documents at once:
 
 Use <tt>next</tt> to loop over all documents:
 
-    avocado> var a = db.five.all();
-    avocado> while (a.hasNext()) print(a.next());
+    arango> var a = db.five.all();
+    arango> while (a.hasNext()) print(a.next());
     { _id : 159896:1798296, _rev : 1798296, doc : 3 }
     { _id : 159896:1732760, _rev : 1732760, doc : 2 }
     { _id : 159896:1863832, _rev : 1863832, doc : 4 }
@@ -126,26 +126,26 @@ As alternative you can supply a list of paths and values.
 
 Use <tt>toArray</tt> to get all documents at once:
 
-    avocado> db.users.all().toArray();
+    arango> db.users.all().toArray();
     [ { "_id" : "553063885:554702285", "_rev" : 554702285, "id" : 323, "name" : "Peter" }, 
       { "_id" : "553063885:554636749", "_rev" : 554636749, "id" : 535, "name" : "Peter" }, 
       { "_id" : "553063885:554833357", "_rev" : 554833357, "id" : 25, "name" : "Vladimir" } ]
     
-    avocado> db.users.byExample({ "id" : 323 }).toArray();
+    arango> db.users.byExample({ "id" : 323 }).toArray();
     [ { "id" : 323, "name" : "Peter", "_id" : "553063885:554702285" } ]
     
-    avocado> db.users.byExample({ "name" : "Peter" }).toArray();
+    arango> db.users.byExample({ "name" : "Peter" }).toArray();
     [ { "id" : 323, "name" : "Peter", "_id" : "553063885:554702285" }, 
       { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" } ]
     
-    avocado> db.users.byExample({ "name" : "Peter", "id" : 535 }).toArray();
+    arango> db.users.byExample({ "name" : "Peter", "id" : 535 }).toArray();
     [ { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" } ]
 
 
 Use <tt>next</tt> to loop over all documents:
 
-    avocado> var a = db.users.select( {"name" : "Peter" } );
-    avocado> while (a.hasNext()) print(a.next());
+    arango> var a = db.users.select( {"name" : "Peter" } );
+    arango> while (a.hasNext()) print(a.next());
     { "id" : 323, "name" : "Peter", "_id" : "553063885:554702285" } 
     { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" }
  
@@ -168,7 +168,7 @@ As alternative you can supply an example as single argument. Note that an attrib
 
 
 
-    avocado> db.users.firstExample("name", 1237);
+    arango> db.users.firstExample("name", 1237);
     { "_id" : "100225/83049373", "_rev" : 83049373, "name" : 1237 }
  
 
@@ -186,7 +186,7 @@ Returns the number of living documents in the collection.
 
 
 
-    avocado> db.users.count();
+    arango> db.users.count();
     10001
  
 
@@ -207,7 +207,7 @@ Converts the collection into an array of documents. Never use this call in a pro
 
 ## Geo Queries
 
-The AvocadoDB allows to selects documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbours that is a magnitude faster than a simple R* index.
+The ArangoDB allows to selects documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbours that is a magnitude faster than a simple R* index.
 
 In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like <tt>[ -10, +30 ]</tt> (latitude first, followed by longitude) or an object like <tt>{ lon: -10, lat: +30 }</tt>. In order to find all documents within a given radius around a coordinate use the <tt>within</tt> operator. In order to find all documents near a given document use the <tt>near</tt> operator.
 
@@ -248,14 +248,14 @@ This will add an attribute <em>name</em> to all documents returned, which contai
 
 To get the nearst two locations:
 
-    avocado> db.geo.near(0,0).limit(2).toArray();
+    arango> db.geo.near(0,0).limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, name : Name/0/0, loc : [ 0, 0 ] }, 
       { _id : 131840:22348544, _rev : 22348544, name : Name/-10/0, loc : [ -10, 0 ] } ]
 
 
 If you need the distance as well, then you can use:
 
-    avocado> db.geo.near(0,0).distance().limit(2).toArray();
+    arango> db.geo.near(0,0).distance().limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
       { _id : 131840:22348544, _rev : 22348544, distance : 1111949.3, name : Name/-10/0, loc : [ -10, 0 ] } ]
  
@@ -286,7 +286,7 @@ This will add an attribute <em>name</em> to all documents returned, which contai
 
 To find all documents within a radius of 2000 km use:
 
-    avocado> db.geo.within(0, 0, 2000 * 1000).distance().toArray();
+    arango> db.geo.within(0, 0, 2000 * 1000).distance().toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] }, 
       { _id : 131840:24707840, _rev : 24707840, distance : 1111949.3, name : Name/0/-10, loc : [ 0, -10 ] },
       { _id : 131840:24838912, _rev : 24838912, distance : 1111949.3, name : Name/0/10, loc : [ 0, 10 ] },
@@ -322,7 +322,7 @@ The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spa
 
 Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the <tt>geo</tt> operator to select, which coordinates to use in a near query.
 
-    avocado> for (i = -90;  i <= 90;  i += 10) {
+    arango> for (i = -90;  i <= 90;  i += 10) {
     .......>   for (j = -180;  j <= 180;  j += 10) {
     .......>     db.complex.save({ name : "Name/" + i + "/" + j, 
     .......>                       home : [ i, j ], 
@@ -330,22 +330,22 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
     .......>   }
     .......> }
     
-    avocado> db.complex.near(0, 170).limit(5);
+    arango> db.complex.near(0, 170).limit(5);
     exception in file \'/simple-query\' at 1018,5: an geo-index must be known
     
-    avocado> db.complex.ensureGeoIndex("home");
-    avocado> db.complex.near(0, 170).limit(5).toArray();
+    arango> db.complex.ensureGeoIndex("home");
+    arango> db.complex.near(0, 170).limit(5).toArray();
     [ { _id : 48834092:74655276, _rev : 74655276, name : Name/0/170, home : [ 0, 170 ], work : [ 0, -170 ] },
       { _id : 48834092:74720812, _rev : 74720812, name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] }, 
       { _id : 48834092:77080108, _rev : 77080108, name : Name/10/170, home : [ 10, 170 ], work : [ -10, -170 ] },
       { _id : 48834092:72230444, _rev : 72230444, name : Name/-10/170, home : [ -10, 170 ], work : [ 10, -170 ] },
       { _id : 48834092:72361516, _rev : 72361516, name : Name/0/-180, home : [ 0, -180 ], work : [ 0, 180 ] } ]      
     
-    avocado> db.complex.geo("work").near(0, 170).limit(5);
+    arango> db.complex.geo("work").near(0, 170).limit(5);
     exception in file \'/simple-query\' at 1018,5: an geo-index must be known
     
-    avocado> db.complex.ensureGeoIndex("work");
-    avocado> db.complex.geo("work").near(0, 170).limit(5).toArray();
+    arango> db.complex.ensureGeoIndex("work");
+    arango> db.complex.geo("work").near(0, 170).limit(5).toArray();
     [ { _id : 48834092:72427052, _rev : 72427052, name : Name/0/-170, home : [ 0, -170 ], work : [ 0, 170 ] }, 
       { _id : 48834092:72361516, _rev : 72361516, name : Name/0/-180, home : [ 0, -180 ], work : [ 0, 180 ] }, 
       { _id : 48834092:70002220, _rev : 70002220, name : Name/-10/-170, home : [ -10, -170 ], work : [ 10, 170 ] }, 
@@ -373,7 +373,7 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending i
 
 
 
-    avocado> edges.relation.edges("86294/1593622");
+    arango> edges.relation.edges("86294/1593622");
     [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
  
 
@@ -395,9 +395,9 @@ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from 
 
 
 
-    avocado> edges.relation.inEdges("86294/1528086");
+    arango> edges.relation.inEdges("86294/1528086");
     [ ]
-    avocado> edges.relation.inEdges("86294/1593622");
+    arango> edges.relation.inEdges("86294/1593622");
     [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
  
 
@@ -419,9 +419,9 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) a document 
 
 
 
-    avocado> edges.relation.outEdges("86294/1528086");
+    arango> edges.relation.outEdges("86294/1528086");
     [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
-    avocado> edges.relation.outEdges("86294/1593622");
+    arango> edges.relation.outEdges("86294/1593622");
     [ ]
  
 
@@ -447,18 +447,18 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 
-    avocado> db.five.all().toArray();
+    arango> db.five.all().toArray();
     [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
       { _id : 159896:1732760, _rev : 1732760, doc : 2 },
       { _id : 159896:1863832, _rev : 1863832, doc : 4 },
       { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
     
-    avocado> db.five.all().limit(2).toArray();
+    arango> db.five.all().limit(2).toArray();
     [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
       { _id : 159896:1732760, _rev : 1732760, doc : 2 } ]
     
-    avocado> db.five.all().limit(-2);
+    arango> db.five.all().limit(-2);
     [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
  
@@ -479,14 +479,14 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 
-    avocado> db.five.all().toArray();
+    arango> db.five.all().toArray();
     [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
       { _id : 159896:1732760, _rev : 1732760, doc : 2 },
       { _id : 159896:1863832, _rev : 1863832, doc : 4 },
       { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
     
-    avocado> db.five.all().skip(3).toArray();
+    arango> db.five.all().skip(3).toArray();
     [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
  
@@ -507,8 +507,8 @@ The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor still has d
 
 
 
-    avocado> var a = db.five.all();
-    avocado> while (a.hasNext()) print(a.next());
+    arango> var a = db.five.all();
+    arango> while (a.hasNext()) print(a.next());
     { _id : 159896:1798296, _rev : 1798296, doc : 3 }
     { _id : 159896:1732760, _rev : 1732760, doc : 2 }
     { _id : 159896:1863832, _rev : 1863832, doc : 4 }
@@ -530,7 +530,7 @@ If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying curs
 
 
 
-    avocado> db.five.all().next();
+    arango> db.five.all().next();
     { _id : 159896:1798296, _rev : 1798296, doc : 3 }
  
 
@@ -560,13 +560,13 @@ Not all simple queries support counting. In this case <tt>null</tt> is returned.
 
 Ignore any limit:
 
-    avocado> db.five.all().limit(2).count();
+    arango> db.five.all().limit(2).count();
     5
 
 
 Counting any limit or skip:
 
-    avocado> db.five.all().limit(2).count(true);
+    arango> db.five.all().limit(2).count(true);
     2
  
 

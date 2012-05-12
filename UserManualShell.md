@@ -1,6 +1,6 @@
-# AvocadoDB Shell User Manual
+# ArangoDB Shell User Manual
 
-<ol><li><a href="UserManualShellBasics">Basics</a> <ol><li><a href="UserManualShellStartStop">Starting the AvocadoDB Shell</a>  </li><li><a href="SimpleQueries">Simple Queries</a>  </li></ol>
+<ol><li><a href="UserManualShellBasics">Basics</a> <ol><li><a href="UserManualShellStartStop">Starting the ArangoDB Shell</a>  </li><li><a href="SimpleQueries">Simple Queries</a>  </li></ol>
 </li></ol>
 
 

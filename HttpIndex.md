@@ -1,6 +1,6 @@
 # HTTP Interface for Indexes
 
-This is an introduction to AvocadoDB's Http interface for indexes in general. There are special sections for various index types.
+This is an introduction to ArangoDB's Http interface for indexes in general. There are special sections for various index types.
 
 <hr>
 
@@ -57,7 +57,7 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 ## Address of an Index
 
-All indexes in AvocadoDB have an unique handle. This index handle identifies an index and is managed by AvocadoDB. All indexes are found under the URI
+All indexes in ArangoDB have an unique handle. This index handle identifies an index and is managed by ArangoDB. All indexes are found under the URI
 
 <tt>[http://](http://)<em>server</em>:<em>port</em>/_api/index/<em>index-handle</em></tt>
 

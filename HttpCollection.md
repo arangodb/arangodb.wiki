@@ -1,6 +1,6 @@
 # HTTP Interface for Collections
 
-This is an introduction to AvocadoDB's Http interface for collections.
+This is an introduction to ArangoDB's Http interface for collections.
 
 <hr>
 
@@ -45,7 +45,7 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 ## Address of a Collection
 
-All collections in AvocadoDB have an unique identifier. This collection identifier identifies a collection and is managed by AvocadoDB. All collections are found under the URI
+All collections in ArangoDB have an unique identifier. This collection identifier identifies a collection and is managed by ArangoDB. All collections are found under the URI
 
 <tt>[http://](http://)<em>server</em>:<em>port</em>/_api/collection/<em>collection-identifier</em></tt>
 
@@ -78,7 +78,7 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.</li></ul>
 
 
-<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineAvocado">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
 <ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore.</li></ul>

@@ -1,6 +1,6 @@
-# AvocadoDB Interface for Collections
+# ArangoDB Interface for Collections
 
-This is an introduction to AvocadoDB's interface for collections.
+This is an introduction to ArangoDB's interface for collections.
 
 <hr>
 
@@ -41,7 +41,7 @@ This is an introduction to AvocadoDB's interface for collections.
 
 ## Address of a Collection
 
-All collections in AvocadoDB have an unique identifier. This collection identifier identifies a collection and is managed by AvocadoDB. Each collection, in addition, has a unique name. This name is managed by the user. The interface allows you to access the collections as:
+All collections in ArangoDB have an unique identifier. This collection identifier identifies a collection and is managed by ArangoDB. Each collection, in addition, has a unique name. This name is managed by the user. The interface allows you to access the collections as:
 
 <tt>db._collection(<em>collection-identifier</em>)</tt>
 
@@ -84,11 +84,11 @@ Drops a <em>collection</em> and all its indexes.
 
 Drops a collection:
 
-    avocado> col = db.examples;
-    [AvocadoCollection 109757, "examples" (status unloaded)]
-    avocado> col.drop()
-    avocado> col;
-    [AvocadoCollection 109757, "examples" (status deleted)]
+    arango> col = db.examples;
+    [ArangoCollection 109757, "examples" (status unloaded)]
+    arango> col.drop()
+    arango> col;
+    [ArangoCollection 109757, "examples" (status deleted)]
  
 
 
@@ -107,14 +107,14 @@ Truncates a <em>collection</em>, removing all documents but keeping all its inde
 
 Truncates a collection:
 
-    avocado> col = db.examples;
-    [AvocadoCollection 91022, "examples" (status new born)]
-    avocado> col.save({ "Hallo" : "World" });
+    arango> col = db.examples;
+    [ArangoCollection 91022, "examples" (status new born)]
+    arango> col.save({ "Hallo" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
-    avocado> col.count();
+    arango> col.count();
     1
-    avocado> col.truncate();
-    avocado> col.count();
+    arango> col.truncate();
+    arango> col.count();
     0
  
 
@@ -149,13 +149,13 @@ Note that it is not possible to change the journal size after creation.
 
 Read all properties
 
-    avocado> db.examples.properties()
+    arango> db.examples.properties()
     { "waitForSync" : false, "journalSize" : 33554432 }
 
 
 Change a property
 
-    avocado> db.examples.properties({ waitForSync : false })
+    arango> db.examples.properties({ waitForSync : false })
     { "waitForSync" : false, "journalSize" : 33554432 }
  
 
@@ -189,7 +189,7 @@ Returns an object containing all collection figures.
 </li></ul>
 
 
-    avocado> db.demo.figures()
+    arango> db.demo.figures()
     { "numberDatafiles" : 1, "numberAlive" : 1, "numberDead" : 1, "sizeAlive" : 24, "sizeDead" : 24, "numberDeletion" : 1 }
  
 
@@ -207,11 +207,11 @@ Loads a collection into memory.
 
 
 
-    avocado> col = db.example;
-    [AvocadoCollection 164208316, "example" (status unloading)]
-    avocado> col.load();
-    avocado> col;
-    [AvocadoCollection 164208316, "example" (status loaded)]
+    arango> col = db.example;
+    [ArangoCollection 164208316, "example" (status unloading)]
+    arango> col.load();
+    arango> col;
+    [ArangoCollection 164208316, "example" (status loaded)]
  
 
 
@@ -228,11 +228,11 @@ Starts unloading a collection into memory. Note that unloading is deferred until
 
 
 
-    avocado> col = db.example;
-    [AvocadoCollection 164208316, "example" (status loaded)]
-    avocado> col.unload();
-    avocado> col;
-    [AvocadoCollection 164208316, "example" (status unloaded)]
+    arango> col = db.example;
+    [ArangoCollection 164208316, "example" (status loaded)]
+    arango> col.unload();
+    arango> col;
+    [ArangoCollection 164208316, "example" (status unloaded)]
  
 
 
@@ -249,11 +249,11 @@ Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not
 
 
 
-    avocado> c = db.example;
-    [AvocadoCollection 68519, "example" (status new born)]
-    avocado> c.rename("better-example");
-    avocado> c;
-    [AvocadoCollection 68519, "better-example" (status new born)]
+    arango> c = db.example;
+    [ArangoCollection 68519, "example" (status new born)]
+    arango> c.rename("better-example");
+    arango> c;
+    [ArangoCollection 68519, "better-example" (status new born)]
  
 
 
@@ -280,19 +280,19 @@ Returns the collection with the given name or null if no such collection exists.
 
 Get a collection by name:
 
-    avocado> db._collection("demo");
-    [AvocadoCollection 145387, "demo" (status loaded)]
+    arango> db._collection("demo");
+    [ArangoCollection 145387, "demo" (status loaded)]
 
 
 Get a collection by id:
 
-    avocado> db._collection(145387);
-    [AvocadoCollection 145387, "demo" (status loaded)]
+    arango> db._collection(145387);
+    [ArangoCollection 145387, "demo" (status loaded)]
 
 
 Unknown collection:
 
-    avocado> db._collection("unknown")
+    arango> db._collection("unknown")
     null
  
 
@@ -313,7 +313,7 @@ Creates a new collection named <em>collection-name</em>. If the collection name 
 <ul><li><tt>waitForSync</tt> (optional, default <tt>false</tt>): If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
 
-<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineAvocado">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
 <b>Examples</b>
@@ -322,17 +322,17 @@ Creates a new collection named <em>collection-name</em>. If the collection name 
 
 With defaults:
 
-    avocado> c = db._create("cars");
-    [AvocadoCollection 111137, "cars" (status loaded)]
-    avocado> c.properties()
+    arango> c = db._create("cars");
+    [ArangoCollection 111137, "cars" (status loaded)]
+    arango> c.properties()
     { "waitForSync" : false, "journalSize" : 33554432 }
 
 
 With properties:
 
-    avocado> c = db._create("cars", { waitForSync : true, journalSize : 1024 * 1204 });
-    [AvocadoCollection 96384, "cars" (status loaded)]
-    avocado> c.properties()
+    arango> c = db._create("cars", { waitForSync : true, journalSize : 1024 * 1204 });
+    [ArangoCollection 96384, "cars" (status loaded)]
+    arango> c.properties()
     { "waitForSync" : true, "journalSize" : 1232896 }
  
 
@@ -350,10 +350,10 @@ Returns all collections of the given database.
 
 
 
-    avocado> db.examples.load();
-    avocado> var d = db.demo;
-    avocado> db._collections();
-    [[AvocadoCollection 96393, "examples" (status loaded)], [AvocadoCollection 1407113, "demo" (status new born)]]
+    arango> db.examples.load();
+    arango> var d = db.demo;
+    arango> db._collections();
+    [[ArangoCollection 96393, "examples" (status loaded)], [ArangoCollection 1407113, "demo" (status new born)]]
  
 
 
@@ -370,8 +370,8 @@ Returns the collection with the given <em>collection-name</em>. If no such colle
 
 
 
-    avocado> db.examples;
-    [AvocadoCollection 110371, "examples" (status new born)]
+    arango> db.examples;
+    [ArangoCollection 110371, "examples" (status new born)]
  
 
 
@@ -398,20 +398,20 @@ Drops a collection named <em>collection-name</em> and all its indexes. No error 
 
 Drops a collection:
 
-    avocado> col = db.examples;
-    [AvocadoCollection 109757, "examples" (status unloaded)]
-    avocado> db._drop(col)
-    avocado> col;
-    [AvocadoCollection 109757, "examples" (status deleted)]
+    arango> col = db.examples;
+    [ArangoCollection 109757, "examples" (status unloaded)]
+    arango> db._drop(col)
+    arango> col;
+    [ArangoCollection 109757, "examples" (status deleted)]
 
 
 Drops a collection identified by name:
 
-    avocado> col = db.examples;
-    [AvocadoCollection 85198, "examples" (status new born)]
-    avocado> db._drop("examples");
-    avocado> col;
-    [AvocadoCollection 85198, "examples" (status deleted)]
+    arango> col = db.examples;
+    [ArangoCollection 85198, "examples" (status new born)]
+    arango> db._drop("examples");
+    arango> col;
+    [ArangoCollection 85198, "examples" (status deleted)]
  
 
 
@@ -438,27 +438,27 @@ Truncates a collection named <em>collection-name</em>. No error is thrown if the
 
 Truncates a collection:
 
-    avocado> col = db.examples;
-    [AvocadoCollection 91022, "examples" (status new born)]
-    avocado> col.save({ "Hallo" : "World" });
+    arango> col = db.examples;
+    [ArangoCollection 91022, "examples" (status new born)]
+    arango> col.save({ "Hallo" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
-    avocado> col.count();
+    arango> col.count();
     1
-    avocado> db._truncate(col);
-    avocado> col.count();
+    arango> db._truncate(col);
+    arango> col.count();
     0
 
 
 Truncates a collection identified by name:
 
-    avocado> col = db.examples;
-    [AvocadoCollection 91022, "examples" (status new born)]
-    avocado> col.save({ "Hallo" : "World" });
+    arango> col = db.examples;
+    [ArangoCollection 91022, "examples" (status new born)]
+    arango> col.save({ "Hallo" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
-    avocado> col.count();
+    arango> col.count();
     1
-    avocado> db._truncate("examples");
-    avocado> col.count();
+    arango> db._truncate("examples");
+    arango> col.count();
     0
  
 

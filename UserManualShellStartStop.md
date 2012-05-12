@@ -1,6 +1,6 @@
-# Starting the AvocadoDB Shell
+# Starting the ArangoDB Shell
 
-After starting the AvocadoDB server, you can access the server using the avocsh JavaScript shell.
+After starting the ArangoDB server, you can access the server using the avocsh JavaScript shell.
 
 <hr>
 
@@ -16,7 +16,7 @@ After starting the AvocadoDB server, you can access the server using the avocsh 
 
 ## avocsh
 
-After the server has been <a href="UserManualServerBasics#wiki-1UserManualServerStartStop">started</a>, you can use the AvocadoDB shell to administrate the server. Without any arguments, the AvocadoDB shell will try to contact the server on port 8529 on the localhost.
+After the server has been <a href="UserManualServerBasics#wiki-1UserManualServerStartStop">started</a>, you can use the ArangoDB shell to administrate the server. Without any arguments, the ArangoDB shell will try to contact the server on port 8529 on the localhost.
 
     > ./avocsh 
                                 _         
@@ -29,12 +29,12 @@ After the server has been <a href="UserManualServerBasics#wiki-1UserManualServer
     Using Google V8 3.8.5 JavaScript engine.
     Using READLINE 6.1.
     
-    Connected to Avocado DB 127.0.0.1:8529 Version 0.x.y
+    Connected to Arango DB 127.0.0.1:8529 Version 0.x.y
     
     ------------------------------------- Help -------------------------------------
     Predefined objects:                                                 
-      avocado:                               AvocadoConnection          
-      db:                                    AvocadoDatabase            
+      arango:                               ArangoConnection          
+      db:                                    ArangoDatabase            
     Example:                                                            
      > db._collections();                    list all collections       
      > db.<coll_name>.all();                 list all documents         
@@ -46,7 +46,7 @@ After the server has been <a href="UserManualServerBasics#wiki-1UserManualServer
      > exit                                                             
 
 
-The shell will print its own version number and, if successfully connected to a server, the version number of the AvocadoDB server.
+The shell will print its own version number and, if successfully connected to a server, the version number of the ArangoDB server.
 
 <a name="1UserManualShellStartStopOptions"></a>
 

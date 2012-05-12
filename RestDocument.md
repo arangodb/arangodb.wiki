@@ -1,6 +1,6 @@
 # REST Interface for Documents
 
-This is an introduction to AvocadoDB's REST interface for documents.
+This is an introduction to ArangoDB's REST interface for documents.
 
 <hr>
 
@@ -21,7 +21,7 @@ This is an introduction to AvocadoDB's REST interface for documents.
 
 ## Documents, Identifiers, Handles
 
-<b>Document</b>: Documents in AvocadoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
+<b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
 
 
 
@@ -75,7 +75,7 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 ## Address and ETag of an Document
 
-All documents in AvocadoDB have a document handle. This handle uniquely defines a document and is managed by AvocadoDB. All documents are found under the URI:
+All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. All documents are found under the URI:
 
 <tt>[http://](http://)<em>server</em>:<em>port</em>/document/<em>document-handle</em></tt>
 
@@ -313,7 +313,7 @@ The body of the response contains a JSON object with the information about the h
 
 If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
-If an etag is supplied in the "If-Match" header field, then the AvocadoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is performed.
+If an etag is supplied in the "If-Match" header field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is performed.
 
 <b>PUT /document/<em>document-handle</em>?policy=<em>policy</em></b>
 
@@ -424,7 +424,7 @@ The body of the response contains a JSON object with the information about the h
 
 If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
-If an etag is supplied in the "If-Match" field, then the AvocadoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 412</tt> conflict is returned and no delete is performed.
+If an etag is supplied in the "If-Match" field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 412</tt> conflict is returned and no delete is performed.
 
 <b>DELETE /document/<em>document-handle</em>?policy=<em>policy</em></b>
 

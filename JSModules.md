@@ -1,6 +1,6 @@
 # JavaScript Modules
 
-The AvocadoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules) compatible module concept. You can use the function <tt>require</tt> in order to load a module. <tt>require</tt> returns the exported variables and functions of the module. You can use the option <tt>startup.modules-path</tt> to specify the location of the JavaScript files.
+The ArangoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules) compatible module concept. You can use the function <tt>require</tt> in order to load a module. <tt>require</tt> returns the exported variables and functions of the module. You can use the option <tt>startup.modules-path</tt> to specify the location of the JavaScript files.
 
 <hr>
 
@@ -28,15 +28,15 @@ Assume that your module file is <tt>test1.js</tt> and contains
 
 Then you can use <tt>require</tt> to load the file and access the exports.
 
-    > ./avocado --shell --startup.modules-path "/tmp/path1;/tmp/path2" /tmp/vocbase
-    AvocadoDB shell [V8 version 3.6.5.1, DB version 1 (9727)]
+    > ./arango --shell --startup.modules-path "/tmp/path1;/tmp/path2" /tmp/vocbase
+    ArangoDB shell [V8 version 3.6.5.1, DB version 1 (9727)]
     
-    avocado> var test1 = require("test1");
+    arango> var test1 = require("test1");
     
-    avocado> test1.const1;
+    arango> test1.const1;
     1
     
-    avocado> test1.func1();
+    arango> test1.func1();
     1
 
 
