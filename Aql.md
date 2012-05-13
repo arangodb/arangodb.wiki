@@ -318,7 +318,7 @@ The following logical operators are supported:
     !u.isInvalid
 
 
-The <tt>&&</tt>, <tt>||</tt>, and !<tt>\\!</tt> operators expect their input operands to be boolean values each. If a non-boolean operand is used, the operation will fail with an error. In case all operands are valid, the result of each logical operator is a boolean value.
+The <tt>&&</tt>, <tt>||</tt>, and <tt>!</tt> operators expect their input operands to be boolean values each. If a non-boolean operand is used, the operation will fail with an error. In case all operands are valid, the result of each logical operator is a boolean value.
 
 Both the <tt>&&</tt> and <tt>||</tt> operators use short-circuit evaluation and only evaluate the second operand if the result of the operation cannot be determined by checking the first operand alone.
 
