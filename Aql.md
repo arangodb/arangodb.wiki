@@ -152,7 +152,7 @@ All numeric values are treated as 64-bit double-precision values internally. The
 
 #### String literals
 
-String literals must be enclosed in single or double quotes. If the used quote character is to be used itself within the string literal, it must be escaped using the backslash (<tt>\</tt>) symbol. Backslash literals themselves also be escaped using a backslash.
+String literals must be enclosed in single or double quotes. If the used quote character is to be used itself within the string literal, it must be escaped using the backslash symbol. Backslash literals themselves also be escaped using a backslash.
 
     "yikes!"
     "don't know"
@@ -447,7 +447,7 @@ AQL supports functions to allow more complex computations. Functions can be call
     FUNCTIONAME(arguments)
 
 
-<tt>FUNCTIONNAME</tt> is the name of the function to be called, and <tt>arguments</tt> is a comma-separated list of function arguments. If a function does not need any arguments, the argument list can be left empty. However, even if the argument list is empty the parentheses around it are still mandatory to make function calls distinguishable from variable names. Function names are case-sensitive. Currently, all functions in AQL have upper-cased names.
+<tt>FUNCTIONNAME</tt> is the name of the function to be called, and <tt>arguments</tt> is a comma-separated list of function arguments. If a function does not need any arguments, the argument list can be left empty. However, even if the argument list is empty the parentheses around it are still mandatory to make function calls distinguishable from variable names. Function names are not case-sensitive.
 
 <a name="1AqlFunctionsCasting"></a>
 
@@ -488,7 +488,7 @@ AQL offers some numeric functions for calculations. The following functions are 
 
 AQL offers the following string-related functions:
 
-<ul><li><tt>CONCAT</tt>: concatenate the strings passed as arguments and return the result string</li></ul>
+<ul><li><tt>CONCAT</tt>: concatenate the strings passed as arguments and return the result string</li><li><tt>CONCATSEPARATOR</tt>: concatenate the strings passed as arguments using the separator string passed in the first argument</li><li><tt>CHARLENGTH</tt>: return the number of characters in a string</li><li><tt>LOWER</tt>: lower-case the string passed</li><li><tt>UPPER</tt>: upper-case the string passed</li><li><tt>SUBSTRING</tt>: return a substring of the string passed, starting at an offset and with a length of count characters</li></ul>
 
 
 <a name="1AqlFunctionsList"></a>

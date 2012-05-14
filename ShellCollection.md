@@ -1,22 +1,25 @@
-# ArangoDB Interface for Collections
+# Handling Collections
 
-This is an introduction to ArangoDB's interface for collections.
+This is an introduction to ArangoDB's interface for collections and how handle collections from the JavaScript shell <tt>arangosh</tt>. For other languages see the corresponding language API.
+
+The most import call is the call to create a new collection, see <a href="ShellCollection#wiki-1ShellCollectionCreate">_create</a>.
 
 <hr>
 
- <ol><li><a href="ShellCollection#wiki-1ShellCollectionIntro">Collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionResource">Address of a Collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionShell">Working with Collections</a> <ol><li><a href="ShellCollection#wiki-1ShellCollectionCollectionMethods">Collection Methods</a> <ol><li><a href="ShellCollection#wiki-1ShellCollectionDrop">collection.drop()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncate">collection.truncate()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionProperties">collection.properties()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionFigures">collection.figures()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionLoad">collection.load()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.unload()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.rename(new-name)</a> </li></ol>
-</li><li><a href="ShellCollection#wiki-1ShellCollectionDatabaseMethods">Database Methods</a> <ol><li><a href="ShellCollection#wiki-1ShellCollectionRead">db._collection(collection-identifier)</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionCreate">db._create(collection-name, properties)</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadAll">db._collections()</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadShortCut">db.collection-name</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionDropDb">db._drop(collection)</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncateDb">db._truncate(collection)</a> </li></ol>
-</li></ol>
+<ul><li><a href="ShellCollection">Handling Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionIntro">Collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionResource">Address of a Collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionShell">Working with Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionCollectionMethods">Collection Methods</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionDrop">collection.drop</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncate">collection.truncate</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionProperties">collection.properties</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionFigures">collection.figures</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionLoad">collection.load</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.unload</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.rename</a> </li></ul>
+</li><li><a href="ShellCollection#wiki-1ShellCollectionDatabaseMethods">Database Methods</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionRead">db._collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionCreate">db._create</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadAll">db._collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadShortCut">db.collection-name</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionDropDb">db._drop</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncateDb">db._truncate</a> </li></ul>
+</li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1ShellCollectionIntro"></a>
 
@@ -48,6 +51,8 @@ All collections in ArangoDB have an unique identifier. This collection identifie
 or
 
 <tt>db._collection(<em>collection-name</em>)</tt>
+
+A collection is created by a <tt>db._create</tt> call, see <a href="ShellCollection#wiki-1ShellCollectionCreate">_create</a>.
 
 For example: Assume that the collection identifier is <tt>7254820</tt> and the name is <tt>demo</tt>, then the collection can be accessed as:
 
@@ -94,8 +99,6 @@ Drops a collection:
  
 
 
- <hr>
-
 
 
 <a name="1ShellCollectionTruncate"></a>
@@ -122,8 +125,6 @@ Truncates a collection:
     0
  
 
-
- <hr>
 
 
 
@@ -168,8 +169,6 @@ Change a property
  
 
 
- <hr>
-
 
 
 <a name="1ShellCollectionFigures"></a>
@@ -179,32 +178,17 @@ Change a property
 
  Returns an object containing all collection figures.
 
-<ul><li><tt>alive.count</tt>: The number of living documents.</li></ul>
+<ul><li><tt>alive.count</tt>: The number of living documents.</li><li><tt>alive.size</tt>: The total size in bytes used by all living documents.</li><li><tt>dead.count</tt>: The number of dead documents.</li><li><tt>dead.size</tt>: The total size in bytes used by all dead documents.</li><li><tt>dead.deletion</tt>: The total number of deletion markers.</li><li><tt>datafiles.count</tt>: The number of active datafiles.</li></ul>
 
 
-<ul><li><tt>alive.size</tt>: The total size in bytes used by all living documents.</li></ul>
+<b>Examples</b>
 
-
-<ul><li><tt>dead.count</tt>: The number of dead documents.</li></ul>
-
-
-<ul><li><tt>dead.size</tt>: The total size in bytes used by all dead documents.</li></ul>
-
-
-<ul><li><tt>dead.deletion</tt>: The total number of deletion markers.</li></ul>
-
-
-<ul><li><tt>datafiles.count</tt>: The number of active datafiles. <b>Examples</b>
-
-</li></ul>
 
 
     arango> db.demo.figures()
     { "numberDatafiles" : 1, "numberAlive" : 1, "numberDead" : 1, "sizeAlive" : 24, "sizeDead" : 24, "numberDeletion" : 1 }
  
 
-
- <hr>
 
 
 
@@ -227,8 +211,6 @@ Change a property
  
 
 
- <hr>
-
 
 
 <a name="1ShellCollectionUnload"></a>
@@ -250,8 +232,6 @@ Change a property
  
 
 
- <hr>
-
 
 
 <a name="1ShellCollectionRename"></a>
@@ -272,8 +252,6 @@ Change a property
     [ArangoCollection 68519, "better-example" (status new born)]
  
 
-
- <hr>
 
 
 
@@ -317,8 +295,6 @@ Unknown collection:
  
 
 
- <hr>
-
 
 
 <a name="1ShellCollectionCreate"></a>
@@ -361,8 +337,6 @@ With properties:
  
 
 
- <hr>
-
 
 
 <a name="1ShellCollectionReadAll"></a>
@@ -383,8 +357,6 @@ With properties:
  
 
 
- <hr>
-
 
 
 <a name="1ShellCollectionReadShortCut"></a>
@@ -402,8 +374,6 @@ With properties:
     [ArangoCollection 110371, "examples" (status new born)]
  
 
-
- <hr>
 
 
 
@@ -448,8 +418,6 @@ Drops a collection identified by name:
     [ArangoCollection 85198, "examples" (status deleted)]
  
 
-
- <hr>
 
 
 

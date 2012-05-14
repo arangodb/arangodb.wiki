@@ -6,9 +6,8 @@ If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt>
 
 <hr>
 
-<ul><li><a href="SimpleQueries">Simple Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryDocument">collection.document</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray</a> </li></ul>
+<ul><li><a href="SimpleQueries">Simple Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryNear">collection.near</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">collection.within</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">collection.geo</a> </li></ul>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesEdgesQueries">Edges Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryEdges">edges-collection.edges</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryInEdges">edges-collection.inEdges</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryOutEdges">edges-collection.outEdges</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryLimit">query.limit</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip">query.skip</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesCursor">Sequential Access and Cursors</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext">query.hasNext</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext">query.next</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryDispose">query.dispose</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount">query.count</a> </li></ul>
 </li></ul>
@@ -23,56 +22,6 @@ If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt>
 <a name="1SimpleQueriesQueries"></a>
 
 ## Queries
-
-<a name="1SimpleQueryDocument"></a>
- <hr>
-
-<tt>&lt;b><em>collection</em>.document(<em>document</em>)</b></tt><hr>
-
- The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document-handle and <tt>_rev</tt> the revision of the document.
-
-An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
-
-An error is thrown if the document does not exists.
-
-The document must be part of the <em>collection</em>; otherwise, an error is thrown.
-
-<hr>
-
-<tt>&lt;b><em>collection</em>.document(<em>document-handle</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
-
-
-
-Returns the document for a document-handle:
-
-    arango> db.example.document("1432124/2873916");
-    { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
- 
-
-An error is raised if the document is unknown:
-
-    arango> db.example.document("1432124/123456");
-    JavaScript exception in file '(arango)' at 1,12:
-      [ArangoError 1202: document not found: document not found]
-    !db.example.document("1432124/123456");
-    !           ^
- 
-
-An error is raised if the handle is invalid:
-
-    arango> db.example.document("12345");
-    JavaScript exception in file '(arango)' at 1,12:
-      [ArangoError 10: bad parameter: <document-idenifier> must be a document identifier]
-    !db.example.document("12345");
-    !           ^
-  
-
-
-
 
 <a name="1SimpleQueryAll"></a>
  <hr>
@@ -416,112 +365,6 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
       { _id : 48834092:74851884, _rev : 74851884, name : Name/10/-170, home : [ 10, -170 ], work : [ -10, 170 ] }, 
       { _id : 48834092:74720812, _rev : 74720812, name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] } ]
   
-
-
-
-
-<a name="1SimpleQueriesEdgesQueries"></a>
-
-## Edges Queries
-
-<a name="1SimpleQueryEdges"></a>
- <hr>
-
-<tt>&lt;b><em>edge-collection</em>.edges(<em>vertex</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <em>vertex</em>.
-
-<hr>
-
-<tt>&lt;b><em>edge-collection</em>.edges(<em>vertices</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
-
-<b>Examples</b>
-
-
-
-    arango> edges.relation.edges("86294/1593622");
-    [
-      {
-        "_id" : "1659158/3100950", 
-        "_rev" : 3100950, 
-        "_from" : "86294/1528086",
-        "_to" : "86294/1593622", 
-        "label" : "knows"
-      }
-    ]
- 
-
-
-
-
-<a name="1SimpleQueryInEdges"></a>
- <hr>
-
-<tt>&lt;b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges ending in (inbound) <em>vertex</em>.
-
-<hr>
-
-<tt>&lt;b><em>edge-collection</em>.inEdges(<em>vertices</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
-
-<b>Examples</b>
-
-
-
-    arango> edges.relation.inEdges("86294/1528086");
-    [ ]
-    arango> edges.relation.inEdges("86294/1593622");
-    [
-      {
-        "_id" : "1659158/3100950",
-        "_rev" : 3100950, 
-        "_from" : "86294/1528086",
-        "_to" : "86294/1593622",
-        "label" :
-        "knows"
-      }
-    ]
- 
-
-
-
-
-<a name="1SimpleQueryOutEdges"></a>
- <hr>
-
-<tt>&lt;b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges starting from (outbound) <em>vertices</em>.
-
-<hr>
-
-<tt>&lt;b><em>edge-collection</em>.outEdges(<em>vertices</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <em>vertices</em>, which must a list of documents or document handles.
-
-<b>Examples</b>
-
-
-
-    arango> edges.relation.outEdges("86294/1528086");
-    [
-      {
-        "_id" : "1659158/3100950",
-        "_rev" : 3100950,
-        "_from" : "86294/1528086",
-        "_to" : "86294/1593622",
-        "label" :
-        "knows"
-      }
-    ]
-    arango> edges.relation.outEdges("86294/1593622");
-    [ ]
- 
 
 
 
