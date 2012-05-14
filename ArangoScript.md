@@ -71,7 +71,7 @@ In order to select all elements of a collection, one can use the <tt>all</tt> op
 
 This will select all documents and prints the first 20 documents. If there are more than 20 documents, then <tt>...more results...</tt> is printed and you can use the variable <tt>it</tt> to access the next 20 document.
 
-    arango> for (i = 0;  i &lt; 30;  ++i) { db.examples.save({ name : "Name" + i, first_name : "Yes", age : i }) }
+    arango> for (i = 0;  i < 30;  ++i) { db.examples.save({ name : "Name" + i, first_name : "Yes", age : i }) }
     
     arango> db.examples.all();
     { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }

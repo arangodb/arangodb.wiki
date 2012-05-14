@@ -141,7 +141,7 @@ Returns an iterator for all edges of the graph. The iterator supports the method
     true
     
     arango> e = f.next();
-    Edge(&lt;graph>, "2141724:4636053")
+    Edge(<graph>, "2141724:4636053")
  
 
 

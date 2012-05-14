@@ -56,8 +56,8 @@ Create an geo index for a list attribute:
     arango> db.geo.ensureGeoIndex("loc");
     { "id" : "127629/47772301", "type" : "geo1", "geoJson" : false, "fields" : ["loc"], "isNewlyCreated" : true }
     
-    arango> for (i = -90;  i &lt;= 90;  i += 10) {
-    .......>   for (j = -180; j &lt;= 180; j += 10) {
+    arango> for (i = -90;  i <= 90;  i += 10) {
+    .......>   for (j = -180; j <= 180; j += 10) {
     .......>     db.geo.save({ name : "Name/" + i + "/" + j,
     .......>                   loc: [ i, j ] });
     .......>   }
@@ -80,8 +80,8 @@ Create an geo index for a hash array attribute:
     arango> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
     { "id" : "87612/1070652", "type" : "geo2", "fields" : ["location.latitude", "location.longitude"], "isNewlyCreated" : true }
     
-    arango> for (i = -90;  i &lt;= 90;  i += 10) {
-    .......>   for (j = -180; j &lt;= 180; j += 10) {
+    arango> for (i = -90;  i <= 90;  i += 10) {
+    .......>   for (j = -180; j <= 180; j += 10) {
     .......>     db.geo2.save({ name : "Name/" + i + "/" + j,
     .......>                    location: { latitude : i,
     .......>                                longitude : j } });
@@ -147,8 +147,8 @@ The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spa
 
 Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the <tt>geo</tt> operator to select, which coordinates to use in a near query.
 
-    arango> for (i = -90;  i &lt;= 90;  i += 10) {
-    .......>   for (j = -180;  j &lt;= 180;  j += 10) {
+    arango> for (i = -90;  i <= 90;  i += 10) {
+    .......>   for (j = -180;  j <= 180;  j += 10) {
     .......>     db.complex.save({ name : "Name/" + i + "/" + j, 
     .......>                       home : [ i, j ], 
     .......>                       work : [ -i, -j ] });

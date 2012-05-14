@@ -42,7 +42,7 @@ The request argument contains a description of the request. A request parameter 
 
 The callback must define fill the <em>response</em>.
 
-<ul><li><tt><em>response</em>.responseCode</tt>: the response code</li><li><tt><em>response</em>.contentType</tt>: the content type of the response</li><li><tt><em>response</em>.body</tt>: the body of the response</li></ul>
+<ul><li><tt>&lt;em>response</em>.responseCode</tt>: the response code</li><li><tt>&lt;em>response</em>.contentType</tt>: the content type of the response</li><li><tt>&lt;em>response</em>.body</tt>: the body of the response</li></ul>
 
 
 You can use the functions <tt>ResultOk</tt> and <tt>ResultError</tt> to easily generate a response.
@@ -84,7 +84,7 @@ Returns the error message for an error code.
 ## Standard HTTP Result Generators
 
 <a name="1JSModuleActionsResultOk"></a>
- <tt><b>actions.resultOk(<em>req</em>, <em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em></b></tt>)}
+ <tt>&lt;b>actions.resultOk(<em>req</em>, <em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em></b></tt>)}
 
 The functions defines a response. <em>code</em> is the status code to return. <em>result</em> is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value <em>code</em> to the <em>result</em>. 
 

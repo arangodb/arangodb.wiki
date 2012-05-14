@@ -61,7 +61,7 @@ An error is raised if the handle is invalid:
 
     arango> db.example.document("12345");
     JavaScript exception in file '(arango)' at 1,12:
-      [ArangoError 10: bad parameter: &lt;document-idenifier> must be a document identifier]
+      [ArangoError 10: bad parameter: <document-idenifier> must be a document identifier]
     !db.example.document("12345");
     !           ^
  
@@ -322,8 +322,8 @@ The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spa
 
 Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the <tt>geo</tt> operator to select, which coordinates to use in a near query.
 
-    arango> for (i = -90;  i &lt;= 90;  i += 10) {
-    .......>   for (j = -180;  j &lt;= 180;  j += 10) {
+    arango> for (i = -90;  i <= 90;  i += 10) {
+    .......>   for (j = -180;  j <= 180;  j += 10) {
     .......>     db.complex.save({ name : "Name/" + i + "/" + j, 
     .......>                       home : [ i, j ], 
     .......>                       work : [ -i, -j ] });

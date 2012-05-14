@@ -37,10 +37,10 @@ After the server has been <a href="UserManualServerBasics#wiki-1UserManualServer
       db:                                    ArangoDatabase            
     Example:                                                            
      > db._collections();                    list all collections       
-     > db.&lt;coll_name>.all();                 list all documents         
-     > id = db.&lt;coll_name>.save({ ... });    save a document            
-     > db.&lt;coll_name>.delete(&lt;_id>);         delete a document          
-     > db.&lt;coll_name>.document(&lt;_id>);       get a document             
+     > db.<coll_name>.all();                 list all documents         
+     > id = db.<coll_name>.save({ ... });    save a document            
+     > db.<coll_name>.delete(<_id>);         delete a document          
+     > db.<coll_name>.document(<_id>);       get a document             
      > help                                  show help pages            
      > helpQueries                           query help                 
      > exit                                                             
@@ -57,13 +57,13 @@ Use <tt>--help</tt> to get a list of command-line options:
     > ./avocsh --help
     STANDARD options:
       --help                  help message
-      --log.level &lt;string>    log level (default: "info")
+      --log.level <string>    log level (default: "info")
       --no-auto-complete      disable auto completion
       --no-colors             deactivate color support
-      --pager &lt;string>        output pager (default: 'more') (default: "more")
+      --pager <string>        output pager (default: 'more') (default: "more")
       --pretty-print          pretty print values
-      --server &lt;string>       server address and port (default: "127.0.0.1:8529")
-      --startup &lt;string>      startup path containing the JavaScript files
+      --server <string>       server address and port (default: "127.0.0.1:8529")
+      --startup <string>      startup path containing the JavaScript files
       --use-pager             use pager
  
 

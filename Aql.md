@@ -218,54 +218,54 @@ The compared operands are first compared by their data types, and only by their 
 
 The following type order is used when comparing data types:
 
-    null &lt; bool  &lt; number &lt; string &lt; list &lt; document
+    null < bool  < number < string < list < document
 
 
 This means <tt>null</tt> is the smallest type in AQL, and <tt>document</tt> is the type with the highest order. If the compared operands have a different type, then the comparison result is determined and the comparison is finished.
 
 For example, the boolean <tt>true</tt> value will always be less than any numeric or string value, any list (even an empty list) or any document. Additionally, any string value (even an empty string) will always be greater than any numeric value, a boolean value, <tt>true</tt>, or <tt>false</tt>.
 
-    null &lt; false
-    null &lt; true
-    null &lt; 0
-    null &lt; ''
-    null &lt; ' '
-    null &lt; '0'
-    null &lt; 'abc'
-    null &lt; [ ]
-    null &lt; { }
+    null < false
+    null < true
+    null < 0
+    null < ''
+    null < ' '
+    null < '0'
+    null < 'abc'
+    null < [ ]
+    null < { }
     
-    false &lt; true
-    false &lt; 0
-    false &lt; ''
-    false &lt; ' '
-    false &lt; '0'
-    false &lt; 'abc'
-    false &lt; [ ]
-    false &lt; { }
+    false < true
+    false < 0
+    false < ''
+    false < ' '
+    false < '0'
+    false < 'abc'
+    false < [ ]
+    false < { }
     
-    true &lt; 0
-    true &lt; ''
-    true &lt; ' '
-    true &lt; '0'
-    true &lt; 'abc'
-    true &lt; [ ]
-    true &lt; { }
+    true < 0
+    true < ''
+    true < ' '
+    true < '0'
+    true < 'abc'
+    true < [ ]
+    true < { }
     
-    0 &lt; ''
-    0 &lt; ' '
-    0 &lt; '0'
-    0 &lt; 'abc'
-    0 &lt; [ ]
-    0 &lt; { }
+    0 < ''
+    0 < ' '
+    0 < '0'
+    0 < 'abc'
+    0 < [ ]
+    0 < { }
     
-    '' &lt; ' '
-    '' &lt; '0'
-    '' &lt; 'abc'
-    '' &lt; [ ]
-    '' &lt; { }
+    '' < ' '
+    '' < '0'
+    '' < 'abc'
+    '' < [ ]
+    '' < { }
     
-    [ ] &lt; { }
+    [ ] < { }
 
 
 If the two compared operands have the same data types, then the operands values are compared. For the primitive types (null, boolean, number, and string), the result is defined as follows:
@@ -281,24 +281,24 @@ Two list values are compared by comparing their individual elements position by 
 
 If a list element is itself a compound value (a list or a document), then the comparison algorithm will check the element's sub values recursively. element's sub elements are compared recursively.
 
-    [ ] &lt; [ 0 ]
-    [ 1 ] &lt; [ 2 ]
-    [ 1, 2 ] &lt; [ 2 ]
-    [ 99, 99 ] &lt; [ 100 ]
-    [ false ] &lt; [ true ]
-    [ false, 1 ] &lt; [ false, '' ]
+    [ ] < [ 0 ]
+    [ 1 ] < [ 2 ]
+    [ 1, 2 ] < [ 2 ]
+    [ 99, 99 ] < [ 100 ]
+    [ false ] < [ true ]
+    [ false, 1 ] < [ false, '' ]
 
 
 Two documents operands are compared by checking attribute names and value. The attribute names are compared first. Before attribute names are compared, a combined list of all attribute names from both operands is created and sorted. This means that the order in which attributes are declared in a document is not relevant for comparing documents.
 
 The combined list of attribute names is then traversed, and the respective attributes from the two compared operands are then looked up. If one of the documents does not have an attribute with the sought name, its attribute value for the comparison is considered to be <tt>null</tt>. If the attribute is found in both compared, documents, the usual data type and data value comparison is performed as described before.
 
-    [ ] &lt; [ 0 ]
-    [ 1 ] &lt; [ 2 ]
-    [ 1, 2 ] &lt; [ 2 ]
-    [ 99, 99 ] &lt; [ 100 ]
-    [ false ] &lt; [ true ]
-    [ false, 1 ] &lt; [ false, '' ]
+    [ ] < [ 0 ]
+    [ 1 ] < [ 2 ]
+    [ 1, 2 ] < [ 2 ]
+    [ 99, 99 ] < [ 100 ]
+    [ false ] < [ true ]
+    [ false, 1 ] < [ false, '' ]
 
 
 <a name="1AqlData"></a>
@@ -323,7 +323,7 @@ Furthermore, <tt>null</tt> is less than any other value (excluding <tt>null</tt>
 For example, the following query with return all documents from the collection <tt>users</tt> that have an attribute <tt>age</tt> with a value less than <tt>39</tt>, but also all documents from the collection that do not have the attribute <tt>age</tt> at all.
 
     FOR u IN users
-      FILTER u.age &lt; 39
+      FILTER u.age < 39
       RETURN u
 
 
@@ -553,7 +553,7 @@ The <tt>FILTER</tt> statement can be used to restrict the results to elements th
 <tt>condition</tt> must be a condition that evaluates to either <tt>false</tt> or <tt>true</tt>. If the condition result is false, the current element is skipped, so it will not be processed further and not be part of the result. If the condition is true, the current element is not skipped and can be further processed.
 
     FOR u IN users
-      FILTER u.active == true && u.age &lt; 39
+      FILTER u.active == true && u.age < 39
       RETURN u
 
 
@@ -563,7 +563,7 @@ It is allowed to specifiy multiple <tt>FILTER</tt> statements in a query, and ev
 
     FOR u IN users
       FILTER u.active == true
-      FILTER u.age &lt; 39
+      FILTER u.age < 39
       RETURN u
 
 
