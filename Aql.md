@@ -4,12 +4,12 @@
 
 ## Purpose
 
-The ArangoDB query language (AQL) can be used to retrieve data that is stored in ArangoDB. The general workflow is as follows:<ul><li>a client application ships an AQL query to the ArangoDB server. The query text contains everything ArangoDB needs to compile the result set.</li><li>ArangoDB will parse the query, execute it and compile the results. If the query is invalid or cannot be executed, the server will return an error that the client can process and react to. If the query can be executed successfully, the server will return the query results to the client</li></ul>
+The ArangoDB query language (AQL) can be used to retrieve data that is stored in ArangoDB. The general workflow when executing a query is as follows:<ul><li>a client application ships an AQL query to the ArangoDB server. The query text contains everything ArangoDB needs to compile the result set.</li><li>ArangoDB will parse the query, execute it and compile the results. If the query is invalid or cannot be executed, the server will return an error that the client can process and react to. If the query can be executed successfully, the server will return the query results to the client</li></ul>
 
 
-AQL is mainly a declarative language, meaning that in a query it is expressed what result should be achieved and not how. AQL aims to be human- readable and therefore uses keywords from the English language.
+AQL is mainly a declarative language, meaning that in a query it is expressed what result should be achieved and not how. AQL aims to be human- readable and therefore uses keywords from the English language. Another design goal of AQL was client independency, meaning that the language and syntax are the same for all clients, no matter what programming language the clients might use. Further design goals of AQL were to support complex query patterns, and to support the different data models ArangoDB offers.
 
-In its purpose, AQL is similar to the Structured Query Language (SQL), but the languages have major syntactic differences. Furthermore, to avoid any confusion between the two languages, the keywords in AQL have been chosen to be different from the keywords used in SQL.
+In its purpose, AQL is similar to the Structured Query Language (SQL), but the two languages have major syntactic differences. Furthermore, to avoid any confusion between the two languages, the keywords in AQL have been chosen to be different from the keywords used in SQL.
 
 <a name="1AqlBasics"></a>
 
@@ -105,7 +105,9 @@ Allowed characters in variable names are the letters <tt>a</tt> to <tt>z</tt> (b
 
 ### Data types
 
-The following data types exist in AQL:<ul><li>null: an empty value, also: the absence of a value</li><li>bool: boolean truth value with possible values <tt>false</tt> and <tt>true</tt></li><li>number: signed (real) number</li><li>string: UTF-8 encoded text value</li><li>list: sequence of values, referred to by their positions</li><li>document: sequence of values, referred to by their names</li></ul>
+AQL supports both primitive and compound data types. The following types are available:<ul><li>primitive types: consisting of exactly one value<ul><li>null: an empty value, also: the absence of a value</li><li>bool: boolean truth value with possible values <tt>false</tt> and <tt>true</tt></li><li>number: signed (real) number</li><li>string: UTF-8 encoded text value</li></ul>
+</li><li>compound types: consisting of multiple values<ul><li>list: sequence of values, referred to by their positions</li><li>document: sequence of values, referred to by their names</li></ul>
+</li></ul>
 
 
 <a name="1AqlLiteralsNumber"></a>
@@ -134,6 +136,7 @@ String literals must be enclosed in single or double quotes. If the used quote c
 
     "yikes!"
     "don\'t know"
+    "this is a \\"quoted\\" word"
     "this is a longer string."
     "the path separator on Windows is \\\\"
     
@@ -205,33 +208,20 @@ The syntax for bind parameters is <tt>@name</tt> where <tt>name</tt> is the actu
       RETURN u
 
 
-<a name="1AqlOperators"></a>
+<a name="1AqlTypeOrder"></a>
 
-### Operators
+### Type and value order
 
-AQL supports a number of operators that can be used in expressions. There are comparison, logical, and arithmetic operators.
+When checking for equality or inequality or when determining the sort order of values, AQL uses a deterministic algorithm that takes both the data types and the actual values into account.
 
-<a name="1AqlOperatorsComp"></a>
-
-#### Comparison operators
-
-The following comparison operators are supported:
-
-<ul><li><tt>==</tt> equality</li><li><tt>!=</tt> inequality</li><li><tt><</tt> less than</li><li><tt><=</tt> less or equal</li><li><tt>></tt> greater than</li><li><tt>>=</tt> greater or equal</li><li><tt>in</tt> test if a value is contained in a list</li></ul>
-
-
-The <tt>in</tt> operator expects the second operand to be of type list. All other operators accept any data types for the first and second operands.
-
-Each of the comparison operators returns a boolean value if the comparison can be evaluated and returns <tt>true</tt> if the comparison evaluates to true, and <tt>false</tt> otherwise.
-
-When comparing two operands using one of the above operators, both values and data types are taken into account. The compared operands are first compared by their data types, and only by their data values if the operands have the same data types.
+The compared operands are first compared by their data types, and only by their data values if the operands have the same data types.
 
 The following type order is used when comparing data types:
 
-    null < false < true < number < string < list < document
+    null < bool  < number < string < list < document
 
 
-This means <tt>null</tt> is the smallest type, and <tt>document</tt> is the type with the highest order. If the compared operands have a different type, then the comparison result is determined and the comparison is finished.
+This means <tt>null</tt> is the smallest type in AQL, and <tt>document</tt> is the type with the highest order. If the compared operands have a different type, then the comparison result is determined and the comparison is finished.
 
 For example, the boolean <tt>true</tt> value will always be less than any numeric or string value, any list (even an empty list) or any document. Additionally, any string value (even an empty string) will always be greater than any numeric value, a boolean value, <tt>true</tt>, or <tt>false</tt>.
 
@@ -278,7 +268,14 @@ For example, the boolean <tt>true</tt> value will always be less than any numeri
     [ ] < { }
 
 
-If the two compared operands have the same data types, then the operands values are compared. For the primitive types (null, boolean, number, and string), the value comparison is simple. For compound, types the following special rules are applied:
+If the two compared operands have the same data types, then the operands values are compared. For the primitive types (null, boolean, number, and string), the result is defined as follows:
+
+<ul><li>null: <tt>null</tt> is equal to <tt>null</tt></li><li>boolean:<tt>false</tt> is less than <tt>true</tt></li><li>number: numeric values are ordered by their cardinal value</li><li>string: string values are ordered using a byte-wise comparison</li></ul>
+
+
+Note: unlike in SQL, <tt>null</tt> can be compared to any value, including <tt>null</tt> itself, without the result being converted into <tt>null</tt> automatically.
+
+For compound, types the following special rules are applied:
 
 Two list values are compared by comparing their individual elements position by position, starting at the first element. For each position, the element types are compared first. If the types are not equal, the comparison result is determined, and the comparison is finished. If the types are equal, then the values of the two elements are compared. If one of the lists is finished and the other list still has an element at a compared position, then <tt>null</tt> will be used as the element value of the fully traversed list.
 
@@ -304,9 +301,60 @@ The combined list of attribute names is then traversed, and the respective attri
     [ false, 1 ] < [ false, '' ]
 
 
+<a name="1AqlData"></a>
+
+### Accessing data from collections
+
+Collection data can be accessed by specifying a collection name in a query. A collection can be understood as a list of documents, and that is how they are treated in AQL. Documents from collections are normally accessing using the <tt>FOR</tt> keyword. Note that when iterating over documents from a collection, the order of documents is undefined. To traverse documents in an explicit and deterministic order, the <tt>SORT</tt> keyword should be used in addition.
+
+Data in collections is stored in documents, with each document potentially having different attributes than other documents. This is true even for documents of the same collection.
+
+It is therefore quite normal to encounter documents that do not have some or all of the attributes that are queried in an AQL query. In this case, the non-existing attributes in the document will be treated as if they would exist with a value of <tt>null</tt>. That means that comparing a document attribute to <tt>null</tt> will return true if the document has the particular attribute and the attribute has a value of <tt>null</tt>, or that the document does not have the particular attribute at all.
+
+For example, the following query will return all documents from the collection <tt>users</tt> that have a value of <tt>null</tt> in the attribute <tt>name</tt>, plus all documents from <tt>users</tt> that do not have the <tt>name</tt> attribute at all:
+
+    FOR u IN users
+      FILTER u.name == null
+      RETURN u
+
+
+Furthermore, <tt>null</tt> is less than any other value (excluding <tt>null</tt> itself). That means documents with non-existing attributes might be included in the result when comparing attribute values with the less than or less equal operators.
+
+For example, the following query with return all documents from the collection <tt>users</tt> that have an attribute <tt>age</tt> with a value less than <tt>39</tt>, but also all documents from the collection that do not have the attribute <tt>age</tt> at all.
+
+    FOR u IN users
+      FILTER u.age < 39
+      RETURN u
+
+
+This behavior should always be taken into account when writing queries.
+
+<a name="1AqlOperators"></a>
+
+### Operators
+
+AQL supports a number of operators that can be used in expressions. There are comparison, logical, arithmetic, and the ternary operator.
+
+<a name="1AqlOperatorsComparison"></a>
+
+#### Comparison operators
+
+Comparison (or relational) operators compare two operands. They can be used with any input data types, and will return a boolean result value.
+
+The following comparison operators are supported:
+
+<ul><li><tt>==</tt> equality</li><li><tt>!=</tt> inequality</li><li><tt><</tt> less than</li><li><tt><=</tt> less or equal</li><li><tt>></tt> greater than</li><li><tt>>=</tt> greater or equal</li><li><tt>in</tt> test if a value is contained in a list</li></ul>
+
+
+The <tt>in</tt> operator expects the second operand to be of type list. All other operators accept any data types for the first and second operands.
+
+Each of the comparison operators returns a boolean value if the comparison can be evaluated and returns <tt>true</tt> if the comparison evaluates to true, and <tt>false</tt> otherwise.
+
 <a name="1AqlOperatorsLogical"></a>
 
 #### Logical operators
+
+Logical operators combine two boolean operands in a logical operation and return a boolean result value.
 
 The following logical operators are supported:
 
@@ -325,6 +373,8 @@ Both the <tt>&&</tt> and <tt>||</tt> operators use short-circuit evaluation and 
 <a name="1AqlOperatorsArithmetic"></a>
 
 #### Arithmetic operators
+
+Arithmetic operators perform an arithmetic operation on two numeric operands. The result of an arithmetic operation is again a numeric value. operators are supported:
 
 AQL supports the following arithmetic operators:
 
@@ -370,13 +420,65 @@ Parentheses (<tt>(</tt> and <tt>)</tt>) can be used to enforce a different evalu
 
 ### Functions
 
-TODO
+AQL supports functions to allow more complex computations. Functions can be called at any query position where an expression is allowed. The general function call syntax is:
 
-<a name="1AqlTypeCasting"></a>
+    FUNCTIONAME(arguments)
 
-### Type casting
 
-TODO
+<tt>FUNCTIONNAME</tt> is the name of the function to be called, and <tt>arguments</tt> is a comma-separated list of function arguments. If a function does not need any arguments, the argument list can be left empty. However, even if the argument list is empty the parentheses around it are still mandatory to make function calls distinguishable from variable names. Function names are case-sensitive. Currently, all functions in AQL have upper-cased names.
+
+<a name="1AqlFunctionsCasting"></a>
+
+#### Type cast functions
+
+As mentioned before, some of the operators expect their operands to have a certain data type. For example, the logical operators expect their operands to be boolean values, and the arithmetic operators expect their operands to be numeric values. If an operation is performed with operands of an unexpect type, the operation will fail with an error. To avoid such failures, value types can be converted explicitly in a query. This is called type casting.
+
+In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. The following type cast functions are available:
+
+<ul><li><tt>TONULL</tt>: takes an input operand of any type and returns a <tt>null</tt> value</li><li><tt>TOBOOL</tt>: takes an input operand of any type and converts it into the appropriate boolean value</li><li><tt>TONUMBER</tt>: takes an input operand of any type and converts it into a numeric value</li><li><tt>TOSTRING</tt>: takes an input operand of any type and converts it into a string value</li></ul>
+
+
+Each of the above functions takes an operand of any data type and returns a result value of the requested type.
+
+<a name="1AqlFunctionsChecking"></a>
+
+#### Type check functions
+
+AQL also offers functions to check the data type of a value at runtime. The following type check functions are available:
+
+<ul><li><tt>ISNULL</tt>: checks whether the argument is a <tt>null</tt> value</li><li><tt>ISBOOL</tt>: checks whether the argument is a boolean value</li><li><tt>ISNUMBER</tt>: checks whether the argument is a numeric value</li><li><tt>ISSTRING</tt>: checks whether the argument is a string value</li><li><tt>ISLIST</tt>: checks whether the argument is a list value</li><li><tt>ISDOCUMENT</tt>: checks whether the argument is a document value</li></ul>
+
+
+Each of the above functions accepts an operand of any type and returns a boolean result value.
+
+<a name="1AqlFunctionsNumeric"></a>
+
+#### Numeric functions
+
+AQL offers some numeric functions for calculations. The following functions are supported:
+
+<ul><li><tt>FLOOR</tt>: returns the integer closest but not greater to the specified value</li><li><tt>CEIL</tt>: returns the integer closest but not less than the specified value</li><li><tt>ROUND</tt>: returns the integer closest to the specified value</li><li><tt>ABS</tt>: returns the absolute value</li><li><tt>RAND</tt>: returns a random number between 0 and 1</li></ul>
+
+
+<a name="1AqlFunctionsString"></a>
+
+#### String functions
+
+AQL offers the following string-related functions:
+
+<ul><li><tt>CONCAT</tt>: concatenate the strings passed as arguments and return the result string</li></ul>
+
+
+<a name="1AqlFunctionsList"></a>
+
+#### List functions
+
+AQL supports the following functions to operate on list values:
+
+<ul><li><tt>LENGTH</tt>: returns the length (number of elements) of a list</li><li><tt>MIN</tt>: returns the smallest element of a list</li><li><tt>MAX</tt>: returns the greatest element of a list</li></ul>
+
+
+Apart from these functions, AQL also offers several language constructs (e.g. <tt>FOR</tt>, <tt>SORT</tt>, <tt>LIMT</tt>, <tt>COLLECT</tt>) to operate on lists.
 
 <a name="1AqlOperations"></a>
 
@@ -384,30 +486,234 @@ TODO
 
 <a name="1AqlOperationFor"></a>
 
-### For
+### FOR
+
+The <tt>FOR</tt> keyword can be to iterate over all elements of a list. The general syntax is:
+
+    FOR variable-name IN expression
+
+
+Each list element returned by <tt>expression</tt> is visited exactly once. It is required that <tt>expression</tt> returns a list in all cases. The empty list is allowed, too. The current list element is made available for further processing in the variable specified by <tt>variable-name</tt>.
+
+    FOR u IN users
+      RETURN u
+
+
+This will iterate over all elements from the list <tt>users</tt> (note: this list consists of all documents from the collection named "users" in this case) and make the current list element available in variable <tt>u</tt>. <tt>u</tt> is not modified in this example but simply pushed into the result using the <tt>RETURN</tt> keyword.
+
+Note: when iterating over collection-based lists as shown here, the order of documents is undefined unless an explicit sort order is defined using a <tt>SORT</tt> statement.
+
+The variable introduced by <tt>FOR</tt> is available until the scope the <tt>FOR</tt> is placed in is closed.
+
+Another example that uses a statically declared list of values to iterate over:
+
+    FOR year IN [ 2011, 2012, 2013 ]
+      RETURN { "year" : year, "isLeapYear" : year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) }
+
+
+Nesting of multiple <tt>FOR</tt> statements is allowed, too. When <tt>FOR</tt> statements are nested, a cross product of the list elements returned by the individual <tt>FOR</tt> statements will be created.
+
+    FOR u IN users
+      FOR l IN locations
+        RETURN { "user" : u, "location" : l }
+
+
+In this example, there are two list iterations: an outer iteration over the list <tt>users</tt> plus an inner iteration over the list <tt>locations</tt>. The inner list is traversed as many times as there are elements in the outer list. For each iteration, the current values of <tt>users</tt> and <tt>locations</tt> are made available for further processing in the variable <tt>u</tt> and <tt>l</tt>.
 
 <a name="1AqlOperationReturn"></a>
 
-### Return
+### RETURN
+
+The <tt>RETURN</tt> statement can (and must) be used to produce the result of a query. It is mandatory to specify a <tt>RETURN</tt> statement at the end of each block in a query, otherwise the query result would be undefined.
+
+The general syntax for <tt>return</tt> is:
+
+    RETURN expression
+
+
+The <tt>expression</tt> returned by <tt>RETURN</tt> is produced for each iteration the <tt>RETURN</tt> statement is placed in. That means the result of a <tt>RETURN</tt> statement is always a list (this includes the empty list). To return all elements from the currently iterated list without modification, the following simple form can be used:
+
+    FOR variable-name IN expression
+      RETURN variable-name
+
+
+As <tt>RETURN</tt> allows specifying an expression, arbitrary computations can be performed to calculate the result elements. Any of the variables valid in the scope the <tt>RETURN</tt> is placed in can be used for the computations.
+
+Note: return will close the current scope and eliminate all local variables in it.
 
 <a name="1AqlOperationFilter"></a>
 
-### Filter
+### FILTER
+
+The <tt>FILTER</tt> statement can be used to restrict the results to elements that match an arbitrary logical condition. The general syntax is:
+
+    FILTER condition
+
+
+<tt>condition</tt> must be a condition that evaluates to either <tt>false</tt> or <tt>true</tt>. If the condition result is false, the current element is skipped, so it will not be processed further and not be part of the result. If the condition is true, the current element is not skipped and can be further processed.
+
+    FOR u IN users
+      FILTER u.active == true && u.age < 39
+      RETURN u
+
+
+In the above example, all list elements from <tt>users</tt> will be included that have an attribute <tt>active</tt> with value <tt>true</tt> and that have an attribute <tt>age</tt> with a value less than <tt>39</tt>. All other elements from <tt>users</tt> will be skipped and not be included the result produced by <tt>RETURN</tt>.
+
+It is allowed to specifiy multiple <tt>FILTER</tt> statements in a query, and even in the same block. If multiple <tt>FILTER</tt> statements are used, their results will be combined with a logical and, meaning all filter conditions must be true to include an element.
+
+    FOR u IN users
+      FILTER u.active == true
+      FILTER u.age < 39
+      RETURN u
+
 
 <a name="1AqlOperationSort"></a>
 
-### Sort
+### SORT
+
+The <tt>SORT</tt> statement will force a sort of the list of already produced intermediate results in the current block. <tt>SORT</tt> allows specifying one or multiple sort criteria and directions. The general syntax is:
+
+    SORT expression direction
+
+
+Specifiyng the <tt>direction</tt> is optional. The default (implict) direction for a sort is the ascending order. To explicitly specify the sort direction, the keywords <tt>ASC</tt> (ascending) and <tt>DESC</tt> can be used. Multiple sort criteria can be separated using commas.
+
+Note: when iterating over collection-based lists, the order of documents is always undefined unless an explicit sort order is defined using <tt>SORT</tt>.
+
+    FOR u IN users
+      SORT u.lastName, u.firstName, u.id DESC
+      RETURN u
+
 
 <a name="1AqlOperationLimit"></a>
 
-### Limit
+### LIMIT
+
+The <tt>LIMIT</tt> statement allows slicing the list of result documents using an offset and a count. It reduces the number of elements in the result to at most the specified number. Two general forms of <tt>LIMIT</tt> are followed:
+
+    LIMIT count
+    LIMIT offset, count
+
+
+The first form allows specifying only the <tt>count</tt> value whereas the second form allows specifying both <tt>offset</tt> and <tt>count</tt>. The first form is identical using the second form with an <tt>offset</tt> value of <tt>0</tt>.
+
+The <tt>offset</tt> value specifies how many elements from the result shall be discarded. It must be 0 or greater. The <tt>count</tt> value specifies how many elements should be at most included in the result.
+
+    FOR u IN users
+      SORT u.firstName, u.lastName, u.id DESC
+      LIMIT 0, 5
+      RETURN u
+
 
 <a name="1AqlOperationLet"></a>
 
-### Let
+### LET
+
+The <tt>LET</tt> statement can be used to assign an arbitrary value to a variable. The variable is then introduced in the scope the <tt>LET</tt> statement is placed in. The general syntax is:
+
+    LET variable-name = expression
+
+
+<tt>LET</tt> statements are mostly used to declare complex computations and to avoid repeated computations of the same value at multiple parts of a query.
+
+    FOR u IN users
+      LET numRecommendations = LENGTH(u.recommendations)
+      RETURN { "user" : u, "numRecommendations" : numRecommendations, "isPowerUser" : numRecommendations >= 10 } 
+
+
+In the above example, the computation of the number of recommendations is factored out using a <tt>LET</tt> statement, thus avoiding computing the value twice in the <tt>RETURN</tt> statement.
+
+Another use case for <tt>LET</tt> is to declare a complex computation in a subquery, making the whole query more readable.
+
+    FOR u IN users
+      LET friends = (
+        FOR f IN friends 
+          FILTER u.id == f.userId
+          RETURN f
+      )
+      LET memberships = (
+        FOR m IN memberships
+          FILTER u.id == m.userId
+          RETURN m
+      )
+      RETURN { "user" : u, "friends" : friends, "numFriends" : LENGTH(friends), "memberShips" : memberships }
+
 
 <a name="1AqlOperationCollect"></a>
 
-### Collect
+### COLLECT
+
+The <tt>COLLECT</tt> keyword can be used to group a list by one or multiple group criteria. The two general syntaxes for <tt>COLLECT</tt> are:
+
+    COLLECT variable-name = expression
+    COLLECT variable-name = expression INTO groups
+
+
+The first form only groups the result by the defined group criteria defined by <tt>expression</tt>. In order to further process the results produced by <tt>COLLECT</tt>, a new variable (specified by <tt>variable-name</tt> is introduced. This variable contains the group value.
+
+The second form does the same as the first form, but additionally introduces a variable (specified by <tt>groups</tt>) that contains all elements that fell into the group. Specifying the <tt>INTO</tt> clause is optional-
+
+    FOR u IN users
+      COLLECT city = u.city INTO g
+      RETURN { "city" : city, "users" : g }
+    
+
+
+In the above example, the list of <tt>users</tt> will be grouped by the attribute <tt>city</tt>. The result is a new list of documents, with one element per distinct <tt>city</tt> value. The elements from the original list (here: <tt>users</tt>) per city are made available in the variable <tt>g</tt>. This is due to the <tt>INTO</tt> clause.
+
+<tt>COLLECT</tt> also allows specifying multiple group criteria. Individual group criteria can be separated by commas.
+
+    FOR u IN users
+      COLLECT first = u.firstName, age = u.age INTO g
+      RETURN { "first" : first, "age" : age, "numUsers" : LENGTH(g) }
+    
+
+
+In the above example, the list of <tt>users</tt> is grouped by first names and ages first, and for each distinct combination of first name and age, the number of users found is returned.
+
+Note: the <tt>COLLECT</tt> statement eliminates all local variables in the current scope. After <tt>COLLECT</tt> only the variables introduced by <tt>COLLECT</tt> itself are available.
+
+<a name="1AqlAdvanced"></a>
+
+## Advanced features
+
+<a name="1AqlSubqueries"></a>
+
+### Subqueries
+
+Whereever an expression is allowed in AQL, a subquery can be placed. A subquery is a query part that can introduce its own local variables without affecting variables and values in its outer scope(s).
+
+    FOR u IN users
+      LET recommendations = 
+        FOR r IN recommendations
+          FILTER u.id == r.userId
+          SORT u.rank DESC
+          LIMIT 10
+          RETURN r
+      )
+      RETURN { "user" : u, "recommendations" : recommendations }
+       
+      
+    FOR u IN users
+      COLLECT city = u.city INTO g
+      RETURN { "city" : city, "numUsers" : LENGTH(g), "maxRating": MAX(
+        FOR r IN g 
+          RETURN r.user.rating
+      ) }
+
+
+<a name="1AqlExpansion"></a>
+
+### Variable expansion
+
+In order to access a named attribute from all elements in a list easily, AQL offers the shortcut operator <tt>[*]</tt> for variable expansion.
+
+Using the <tt>[*]</tt> operator with a variable will iterate over all elements in the variable thus allowing to access a particular attribute of each element. It is required that the expanded variable is a list. The result of the <tt>[*]</tt> operator is again a list.
+
+    FOR u IN users
+      RETURN { "user" : u, "friendNames" : u.friends[*].name }
+
+
+In the above example, the attribute <tt>name</tt> is accessed for each element in the list <tt>u.friends</tt>. The result is a flat list of friend names, made available as the attribute <tt>friendNames</tt>. 
 
 
