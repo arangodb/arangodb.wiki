@@ -1,22 +1,23 @@
-# ArangoDB Interface for Documents
+# Handling Documents
 
 This is an introduction to ArangoDB's interface for documents.
 
 <hr>
 
- <ol><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove(document)</a> </li></ol>
-</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ol><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove(document-handle)</a> </li></ol>
-</li></ol>
+<ul><li><a href="ShellDocument">Handling Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove(document)</a> </li></ul>
+</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove(document-handle)</a> </li></ul>
+</li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1ShellDocumentIntro"></a>
 
@@ -144,8 +145,6 @@ An error is raised if the handle is invalid:
   
 
 
- <hr>
-
 
 
 <a name="1ShellDocumentCreate"></a>
@@ -165,8 +164,6 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
     { "_id" : "1432124/3175486", "_rev" : 3175486 }
  
 
-
- <hr>
 
 
 
@@ -209,16 +206,14 @@ Create and update a document:
     !                ^
     arango> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "1432124/3903044", "_rev" : 4034116, "_oldRev" : 3968580 }
-
+ 
 
 Use a document handle:
 
     arango> a5 = db.example.replace("1432124/3903044", { a : 5 });
     { "_id" : "1432124/3903044", "_rev" : 4099652, "_oldRev" : 4034116 }
- 
+  
 
-
- <hr>
 
 
 
@@ -257,7 +252,7 @@ Delete a document:
     JavaScript exception in file '(arango)' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
-
+ 
 
 Delete a document with a conflict:
 
@@ -275,10 +270,8 @@ Delete a document with a conflict:
     JavaScript exception in file '(arango)' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
- 
+  
 
-
- <hr>
 
 
 
@@ -311,8 +304,6 @@ Returns the document:
     { "_id" : "1432124/3053939", "_rev" : 3053939, "Hallo" : "World" }
  
 
-
- <hr>
 
 
 
@@ -353,10 +344,8 @@ Create and update a document:
     !        ^
     arango> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "116308/1717678", "_rev" : 1848750, "_oldRev" : 1783214 }
- 
+  
 
-
- <hr>
 
 
 
@@ -395,7 +384,7 @@ Delete a document:
     !   ^
     arango> db._delete(a1, true);
     false
-
+ 
 
 Delete a document with a conflict:
 
@@ -413,7 +402,7 @@ Delete a document with a conflict:
     JavaScript exception in file '(arango)' at 1,4: [ArangoError 1202: document not found: document not found]
     !db._document(a1);
     !   ^
- 
+  
 
 
  

@@ -1,20 +1,21 @@
-# ArangoDB Interface for Edges
+# Handling Edges
 
 This is an introduction to ArangoDB's interface for edges.
 
 <hr>
 
- <ol><li><a href="ShellEdge#wiki-1ShellEdgeIntro">Edges, Identifiers, Handles</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeShell">Working with Edges</a> <ol><li><a href="ShellEdge#wiki-1ShellEdgeCreate">edge-collection.save(from, to, data)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeEdges">edge-collection.edges(vertex)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeInEdges">edge-collection.inEdges(vertex)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeOutEdges">edge-collection.outEdges(vertex)</a> </li></ol>
+<ul><li><a href="ShellEdge">Handling Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeIntro">Edges, Identifiers, Handles</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeShell">Working with Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeCreate">edge-collection.save(from, to, data)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeEdges">edge-collection.edges(vertex)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeInEdges">edge-collection.inEdges(vertex)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeOutEdges">edge-collection.outEdges(vertex)</a> </li></ul>
 
 
 
-  </li></ol>
+  </li></ul>
+</li></ul>
 
 
 
- <hr>
+<hr>
 
-
+ 
 
 <a name="1ShellEdgeIntro"></a>
 
@@ -41,6 +42,10 @@ This is an introduction to ArangoDB's interface for edges.
 
  Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
+<b>Examples</b>
+
+
+
     arango> v1 = db.vertex.save({ name : "vertex 1" });
     { "_id" : "86294/1528086", "_rev" : 1528086 }
     arango> v2 = db.vertex.save({ name : "vertex 2" });
@@ -49,10 +54,8 @@ This is an introduction to ArangoDB's interface for edges.
     { "_id" : "1659158/3100950", "_rev" : 3100950 }
     arango> edges._document(e1);
     { "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }
- 
+  
 
-
- <hr>
 
 
 
@@ -85,8 +88,6 @@ This is an introduction to ArangoDB's interface for edges.
     ]
  
 
-
- <hr>
 
 
 
@@ -123,8 +124,6 @@ This is an introduction to ArangoDB's interface for edges.
  
 
 
- <hr>
-
 
 
 <a name="1ShellEdgeOutEdges"></a>
@@ -159,8 +158,6 @@ This is an introduction to ArangoDB's interface for edges.
     [ ]
  
 
-
- <hr>
 
  
 

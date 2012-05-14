@@ -8,7 +8,7 @@
 </li><li>Light-Weight HTTP Interface for Queries <ul><li><a href="HttpCursor">HTTP Interface for Cursors</a> </li><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> </li></ul>
 </li><li>Light-Weight HTTP Interface for Administration <ul><li><a href="HttpCollection">HTTP Interface for Collections</a> </li><li><a href="HttpIndex">HTTP Interface for Indexes</a> </li><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> </li></ul>
 </li></ul>
-</li><li>Shell Commands <ul><li><a href="ShellDocument">ArangoDB Interface for Documents</a> </li><li><a href="ShellEdge">ArangoDB Interface for Edges</a> </li><li><a href="ShellCollection">ArangoDB Interface for Collections</a> </li><li><a href="ShellIndex">ArangoDB Interface for Indexes</a> </li></ul>
+</li><li>Shell Commands <ul><li><a href="ShellDocument">Handling Documents</a> </li><li><a href="ShellEdge">Handling Edges</a> </li><li><a href="ShellCollection">ArangoDB Interface for Collections</a> </li><li><a href="ShellIndex">ArangoDB Interface for Indexes</a> </li></ul>
 </li><li>Indexes <ol><li><a href="IndexCap">Cap Constraint</a> </li><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
 
 
