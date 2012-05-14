@@ -121,7 +121,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 Use a document handle:
 
-    > curl -X GET --dump - http://localhost:8529/document/73482/28411694
+    &gt; curl -X GET --dump - http://localhost:8529/document/73482/28411694
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -136,7 +136,7 @@ Use a document handle:
 
 Use a document handle and an etag:
 
-    > curl -X GET \'-H if-none-match: "28542766"\' --dump - http://localhost:8529/document/73482/28542766
+    &gt; curl -X GET '-H if-none-match: "28542766"' --dump - http://localhost:8529/document/73482/28542766
     
     HTTP/1.1 304 Not Modified
     content-type: text/plain;charset=utf-8
@@ -145,7 +145,7 @@ Use a document handle and an etag:
 
 Unknown document handle:
 
-    > curl -X GET --dump - http://localhost:8529/document/73482/234567
+    &gt; curl -X GET --dump - http://localhost:8529/document/73482/234567
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
@@ -195,7 +195,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 Create a document given a collection identifier <tt>161039</tt> for the collection named <tt>demo</tt>. Note that the revision identifier might or might by equal to the last part of the document handle. It generally will be equal, but there is no guaranty.
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
     { "Hallo" : "World" }
     
     HTTP/1.1 201 Created
@@ -212,7 +212,7 @@ Create a document given a collection identifier <tt>161039</tt> for the collecti
 
 Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=2957066
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/document?collection=2957066
     { "Hallo" : "World" }
     
     HTTP/1.1 202 Accepted
@@ -229,7 +229,7 @@ Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
 
 Create a document in a known, named collection
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionBasics
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionBasics
     { "Hallo" : "World" }
     
     HTTP/1.1 201 Created
@@ -246,7 +246,7 @@ Create a document in a known, named collection
 
 Create a document in a new, named collection
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionNamed1332797687&createCollection=true
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionNamed1332797687&createCollection=true
     { "Hallo" : "World" }
     
     HTTP/1.1 202 Accepted
@@ -263,7 +263,7 @@ Create a document in a new, named collection
 
 Unknown collection identifier:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=123456
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/document?collection=123456
     {}
     
     HTTP/1.1 404 Not Found
@@ -279,7 +279,7 @@ Unknown collection identifier:
 
 Illegal document:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
     { 1 : 2 }
     
     HTTP/1.1 400 Bad Request
@@ -332,7 +332,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 Using document handle:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/29853486
+    &gt; curl --data @- -X PUT --dump - http://localhost:8529/document/73482/29853486
     { "World" : "Hallo" }
     
     HTTP/1.1 200 OK
@@ -347,7 +347,7 @@ Using document handle:
 
 Unknown document handle:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/234567
+    &gt; curl --data @- -X PUT --dump - http://localhost:8529/document/73482/234567
     {}
     
     HTTP/1.1 404 Not Found
@@ -363,7 +363,7 @@ Unknown document handle:
 
 Produce a revision conflict:
 
-    > curl --data @- -X PUT \'-H if-match: "30050093"\' --dump - http://localhost:8529/document/73482/30050094
+    &gt; curl --data @- -X PUT '-H if-match: "30050093"' --dump - http://localhost:8529/document/73482/30050094
     { "World" : "Hallo" }
     
     HTTP/1.1 412 Precondition Failed
@@ -378,7 +378,7 @@ Produce a revision conflict:
 
 Last write wins:
 
-    > curl --data @- -X PUT \'-H if-match: "30246701"\' --dump - http://localhost:8529/document/73482/30246702?policy=last
+    &gt; curl --data @- -X PUT '-H if-match: "30246701"' --dump - http://localhost:8529/document/73482/30246702?policy=last
     { "World" : "Hallo" }
     
     HTTP/1.1 200 OK
@@ -393,7 +393,7 @@ Last write wins:
 
 Alternative to header field:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/30443310?rev=30443309
+    &gt; curl --data @- -X PUT --dump - http://localhost:8529/document/73482/30443310?rev=30443309
     { "World" : "Hallo" }
     
     HTTP/1.1 412 Precondition Failed
@@ -443,7 +443,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 Using document handle:
 
-    > curl -X DELETE --dump - http://localhost:8529/document/73482/30967598
+    &gt; curl -X DELETE --dump - http://localhost:8529/document/73482/30967598
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -457,7 +457,7 @@ Using document handle:
 
 Unknown document handle:
 
-    > curl -X DELETE --dump - http://localhost:8529/document/73482/234567
+    &gt; curl -X DELETE --dump - http://localhost:8529/document/73482/234567
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
@@ -472,7 +472,7 @@ Unknown document handle:
 
 Revision conflict:
 
-    > curl -X DELETE \'-H if-match: "31098669"\' --dump - http://localhost:8529/document/73482/31098670
+    &gt; curl -X DELETE '-H if-match: "31098669"' --dump - http://localhost:8529/document/73482/31098670
     
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
@@ -505,7 +505,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 
 
-    > curl -X HEAD --dump - http://localhost:8529/document/73482/29591342
+    &gt; curl -X HEAD --dump - http://localhost:8529/document/73482/29591342
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -535,7 +535,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 
 
-    > curl -X GET --dump - http://localhost:8529/document?collection=6627082
+    &gt; curl -X GET --dump - http://localhost:8529/document?collection=6627082
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8

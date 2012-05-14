@@ -43,7 +43,7 @@ If the collection already contains documents and you try to create a unique hash
 
 Creating an unique constraint:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/102901008
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/102901008
     { "type" : "hash", "unique" : true, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -65,7 +65,7 @@ Creating an unique constraint:
 
 Creating a hash index:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/105981200
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/105981200
     { "type" : "hash", "unique" : false, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created

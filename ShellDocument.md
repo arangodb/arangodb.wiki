@@ -117,14 +117,14 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Return the document for a document-handle:
 
-    arango> db.example.document("1432124/2873916");
+    arango&gt; db.example.document("1432124/2873916");
     { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
 
 
 An error is raised if the document is unknown:
 
-    arango> db.example.document("1432124/123456");
-    JavaScript exception in file \'(arango)\' at 1,12:
+    arango&gt; db.example.document("1432124/123456");
+    JavaScript exception in file '(arango)' at 1,12:
       [ArangoError 1202: document not found: document not found]
     !db.example.document("1432124/123456");
     !           ^
@@ -132,9 +132,9 @@ An error is raised if the document is unknown:
 
 An error is raised if the handle is invalid:
 
-    arango> db.example.document("12345");
-    JavaScript exception in file \'(arango)\' at 1,12:
-      [ArangoError 10: bad parameter: <document-idenifier> must be a document identifier]
+    arango&gt; db.example.document("12345");
+    JavaScript exception in file '(arango)' at 1,12:
+      [ArangoError 10: bad parameter: &lt;document-idenifier&gt; must be a document identifier]
     !db.example.document("12345");
     !           ^
  
@@ -155,7 +155,7 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
 
 
 
-    arango> db.example.save({ Hallo : "World" })
+    arango&gt; db.example.save({ Hallo : "World" })
     { "_id" : "1432124/3175486", "_rev" : 3175486 }
  
 
@@ -187,21 +187,21 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Create and update a document:
 
-    arango> a1 = db.example.save({ a : 1 });
+    arango&gt; a1 = db.example.save({ a : 1 });
     { "_id" : "1432124/3903044", "_rev" : 3903044 }
-    arango> a2 = db.example.replace(a1, { a : 2 });
+    arango&gt; a2 = db.example.replace(a1, { a : 2 });
     { "_id" : "1432124/3903044", "_rev" : 3968580, "_oldRev" : 3903044 }
-    arango> a3 = db.example.replace(a1, { a : 3 });
-    JavaScript exception in file \'(arango)\' at 1,17: [ArangoError 1200: conflict: cannot replace document]
+    arango&gt; a3 = db.example.replace(a1, { a : 3 });
+    JavaScript exception in file '(arango)' at 1,17: [ArangoError 1200: conflict: cannot replace document]
     !a3 = db.example.replace(a1, { a : 3 })
     !                ^
-    arango> a4 = db.example.replace(a1, { a : 4 }, true);
+    arango&gt; a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "1432124/3903044", "_rev" : 4034116, "_oldRev" : 3968580 }
 
 
 Use a document handle:
 
-    arango> a5 = db.example.replace("1432124/3903044", { a : 5 });
+    arango&gt; a5 = db.example.replace("1432124/3903044", { a : 5 });
     { "_id" : "1432124/3903044", "_rev" : 4099652, "_oldRev" : 4034116 }
  
 
@@ -229,32 +229,32 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Delete a document:
 
-    arango> a1 = db.example.save({ a : 1 });
+    arango&gt; a1 = db.example.save({ a : 1 });
     { "_id" : "116308/3449537", "_rev" : 3449537 }
-    arango> db.example.document(a1);
+    arango&gt; db.example.document(a1);
     { "_id" : "116308/3449537", "_rev" : 3449537, "a" : 1 }
-    arango> db.example.delete(a1);
+    arango&gt; db.example.delete(a1);
     true
-    arango> db.example.document(a1);
-    JavaScript exception in file \'(arango)\' at 1,12: [ArangoError 1202: document not found: document not found]
+    arango&gt; db.example.document(a1);
+    JavaScript exception in file '(arango)' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
 
 
 Delete a document with a conflict:
 
-    arango> a1 = db.example.save({ a : 1 });
+    arango&gt; a1 = db.example.save({ a : 1 });
     { "_id" : "116308/3857139", "_rev" : 3857139 }
-    arango> a2 = db.example.replace(a1, { a : 2 });
+    arango&gt; a2 = db.example.replace(a1, { a : 2 });
     { "_id" : "116308/3857139", "_rev" : 3922675, "_oldRev" : 3857139 }
-    arango> db.example.delete(a1);
-    JavaScript exception in file \'(arango)\' at 1,18: [ArangoError 1200: conflict: cannot delete document]
+    arango&gt; db.example.delete(a1);
+    JavaScript exception in file '(arango)' at 1,18: [ArangoError 1200: conflict: cannot delete document]
     !db.example.delete(a1);
     !                 ^
-    arango> db.example.delete(a1, true);
+    arango&gt; db.example.delete(a1, true);
     true
-    arango> db.example.document(a1);
-    JavaScript exception in file \'(arango)\' at 1,12: [ArangoError 1202: document not found: document not found]
+    arango&gt; db.example.document(a1);
+    JavaScript exception in file '(arango)' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
  
@@ -285,7 +285,7 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Return the document:
 
-    arango> db._document("1432124/3053939");
+    arango&gt; db._document("1432124/3053939");
     { "_id" : "1432124/3053939", "_rev" : 3053939, "Hallo" : "World" }
  
 
@@ -315,15 +315,15 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Create and update a document:
 
-    arango> a1 = db.example.save({ a : 1 });
+    arango&gt; a1 = db.example.save({ a : 1 });
     { "_id" : "116308/1717678", "_rev" : 1717678 }
-    arango> a2 = db._replace(a1, { a : 2 });
+    arango&gt; a2 = db._replace(a1, { a : 2 });
     { "_id" : "116308/1717678", "_rev" : 1783214, "_oldRev" : 1717678 }
-    arango> a3 = db._replace(a1, { a : 3 });
-    JavaScript exception in file \'(arango)\' at 1,9: [ArangoError 1200: conflict: cannot replace document]
+    arango&gt; a3 = db._replace(a1, { a : 3 });
+    JavaScript exception in file '(arango)' at 1,9: [ArangoError 1200: conflict: cannot replace document]
     !a3 = db._replace(a1, { a : 3 });
     !        ^
-    arango> a4 = db.example.replace(a1, { a : 4 }, true);
+    arango&gt; a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "116308/1717678", "_rev" : 1848750, "_oldRev" : 1783214 }
  
 
@@ -351,32 +351,32 @@ As before. Instead of document a <em>document-handle</em> can be passed as first
 
 Delete a document:
 
-    arango> a1 = db.example.save({ a : 1 });
+    arango&gt; a1 = db.example.save({ a : 1 });
     { "_id" : "116308/4214943", "_rev" : 4214943 }
-    arango> db._delete(a1);
+    arango&gt; db._delete(a1);
     true
-    arango> db._delete(a1);
-    JavaScript exception in file \'(arango)\' at 1,4: [ArangoError 1202: document not found: cannot delete document]
+    arango&gt; db._delete(a1);
+    JavaScript exception in file '(arango)' at 1,4: [ArangoError 1202: document not found: cannot delete document]
     !db._delete(a1);
     !   ^
-    arango> db._delete(a1, true);
+    arango&gt; db._delete(a1, true);
     false
 
 
 Delete a document with a conflict:
 
-    arango> a1 = db.example.save({ a : 1 });
+    arango&gt; a1 = db.example.save({ a : 1 });
     { "_id" : "116308/4042634", "_rev" : 4042634 }
-    arango> a2 = db._replace(a1, { a : 2 });
+    arango&gt; a2 = db._replace(a1, { a : 2 });
     { "_id" : "116308/4042634", "_rev" : 4108170, "_oldRev" : 4042634 }
-    arango> db._delete(a1);
-    JavaScript exception in file \'(arango)\' at 1,4: [ArangoError 1200: conflict: cannot delete document]
+    arango&gt; db._delete(a1);
+    JavaScript exception in file '(arango)' at 1,4: [ArangoError 1200: conflict: cannot delete document]
     !db._delete(a1);
     !   ^
-    arango> db._delete(a1, true);
+    arango&gt; db._delete(a1, true);
     true
-    arango> db._document(a1);
-    JavaScript exception in file \'(arango)\' at 1,4: [ArangoError 1202: document not found: document not found]
+    arango&gt; db._document(a1);
+    JavaScript exception in file '(arango)' at 1,4: [ArangoError 1202: document not found: document not found]
     !db._document(a1);
     !   ^
  

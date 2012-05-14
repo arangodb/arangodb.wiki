@@ -86,9 +86,9 @@ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 
 
-    arango> db.example.getIndexes().map(function(x) { return x.id; });
+    arango&gt; db.example.getIndexes().map(function(x) { return x.id; });
     ["93013/0"]
-    arango> db.example.index("93013/0");
+    arango&gt; db.example.index("93013/0");
     { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
  
 
@@ -106,7 +106,7 @@ Returns a list of all indexes defined for the collection.
 
 
 
-    arango> db.demo.getIndexes()
+    arango&gt; db.demo.getIndexes()
     [
       { "id" : "1439003/0", 
         "type" : "primary",
@@ -151,20 +151,20 @@ Same as above. Instead of an index an index handle can be given.
 
 
 
-    arango> db.example.ensureSkiplist("a", "b");
+    arango&gt; db.example.ensureSkiplist("a", "b");
     { "id" : "73650/991154", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"], "isNewlyCreated" : true }
     
-    arango> i = db.example.getIndexes();
+    arango&gt; i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] },
      { "id" : "73650/991154", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"] }]
     
-    arango> db.example.dropIndex(i[0])
+    arango&gt; db.example.dropIndex(i[0])
     false
     
-    arango> db.example.dropIndex(i[1].id)
+    arango&gt; db.example.dropIndex(i[1].id)
     true
     
-    arango> i = db.example.getIndexes();
+    arango&gt; i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] }]
  
 
@@ -186,9 +186,9 @@ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 
 
-    arango> db.example.getIndexes().map(function(x) { return x.id; });
+    arango&gt; db.example.getIndexes().map(function(x) { return x.id; });
     ["93013/0"]
-    arango> db._index("93013/0");
+    arango&gt; db._index("93013/0");
     { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
  
 
@@ -210,20 +210,20 @@ Drops the index with <em>index-handle</em>.
 
 
 
-    arango> db.example.ensureSkiplist("a", "b");
+    arango&gt; db.example.ensureSkiplist("a", "b");
     { "id" : "73650/1577138", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"], "isNewlyCreated" : true }
     
-    arango> i = db.example.getIndexes();
+    arango&gt; i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] },
      { "id" : "73650/1577138", "unique" : false, "type" : "skiplist", "fields" : ["a", "b"] }]
     
-    arango> db._dropIndex(i[0]);
+    arango&gt; db._dropIndex(i[0]);
     false
     
-    arango> db._dropIndex(i[1].id);
+    arango&gt; db._dropIndex(i[1].id);
     true
     
-    arango> i = db.example.getIndexes();
+    arango&gt; i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] }]
  
 

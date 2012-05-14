@@ -92,7 +92,7 @@ Check the binary by starting it using the command line.
 
 This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to any address. You should see the startup messages
 
-    > ./arango --server.http-port 12345 /tmp/vocbase
+    &gt; ./arango --server.http-port 12345 /tmp/vocbase
     2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 0.0.8 [exported]) is ready for business
     2012-02-05T13:23:52Z  [455] INFO HTTP client port: 12345
     2012-02-05T13:23:52Z  [455] INFO HTTP admin port: localhost:8530

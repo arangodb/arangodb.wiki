@@ -28,7 +28,7 @@ You should never start more than one server for the same database, independent f
 
 The following command starts the ArangoDB in server mode. You will be able to access the server using HTTP request on port 8529. See below for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.
 
-    > ./arango --port 8529 /tmp/vocbase
+    &gt; ./arango --port 8529 /tmp/vocbase
     2011-12-05T09:58:31Z  [2690] INFO ArangoDB (version 1 (9711)) is ready for business
     2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
     2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530
@@ -41,13 +41,13 @@ The following command starts the ArangoDB in server mode. You will be able to ac
 
 The following command starts a emergency console. See below for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.
 
-    > ./arango --shell --log error /tmp/vocbase
+    &gt; ./arango --shell --log error /tmp/vocbase
     ArangoDB shell [V8 version 3.6.5.1, DB version 1 (9650)]
     
-    arango> 1 + 2;
+    arango&gt; 1 + 2;
     3
     
-    arango> db.geo.count();
+    arango&gt; db.geo.count();
     703
 
 

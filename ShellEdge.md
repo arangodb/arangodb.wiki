@@ -39,13 +39,13 @@ This is an introduction to ArangoDB's interface for edges.
 
 Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
-    arango> v1 = db.vertex.save({ name : "vertex 1" });
+    arango&gt; v1 = db.vertex.save({ name : "vertex 1" });
     { "_id" : "86294/1528086", "_rev" : 1528086 }
-    arango> v2 = db.vertex.save({ name : "vertex 2" });
+    arango&gt; v2 = db.vertex.save({ name : "vertex 2" });
     { "_id" : "86294/1593622", "_rev" : 1593622 }
-    arango> e1 = edges.relation.save(v1, v2, { label : "knows" });
+    arango&gt; e1 = edges.relation.save(v1, v2, { label : "knows" });
     { "_id" : "1659158/3100950", "_rev" : 3100950 }
-    arango> edges._document(e1);
+    arango&gt; edges._document(e1);
     { "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }
  
 
@@ -67,7 +67,7 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending i
 
 
 
-    arango> edges.relation.edges("86294/1593622");
+    arango&gt; edges.relation.edges("86294/1593622");
     [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
  
 
@@ -89,9 +89,9 @@ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from 
 
 
 
-    arango> edges.relation.inEdges("86294/1528086");
+    arango&gt; edges.relation.inEdges("86294/1528086");
     [ ]
-    arango> edges.relation.inEdges("86294/1593622");
+    arango&gt; edges.relation.inEdges("86294/1593622");
     [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
  
 
@@ -113,9 +113,9 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) a document 
 
 
 
-    arango> edges.relation.outEdges("86294/1528086");
+    arango&gt; edges.relation.outEdges("86294/1528086");
     [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
-    arango> edges.relation.outEdges("86294/1593622");
+    arango&gt; edges.relation.outEdges("86294/1593622");
     [ ]
  
 

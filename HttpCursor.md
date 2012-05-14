@@ -44,7 +44,7 @@ If the complete result can be transferred to the client in one go, the client do
 
 
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
     { "query" : "FOR u IN users LIMIT 2 RETURN u", "count" : true, "batchSize" : 2 }
     
     HTTP/1.1 201 Created
@@ -82,7 +82,7 @@ If the result set contains more documents than should be transferred in a single
 
 Create and extract first batch:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
     { "query" : "FOR u IN users LIMIT 5 RETURN u", "count" : true, "batchSize" : 2 }
     
     HTTP/1.1 201 Created
@@ -111,7 +111,7 @@ Create and extract first batch:
 
 Extract next batch, still have more:
 
-    > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
+    &gt; curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -139,7 +139,7 @@ Extract next batch, still have more:
 
 Extract next batch, done:
 
-    > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
+    &gt; curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -161,7 +161,7 @@ Extract next batch, done:
 
 Do not do this:
 
-    > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
+    &gt; curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
     HTTP/1.1 400 Bad Request
     content-type: application/json
@@ -251,7 +251,7 @@ A list of query errors can be found <a href="ArangoErrors">Error codes and meani
 
 Executes a query and extract the result in a single go:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
     { "query" : "FOR u IN users LIMIT 2 RETURN u", "count" : true, "batchSize" : 2 }
     
     HTTP/1.1 201 Created
@@ -279,7 +279,7 @@ Executes a query and extract the result in a single go:
 
 Bad queries:
 
-    > curl -X POST --dump - http://localhost:8529/_api/cursor
+    &gt; curl -X POST --dump - http://localhost:8529/_api/cursor
     
     HTTP/1.1 400 Bad Request
     content-type: application/json
@@ -292,7 +292,7 @@ Bad queries:
     }
 
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
     { "query" : "FOR u IN unknowncollection LIMIT 2 RETURN u.n", "count" : true, "bindVars" : {}, "batchSize" : 2 }
     
     HTTP/1.1 400 Bad Request
@@ -301,7 +301,7 @@ Bad queries:
     {
       "code": 400,
       "error": true,
-      "errorMessage": "unable to open collection \'%s\': unable to open collection \'unknowncollection\'",
+      "errorMessage": "unable to open collection '%s': unable to open collection 'unknowncollection'",
       "errorNum": 1510
     }
  
@@ -332,7 +332,7 @@ The server will respond with <tt>HTTP 400</tt> in case of a malformed request, o
 
 Valid query:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/query
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/query
     { "query" : "FOR u IN users FILTER u.name == @name LIMIT 2 RETURN u.n" }
     
     HTTP/1.1 200 OK
@@ -349,7 +349,7 @@ Valid query:
 
 Invalid query:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/query
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/query
     { "query" : "FOR u IN users FILTER u.name = @name LIMIT 2 RETURN u.n" }
     
     HTTP/1.1 400 Bad Request
@@ -357,7 +357,7 @@ Invalid query:
     
     {
       "errorNum": 1501,
-      "errorMessage": "parse error: %s: parse error: 1:29 syntax error, unexpected assignment near \' = @name LIMIT 2 RETURN u.n\'",
+      "errorMessage": "parse error: %s: parse error: 1:29 syntax error, unexpected assignment near ' = @name LIMIT 2 RETURN u.n'",
       "error": true,
       "code": 400
     }
@@ -390,7 +390,7 @@ The server will respond with <tt>HTTP 200</tt> in case of success. If the cursor
 
 Valid request for next batch:
 
-    > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
+    &gt; curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -418,7 +418,7 @@ Valid request for next batch:
 
 Missing identifier
 
-    > curl -X PUT --dump - http://localhost:8529/_api/cursor
+    &gt; curl -X PUT --dump - http://localhost:8529/_api/cursor
     
     HTTP/1.1 400 Bad Request
     content-type: application/json
@@ -433,7 +433,7 @@ Missing identifier
 
 Unknown identifier
 
-    > curl -X PUT --dump - http://localhost:8529/_api/cursor/123456
+    &gt; curl -X PUT --dump - http://localhost:8529/_api/cursor/123456
     
     HTTP/1.1 400 Bad Request
     content-type: application/json
@@ -472,7 +472,7 @@ Note: the server will also destroy abandoned cursors automatically after a certa
 
 
 
-    > curl -X DELETE --dump - http://localhost:8529/_api/cursor/8679702
+    &gt; curl -X DELETE --dump - http://localhost:8529/_api/cursor/8679702
     
     HTTP/1.1 202 Accepted
     content-type: application/json

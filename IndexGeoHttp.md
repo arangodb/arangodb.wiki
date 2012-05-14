@@ -57,7 +57,7 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 Creating a geo index with a location attribute:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/95560976
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/95560976
     { "type" : "geo", "fields" : [ "b" ] }
     
     HTTP/1.1 201 Created
@@ -79,7 +79,7 @@ Creating a geo index with a location attribute:
 
 Creating a geo index with latitude and longitude attributes:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/99886352
+    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/99886352
     { "type" : "geo", "fields" : [ "e", "f" ] }
     
     HTTP/1.1 201 Created
@@ -146,7 +146,7 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 Without distance:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
+    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
     { "collection" : "11172897562", "latitude" : 0, "longitude" : 0, "skip" : 1, "limit" : 2 }
     
     HTTP/1.1 201 Created
@@ -174,7 +174,7 @@ Without distance:
 
 With distance:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
+    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
     { "collection" : "11182465818", "latitude" : 0, "longitude" : 0, "limit" : 2, "distance" : "distance" }
     
     HTTP/1.1 201 Created
@@ -252,7 +252,7 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 Without distance:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
+    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
     { "collection" : "2076584128", "latitude" : 0, "longitude" : 0, "skip" : 1, "radius" : 1111950 }
     
     HTTP/1.1 201 Created
@@ -290,7 +290,7 @@ Without distance:
 
 With distance:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
+    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
     { "collection" : "2086152384", "latitude" : 0, "longitude" : 0, "distance" : "distance", "radius" : 1111950 }
     
     HTTP/1.1 201 Created

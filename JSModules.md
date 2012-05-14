@@ -28,15 +28,15 @@ Assume that your module file is <tt>test1.js</tt> and contains
 
 Then you can use <tt>require</tt> to load the file and access the exports.
 
-    > ./arango --shell --startup.modules-path "/tmp/path1;/tmp/path2" /tmp/vocbase
+    &gt; ./arango --shell --startup.modules-path "/tmp/path1;/tmp/path2" /tmp/vocbase
     ArangoDB shell [V8 version 3.6.5.1, DB version 1 (9727)]
     
-    arango> var test1 = require("test1");
+    arango&gt; var test1 = require("test1");
     
-    arango> test1.const1;
+    arango&gt; test1.const1;
     1
     
-    arango> test1.func1();
+    arango&gt; test1.func1();
     1
 
 

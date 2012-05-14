@@ -2,9 +2,9 @@
 
 The graph module provides basic functions dealing with graph structures. The examples assume
 
-    arango> var Graph = require("graph").Graph;
+    arango&gt; var Graph = require("graph").Graph;
     
-    arango> g = new Graph("graph", "vertices", "edges");
+    arango&gt; g = new Graph("graph", "vertices", "edges");
     Graph("graph")
 
 
@@ -38,12 +38,12 @@ Returns a known graph.
 
 
 
-    arango> var Graph = require("graph").Graph;
+    arango&gt; var Graph = require("graph").Graph;
     
-    arango> new Graph("graph", db.vertices, edges.edges);
+    arango&gt; new Graph("graph", db.vertices, edges.edges);
     Graph("graph")
     
-    arango> new Graph("graph", "vertices", "edges");
+    arango&gt; new Graph("graph", "vertices", "edges");
     Graph("graph")
  
 
@@ -73,17 +73,17 @@ Creates a new edge and returns the edge object. The edge has the label <em>label
 
 
 
-    arango> v1 = g.addVertex(1);
+    arango&gt; v1 = g.addVertex(1);
     Vertex(1)
     
-    arango> v2 = g.addVertex(2);
+    arango&gt; v2 = g.addVertex(2);
     Vertex(2)
     
-    arango> e = g.addEdge(v1, v2, 3);
+    arango&gt; e = g.addEdge(v1, v2, 3);
     Edge(3)
 
 
-    arango> e = g.addEdge(v1, v2, 4, "1->2", { name : "Emil");
+    arango&gt; e = g.addEdge(v1, v2, 4, "1-&gt;2", { name : "Emil");
     Edge(4)
  
 
@@ -107,16 +107,16 @@ Creates a new vertex and returns the vertex object. The vertex contains the prop
 
 Without any properties:
 
-    arango> v = g.addVertex("hugo");
+    arango&gt; v = g.addVertex("hugo");
     Vertex("hugo")
 
 
 With given properties:
 
-    arango> v = g.addVertex("Emil", { age : 123 });
+    arango&gt; v = g.addVertex("Emil", { age : 123 });
     Vertex("Emil")
     
-    arango> v.getProperty("age");
+    arango&gt; v.getProperty("age");
     123
  
 
@@ -134,14 +134,14 @@ Returns an iterator for all edges of the graph. The iterator supports the method
 
 
 
-    arango> f = g.getEdges();
+    arango&gt; f = g.getEdges();
     [edge iterator]
     
-    arango> f.hasNext();
+    arango&gt; f.hasNext();
     true
     
-    arango> e = f.next();
-    Edge(<graph>, "2141724:4636053")
+    arango&gt; e = f.next();
+    Edge(&lt;graph&gt;, "2141724:4636053")
  
 
 
@@ -158,10 +158,10 @@ Returns the vertex identified by <em>id</em> or <tt>null</tt>.
 
 
 
-    arango> g.addVertex(1);
+    arango&gt; g.addVertex(1);
     Vertex(1)
     
-    arango> g.getVertex(1)
+    arango&gt; g.getVertex(1)
     Vertex(1)
  
 
@@ -179,13 +179,13 @@ Returns an iterator for all vertices of the graph. The iterator supports the met
 
 
 
-    arango> f = g.getVertices();
+    arango&gt; f = g.getVertices();
     [vertex iterator]
     
-    arango> f.hasNext();
+    arango&gt; f.hasNext();
     true
     
-    arango> v = f.next();
+    arango&gt; v = f.next();
     Vertex(18364)
  
 
@@ -203,18 +203,18 @@ Deletes the <em>vertex</em> and all its edges.
 
 
 
-    arango> v1 = g.addVertex(1);
+    arango&gt; v1 = g.addVertex(1);
     Vertex(1)
     
-    arango> v2 = g.addVertex(2);
+    arango&gt; v2 = g.addVertex(2);
     Vertex(2)
     
-    arango> e = g.addEdge(v1, v2, 3);
+    arango&gt; e = g.addEdge(v1, v2, 3);
     Edge(3)
     
-    arango> g.removeVertex(v1);
+    arango&gt; g.removeVertex(v1);
     
-    arango> v2.edges();
+    arango&gt; v2.edges();
     [ ]
  
 
@@ -232,18 +232,18 @@ Deletes the <em>edge</em>. Note that the in and out vertices are left untouched.
 
 
 
-    arango> v1 = g.addVertex(1);
+    arango&gt; v1 = g.addVertex(1);
     Vertex(1)
     
-    arango> v2 = g.addVertex(2);
+    arango&gt; v2 = g.addVertex(2);
     Vertex(2)
     
-    arango> e = g.addEdge(v1, v2, 3);
+    arango&gt; e = g.addEdge(v1, v2, 3);
     Edge(3)
     
-    arango> g.removeEdge(e);
+    arango&gt; g.removeEdge(e);
     
-    arango> v2.edges();
+    arango&gt; v2.edges();
     [ ]
  
 
@@ -281,24 +281,24 @@ Creates a new edge from <em>peer</em> to <em>vertex</em> with given label and pr
 
 
 
-    arango> v1 = g.addVertex(1);
+    arango&gt; v1 = g.addVertex(1);
     Vertex(1)
     
-    arango> v2 = g.addVertex(2);
+    arango&gt; v2 = g.addVertex(2);
     Vertex(2)
     
-    arango> v1.addInEdge(v2, "2 -> 1");
-    Edge("2 -> 1")
+    arango&gt; v1.addInEdge(v2, "2 -&gt; 1");
+    Edge("2 -&gt; 1")
     
-    arango> v1.getInEdges();
-    [ Edge("2 -> 1") ]
+    arango&gt; v1.getInEdges();
+    [ Edge("2 -&gt; 1") ]
 
 
-    arango> v1.addInEdge(v2, "D", "knows", { data : 1 });
+    arango&gt; v1.addInEdge(v2, "D", "knows", { data : 1 });
     Edge("D")
     
-    arango> v1.getInEdges();
-    [ Edge("K"), Edge("2 -> 1"), Edges("D") ]
+    arango&gt; v1.getInEdges();
+    [ Edge("K"), Edge("2 -&gt; 1"), Edges("D") ]
  
 
 
@@ -323,24 +323,24 @@ Creates a new edge from <em>vertex</em> to <em>peer</em> with given <em>label</e
 
 
 
-    arango> v1 = g.addVertex(1);
+    arango&gt; v1 = g.addVertex(1);
     Vertex(1)
     
-    arango> v2 = g.addVertex(2);
+    arango&gt; v2 = g.addVertex(2);
     Vertex(2)
     
-    arango> v1.addOutEdge(v2, "1->2");
-    Edge("1->2")
+    arango&gt; v1.addOutEdge(v2, "1-&gt;2");
+    Edge("1-&gt;2")
     
-    arango> v1.getOutEdges();
-    [ Edge(1->2") ]
+    arango&gt; v1.getOutEdges();
+    [ Edge(1-&gt;2") ]
 
 
-    arango> v1.addOutEdge(v2, 3, "knows");
+    arango&gt; v1.addOutEdge(v2, 3, "knows");
     Edge(3)
 
 
-    arango> v1.addOutEdge(v2, 4, "knows", { data : 1 });
+    arango&gt; v1.addOutEdge(v2, 4, "knows", { data : 1 });
     Edge(4)
  
 
@@ -358,20 +358,20 @@ Returns a list of in- or outbound edges of the <em>vertex</em>.
 
 
 
-    arango> v1 = g.addVertex(1);
+    arango&gt; v1 = g.addVertex(1);
     Vertex(1)
     
-    arango> v2 = g.addVertex(); 
+    arango&gt; v2 = g.addVertex(); 
     Vertex(2)
     
-    arango> e = g.addEdge(v1, v2, "1->2");
-    Edge("1->2")
+    arango&gt; e = g.addEdge(v1, v2, "1-&gt;2");
+    Edge("1-&gt;2")
     
-    arango> v1.edges();
-    [  Edge("1->2") ]
+    arango&gt; v1.edges();
+    [  Edge("1-&gt;2") ]
     
-    arango> v2.edges();
-    [  Edge("1->2") ]
+    arango&gt; v2.edges();
+    [  Edge("1-&gt;2") ]
  
 
 
@@ -388,10 +388,10 @@ Returns the identifier of the <em>vertex</em>. If the vertex was deleted, then <
 
 
 
-    arango> v = g.addVertex(1, { name : "Hugo" });
+    arango&gt; v = g.addVertex(1, { name : "Hugo" });
     Vertex(1)
     
-    arango> v.getId();
+    arango&gt; v.getId();
     "1"
  
 
@@ -409,28 +409,28 @@ Returns a list of inbound edges of the <em>vertex</em> with given label(s).
 
 
 
-    arango> v1 = g.addVertex(1, { name : "Hugo" });
+    arango&gt; v1 = g.addVertex(1, { name : "Hugo" });
     Vertex(1)
     
-    arango> v2 = g.addVertex(2, { name : "Emil" }); 
+    arango&gt; v2 = g.addVertex(2, { name : "Emil" }); 
     Vertex(2)
     
-    arango> e1 = g.addEdge(v1, v2, 3, "knows");
+    arango&gt; e1 = g.addEdge(v1, v2, 3, "knows");
     Edge(3)
     
-    arango> e2 = g.addEdge(v1, v2, 4, "hates");
+    arango&gt; e2 = g.addEdge(v1, v2, 4, "hates");
     Edge(4)
     
-    arango> v2.getInEdges();
+    arango&gt; v2.getInEdges();
     [ Edge(3), Edge(4) ]
     
-    arango> v2.getInEdges("knows");
+    arango&gt; v2.getInEdges("knows");
     [ Edge(3) ]
     
-    arango> v2.getInEdges("hates");
+    arango&gt; v2.getInEdges("hates");
     [ Edge(4) ]
     
-    arango> v2.getInEdges("knows", "hates");
+    arango&gt; v2.getInEdges("knows", "hates");
     [ Edge(3), Edge(4) ]
  
 
@@ -448,28 +448,28 @@ Returns a list of outbound edges of the <em>vertex</em> with given label(s).
 
 
 
-    arango> v1 = g.addVertex(1, { name : "Hugo" });
+    arango&gt; v1 = g.addVertex(1, { name : "Hugo" });
     Vertex(1)
     
-    arango> v2 = g.addVertex(2, { name : "Emil" }); 
+    arango&gt; v2 = g.addVertex(2, { name : "Emil" }); 
     Vertex(2)
     
-    arango> e1 = g.addEdge(v1, v2, 3, "knows");
+    arango&gt; e1 = g.addEdge(v1, v2, 3, "knows");
     Edge(3)
     
-    arango> e2 = g.addEdge(v1, v2, 4, "hates");
+    arango&gt; e2 = g.addEdge(v1, v2, 4, "hates");
     Edge(4)
     
-    arango> v1.getInEdges();
+    arango&gt; v1.getInEdges();
     [ Edge(3), Edge(4) ]
     
-    arango> v1.getInEdges("knows");
+    arango&gt; v1.getInEdges("knows");
     [ Edge(3) ]
     
-    arango> v1.getInEdges("hates");
+    arango&gt; v1.getInEdges("hates");
     [ Edge(4) ]
     
-    arango> v1.getInEdges("knows", "hates");
+    arango&gt; v1.getInEdges("knows", "hates");
     [ Edge(3), Edge(4) ]
  
 
@@ -487,10 +487,10 @@ Returns the property <em>name</em> a <em>vertex</em>.
 
 
 
-    arango> v = g.addVertex(1, { name : "Hugo" });
+    arango&gt; v = g.addVertex(1, { name : "Hugo" });
     Vertex(1)
     
-    arango> v.getProperty("name");
+    arango&gt; v.getProperty("name");
     Hugo
  
 
@@ -508,16 +508,16 @@ Returns all propety names a <em>vertex</em>.
 
 
 
-    arango> v = g.addVertex(1, { name : "Hugo" });
+    arango&gt; v = g.addVertex(1, { name : "Hugo" });
     Vertex(1)
     
-    arango> v.getPropertyKeys();
+    arango&gt; v.getPropertyKeys();
     [ "name" ]
     
-    arango> v.setProperty("email", "hugo@hugo.de");
+    arango&gt; v.setProperty("email", "hugo@hugo.de");
     "hugo@hugo.de"
     
-    arango> v.getPropertyKeys();
+    arango&gt; v.getPropertyKeys();
     [ "name", "email" ]
  
 
@@ -535,10 +535,10 @@ Returns all properties and their values of a <em>vertex</em>
 
 
 
-    arango> v = g.addVertex(1, { name : "Hugo" });
+    arango&gt; v = g.addVertex(1, { name : "Hugo" });
     Vertex(1)
     
-    arango> v.properties();
+    arango&gt; v.properties();
     { name : "Hugo" }
  
 
@@ -556,16 +556,16 @@ Changes or sets the property <em>name</em> a <em>vertex</em> to <em>value</em>.
 
 
 
-    arango> v = g.addVertex(1, { name : "Hugo" });
+    arango&gt; v = g.addVertex(1, { name : "Hugo" });
     Vertex(1)
     
-    arango> v.getProperty("name");
+    arango&gt; v.getProperty("name");
     "Hugo"
     
-    arango> v.setProperty("name", "Emil");
+    arango&gt; v.setProperty("name", "Emil");
     "Emil"
     
-    arango> v.getProperty("name");
+    arango&gt; v.getProperty("name");
     "Emil"
  
 
@@ -585,13 +585,13 @@ Returns the identifier of the <em>edge</em>.
 
 
 
-    arango> v = g.addVertex("v");
+    arango&gt; v = g.addVertex("v");
     Vertex("v")
     
-    arango> e = g.addEdge(v, v, 1, "self");
+    arango&gt; e = g.addEdge(v, v, 1, "self");
     Edge(1)
     
-    arango> e.getId();
+    arango&gt; e.getId();
     1
  
 
@@ -609,13 +609,13 @@ Returns the vertex at the head of the <em>edge</em>.
 
 
 
-    arango> v1 = g.addVertex(1);
+    arango&gt; v1 = g.addVertex(1);
     Vertex(1)
     
-    arango> e = g.addEdge(v, v, 2, "self");
+    arango&gt; e = g.addEdge(v, v, 2, "self");
     Edge(2)
     
-    arango> e.getInVertex();
+    arango&gt; e.getInVertex();
     Vertex(1)
  
 
@@ -633,13 +633,13 @@ Returns the label of the <em>edge</em>.
 
 
 
-    arango> v = g.addVertex(1);
+    arango&gt; v = g.addVertex(1);
     Vertex(1)
     
-    arango> e = g.addEdge(v, v, 2, "knows");
+    arango&gt; e = g.addEdge(v, v, 2, "knows");
     Edge(2)
     
-    arango> e.getLabel();
+    arango&gt; e.getLabel();
     knows
  
 
@@ -657,13 +657,13 @@ Returns the vertex at the tail of the <em>edge</em>.
 
 
 
-    arango> v = g.addVertex(1);
+    arango&gt; v = g.addVertex(1);
     Vertex(1)
     
-    arango> e = g.addEdge(v, v, 2, "self");
+    arango&gt; e = g.addEdge(v, v, 2, "self");
     Edge(2)
     
-    arango> e.getOutVertex();
+    arango&gt; e.getOutVertex();
     Vertex(1)
  
 
@@ -681,13 +681,13 @@ Returns the property <em>name</em> an <em>edge</em>.
 
 
 
-    arango> v = g.addVertex(1);
+    arango&gt; v = g.addVertex(1);
     Vertex(1)
     
-    arango> e = g.addEdge(v, v, 2, "self", { "weight" : 10 });
+    arango&gt; e = g.addEdge(v, v, 2, "self", { "weight" : 10 });
     Edge(2)
     
-    arango> e.getProperty("weight");
+    arango&gt; e.getProperty("weight");
     10
  
 
@@ -705,19 +705,19 @@ Returns all propety names an <em>edge</em>.
 
 
 
-    arango> v = g.addVertex(1);
+    arango&gt; v = g.addVertex(1);
     Vertex(1)
     
-    arango> e = g.addEdge(v, v, 2, "self", { weight: 10 })
+    arango&gt; e = g.addEdge(v, v, 2, "self", { weight: 10 })
     Edge(2)
     
-    arango> e.getPropertyKeys()
+    arango&gt; e.getPropertyKeys()
     [ "weight" ]
     
-    arango> e.setProperty("name", "Hugo");
+    arango&gt; e.setProperty("name", "Hugo");
     Hugo
     
-    arango> e.getPropertyKeys()
+    arango&gt; e.getPropertyKeys()
     [ "weight", "name" ]
  
 
@@ -735,13 +735,13 @@ Returns all properties and their values of an <em>edge</em>
 
 
 
-    arango> v = g.addVertex(1);
+    arango&gt; v = g.addVertex(1);
     Vertex(1)
     
-    arango> e = g.addEdge(v, v, 2, "knows");
+    arango&gt; e = g.addEdge(v, v, 2, "knows");
     Edge(2)
     
-    arango> e.properties();
+    arango&gt; e.properties();
     { "weight" : 10 }
  
 
@@ -759,19 +759,19 @@ Changes or sets the property <em>name</em> an <em>edges</em> to <em>value</em>.
 
 
 
-    arango> v = g.addVertex(1);
+    arango&gt; v = g.addVertex(1);
     Vertex(1)
     
-    arango> e = g.addEdge(v, v, 2, "self", { weight: 10 })
+    arango&gt; e = g.addEdge(v, v, 2, "self", { weight: 10 })
     Edge(2)
     
-    arango> e.getPropert("weight")
+    arango&gt; e.getPropert("weight")
     10
     
-    arango> e.setProperty("weight", 20);
+    arango&gt; e.setProperty("weight", 20);
     20
     
-    arango> e.getPropert("weight")
+    arango&gt; e.getPropert("weight")
     20
  
 

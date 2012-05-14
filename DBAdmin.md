@@ -60,13 +60,13 @@ Note that it is not possible to change the journal size after creation.
 
 Read all properties
 
-    arango> db.examples.properties()
+    arango&gt; db.examples.properties()
     { "waitForSync" : false, "journalSize" : 33554432 }
 
 
 Change a property
 
-    arango> db.examples.properties({ waitForSync : false })
+    arango&gt; db.examples.properties({ waitForSync : false })
     { "waitForSync" : false, "journalSize" : 33554432 }
  
 

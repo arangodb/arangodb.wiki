@@ -61,7 +61,7 @@ A discussion group can be found here: [https://groups.google.com/forum/#!forum/a
 
 ## Stay in Contact
 
-Frank is twittering for the project on Twitter using [@fceller](http://www.twitter.com/fceller). We\'ve also a "generic" twitter account mainly for announcements called [@arangodb](http://www.twitter.com/arangodb)
+Frank is twittering for the project on Twitter using [@fceller](http://www.twitter.com/fceller). We've also a "generic" twitter account mainly for announcements called [@arangodb](http://www.twitter.com/arangodb)
 
 You can also subscribe to a low traffic announcement list on the [connect page](http://www.arangodb.org/connect). 
 

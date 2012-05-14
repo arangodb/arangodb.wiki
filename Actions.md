@@ -26,7 +26,7 @@ This will define a new action accessible under <tt>/_action/pagination</tt>, wit
 
 The function <tt>queryResult</tt> is predefined. It expects three parameters, the request, the response, and a result set. The function <tt>queryResult</tt> uses the parameters <em>blocksize</em> and <em>page</em> to paginate the result.
 
-    > curl -X GET --dump - \'http://localhost:8529/_action/pagination?collection=examples&blocksize=5\'
+    &gt; curl -X GET --dump - 'http://localhost:8529/_action/pagination?collection=examples&blocksize=5'
     HTTP/1.1 200 OK
     content-type: application/json
     connection: Keep-Alive
@@ -71,7 +71,7 @@ There is an alternative function <tt>queryReferences</tt>, which will only retur
 
 You can then use the rest interface to extract the documents.
 
-    > curl -X GET --dump - \'http://localhost:8529/_action/pagination/id?collection=examples&blocksize=5\'
+    &gt; curl -X GET --dump - 'http://localhost:8529/_action/pagination/id?collection=examples&blocksize=5'
     HTTP/1.1 200 OK
     content-type: application/json
     connection: Keep-Alive
@@ -93,7 +93,7 @@ You can then use the rest interface to extract the documents.
       ]
     }
     
-    > curl -X GET --dump - \'http://localhost:8529/_document/9496015:11126645\'
+    &gt; curl -X GET --dump - 'http://localhost:8529/_document/9496015:11126645'
     HTTP/1.1 200 OK
     content-type: application/json
     connection: Keep-Alive

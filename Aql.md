@@ -132,18 +132,18 @@ All numeric values are treated as 64-bit double-precision values internally. The
 
 #### String literals
 
-String literals must be enclosed in single or double quotes. If the used quote character is to be used itself within the string literal, it must be escaped using the backslash (<tt>\\</tt>) symbol. Backslash literals themselves also be escaped using a backslash.
+String literals must be enclosed in single or double quotes. If the used quote character is to be used itself within the string literal, it must be escaped using the backslash (<tt>\</tt>) symbol. Backslash literals themselves also be escaped using a backslash.
 
     "yikes!"
-    "don\'t know"
-    "this is a \\"quoted\\" word"
+    "don't know"
+    "this is a \"quoted\" word"
     "this is a longer string."
-    "the path separator on Windows is \\\\"
+    "the path separator on Windows is \\"
     
-    \'yikes!\'
-    \'don\\\'t know\'
-    \'this is a longer string."
-    \'the path separator on Windows is \\\\\'
+    'yikes!'
+    'don\'t know'
+    'this is a longer string."
+    'the path separator on Windows is \\'
 
 
 All string literals must be UTF-8 encoded. It is currently not possible to use arbitrary binary data if it is not UTF-8 encoded. A workaround to use binary data is to encode the data using base64 or other algorithms on the application side before storing, and decoding it on application side after retrieval.
@@ -218,54 +218,54 @@ The compared operands are first compared by their data types, and only by their 
 
 The following type order is used when comparing data types:
 
-    null < bool  < number < string < list < document
+    null &lt; bool  &lt; number &lt; string &lt; list &lt; document
 
 
 This means <tt>null</tt> is the smallest type in AQL, and <tt>document</tt> is the type with the highest order. If the compared operands have a different type, then the comparison result is determined and the comparison is finished.
 
 For example, the boolean <tt>true</tt> value will always be less than any numeric or string value, any list (even an empty list) or any document. Additionally, any string value (even an empty string) will always be greater than any numeric value, a boolean value, <tt>true</tt>, or <tt>false</tt>.
 
-    null < false
-    null < true
-    null < 0
-    null < ''
-    null < ' '
-    null < '0'
-    null < 'abc'
-    null < [ ]
-    null < { }
+    null &lt; false
+    null &lt; true
+    null &lt; 0
+    null &lt; ''
+    null &lt; ' '
+    null &lt; '0'
+    null &lt; 'abc'
+    null &lt; [ ]
+    null &lt; { }
     
-    false < true
-    false < 0
-    false < ''
-    false < ' '
-    false < '0'
-    false < 'abc'
-    false < [ ]
-    false < { }
+    false &lt; true
+    false &lt; 0
+    false &lt; ''
+    false &lt; ' '
+    false &lt; '0'
+    false &lt; 'abc'
+    false &lt; [ ]
+    false &lt; { }
     
-    true < 0
-    true < ''
-    true < ' '
-    true < '0'
-    true < 'abc'
-    true < [ ]
-    true < { }
+    true &lt; 0
+    true &lt; ''
+    true &lt; ' '
+    true &lt; '0'
+    true &lt; 'abc'
+    true &lt; [ ]
+    true &lt; { }
     
-    0 < ''
-    0 < ' '
-    0 < '0'
-    0 < 'abc'
-    0 < [ ]
-    0 < { }
+    0 &lt; ''
+    0 &lt; ' '
+    0 &lt; '0'
+    0 &lt; 'abc'
+    0 &lt; [ ]
+    0 &lt; { }
     
-    '' < ' '
-    '' < '0'
-    '' < 'abc'
-    '' < [ ]
-    '' < { }
+    '' &lt; ' '
+    '' &lt; '0'
+    '' &lt; 'abc'
+    '' &lt; [ ]
+    '' &lt; { }
     
-    [ ] < { }
+    [ ] &lt; { }
 
 
 If the two compared operands have the same data types, then the operands values are compared. For the primitive types (null, boolean, number, and string), the result is defined as follows:
@@ -281,24 +281,24 @@ Two list values are compared by comparing their individual elements position by 
 
 If a list element is itself a compound value (a list or a document), then the comparison algorithm will check the element's sub values recursively. element's sub elements are compared recursively.
 
-    [ ] < [ 0 ]
-    [ 1 ] < [ 2 ]
-    [ 1, 2 ] < [ 2 ]
-    [ 99, 99 ] < [ 100 ]
-    [ false ] < [ true ]
-    [ false, 1 ] < [ false, '' ]
+    [ ] &lt; [ 0 ]
+    [ 1 ] &lt; [ 2 ]
+    [ 1, 2 ] &lt; [ 2 ]
+    [ 99, 99 ] &lt; [ 100 ]
+    [ false ] &lt; [ true ]
+    [ false, 1 ] &lt; [ false, '' ]
 
 
 Two documents operands are compared by checking attribute names and value. The attribute names are compared first. Before attribute names are compared, a combined list of all attribute names from both operands is created and sorted. This means that the order in which attributes are declared in a document is not relevant for comparing documents.
 
 The combined list of attribute names is then traversed, and the respective attributes from the two compared operands are then looked up. If one of the documents does not have an attribute with the sought name, its attribute value for the comparison is considered to be <tt>null</tt>. If the attribute is found in both compared, documents, the usual data type and data value comparison is performed as described before.
 
-    [ ] < [ 0 ]
-    [ 1 ] < [ 2 ]
-    [ 1, 2 ] < [ 2 ]
-    [ 99, 99 ] < [ 100 ]
-    [ false ] < [ true ]
-    [ false, 1 ] < [ false, '' ]
+    [ ] &lt; [ 0 ]
+    [ 1 ] &lt; [ 2 ]
+    [ 1, 2 ] &lt; [ 2 ]
+    [ 99, 99 ] &lt; [ 100 ]
+    [ false ] &lt; [ true ]
+    [ false, 1 ] &lt; [ false, '' ]
 
 
 <a name="1AqlData"></a>
@@ -323,7 +323,7 @@ Furthermore, <tt>null</tt> is less than any other value (excluding <tt>null</tt>
 For example, the following query with return all documents from the collection <tt>users</tt> that have an attribute <tt>age</tt> with a value less than <tt>39</tt>, but also all documents from the collection that do not have the attribute <tt>age</tt> at all.
 
     FOR u IN users
-      FILTER u.age < 39
+      FILTER u.age &lt; 39
       RETURN u
 
 
@@ -343,7 +343,7 @@ Comparison (or relational) operators compare two operands. They can be used with
 
 The following comparison operators are supported:
 
-<ul><li><tt>==</tt> equality</li><li><tt>!=</tt> inequality</li><li><tt><</tt> less than</li><li><tt><=</tt> less or equal</li><li><tt>></tt> greater than</li><li><tt>>=</tt> greater or equal</li><li><tt>in</tt> test if a value is contained in a list</li></ul>
+<ul><li><tt>==</tt> equality</li><li><tt>!=</tt> inequality</li><li><tt>&lt;</tt> less than</li><li><tt>&lt;=</tt> less or equal</li><li><tt>&gt;</tt> greater than</li><li><tt>&gt;=</tt> greater or equal</li><li><tt>in</tt> test if a value is contained in a list</li></ul>
 
 
 The <tt>in</tt> operator expects the second operand to be of type list. All other operators accept any data types for the first and second operands.
@@ -361,7 +361,7 @@ The following logical operators are supported:
 <ul><li><tt>&&</tt> logical and operator</li><li><tt>||</tt> logical or operator</li><li><tt>!</tt> logical not/negation operator</li></ul>
 
 
-    u.age > 15 && u.address.city != ""
+    u.age &gt; 15 && u.address.city != ""
     true || false
     !u.isInvalid
 
@@ -402,7 +402,7 @@ AQL also supports a ternary operator that can be used for conditional evaluation
 
 Example:
 
-    u.age > 15 || u.active == true ? u.userId : null
+    u.age &gt; 15 || u.active == true ? u.userId : null
 
 
 <a name="1AQLOperatorsPrecedence"></a>
@@ -411,7 +411,7 @@ Example:
 
 The operator precedence in AQL is as follows (lowest precedence first):
 
-<ul><li><tt>? :</tt> ternary operator</li><li><tt>||</tt> logical or</li><li><tt>&&</tt> logical and</li><li><tt>==</tt>, <tt>!=</tt> equality and inequality</li><li><tt>in</tt> in operator</li><li><tt><</tt>, <tt><=</tt>, <tt>>=</tt>, <tt>></tt> less than, less equal, greater equal, greater than</li><li><tt>+</tt>, <tt>-</tt> addition, subtraction</li><li><tt>*</tt>, <tt>/</tt>, <tt>%</tt> multiplication, division, modulus</li><li><tt>!</tt>, <tt>+</tt>, <tt>-</tt> logical negation, unary plus, unary minus</li><li><tt>[*]</tt> expansion</li><li><tt>()</tt> function call</li><li><tt>.</tt> member access</li><li><tt>[]</tt> indexed value access</li></ul>
+<ul><li><tt>? :</tt> ternary operator</li><li><tt>||</tt> logical or</li><li><tt>&&</tt> logical and</li><li><tt>==</tt>, <tt>!=</tt> equality and inequality</li><li><tt>in</tt> in operator</li><li><tt>&lt;</tt>, <tt>&lt;=</tt>, <tt>&gt;=</tt>, <tt>&gt;</tt> less than, less equal, greater equal, greater than</li><li><tt>+</tt>, <tt>-</tt> addition, subtraction</li><li><tt>*</tt>, <tt>/</tt>, <tt>%</tt> multiplication, division, modulus</li><li><tt>!</tt>, <tt>+</tt>, <tt>-</tt> logical negation, unary plus, unary minus</li><li><tt>[*]</tt> expansion</li><li><tt>()</tt> function call</li><li><tt>.</tt> member access</li><li><tt>[]</tt> indexed value access</li></ul>
 
 
 Parentheses (<tt>(</tt> and <tt>)</tt>) can be used to enforce a different evaluation order.
@@ -553,7 +553,7 @@ The <tt>FILTER</tt> statement can be used to restrict the results to elements th
 <tt>condition</tt> must be a condition that evaluates to either <tt>false</tt> or <tt>true</tt>. If the condition result is false, the current element is skipped, so it will not be processed further and not be part of the result. If the condition is true, the current element is not skipped and can be further processed.
 
     FOR u IN users
-      FILTER u.active == true && u.age < 39
+      FILTER u.active == true && u.age &lt; 39
       RETURN u
 
 
@@ -563,7 +563,7 @@ It is allowed to specifiy multiple <tt>FILTER</tt> statements in a query, and ev
 
     FOR u IN users
       FILTER u.active == true
-      FILTER u.age < 39
+      FILTER u.age &lt; 39
       RETURN u
 
 
@@ -618,7 +618,7 @@ The <tt>LET</tt> statement can be used to assign an arbitrary value to a variabl
 
     FOR u IN users
       LET numRecommendations = LENGTH(u.recommendations)
-      RETURN { "user" : u, "numRecommendations" : numRecommendations, "isPowerUser" : numRecommendations >= 10 } 
+      RETURN { "user" : u, "numRecommendations" : numRecommendations, "isPowerUser" : numRecommendations &gt;= 10 } 
 
 
 In the above example, the computation of the number of recommendations is factored out using a <tt>LET</tt> statement, thus avoiding computing the value twice in the <tt>RETURN</tt> statement.
