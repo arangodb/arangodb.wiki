@@ -7,8 +7,8 @@
 
 
 
- <ul><li><a href="ShellDocument">Handling Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save(data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace(document, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove(document)</a> </li></ul>
-</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document(document-handle)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace(document-handle, data)</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove(document-handle)</a> </li></ul>
+ <ul><li><a href="ShellCollection">Handling Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionIntro">Collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionResource">Address of a Collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionShell">Working with Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionCollectionMethods">Collection Methods</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionDrop">collection.drop</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncate">collection.truncate</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionProperties">collection.properties</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionFigures">collection.figures</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionLoad">collection.load</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.unload</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.rename</a> </li></ul>
+</li><li><a href="ShellCollection#wiki-1ShellCollectionDatabaseMethods">Database Methods</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionRead">db._collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionCreate">db._create</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadAll">db._collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadShortCut">db.collection-name</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionDropDb">db._drop</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncateDb">db._truncate</a> </li></ul>
 </li></ul>
 
 
@@ -18,7 +18,18 @@
 
 
 
- <ul><li><a href="ShellEdge">Handling Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeIntro">Edges, Identifiers, Handles</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeShell">Working with Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeCreate">edge-collection.save(from, to, data)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeEdges">edge-collection.edges(vertex)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeInEdges">edge-collection.inEdges(vertex)</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeOutEdges">edge-collection.outEdges(vertex)</a> </li></ul>
+ <ul><li><a href="ShellDocument">Handling Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove</a> </li></ul>
+</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove</a> </li></ul>
+</li></ul>
+
+
+
+  </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="ShellEdge">Handling Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeIntro">Edges, Identifiers, Handles</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeShell">Working with Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeCreate">edge-collection.save</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeEdges">edge-collection.edges</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeInEdges">edge-collection.inEdges</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeOutEdges">edge-collection.outEdges</a> </li></ul>
 
 
 
