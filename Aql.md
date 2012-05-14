@@ -1,8 +1,22 @@
 # ArangoDB Query Language (AQL)
 
+<hr>
+
+<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
+</li><li><a href="Aql#wiki-1AqlOperations">High-level operations</a> <ul><li><a href="Aql#wiki-1AqlOperationFor">FOR</a> </li><li><a href="Aql#wiki-1AqlOperationReturn">RETURN</a> </li><li><a href="Aql#wiki-1AqlOperationFilter">FILTER</a> </li><li><a href="Aql#wiki-1AqlOperationSort">SORT</a> </li><li><a href="Aql#wiki-1AqlOperationLimit">LIMIT</a> </li><li><a href="Aql#wiki-1AqlOperationLet">LET</a> </li><li><a href="Aql#wiki-1AqlOperationCollect">COLLECT</a> </li></ul>
+</li><li><a href="Aql#wiki-1AqlAdvanced">Advanced features</a> <ul><li><a href="Aql#wiki-1AqlSubqueries">Subqueries</a> </li><li><a href="Aql#wiki-1AqlExpansion">Variable expansion</a> </li></ul>
+</li></ul>
+</li></ul>
+
+
+
+<hr>
+
+ 
+
 <a name="1AqlPurpose"></a>
 
-## Purpose
+## Introduction
 
 The ArangoDB query language (AQL) can be used to retrieve data that is stored in ArangoDB. The general workflow when executing a query is as follows:<ul><li>a client application ships an AQL query to the ArangoDB server. The query text contains everything ArangoDB needs to compile the result set.</li><li>ArangoDB will parse the query, execute it and compile the results. If the query is invalid or cannot be executed, the server will return an error that the client can process and react to. If the query can be executed successfully, the server will return the query results to the client</li></ul>
 
@@ -19,7 +33,7 @@ In its purpose, AQL is similar to the Structured Query Language (SQL), but the t
 
 ### Whitespace
 
-Whitespace can be used in the query text to increase its readability. However, for the parser any whitespace (spaces, carriage returns, line feeds, and tab stops) does not have any special meaning except that it separates individual tokens in the query. Whitespace within strings or names must be enclosed in quotes in order to be preseved.
+Whitespace can be used in the query text to increase its readability. However, for the parser any whitespace (spaces, carriage returns, line feeds, and tab stops) does not have any special meaning except that it separates individual tokens in the query. Whitespace within strings or names must be enclosed in quotes in order to be preserved.
 
 <a name="1AqlKeywords"></a>
 
@@ -30,10 +44,12 @@ On the top level, AQL offers the following operations:<ul><li>FOR: list iteratio
 
 Each of the above operations can be initiated in a query by using a keyword of the same name. An AQL query can (and typically does) consist of multiple of the above operations.
 
-An example AQL query might look like this:     FOR u IN users
+An example AQL query might look like this:
+
+    FOR u IN users
       FILTER u.type == "newbie" && u.active == true
       RETURN u.name
-
+ 
 
 In this example query, the terms <tt>FOR</tt>, <tt>FILTER</tt>, and <tt>RETURN</tt> initiate the higher-level operation according to their name. These terms are also keywords, meaning that they have a special meaning in the language.
 
@@ -43,7 +59,9 @@ For example, it is not possible to use a keyword as a collection or attribute na
 
 Keywords are case-insensitive, meaning they can be specified in lower, upper, or mixed case in queries. In this documentation, all keywords are written in upper case to make them distinguishable from other query parts.
 
-In addition to the higher-level operations keywords, there are other keywords. The current list of keywords is:<ul><li>FOR</li><li>RETURN</li><li>FILTER</li><li>SORT</li><li>LIMIT</li><li>LET</li><li>COLLECT</li><li>ASC</li><li>DESC</li><li>IN</li><li>INTO</li><li>NULL</li><li>TRUE</li><li>FALSE</li></ul>
+In addition to the higher-level operations keywords, there are other keywords. The current list of keywords is:
+
+<ul><li>FOR</li><li>RETURN</li><li>FILTER</li><li>SORT</li><li>LIMIT</li><li>LET</li><li>COLLECT</li><li>ASC</li><li>DESC</li><li>IN</li><li>INTO</li><li>NULL</li><li>TRUE</li><li>FALSE</li></ul>
 
 
 Additional keywords might be added in future versions of ArangoDB.
@@ -60,7 +78,7 @@ Keywords must not be used as names. If a reserved keyword should be used as a na
 
     FOR f IN `filter` 
       RETURN f.`sort`
-
+ 
 
 Due to the backticks, <tt>filter</tt> and <tt>sort</tt> are interpreted as names and not as keywords here.
 
@@ -82,7 +100,7 @@ When referring to attributes of documents from a collection, the fully qualified
       FOR f IN friends
         FILTER u.active == true && f.active == true && u.id == f.userId
         RETURN u.name
-
+ 
 
 In the above example, the attribute names <tt>active</tt>, <tt>name</tt>, <tt>id</tt>, and <tt>userId</tt> are qualified using the collection names they belong to (<tt>u</tt> and <tt>f</tt> respectively).
 
@@ -95,7 +113,7 @@ AQL offers the user to assign values to additional variables in a query. All var
     FOR u IN users
       LET friends = u.friends
       RETURN { "name" : u.name, "friends" : friends }
-
+ 
 
 In the above query, <tt>users</tt> is a collection name, and both <tt>u</tt> and <tt>friends</tt> are variable names. This is because the <tt>FOR</tt> and <tt>LET</tt> operations need target variables to store their intermediate results.
 
@@ -105,7 +123,9 @@ Allowed characters in variable names are the letters <tt>a</tt> to <tt>z</tt> (b
 
 ### Data types
 
-AQL supports both primitive and compound data types. The following types are available:<ul><li>primitive types: consisting of exactly one value<ul><li>null: an empty value, also: the absence of a value</li><li>bool: boolean truth value with possible values <tt>false</tt> and <tt>true</tt></li><li>number: signed (real) number</li><li>string: UTF-8 encoded text value</li></ul>
+AQL supports both primitive and compound data types. The following types are available:
+
+<ul><li>primitive types: consisting of exactly one value<ul><li>null: an empty value, also: the absence of a value</li><li>bool: boolean truth value with possible values <tt>false</tt> and <tt>true</tt></li><li>number: signed (real) number</li><li>string: UTF-8 encoded text value</li></ul>
 </li><li>compound types: consisting of multiple values<ul><li>list: sequence of values, referred to by their positions</li><li>document: sequence of values, referred to by their names</li></ul>
 </li></ul>
 
@@ -152,7 +172,9 @@ All string literals must be UTF-8 encoded. It is currently not possible to use a
 
 #### Lists
 
-AQL supports two compound types:<ul><li>lists: a composition of unnamed values, each accessible by their positions</li><li>documents: a composition of named values, each accessible by their names</li></ul>
+AQL supports two compound types:
+
+<ul><li>lists: a composition of unnamed values, each accessible by their positions</li><li>documents: a composition of named values, each accessible by their names</li></ul>
 
 
 The first supported compound type is the list type. Lists are effectively sequences of (unnamed/anonymous) values. Individual list elements can be accessed by their positions. The order of elements in a list is important.
@@ -206,7 +228,7 @@ The syntax for bind parameters is <tt>@name</tt> where <tt>name</tt> is the actu
     FOR u IN users
       FILTER u.id == @id && u.name == @name
       RETURN u
-
+ 
 
 <a name="1AqlTypeOrder"></a>
 
@@ -316,7 +338,7 @@ For example, the following query will return all documents from the collection <
     FOR u IN users
       FILTER u.name == null
       RETURN u
-
+ 
 
 Furthermore, <tt>null</tt> is less than any other value (excluding <tt>null</tt> itself). That means documents with non-existing attributes might be included in the result when comparing attribute values with the less than or less equal operators.
 
@@ -325,7 +347,7 @@ For example, the following query with return all documents from the collection <
     FOR u IN users
       FILTER u.age < 39
       RETURN u
-
+ 
 
 This behavior should always be taken into account when writing queries.
 
@@ -497,7 +519,7 @@ Each list element returned by <tt>expression</tt> is visited exactly once. It is
 
     FOR u IN users
       RETURN u
-
+ 
 
 This will iterate over all elements from the list <tt>users</tt> (note: this list consists of all documents from the collection named "users" in this case) and make the current list element available in variable <tt>u</tt>. <tt>u</tt> is not modified in this example but simply pushed into the result using the <tt>RETURN</tt> keyword.
 
@@ -509,14 +531,14 @@ Another example that uses a statically declared list of values to iterate over:
 
     FOR year IN [ 2011, 2012, 2013 ]
       RETURN { "year" : year, "isLeapYear" : year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) }
-
+ 
 
 Nesting of multiple <tt>FOR</tt> statements is allowed, too. When <tt>FOR</tt> statements are nested, a cross product of the list elements returned by the individual <tt>FOR</tt> statements will be created.
 
     FOR u IN users
       FOR l IN locations
         RETURN { "user" : u, "location" : l }
-
+ 
 
 In this example, there are two list iterations: an outer iteration over the list <tt>users</tt> plus an inner iteration over the list <tt>locations</tt>. The inner list is traversed as many times as there are elements in the outer list. For each iteration, the current values of <tt>users</tt> and <tt>locations</tt> are made available for further processing in the variable <tt>u</tt> and <tt>l</tt>.
 
@@ -555,7 +577,7 @@ The <tt>FILTER</tt> statement can be used to restrict the results to elements th
     FOR u IN users
       FILTER u.active == true && u.age < 39
       RETURN u
-
+ 
 
 In the above example, all list elements from <tt>users</tt> will be included that have an attribute <tt>active</tt> with value <tt>true</tt> and that have an attribute <tt>age</tt> with a value less than <tt>39</tt>. All other elements from <tt>users</tt> will be skipped and not be included the result produced by <tt>RETURN</tt>.
 
@@ -565,7 +587,7 @@ It is allowed to specifiy multiple <tt>FILTER</tt> statements in a query, and ev
       FILTER u.active == true
       FILTER u.age < 39
       RETURN u
-
+ 
 
 <a name="1AqlOperationSort"></a>
 
@@ -583,7 +605,7 @@ Note: when iterating over collection-based lists, the order of documents is alwa
     FOR u IN users
       SORT u.lastName, u.firstName, u.id DESC
       RETURN u
-
+ 
 
 <a name="1AqlOperationLimit"></a>
 
@@ -603,7 +625,7 @@ The <tt>offset</tt> value specifies how many elements from the result shall be d
       SORT u.firstName, u.lastName, u.id DESC
       LIMIT 0, 5
       RETURN u
-
+ 
 
 <a name="1AqlOperationLet"></a>
 
@@ -619,7 +641,7 @@ The <tt>LET</tt> statement can be used to assign an arbitrary value to a variabl
     FOR u IN users
       LET numRecommendations = LENGTH(u.recommendations)
       RETURN { "user" : u, "numRecommendations" : numRecommendations, "isPowerUser" : numRecommendations >= 10 } 
-
+ 
 
 In the above example, the computation of the number of recommendations is factored out using a <tt>LET</tt> statement, thus avoiding computing the value twice in the <tt>RETURN</tt> statement.
 
@@ -637,7 +659,7 @@ Another use case for <tt>LET</tt> is to declare a complex computation in a subqu
           RETURN m
       )
       RETURN { "user" : u, "friends" : friends, "numFriends" : LENGTH(friends), "memberShips" : memberships }
-
+ 
 
 <a name="1AqlOperationCollect"></a>
 
@@ -657,7 +679,7 @@ The second form does the same as the first form, but additionally introduces a v
       COLLECT city = u.city INTO g
       RETURN { "city" : city, "users" : g }
     
-
+ 
 
 In the above example, the list of <tt>users</tt> will be grouped by the attribute <tt>city</tt>. The result is a new list of documents, with one element per distinct <tt>city</tt> value. The elements from the original list (here: <tt>users</tt>) per city are made available in the variable <tt>g</tt>. This is due to the <tt>INTO</tt> clause.
 

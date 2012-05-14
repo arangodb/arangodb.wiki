@@ -78,7 +78,7 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.</li></ul>
 
 
-<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
 <ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore.</li></ul>

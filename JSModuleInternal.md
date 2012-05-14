@@ -13,9 +13,11 @@ The following functions are used internally.
 
 
 <a name="1JSModuleInternalExecute"></a>
-<b>internal.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b>
+ <hr>
 
-Executes the <em>script</em> with the <em>sandbox</em> as context. Global variables assigned inside the <em>script</em>, will be visible in the <em>sandbox</em> object after execution. The <em>filename</em> is used for displaying error messages.
+<tt>&lt;b>internal.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b></tt><hr>
+
+ Executes the <em>script</em> with the <em>sandbox</em> as context. Global variables assigned inside the <em>script</em>, will be visible in the <em>sandbox</em> object after execution. The <em>filename</em> is used for displaying error messages.
 
 If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current context. 
 
@@ -25,9 +27,11 @@ If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current context
 
 
 <a name="1JSModuleInternalLoad"></a>
-<b>internal.load(<em>filename</em>)</b>
+ <hr>
 
-Reads in a files and executes the contents in the current context. 
+<tt>&lt;b>internal.load(<em>filename</em>)</b></tt><hr>
+
+ Reads in a files and executes the contents in the current context. 
 
 
  <hr>
@@ -35,9 +39,11 @@ Reads in a files and executes the contents in the current context.
 
 
 <a name="1JSModuleInternalLog"></a>
-<b>internal.log(<em>level</em>, <em>message</em>)</b>
+ <hr>
 
-Logs the <em>message</em> at the given log <em>level</em>.
+<tt>&lt;b>internal.log(<em>level</em>, <em>message</em>)</b></tt><hr>
+
+ Logs the <em>message</em> at the given log <em>level</em>.
 
 Valid log-level are:
 
@@ -50,17 +56,21 @@ Valid log-level are:
 
 
 <a name="1JSModuleInternalLogLevel"></a>
-<b>internal.logLevel()</b>
+ <hr>
 
-Returns the current log-level as string.
+<tt>&lt;b>internal.logLevel()</b></tt><hr>
+
+ Returns the current log-level as string.
 
     arango> logLevel();
     "info"
 
 
-<b>internal.logLevel(<em>level</em>)</b>
+<hr>
 
-Changes the current log-level. Valid log-level are:
+<tt>&lt;b>internal.logLevel(<em>level</em>)</b></tt><hr>
+
+ Changes the current log-level. Valid log-level are:
 
 <ul><li>fatal</li><li>error</li><li>warning</li><li>info</li><li>debug</li><li>trace</li></ul>
 
@@ -75,9 +85,11 @@ Changes the current log-level. Valid log-level are:
 
 
 <a name="1JSModuleInternalOutput"></a>
-<b>internal.output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b>
+ <hr>
 
-Outputs the arguments to standard output.
+<tt>&lt;b>internal.output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b></tt><hr>
+
+ Outputs the arguments to standard output.
 
     arango> output("Hallo", " ", "World", "\\n");
     Hallo World
@@ -89,9 +101,11 @@ Outputs the arguments to standard output.
 
 
 <a name="1JSModuleInternalProcessStat"></a>
-<b>internal.processStat()</b>
+ <hr>
 
-Returns information about the current process:
+<tt>&lt;b>internal.processStat()</b></tt><hr>
+
+ Returns information about the current process:
 
 <ul><li>minorPageFaults: The number of minor faults the process has made which have not required loading a memory page from disk.</li></ul>
 
@@ -130,9 +144,11 @@ Returns information about the current process:
 
 
 <a name="1JSModuleInternalRead"></a>
-<b>internal.read(<em>filename</em>)</b>
+ <hr>
 
-Reads in a files and returns the content as string. 
+<tt>&lt;b>internal.read(<em>filename</em>)</b></tt><hr>
+
+ Reads in a files and returns the content as string. 
 
 
  <hr>
@@ -140,9 +156,11 @@ Reads in a files and returns the content as string.
 
 
 <a name="1JSModuleInternalSPrintF"></a>
-<b>internal.sprintf(<em>format</em>, <em>argument1</em>, ...)</b>
+ <hr>
 
-Formats the arguments according to the format string <em>format</em>. 
+<tt>&lt;b>internal.sprintf(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
+
+ Formats the arguments according to the format string <em>format</em>. 
 
 
  <hr>
@@ -150,9 +168,11 @@ Formats the arguments according to the format string <em>format</em>.
 
 
 <a name="1JSModuleInternalTime"></a>
-<b>internal.time()</b>
+ <hr>
 
-Returns the current time in seconds.
+<tt>&lt;b>internal.time()</b></tt><hr>
+
+ Returns the current time in seconds.
 
     arango> time();
     1320574890.733971

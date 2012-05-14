@@ -13,9 +13,11 @@ Actions are user defined functions and are stored in JavaScript files in a direc
 
 
 <a name="1DefineActionDefineAction"></a>
-<b>defineSystemAction(<em>name</em>, <em>queue</em>, <em>callback</em>, <em>parameter</em>)</b>
+ <hr>
 
-Possible queues are:<ul><li>"CLIENT"</li><li>"SYSTEM"</li><li>"MONITORING" </li></ul>
+<tt>&lt;b>defineAction(<em>name</em>, <em>queue</em>, <em>callback</em>, <em>parameter</em>)</b></tt><hr>
+
+ Possible queues are:<ul><li>"CLIENT"</li><li>"SYSTEM"</li><li>"MONITORING" </li></ul>
 
 
 

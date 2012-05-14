@@ -13,9 +13,11 @@ The ArangoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules) compatible
 
 
 <a name="1JSModulesRequire"></a>
-<b>require(<em>path</em>)</b>
+ <hr>
 
-<tt>require</tt> checks if the file specified by <em>path</em> has already been loaded. If not, the content of the file is executed in a new context. Within the context you can use the global variable <tt>exports</tt> in order to export variables and functions. This variable is returned by <tt>require</tt>.
+<tt>&lt;b>require(<em>path</em>)</b></tt><hr>
+
+ <tt>require</tt> checks if the file specified by <em>path</em> has already been loaded. If not, the content of the file is executed in a new context. Within the context you can use the global variable <tt>exports</tt> in order to export variables and functions. This variable is returned by <tt>require</tt>.
 
 Assume that your module file is <tt>test1.js</tt> and contains
 

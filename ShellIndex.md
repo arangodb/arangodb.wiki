@@ -78,9 +78,11 @@ Because the index handle is unique within the database, you can leave out the <e
 ### Collection Methods
 
 <a name="1ShellIndexRead"></a>
-<b><em>collection</em>.index(<em>index-handle</em>)</b>
+ <hr>
 
-Returns the index with <em>index-handle</em> or null if no such index exists.
+<tt>&lt;b><em>collection</em>.index(<em>index-handle</em>)</b></tt><hr>
+
+ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 <b>Examples</b>
 
@@ -98,9 +100,11 @@ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 
 <a name="1ShellIndexReadAll"></a>
-<b>getIndexes()</b>
+ <hr>
 
-Returns a list of all indexes defined for the collection.
+<tt>&lt;b>getIndexes()</b></tt><hr>
+
+ Returns a list of all indexes defined for the collection.
 
 <b>Examples</b>
 
@@ -139,13 +143,17 @@ Returns a list of all indexes defined for the collection.
 
 
 <a name="1ShellIndexDelete"></a>
-<b><em>collection</em>.dropIndex(<em>index</em>)</b>
+ <hr>
 
-Drops the index. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
+<tt>&lt;b><em>collection</em>.dropIndex(<em>index</em>)</b></tt><hr>
 
-<b><em>collection</em>.dropIndex(<em>index-handle</em>)</b>
+ Drops the index. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
-Same as above. Instead of an index an index handle can be given.
+<hr>
+
+<tt>&lt;b><em>collection</em>.dropIndex(<em>index-handle</em>)</b></tt><hr>
+
+ Same as above. Instead of an index an index handle can be given.
 
 <b>Examples</b>
 
@@ -178,9 +186,11 @@ Same as above. Instead of an index an index handle can be given.
 ### Database Methods
 
 <a name="1ShellIndexDbRead"></a>
-<b>db._index(<em>index-handle</em>)</b>
+ <hr>
 
-Returns the index with <em>index-handle</em> or null if no such index exists.
+<tt>&lt;b>db._index(<em>index-handle</em>)</b></tt><hr>
+
+ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 <b>Examples</b>
 
@@ -198,13 +208,17 @@ Returns the index with <em>index-handle</em> or null if no such index exists.
 
 
 <a name="1ShellIndexDbDelete"></a>
-<b>db._dropIndex(<em>index</em>)</b>
+ <hr>
 
-Drops the <em>index</em>. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
+<tt>&lt;b>db._dropIndex(<em>index</em>)</b></tt><hr>
 
-<b>db._dropIndex(<em>index-handle</em>)</b>
+ Drops the <em>index</em>. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
-Drops the index with <em>index-handle</em>.
+<hr>
+
+<tt>&lt;b>db._dropIndex(<em>index-handle</em>)</b></tt><hr>
+
+ Drops the index with <em>index-handle</em>.
 
 <b>Examples</b>
 

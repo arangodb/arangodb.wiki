@@ -74,9 +74,11 @@ This call will either return the collection named <em>collection-name</em> or cr
 ### Collection Methods
 
 <a name="1ShellCollectionDrop"></a>
-<b><em>collection</em>.drop()</b>
+ <hr>
 
-Drops a <em>collection</em> and all its indexes.
+<tt>&lt;b><em>collection</em>.drop()</b></tt><hr>
+
+ Drops a <em>collection</em> and all its indexes.
 
 <b>Examples</b>
 
@@ -97,9 +99,11 @@ Drops a collection:
 
 
 <a name="1ShellCollectionTruncate"></a>
-<b><em>collection</em>.truncate()</b>
+ <hr>
 
-Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
+<tt>&lt;b><em>collection</em>.truncate()</b></tt><hr>
+
+ Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
 
 <b>Examples</b>
 
@@ -124,9 +128,11 @@ Truncates a collection:
 
 
 <a name="1ShellCollectionProperties"></a>
-<b><em>collection</em>.properties()</b>
+ <hr>
 
-Returns an object containing all collection properties.
+<tt>&lt;b><em>collection</em>.properties()</b></tt><hr>
+
+ Returns an object containing all collection properties.
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -134,9 +140,11 @@ Returns an object containing all collection properties.
 <ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
 
 
-<b><em>collection</em>.properties(<em>properties</em>)</b>
+<hr>
 
-Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
+<tt>&lt;b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
+
+ Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -165,9 +173,11 @@ Change a property
 
 
 <a name="1ShellCollectionFigures"></a>
-<b><em>collection</em>.figures()</b>
+ <hr>
 
-Returns an object containing all collection figures.
+<tt>&lt;b><em>collection</em>.figures()</b></tt><hr>
+
+ Returns an object containing all collection figures.
 
 <ul><li><tt>alive.count</tt>: The number of living documents.</li></ul>
 
@@ -199,9 +209,11 @@ Returns an object containing all collection figures.
 
 
 <a name="1ShellCollectionLoad"></a>
-<b><em>collection</em>.load()</b>
+ <hr>
 
-Loads a collection into memory.
+<tt>&lt;b><em>collection</em>.load()</b></tt><hr>
+
+ Loads a collection into memory.
 
 <b>Examples</b>
 
@@ -220,9 +232,11 @@ Loads a collection into memory.
 
 
 <a name="1ShellCollectionUnload"></a>
-<b><em>collection</em>.unload()</b>
+ <hr>
 
-Starts unloading a collection into memory. Note that unloading is deferred until all query have finished.
+<tt>&lt;b><em>collection</em>.unload()</b></tt><hr>
+
+ Starts unloading a collection into memory. Note that unloading is deferred until all query have finished.
 
 <b>Examples</b>
 
@@ -241,9 +255,11 @@ Starts unloading a collection into memory. Note that unloading is deferred until
 
 
 <a name="1ShellCollectionRename"></a>
-<b><em>collection</em>.rename(<em>new-name</em>)</b>
+ <hr>
 
-Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. If it is an error is thrown.
+<tt>&lt;b><em>collection</em>.rename(<em>new-name</em>)</b></tt><hr>
+
+ Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. If it is an error is thrown.
 
 <b>Examples</b>
 
@@ -266,13 +282,17 @@ Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not
 ### Database Methods
 
 <a name="1ShellCollectionRead"></a>
-<b>db._collection(<em>collection-identifier</em>)</b>
+ <hr>
 
-Returns the collection with the given identifier or null if no such collection exists.
+<tt>&lt;b>db._collection(<em>collection-identifier</em>)</b></tt><hr>
 
-<b>db._collection(<em>collection-name</em>)</b>
+ Returns the collection with the given identifier or null if no such collection exists.
 
-Returns the collection with the given name or null if no such collection exists.
+<hr>
+
+<tt>&lt;b>db._collection(<em>collection-name</em>)</b></tt><hr>
+
+ Returns the collection with the given name or null if no such collection exists.
 
 <b>Examples</b>
 
@@ -302,18 +322,22 @@ Unknown collection:
 
 
 <a name="1ShellCollectionCreate"></a>
-<b>db._create(<em>collection-name</em>)</b>
+ <hr>
 
-Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+<tt>&lt;b>db._create(<em>collection-name</em>)</b></tt><hr>
 
-<b>db._create(<em>collection-name</em>, <em>properties</em>)</b>
+ Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
 
-<em>properties</em> must be an object, with the following attribues:
+<hr>
+
+<tt>&lt;b>db._create(<em>collection-name</em>, <em>properties</em>)</b></tt><hr>
+
+ <em>properties</em> must be an object, with the following attribues:
 
 <ul><li><tt>waitForSync</tt> (optional, default <tt>false</tt>): If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
 
-<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+<ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
 <b>Examples</b>
@@ -342,9 +366,11 @@ With properties:
 
 
 <a name="1ShellCollectionReadAll"></a>
-<b>db._collections()</b>
+ <hr>
 
-Returns all collections of the given database.
+<tt>&lt;b>db._collections()</b></tt><hr>
+
+ Returns all collections of the given database.
 
 <b>Examples</b>
 
@@ -362,9 +388,11 @@ Returns all collections of the given database.
 
 
 <a name="1ShellCollectionReadShortCut"></a>
-<b>db.<em>collection-name</em></b>
+ <hr>
 
-Returns the collection with the given <em>collection-name</em>. If no such collection exists, create a collection named <em>collection-name</em> with the default properties.
+<tt>&lt;b>db.<em>collection-name</em></b></tt><hr>
+
+ Returns the collection with the given <em>collection-name</em>. If no such collection exists, create a collection named <em>collection-name</em> with the default properties.
 
 <b>Examples</b>
 
@@ -380,17 +408,23 @@ Returns the collection with the given <em>collection-name</em>. If no such colle
 
 
 <a name="1ShellCollectionDropDb"></a>
-<b>db._drop(<em>collection</em>)</b>
+ <hr>
 
-Drops a <em>collection</em> and all its indexes.
+<tt>&lt;b>db._drop(<em>collection</em>)</b></tt><hr>
 
-<b>db._drop(<em>collection-identifier</em>)</b>
+ Drops a <em>collection</em> and all its indexes.
 
-Drops a collection identified by <em>collection-identifier</em> and all its indexes. No error is thrown if there is no such collection.
+<hr>
 
-<b>db._drop(<em>collection-name</em>)</b>
+<tt>&lt;b>db._drop(<em>collection-identifier</em>)</b></tt><hr>
 
-Drops a collection named <em>collection-name</em> and all its indexes. No error is thrown if there is no such collection.
+ Drops a collection identified by <em>collection-identifier</em> and all its indexes. No error is thrown if there is no such collection.
+
+<hr>
+
+<tt>&lt;b>db._drop(<em>collection-name</em>)</b></tt><hr>
+
+ Drops a collection named <em>collection-name</em> and all its indexes. No error is thrown if there is no such collection.
 
 <b>Examples</b>
 
@@ -420,17 +454,23 @@ Drops a collection identified by name:
 
 
 <a name="1ShellCollectionTruncateDb"></a>
-<b>db._truncate(<em>collection</em>)</b>
+ <hr>
 
-Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
+<tt>&lt;b>db._truncate(<em>collection</em>)</b></tt><hr>
 
-<b>db._truncate(<em>collection-identifier</em>)</b>
+ Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
 
-Truncates a collection identified by <em>collection-identified</em>. No error is thrown if there is no such collection.
+<hr>
 
-<b>db._truncate(<em>collection-name</em>)</b>
+<tt>&lt;b>db._truncate(<em>collection-identifier</em>)</b></tt><hr>
 
-Truncates a collection named <em>collection-name</em>. No error is thrown if there is no such collection.
+ Truncates a collection identified by <em>collection-identified</em>. No error is thrown if there is no such collection.
+
+<hr>
+
+<tt>&lt;b>db._truncate(<em>collection-name</em>)</b></tt><hr>
+
+ Truncates a collection named <em>collection-name</em>. No error is thrown if there is no such collection.
 
 <b>Examples</b>
 

@@ -35,9 +35,11 @@ This is an introduction to ArangoDB's interface for edges.
 ## Working with Edges
 
 <a name="1ShellEdgeCreate"></a>
-<b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>)</b>
+ <hr>
 
-Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
+<tt>&lt;b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>)</b></tt><hr>
+
+ Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
     arango> v1 = db.vertex.save({ name : "vertex 1" });
     { "_id" : "86294/1528086", "_rev" : 1528086 }
@@ -55,20 +57,32 @@ Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> 
 
 
 <a name="1ShellEdgeEdges"></a>
-<b><em>edge-collection</em>.edges(<em>vertex</em>)</b>
+ <hr>
 
-The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <em>vertex</em>.
+<tt>&lt;b><em>edge-collection</em>.edges(<em>vertex</em>)</b></tt><hr>
 
-<b><em>edge-collection</em>.edges(<em>vertices</em>)</b>
+ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <em>vertex</em>.
 
-The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <em>vertices</em>.
+<hr>
+
+<tt>&lt;b><em>edge-collection</em>.edges(<em>vertices</em>)</b></tt><hr>
+
+ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
 
 <b>Examples</b>
 
 
 
     arango> edges.relation.edges("86294/1593622");
-    [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
+    [
+      {
+        "_id" : "1659158/3100950", 
+        "_rev" : 3100950, 
+        "_from" : "86294/1528086",
+        "_to" : "86294/1593622", 
+        "label" : "knows"
+      }
+    ]
  
 
 
@@ -77,13 +91,17 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending i
 
 
 <a name="1ShellEdgeInEdges"></a>
-<b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b>
+ <hr>
 
-The <tt>edges</tt> operator finds all edges ending in (inbound) <em>vertex</em>.
+<tt>&lt;b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b></tt><hr>
 
-<b><em>edge-collection</em>.inEdges(<em>vertices</em>)</b>
+ The <tt>edges</tt> operator finds all edges ending in (inbound) <em>vertex</em>.
 
-The <tt>edges</tt> operator finds all edges ending in (inbound) a document from <em>vertices</em>.
+<hr>
+
+<tt>&lt;b><em>edge-collection</em>.inEdges(<em>vertices</em>)</b></tt><hr>
+
+ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
 
 <b>Examples</b>
 
@@ -92,7 +110,16 @@ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from 
     arango> edges.relation.inEdges("86294/1528086");
     [ ]
     arango> edges.relation.inEdges("86294/1593622");
-    [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
+    [
+      {
+        "_id" : "1659158/3100950",
+        "_rev" : 3100950, 
+        "_from" : "86294/1528086",
+        "_to" : "86294/1593622",
+        "label" :
+        "knows"
+      }
+    ]
  
 
 
@@ -101,20 +128,33 @@ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from 
 
 
 <a name="1ShellEdgeOutEdges"></a>
-<b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b>
+ <hr>
 
-The <tt>edges</tt> operator finds all edges starting from (outbound) <em>vertices</em>.
+<tt>&lt;b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b></tt><hr>
 
-<b><em>edge-collection</em>.outEdges(<em>vertices</em>)</b>
+ The <tt>edges</tt> operator finds all edges starting from (outbound) <em>vertices</em>.
 
-The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <em>vertices</em>.
+<hr>
+
+<tt>&lt;b><em>edge-collection</em>.outEdges(<em>vertices</em>)</b></tt><hr>
+
+ The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <em>vertices</em>, which must a list of documents or document handles.
 
 <b>Examples</b>
 
 
 
     arango> edges.relation.outEdges("86294/1528086");
-    [{ "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }]
+    [
+      {
+        "_id" : "1659158/3100950",
+        "_rev" : 3100950,
+        "_from" : "86294/1528086",
+        "_to" : "86294/1593622",
+        "label" :
+        "knows"
+      }
+    ]
     arango> edges.relation.outEdges("86294/1593622");
     [ ]
  

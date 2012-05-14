@@ -97,9 +97,11 @@ Each document also has a document revision or etag with is returned in the <tt>_
 ### Collection Methods
 
 <a name="1ShellDocumentRead"></a>
-<b><em>collection</em>.document(<em>document</em>)</b>
+ <hr>
 
-The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned docuement contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the <em>docuement-handle</em> and <tt>_rev</tt> the revision of the document.
+<tt>&lt;b><em>collection</em>.document(<em>document</em>)</b></tt><hr>
+
+ The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document-handle and <tt>_rev</tt> the revision of the document.
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
@@ -107,19 +109,21 @@ An error is thrown if the document does not exists.
 
 The document must be part of the <em>collection</em>; otherwise, an error is thrown.
 
-<b><em>collection</em>.document(<em>document-handle</em>)</b>
+<hr>
 
-As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+<tt>&lt;b><em>collection</em>.document(<em>document-handle</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
 <b>Examples</b>
 
 
 
-Return the document for a document-handle:
+Returns the document for a document-handle:
 
     arango> db.example.document("1432124/2873916");
     { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
-
+ 
 
 An error is raised if the document is unknown:
 
@@ -128,7 +132,7 @@ An error is raised if the document is unknown:
       [ArangoError 1202: document not found: document not found]
     !db.example.document("1432124/123456");
     !           ^
-
+ 
 
 An error is raised if the handle is invalid:
 
@@ -137,7 +141,7 @@ An error is raised if the handle is invalid:
       [ArangoError 10: bad parameter: <document-idenifier> must be a document identifier]
     !db.example.document("12345");
     !           ^
- 
+  
 
 
  <hr>
@@ -145,9 +149,11 @@ An error is raised if the handle is invalid:
 
 
 <a name="1ShellDocumentCreate"></a>
-<b><em>collection</em>.save(<em>data</em>)</b>
+ <hr>
 
-Creates a new document in the <em>collection</em> from the given <em>data</em>. The <em>data</em> must be an hash array. It must not contain attributes starting with <tt>_</tt>.
+<tt>&lt;b><em>collection</em>.save(<em>data</em>)</b></tt><hr>
+
+ Creates a new document in the <em>collection</em> from the given <em>data</em>. The <em>data</em> must be an hash array. It must not contain attributes starting with <tt>_</tt>.
 
 The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the document handle of the newly created document, the attribute <tt>_rev</tt> contains the document revision.
 
@@ -165,21 +171,27 @@ The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>
 
 
 <a name="1ShellDocumentUpdate"></a>
-<b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b>
+ <hr>
 
-Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then replaced with the <em>data</em> given as second argument.
+<tt>&lt;b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b></tt><hr>
+
+ Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then replaced with the <em>data</em> given as second argument.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
-<b><em>collection</em>.replace(<em>document</em>, <em>data</em>, true)</b>
+<hr>
 
-As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+<tt>&lt;b><em>collection</em>.replace(<em>document</em>, <em>data</em>, true)</b></tt><hr>
 
-<b><em>collection</em>.replace(<em>document-handle</em>, <em>data</em>)</b>
+ As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
-As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+<hr>
+
+<tt>&lt;b><em>collection</em>.replace(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
 <b>Examples</b>
 
@@ -211,17 +223,23 @@ Use a document handle:
 
 
 <a name="1ShellDocumentDelete"></a>
-<b><em>collection</em>.remove(<em>document</em>)</b>
+ <hr>
 
-Deletes a document. If there is revision mismatch, then an error is thrown.
+<tt>&lt;b><em>collection</em>.remove(<em>document</em>)</b></tt><hr>
 
-<b><em>collection</em>.remove(<em>document</em>, true)</b>
+ Deletes a document. If there is revision mismatch, then an error is thrown.
 
-Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+<hr>
 
-<b><em>collection</em>.remove(<em>document-handle</em>, <em>data</em>)</b>
+<tt>&lt;b><em>collection</em>.remove(<em>document</em>, true)</b></tt><hr>
 
-As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+ Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+
+<hr>
+
+<tt>&lt;b><em>collection</em>.remove(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
 <b>Examples</b>
 
@@ -269,21 +287,25 @@ Delete a document with a conflict:
 ### Database Methods
 
 <a name="1ShellDocumentDbRead"></a>
-<b><em>db</em>._document(<em>document</em>)</b>
+ <hr>
 
-The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned docuement contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the <em>docuement-handle</em> and <tt>_rev</tt> the revision of the document.
+<tt>&lt;b><em>db</em>._document(<em>document</em>)</b></tt><hr>
+
+ The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document handle and <tt>_rev</tt> the revision of the document.
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
-<b><em>db</em>._document(<em>document-handle</em>)</b>
+<hr>
 
-As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+<tt>&lt;b><em>db</em>._document(<em>document-handle</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
 <b>Examples</b>
 
 
 
-Return the document:
+Returns the document:
 
     arango> db._document("1432124/3053939");
     { "_id" : "1432124/3053939", "_rev" : 3053939, "Hallo" : "World" }
@@ -295,19 +317,25 @@ Return the document:
 
 
 <a name="1ShellDocumentDbUpdate"></a>
-<b><em>db</em>._replace(<em>document</em>, <em>data</em>)</b>
+ <hr>
 
-The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+<tt>&lt;b><em>db</em>._replace(<em>document</em>, <em>data</em>)</b></tt><hr>
+
+ The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
-<b><em>db</em>._replace(<em>document</em>, <em>data</em>, true)</b>
+<hr>
 
-As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+<tt>&lt;b><em>db</em>._replace(<em>document</em>, <em>data</em>, true)</b></tt><hr>
 
-<b><em>db</em>._replace(<em>document-handle</em>, <em>data</em>)</b>
+ As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
-As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+<hr>
+
+<tt>&lt;b><em>db</em>._replace(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
 <b>Examples</b>
 
@@ -333,17 +361,23 @@ Create and update a document:
 
 
 <a name="1ShellDocumentDbDelete"></a>
-<b><em>db</em>._remove(<em>document</em>)</b>
+ <hr>
 
-Deletes a document. If there is revision mismatch, then an error is thrown.
+<tt>&lt;b><em>db</em>._remove(<em>document</em>)</b></tt><hr>
 
-<b><em>db</em>._remove(<em>document</em>, true)</b>
+ Deletes a document. If there is revision mismatch, then an error is thrown.
 
-Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+<hr>
 
-<b><em>db</em>._remove(<em>document-handle</em>, <em>data</em>)</b>
+<tt>&lt;b><em>db</em>._remove(<em>document</em>, true)</b></tt><hr>
 
-As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+ Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+
+<hr>
+
+<tt>&lt;b><em>db</em>._remove(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
 
 <b>Examples</b>
 

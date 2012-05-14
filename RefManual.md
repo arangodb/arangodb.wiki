@@ -1,9 +1,6 @@
 # ArangoDB Reference Manual
 
-<ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLineArango">Command-Line Options for the ArangoDB</a> </li><li><a href="CommandLineScheduler">Command-Line Options for Communication</a> </li><li><a href="CommandLineLogging">Command-Line Options for Logging</a> </li><li><a href="CommandLineRandom">Command-Line Options for Random Numbers</a> </li></ul>
-
-
-
+<ul><li><a href="CommandLine">Command-Line Options</a> 
   </li><li><a href="JSModules">JavaScript Modules</a> <ul><li>User Modules <ul><li><a href="JSModuleGraph">Module "graph"</a> </li></ul>
 </li><li>System Modules <ul><li><a href="JSModuleActions">Module "actions"</a> </li><li><a href="JSModuleConsole">Module "console"</a> </li><li><a href="JSModuleFs">Module "fs"</a> </li><li><a href="JSModuleInternal">Module "internal"</a> </li></ul>
 </li></ul>

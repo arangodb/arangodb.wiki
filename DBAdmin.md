@@ -35,9 +35,11 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 
 ### Configuration
 
-<b><em>collection</em>.properties()</b>
+<hr>
 
-Returns an object containing all collection properties.
+<tt>&lt;b><em>collection</em>.properties()</b></tt><hr>
+
+ Returns an object containing all collection properties.
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -45,9 +47,11 @@ Returns an object containing all collection properties.
 <ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
 
 
-<b><em>collection</em>.properties(<em>properties</em>)</b>
+<hr>
 
-Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
+<tt>&lt;b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
+
+ Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
