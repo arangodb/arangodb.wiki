@@ -15,7 +15,7 @@ ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May
 
 ## ArgangoDB's User Manuals (Version 0.5.0)
 
-<ul><li><a href="wiki/UserManual">ArangoDB's User Manual</a> {[pdf](http://www.arangodb.org/manuals/user-manual.pdf)} </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/UserManual">ArangoDB's User Manual</a> ([pdf](http://www.arangodb.org/manuals/user-manual.pdf)) </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1ArangoDBAdminManual"></a>
@@ -29,7 +29,7 @@ ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May
 
 ## ArangoDB's Developer Manuals (Version 0.5.0)
 
-<ul><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors</a> ([pdf](http://www.arangodb.org/manuals/implementor-manual.pdf)) </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors</a> {[pdf](http://www.arangodb.org/manuals/implementor-manual.pdf)} </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1HomeApi"></a>
