@@ -2,17 +2,17 @@
 
 A Graph consists of vertices and edges. The vertex collection contains the documents forming the vertices. The edge collection contains the documents forming the edges. Together both collections form a graph. Assume that the vertex collection is called <tt>vertices</tt> and the edges collection <tt>edges</tt>, then you can build a graph using the <tt>Graph</tt> constructor.
 
-    arango&gt; var Graph = require("graph").Graph;
+    arango> var Graph = require("graph").Graph;
     
-    arango&gt; g1 = new Graph("graph", "vertices", "edges");
+    arango> g1 = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
 
 
 It is possible to use different edges with the same vertices. For instance, to build a new graph with a different edge collection use
 
-    arango&gt; var Graph = require("graph").Graph;
+    arango> var Graph = require("graph").Graph;
     
-    arango&gt; g2 = new Graph("graph", "vertices", "alternativeEdges");
+    arango> g2 = new Graph("graph", "vertices", "alternativeEdges");
     Graph("vertices", "alternativeEdges")
 
 

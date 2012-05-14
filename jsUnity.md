@@ -22,7 +22,7 @@ Assume that you have a test file containing
 
 Then you can run the test suite using <tt>jsunity.runTest</tt>
 
-    arango&gt; ju.runTest("test.js");
+    arango> ju.runTest("test.js");
     2012-01-28T19:10:23Z [10671] INFO Running aqlTestSuite
     2012-01-28T19:10:23Z [10671] INFO 1 test found
     2012-01-28T19:10:23Z [10671] INFO [PASSED] testSizeOfTestCollection

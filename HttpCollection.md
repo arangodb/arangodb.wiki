@@ -88,7 +88,7 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/collection
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/collection
     { "name" : "UnitTestsCollectionBasics" }
     
     HTTP/1.1 200 OK
@@ -137,7 +137,7 @@ It is possible to specify a name instead of an identifier.
 
 Using an identifier:
 
-    &gt; curl -X DELETE --dump - http://localhost:8529/_api/collection/101711425
+    > curl -X DELETE --dump - http://localhost:8529/_api/collection/101711425
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -151,7 +151,7 @@ Using an identifier:
 
 Using a name:
 
-    &gt; curl -X DELETE --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
+    > curl -X DELETE --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -181,7 +181,7 @@ Removes all documents from the collection, but leaves the indexes intact.
 
 
 
-    &gt; curl -X PUT --dump - http://localhost:8529/_api/collection/56478340/truncate
+    > curl -X PUT --dump - http://localhost:8529/_api/collection/56478340/truncate
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -285,7 +285,7 @@ In addition to the above, the result also contains the number of documents and a
 
 Using an identifier:
 
-    &gt; curl -X GET --dump - http://localhost:8529/_api/collection/73482
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -303,7 +303,7 @@ Using an identifier:
 
 Using a name:
 
-    &gt; curl -X GET --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
+    > curl -X GET --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -321,7 +321,7 @@ Using a name:
 
 Using an identifier and requesting the number of documents:
 
-    &gt; curl -X GET --dump - http://localhost:8529/_api/collection/73482/count
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/count
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -340,7 +340,7 @@ Using an identifier and requesting the number of documents:
 
 Using an identifier and requesting the figures of the collection:
 
-    &gt; curl -X GET --dump - http://localhost:8529/_api/collection/73482/figures
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/figures
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -391,7 +391,7 @@ Returns an object with an attribute <tt>collections</tt> containing a list of al
 
 Return information about all collections:
 
-    &gt; curl -X GET --dump - http://localhost:8529/_api/collection
+    > curl -X GET --dump - http://localhost:8529/_api/collection
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -468,7 +468,7 @@ It is possible to specify a name instead of an identifier.
 
 
 
-    &gt; curl -X PUT --dump - http://localhost:8529/_api/collection/55144253/load
+    > curl -X PUT --dump - http://localhost:8529/_api/collection/55144253/load
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -512,7 +512,7 @@ If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is re
 
 
 
-    &gt; curl -X PUT --dump - http://localhost:8529/_api/collection/57765693/unload
+    > curl -X PUT --dump - http://localhost:8529/_api/collection/57765693/unload
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -563,7 +563,7 @@ If returns an object with the attributes
 
 
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/70109828/properties
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/70109828/properties
     { "waitForSync" : true }
     
     HTTP/1.1 200 OK
@@ -609,7 +609,7 @@ If returns an object with the attributes
 
 
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/59230852/rename
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/59230852/rename
     { "name" : "UnitTestsCollectionBasics2" }
     
     HTTP/1.1 200 OK

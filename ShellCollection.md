@@ -84,10 +84,10 @@ Drops a <em>collection</em> and all its indexes.
 
 Drops a collection:
 
-    arango&gt; col = db.examples;
+    arango> col = db.examples;
     [ArangoCollection 109757, "examples" (status unloaded)]
-    arango&gt; col.drop()
-    arango&gt; col;
+    arango> col.drop()
+    arango> col;
     [ArangoCollection 109757, "examples" (status deleted)]
  
 
@@ -107,14 +107,14 @@ Truncates a <em>collection</em>, removing all documents but keeping all its inde
 
 Truncates a collection:
 
-    arango&gt; col = db.examples;
+    arango> col = db.examples;
     [ArangoCollection 91022, "examples" (status new born)]
-    arango&gt; col.save({ "Hallo" : "World" });
+    arango> col.save({ "Hallo" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
-    arango&gt; col.count();
+    arango> col.count();
     1
-    arango&gt; col.truncate();
-    arango&gt; col.count();
+    arango> col.truncate();
+    arango> col.count();
     0
  
 
@@ -149,13 +149,13 @@ Note that it is not possible to change the journal size after creation.
 
 Read all properties
 
-    arango&gt; db.examples.properties()
+    arango> db.examples.properties()
     { "waitForSync" : false, "journalSize" : 33554432 }
 
 
 Change a property
 
-    arango&gt; db.examples.properties({ waitForSync : false })
+    arango> db.examples.properties({ waitForSync : false })
     { "waitForSync" : false, "journalSize" : 33554432 }
  
 
@@ -189,7 +189,7 @@ Returns an object containing all collection figures.
 </li></ul>
 
 
-    arango&gt; db.demo.figures()
+    arango> db.demo.figures()
     { "numberDatafiles" : 1, "numberAlive" : 1, "numberDead" : 1, "sizeAlive" : 24, "sizeDead" : 24, "numberDeletion" : 1 }
  
 
@@ -207,10 +207,10 @@ Loads a collection into memory.
 
 
 
-    arango&gt; col = db.example;
+    arango> col = db.example;
     [ArangoCollection 164208316, "example" (status unloading)]
-    arango&gt; col.load();
-    arango&gt; col;
+    arango> col.load();
+    arango> col;
     [ArangoCollection 164208316, "example" (status loaded)]
  
 
@@ -228,10 +228,10 @@ Starts unloading a collection into memory. Note that unloading is deferred until
 
 
 
-    arango&gt; col = db.example;
+    arango> col = db.example;
     [ArangoCollection 164208316, "example" (status loaded)]
-    arango&gt; col.unload();
-    arango&gt; col;
+    arango> col.unload();
+    arango> col;
     [ArangoCollection 164208316, "example" (status unloaded)]
  
 
@@ -249,10 +249,10 @@ Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not
 
 
 
-    arango&gt; c = db.example;
+    arango> c = db.example;
     [ArangoCollection 68519, "example" (status new born)]
-    arango&gt; c.rename("better-example");
-    arango&gt; c;
+    arango> c.rename("better-example");
+    arango> c;
     [ArangoCollection 68519, "better-example" (status new born)]
  
 
@@ -280,19 +280,19 @@ Returns the collection with the given name or null if no such collection exists.
 
 Get a collection by name:
 
-    arango&gt; db._collection("demo");
+    arango> db._collection("demo");
     [ArangoCollection 145387, "demo" (status loaded)]
 
 
 Get a collection by id:
 
-    arango&gt; db._collection(145387);
+    arango> db._collection(145387);
     [ArangoCollection 145387, "demo" (status loaded)]
 
 
 Unknown collection:
 
-    arango&gt; db._collection("unknown")
+    arango> db._collection("unknown")
     null
  
 
@@ -322,17 +322,17 @@ Creates a new collection named <em>collection-name</em>. If the collection name 
 
 With defaults:
 
-    arango&gt; c = db._create("cars");
+    arango> c = db._create("cars");
     [ArangoCollection 111137, "cars" (status loaded)]
-    arango&gt; c.properties()
+    arango> c.properties()
     { "waitForSync" : false, "journalSize" : 33554432 }
 
 
 With properties:
 
-    arango&gt; c = db._create("cars", { waitForSync : true, journalSize : 1024 * 1204 });
+    arango> c = db._create("cars", { waitForSync : true, journalSize : 1024 * 1204 });
     [ArangoCollection 96384, "cars" (status loaded)]
-    arango&gt; c.properties()
+    arango> c.properties()
     { "waitForSync" : true, "journalSize" : 1232896 }
  
 
@@ -350,9 +350,9 @@ Returns all collections of the given database.
 
 
 
-    arango&gt; db.examples.load();
-    arango&gt; var d = db.demo;
-    arango&gt; db._collections();
+    arango> db.examples.load();
+    arango> var d = db.demo;
+    arango> db._collections();
     [[ArangoCollection 96393, "examples" (status loaded)], [ArangoCollection 1407113, "demo" (status new born)]]
  
 
@@ -370,7 +370,7 @@ Returns the collection with the given <em>collection-name</em>. If no such colle
 
 
 
-    arango&gt; db.examples;
+    arango> db.examples;
     [ArangoCollection 110371, "examples" (status new born)]
  
 
@@ -398,19 +398,19 @@ Drops a collection named <em>collection-name</em> and all its indexes. No error 
 
 Drops a collection:
 
-    arango&gt; col = db.examples;
+    arango> col = db.examples;
     [ArangoCollection 109757, "examples" (status unloaded)]
-    arango&gt; db._drop(col)
-    arango&gt; col;
+    arango> db._drop(col)
+    arango> col;
     [ArangoCollection 109757, "examples" (status deleted)]
 
 
 Drops a collection identified by name:
 
-    arango&gt; col = db.examples;
+    arango> col = db.examples;
     [ArangoCollection 85198, "examples" (status new born)]
-    arango&gt; db._drop("examples");
-    arango&gt; col;
+    arango> db._drop("examples");
+    arango> col;
     [ArangoCollection 85198, "examples" (status deleted)]
  
 
@@ -438,27 +438,27 @@ Truncates a collection named <em>collection-name</em>. No error is thrown if the
 
 Truncates a collection:
 
-    arango&gt; col = db.examples;
+    arango> col = db.examples;
     [ArangoCollection 91022, "examples" (status new born)]
-    arango&gt; col.save({ "Hallo" : "World" });
+    arango> col.save({ "Hallo" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
-    arango&gt; col.count();
+    arango> col.count();
     1
-    arango&gt; db._truncate(col);
-    arango&gt; col.count();
+    arango> db._truncate(col);
+    arango> col.count();
     0
 
 
 Truncates a collection identified by name:
 
-    arango&gt; col = db.examples;
+    arango> col = db.examples;
     [ArangoCollection 91022, "examples" (status new born)]
-    arango&gt; col.save({ "Hallo" : "World" });
+    arango> col.save({ "Hallo" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
-    arango&gt; col.count();
+    arango> col.count();
     1
-    arango&gt; db._truncate("examples");
-    arango&gt; col.count();
+    arango> db._truncate("examples");
+    arango> col.count();
     0
  
 

@@ -36,7 +36,7 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 Creating a cap collection
 
-    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=1786279
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=1786279
     { "type" : "cap", "size" : 10 }
     
     HTTP/1.1 201 Created

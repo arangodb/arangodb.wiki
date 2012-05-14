@@ -55,7 +55,7 @@ When using the command line version, you can simply supply the database director
 
 
 
-    &gt; ./arango --port 8529 /tmp/vocbase
+    > ./arango --port 8529 /tmp/vocbase
     2011-12-05T09:58:31Z  [2690] INFO ArangoDB (version 1 (9711)) is ready for business
     2011-12-05T09:58:31Z  [2690] INFO HTTP client port: 8529
     2011-12-05T09:58:31Z  [2690] INFO HTTP admin port: localhost:8530

@@ -41,12 +41,12 @@ Note that this does not imply any restriction of the number of revisions of docu
 
 Restrict the number of document to at most 10 documents:
 
-    arango&gt; db.examples.ensureCapConstraint(10);
+    arango> db.examples.ensureCapConstraint(10);
     { "id" : "147879/934311", "type" : "cap", "size" : 10, "isNewlyCreated" : true }
     
-    arango&gt; for (var i = 0;  i &lt; 20;  ++i) { var d = db.examples.save( { n : i } ); }
+    arango> for (var i = 0;  i &lt; 20;  ++i) { var d = db.examples.save( { n : i } ); }
     
-    arango&gt; db.examples.count();
+    arango> db.examples.count();
     10
  
 

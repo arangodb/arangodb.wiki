@@ -55,7 +55,7 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 Limit the amount of documents using
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/all
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/all
     { "collection" : "4421689145", "skip" : 2900, "limit" : 2 }
     
     HTTP/1.1 201 Created
@@ -117,7 +117,7 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 Matching an attribute:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
     { "collection" : "3179705695", "example" : [ { "i" : 1 } ] }
     
     HTTP/1.1 201 Created
@@ -139,7 +139,7 @@ Matching an attribute:
 
 Matching an attribute which is a sub-document:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
     { "collection" : "3179705695", "example" : [ { "a" : { "j" : 1 } } ] }
     
     HTTP/1.1 201 Created
@@ -158,7 +158,7 @@ Matching an attribute which is a sub-document:
 
 Matching an attribute within a sub-document:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
     { "collection" : "3179705695", "example" : [ "a.j", 1 ] }
     
     HTTP/1.1 201 Created
@@ -212,7 +212,7 @@ Returns a result containing the document or <tt>HTTP 404</tt> if no document mat
 
 If a matching document was found:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/first-example
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/first-example
     { "collection" : "666351134", "example" : [ "a.j", 1, "a.k", 1 ] }
     
     HTTP/1.1 200 OK
@@ -227,7 +227,7 @@ If a matching document was found:
 
 If no document was found:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/first-example
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/first-example
     { "collection" : "666351134", "example" : [ "a.j", 1, "a.k", 2 ] }
     
     HTTP/1.1 404 Not Found
@@ -288,7 +288,7 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 Without distance:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
     { "collection" : "11172897562", "latitude" : 0, "longitude" : 0, "skip" : 1, "limit" : 2 }
     
     HTTP/1.1 201 Created
@@ -316,7 +316,7 @@ Without distance:
 
 With distance:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/near
     { "collection" : "11182465818", "latitude" : 0, "longitude" : 0, "limit" : 2, "distance" : "distance" }
     
     HTTP/1.1 201 Created
@@ -394,7 +394,7 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 Without distance:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
     { "collection" : "2076584128", "latitude" : 0, "longitude" : 0, "skip" : 1, "radius" : 1111950 }
     
     HTTP/1.1 201 Created
@@ -432,7 +432,7 @@ Without distance:
 
 With distance:
 
-    &gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/within
     { "collection" : "2086152384", "latitude" : 0, "longitude" : 0, "distance" : "distance", "radius" : 1111950 }
     
     HTTP/1.1 201 Created

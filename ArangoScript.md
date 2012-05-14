@@ -16,7 +16,7 @@ Advanced topics are
 
 All documents are stored in collections. All collections are stored in a database.
 
-    arango&gt; db;
+    arango> db;
     [vocbase at "/var/lib/arango"]
 
 
@@ -24,46 +24,46 @@ Printing the <tt>db</tt> variable will show you the location, where the datafile
 
 Creating a collection is simple. It will automatically be created when accessing the members of the <tt>db</tt>.
 
-    arango&gt; db.names;
+    arango> db.names;
     [new born collection "names"]
 
 
 If the collections does not exists, it is called a new-born. No file has been created so far. If you access the collection, then the directory and corresponding files will be created.
 
-    arango&gt; db.names.count();
+    arango> db.names.count();
     0
     
-    arango&gt; db.names;
+    arango> db.names;
     [collection "names"]
 
 
 If you restart the server and access the collection again, it will now show as "unloaded".
 
-    arango&gt; db.names;
+    arango> db.names;
     [unloaded collection "names"]
     
-    arango&gt; db.names.count();
+    arango> db.names.count();
     0
     
-    arango&gt; db.names;
+    arango> db.names;
     [collection "names"]
 
 
 In order to create new documents in a collection, use the <tt>save</tt> operator.
 
-    arango&gt; db.names.save( { name : "Meier", first_name : "Hugo", age : 30 } );
+    arango> db.names.save( { name : "Meier", first_name : "Hugo", age : 30 } );
     "144723:1935857"
     
-    arango&gt; db.names.save( { name : "Meier", first_name : "Egon", age : 29 } );
+    arango> db.names.save( { name : "Meier", first_name : "Egon", age : 29 } );
     "144723:2001393"
     
-    arango&gt; db.names.save( { name : "Meier", first_name : "Meier", age : 51 } );
+    arango> db.names.save( { name : "Meier", first_name : "Meier", age : 51 } );
     "144723:2066929"
 
 
 In order to select all elements of a collection, one can use the <tt>all</tt> operator.
 
-    arango&gt; db.names.all();
+    arango> db.names.all();
     { "age" : 29, "name" : "Meier", "first_name" : "Egon", "_id" : "144723:2001393" }
     { "age" : 51, "name" : "Meier", "first_name" : "Meier", "_id" : "144723:2066929" }
     { "age" : 30, "name" : "Meier", "first_name" : "Hugo", "_id" : "144723:1935857" }
@@ -71,9 +71,9 @@ In order to select all elements of a collection, one can use the <tt>all</tt> op
 
 This will select all documents and prints the first 20 documents. If there are more than 20 documents, then <tt>...more results...</tt> is printed and you can use the variable <tt>it</tt> to access the next 20 document.
 
-    arango&gt; for (i = 0;  i &lt; 30;  ++i) { db.examples.save({ name : "Name" + i, first_name : "Yes", age : i }) }
+    arango> for (i = 0;  i &lt; 30;  ++i) { db.examples.save({ name : "Name" + i, first_name : "Yes", age : i }) }
     
-    arango&gt; db.examples.all();
+    arango> db.examples.all();
     { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
     { "age" : 8, "name" : "Name8", "first_name" : "Yes", "_id" : "9496015:11519861" }
     .
@@ -82,7 +82,7 @@ This will select all documents and prints the first 20 documents. If there are m
     { "age" : 7, "name" : "Name7", "first_name" : "Yes", "_id" : "9496015:11454325" }
     ...more results...
     
-    arango&gt; it;
+    arango> it;
     { "age" : 5, "name" : "Name5", "first_name" : "Yes", "_id" : "9496015:11323253" }
     { "age" : 26, "name" : "Name26", "first_name" : "Yes", "_id" : "9496015:12699509" }
     .
@@ -95,9 +95,9 @@ In the above examples <tt>db.examples.all()</tt> defines a query. Printing that 
 
 A query can also be executed using <tt>hasNext</tt> and <tt>next</tt>.
 
-    avoado&gt; var cursor = db.examples.limit(3);
+    avoado> var cursor = db.examples.limit(3);
     
-    avoado&gt; for (var i = 0;  cursor.hasNext();  ++i) { print(i + ": " + toJson(cursor.next())); }
+    avoado> for (var i = 0;  cursor.hasNext();  ++i) { print(i + ": " + toJson(cursor.next())); }
     0: { "age" : 2, "name" : "Name2", "first_name" : "Yes", "_id" : "9496015:11126645" }
     1: { "age" : 8, "name" : "Name8", "first_name" : "Yes", "_id" : "9496015:11519861" }
     2: { "age" : 6, "name" : "Name6", "first_name" : "Yes", "_id" : "9496015:11388789" }

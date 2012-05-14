@@ -97,7 +97,7 @@ If you are implementing a client api then you should use the path <tt>/_api/docu
 
 Create an edge:
 
-    &gt; curl --data @- -X POST --dump - http://localhost:8529/edge?collection=7848004&from=7848004/9289796&to=7848004/9355332
+    > curl --data @- -X POST --dump - http://localhost:8529/edge?collection=7848004&from=7848004/9289796&to=7848004/9355332
     { "e" : 1 }
     
     HTTP/1.1 201 Created
@@ -114,7 +114,7 @@ Create an edge:
 
 Read an edge:
 
-    &gt; curl -X GET --dump - http://localhost:8529/edge/7848004/9683012
+    > curl -X GET --dump - http://localhost:8529/edge/7848004/9683012
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -198,7 +198,7 @@ Returns the list of edges starting in the vertex identified by <em>vertex-handle
 
 Any direction
 
-    &gt; curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164
+    > curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -233,7 +233,7 @@ Any direction
 
 In edges
 
-    &gt; curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164&direction=in
+    > curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164&direction=in
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -255,7 +255,7 @@ In edges
 
 Out edges
 
-    &gt; curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164&direction=out
+    > curl -X GET --dump - http://localhost:8529/edges/17501660?vertex=17501660/18419164&direction=out
     
     HTTP/1.1 200 OK
     content-type: application/json

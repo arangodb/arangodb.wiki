@@ -343,7 +343,7 @@ Comparison (or relational) operators compare two operands. They can be used with
 
 The following comparison operators are supported:
 
-<ul><li><tt>==</tt> equality</li><li><tt>!=</tt> inequality</li><li><tt>&lt;</tt> less than</li><li><tt>&lt;=</tt> less or equal</li><li><tt>&gt;</tt> greater than</li><li><tt>&gt;=</tt> greater or equal</li><li><tt>in</tt> test if a value is contained in a list</li></ul>
+<ul><li><tt>==</tt> equality</li><li><tt>!=</tt> inequality</li><li><tt>&lt;</tt> less than</li><li><tt>&lt;=</tt> less or equal</li><li><tt>></tt> greater than</li><li><tt>>=</tt> greater or equal</li><li><tt>in</tt> test if a value is contained in a list</li></ul>
 
 
 The <tt>in</tt> operator expects the second operand to be of type list. All other operators accept any data types for the first and second operands.
@@ -361,7 +361,7 @@ The following logical operators are supported:
 <ul><li><tt>&&</tt> logical and operator</li><li><tt>||</tt> logical or operator</li><li><tt>!</tt> logical not/negation operator</li></ul>
 
 
-    u.age &gt; 15 && u.address.city != ""
+    u.age > 15 && u.address.city != ""
     true || false
     !u.isInvalid
 
@@ -402,7 +402,7 @@ AQL also supports a ternary operator that can be used for conditional evaluation
 
 Example:
 
-    u.age &gt; 15 || u.active == true ? u.userId : null
+    u.age > 15 || u.active == true ? u.userId : null
 
 
 <a name="1AQLOperatorsPrecedence"></a>
@@ -411,7 +411,7 @@ Example:
 
 The operator precedence in AQL is as follows (lowest precedence first):
 
-<ul><li><tt>? :</tt> ternary operator</li><li><tt>||</tt> logical or</li><li><tt>&&</tt> logical and</li><li><tt>==</tt>, <tt>!=</tt> equality and inequality</li><li><tt>in</tt> in operator</li><li><tt>&lt;</tt>, <tt>&lt;=</tt>, <tt>&gt;=</tt>, <tt>&gt;</tt> less than, less equal, greater equal, greater than</li><li><tt>+</tt>, <tt>-</tt> addition, subtraction</li><li><tt>*</tt>, <tt>/</tt>, <tt>%</tt> multiplication, division, modulus</li><li><tt>!</tt>, <tt>+</tt>, <tt>-</tt> logical negation, unary plus, unary minus</li><li><tt>[*]</tt> expansion</li><li><tt>()</tt> function call</li><li><tt>.</tt> member access</li><li><tt>[]</tt> indexed value access</li></ul>
+<ul><li><tt>? :</tt> ternary operator</li><li><tt>||</tt> logical or</li><li><tt>&&</tt> logical and</li><li><tt>==</tt>, <tt>!=</tt> equality and inequality</li><li><tt>in</tt> in operator</li><li><tt>&lt;</tt>, <tt>&lt;=</tt>, <tt>>=</tt>, <tt>></tt> less than, less equal, greater equal, greater than</li><li><tt>+</tt>, <tt>-</tt> addition, subtraction</li><li><tt>*</tt>, <tt>/</tt>, <tt>%</tt> multiplication, division, modulus</li><li><tt>!</tt>, <tt>+</tt>, <tt>-</tt> logical negation, unary plus, unary minus</li><li><tt>[*]</tt> expansion</li><li><tt>()</tt> function call</li><li><tt>.</tt> member access</li><li><tt>[]</tt> indexed value access</li></ul>
 
 
 Parentheses (<tt>(</tt> and <tt>)</tt>) can be used to enforce a different evaluation order.
@@ -618,7 +618,7 @@ The <tt>LET</tt> statement can be used to assign an arbitrary value to a variabl
 
     FOR u IN users
       LET numRecommendations = LENGTH(u.recommendations)
-      RETURN { "user" : u, "numRecommendations" : numRecommendations, "isPowerUser" : numRecommendations &gt;= 10 } 
+      RETURN { "user" : u, "numRecommendations" : numRecommendations, "isPowerUser" : numRecommendations >= 10 } 
 
 
 In the above example, the computation of the number of recommendations is factored out using a <tt>LET</tt> statement, thus avoiding computing the value twice in the <tt>RETURN</tt> statement.

@@ -92,7 +92,7 @@ All other attributes are type-dependent.
 
 
 
-    &gt; curl -X GET --dump - http://localhost:8529/_api/index/117843216/0
+    > curl -X GET --dump - http://localhost:8529/_api/index/117843216/0
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -134,7 +134,7 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 Creating an unique constraint:
 
-    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/102901008
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/102901008
     { "type" : "hash", "unique" : true, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -156,7 +156,7 @@ Creating an unique constraint:
 
 Creating a hash index:
 
-    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/105981200
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/105981200
     { "type" : "hash", "unique" : false, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -178,7 +178,7 @@ Creating a hash index:
 
 Creating a skip-list:
 
-    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/109061392
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/109061392
     { "type" : "skiplist", "unique" : false, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -200,7 +200,7 @@ Creating a skip-list:
 
 Creating a unique skip-list:
 
-    &gt; curl --data @- -X POST --dump - http://localhost:8529/_api/index/112141584
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/112141584
     { "type" : "skiplist", "unique" : true, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -238,7 +238,7 @@ Deletes an index with <em>index-handle</em>.
 
 
 
-    &gt; curl -X DELETE --dump - http://localhost:8529/_api/index/180506809/181424313
+    > curl -X DELETE --dump - http://localhost:8529/_api/index/180506809/181424313
     
     HTTP/1.1 200 OK
     content-type: application/json
@@ -270,7 +270,7 @@ Returns an object with an attribute <tt>indexes</tt> containing a list of all in
 
 Return information about all indexes:
 
-    &gt; curl -X GET --dump - http://localhost:8529/_api/index?collection=115221776
+    > curl -X GET --dump - http://localhost:8529/_api/index?collection=115221776
     
     HTTP/1.1 200 OK
     content-type: application/json
