@@ -251,6 +251,11 @@ List elements can be any legal <tt>expression</tt> values. Nesting of lists is s
     [ [ "fox", "marshal" ] ] 
 
 
+Individual list values can later be accesses by their positions using the <tt>[]</tt> accessor. The position of the accessed element must be a numeric value. Positions start at 0.
+
+    u.friends[2]
+
+
 <a name="1AqlCompoundDocuments"></a>
 
 #### Documents
@@ -271,6 +276,12 @@ Any valid expression can be used as an attribute value. That also means nested d
     { name : "Peter" }
     { "name" : "Vanessa", "age" : 15 }
     { "name" : "John", likes : [ "Swimming", "Skiing" ], "address" : { "street" : "Cucumber lane", "zip" : "94242" } }
+
+
+Individual document attributes can later be accesses by their names using the <tt>.</tt> accessor. If a non-existing attribute is accessed, the result is <tt>null</tt>.
+
+    u.address.city.name
+    u.friends[0].name.first
 
 
 <a name="1AqlParameter"></a>
@@ -518,7 +529,7 @@ The operator precedence in AQL is as follows (lowest precedence first):
 <ul><li><tt>? :</tt> ternary operator</li><li><tt>||</tt> logical or</li><li><tt>&&</tt> logical and</li><li><tt>==</tt>, <tt>!=</tt> equality and inequality</li><li><tt>in</tt> in operator</li><li><tt>&lt;</tt>, <tt>&lt;=</tt>, <tt>>=</tt>, <tt>></tt> less than, less equal, greater equal, greater than</li><li><tt>+</tt>, <tt>-</tt> addition, subtraction</li><li><tt>*</tt>, <tt>/</tt>, <tt>%</tt> multiplication, division, modulus</li><li><tt>!</tt>, <tt>+</tt>, <tt>-</tt> logical negation, unary plus, unary minus</li><li><tt>[*]</tt> expansion</li><li><tt>()</tt> function call</li><li><tt>.</tt> member access</li><li><tt>[]</tt> indexed value access</li></ul>
 
 
-Parentheses (<tt>(</tt> and <tt>)</tt>) can be used to enforce a different evaluation order.
+The parentheses <tt>(</tt> and <tt>)</tt> can be used to enforce a different operator evaluation order.
 
 <a name="1AqlFunctions"></a>
 
@@ -787,8 +798,10 @@ Note: the <tt>COLLECT</tt> statement eliminates all local variables in the curre
 
 Whereever an expression is allowed in AQL, a subquery can be placed. A subquery is a query part that can introduce its own local variables without affecting variables and values in its outer scope(s).
 
+It is required that subqueries be put inside parentheses <tt>(</tt> and <tt>)</tt> to explicitly mark their start and end points:
+
     FOR u IN users
-      LET recommendations = 
+      LET recommendations = ( 
         FOR r IN recommendations
           FILTER u.id == r.userId
           SORT u.rank DESC
@@ -806,13 +819,15 @@ Whereever an expression is allowed in AQL, a subquery can be placed. A subquery 
       ) }
 
 
+Subqueries might also include other subqueries themselves.
+
 <a name="1AqlExpansion"></a>
 
 ### Variable expansion
 
-In order to access a named attribute from all elements in a list easily, AQL offers the shortcut operator <tt>[*]</tt> for variable expansion.
+In order to access a named attribute from all elements in a list easily, AQL offers the shortcut operator <tt>[\*]</tt> for variable expansion.
 
-Using the <tt>[*]</tt> operator with a variable will iterate over all elements in the variable thus allowing to access a particular attribute of each element. It is required that the expanded variable is a list. The result of the <tt>[*]</tt> operator is again a list.
+Using the <tt>[\*]</tt> operator with a variable will iterate over all elements in the variable thus allowing to access a particular attribute of each element. It is required that the expanded variable is a list. The result of the <tt>[\*]</tt> operator is again a list.
 
     FOR u IN users
       RETURN { "user" : u, "friendNames" : u.friends[*].name }
