@@ -2,7 +2,7 @@
 
 <hr>
 
-<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
+<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlOperations">High-level operations</a> <ul><li><a href="Aql#wiki-1AqlOperationFor">FOR</a> </li><li><a href="Aql#wiki-1AqlOperationReturn">RETURN</a> </li><li><a href="Aql#wiki-1AqlOperationFilter">FILTER</a> </li><li><a href="Aql#wiki-1AqlOperationSort">SORT</a> </li><li><a href="Aql#wiki-1AqlOperationLimit">LIMIT</a> </li><li><a href="Aql#wiki-1AqlOperationLet">LET</a> </li><li><a href="Aql#wiki-1AqlOperationCollect">COLLECT</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlAdvanced">Advanced features</a> <ul><li><a href="Aql#wiki-1AqlSubqueries">Subqueries</a> </li><li><a href="Aql#wiki-1AqlExpansion">Variable expansion</a> </li></ul>
 </li></ul>
@@ -35,20 +35,34 @@ AQL currently supports reading data only. That means you can use the language to
 
 ### Result sets
 
-The result of an AQL query is a list of values. The individual values in the result list may or may not have a homogenuous structure. For example, when querying data from a collection, it is possible that the individual documents in the collections have different attributes. If the documents are returned by the query without modification, then the query result will also have an inhomogenous structure:
+The result of an AQL query is a list of values. The individual values in the result list may or may not have a homogenuous structure, depending on what is actually queried.
+
+For example, when returning data from a collection with inhomogenuous documents (the individual documents in the collection have different attribute names) without modification, the result values will as well have an inhomogenuous structure. Each result value itself is a document:
 
     FOR u IN users
       RETURN u
     
-    [ { "id" : 1, "name" : "John", "active" : false }, { "age" : 32, "id" : 2, "name" : "Vanessa" }, { "friends" : [ "John", "Vanessa" ], "id" : 3, "name" : "Amy" } ]
+    [ { "id" : 1, "name" : "John", "active" : false }, 
+      { "age" : 32, "id" : 2, "name" : "Vanessa" }, 
+      { "friends" : [ "John", "Vanessa" ], "id" : 3, "name" : "Amy" } ]
  
 
-However, if a fixed set of attributes is queried, then the query result will have a homogenuous structure:
+However, if a fixed set of attributes from the collection is queried, then the query result values will have a homogenuous structure. Each result value is still a document:
 
     FOR u IN users
       RETURN { "id" : u.id, "name" : u.name }
     
-    [ { "id" : 1, "name" : "John" }, { "id" : 2, "name" : "Vanessa" }, { "id" : 3, "name" : "Amy" } ]
+    [ { "id" : 1, "name" : "John" }, 
+      { "id" : 2, "name" : "Vanessa" }, 
+      { "id" : 3, "name" : "Amy" } ]
+ 
+
+It is also possible to query just scalar values. In this case, the result set is a list of scalars, and each result value is a scalar value:
+
+    FOR u IN users
+      RETURN u.id
+    
+    [ 1, 2, 3 ]
  
 
 If a query does not produce any results because no matching data can be found, it will produce an empty result list:
@@ -66,6 +80,8 @@ If a query passes the parsing stage, all collections referenced in the query wil
 
 Executing a query might also produce run-time errors under some circumstances that cannot be predicted from inspecting the query text alone. This is because queries might use data from collections that might also be inhomogenuous. Some examples that will cause run-time errors are:<ul><li>division by zero: will be triggered when an attempt is made to use the value 0 as the divisor in an arithmetic division or modulus operation</li><li>invalid operands for arithmetic operations: will be triggered when an attempt is made to use any non-numeric values as operands in arithmetic operations. This includes unary (unary minus, unary plus) and binary operations (plus, minus, multiplication, division, and modulus)</li><li>invalid operands for logical operations: will be triggered when an attempt is made to use any non-boolean values as operand(s) in logical operations. This includes unary (logical not/negation), binary (logical and, logical or), and the ternary operators.</li></ul>
 
+
+Please refer to the <a href="ArangoErrors">Error codes and meanings</a> page for a list of error codes and meanings.
 
 <a name="1AqlBasics"></a>
 
@@ -272,7 +288,7 @@ The syntax for bind parameters is <tt>@name</tt> where <tt>name</tt> is the actu
       RETURN u
  
 
-Bind parameter names must start with any of the letters <tt>a</tt> to <tt>z</tt> (both in lower and upper case) and can be followed by any letter or numeric digit or the underscore symbol.
+Bind parameter names must start with any of the letters <tt>a</tt> to <tt>z</tt> (both in lower and upper case) or a digit (<tt>0</tt> to <tt>9</tt>), and can be followed by any letter, digit, or the underscore symbol.
 
 A special type of bind parameter exists for injecting collection names. This type of bind parameter has a name prefixed with an additional <tt>@</tt> symbol (thus when using the bind parameter in a query, two <tt>@</tt> symbols must be used.
 
@@ -423,6 +439,17 @@ The <tt>in</tt> operator expects the second operand to be of type list. All othe
 
 Each of the comparison operators returns a boolean value if the comparison can be evaluated and returns <tt>true</tt> if the comparison evaluates to true, and <tt>false</tt> otherwise.
 
+Some examples for comparison operations in AQL:
+
+    1 > 0
+    true != null
+    45 <= "yikes!"
+    65 != "65"
+    65 == 65
+    1.23 < 1.32
+    1.5 IN [ 2, 3, 1.5 ]
+
+
 <a name="1AqlOperatorsLogical"></a>
 
 #### Logical operators
@@ -433,6 +460,8 @@ The following logical operators are supported:
 
 <ul><li><tt>&&</tt> logical and operator</li><li><tt>||</tt> logical or operator</li><li><tt>!</tt> logical not/negation operator</li></ul>
 
+
+Some examples for logical operations in AQL:
 
     u.age > 15 && u.address.city != ""
     true || false
@@ -457,6 +486,8 @@ AQL supports the following arithmetic operators:
 These operators work with numeric operands only. Invoking any of the operators with non-numeric operands will result in an error. An error will also be raised for some other edge cases as division by zero, numeric over- or underflow etc. If both operands are numeric and the computation result is also valid, the result will be returned as a numeric value.
 
 The unary plus and unary minus are supported as well.
+
+Some example arithmetic operations:
 
     1 + 1
     33 - 99
