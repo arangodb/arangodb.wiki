@@ -1,27 +1,6 @@
 # ArangoDB Reference Manual
 
-<ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
-</li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoHttpPort">server.http-port</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoAdminPort">server.admin-port</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-drop</a> </li></ul>
-</li><li><a href="CommandLine#wiki-1CommandLineLoggingInc">Command-Line Options for Logging</a> <ul><li><a href="CommandLineLogging#wiki-1CommandLineLoggingGeneral">General Logging Options</a> <ul><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogFile">log.file</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogSeverity">log.severity</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogSyslog">log.syslog</a> </li></ul>
-</li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingHuman">Human Readable Logging</a> <ul><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogLevel">log.level</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogLineNumber">log.line-number</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogPrefix">log.prefix</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogThread">log.thread</a> </li></ul>
-</li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingMachine">Maschine Readable Logging</a> <ul><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogApplication">log.application</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogFacility">log.facility</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogFormat">log.format</a> </li><li><a href="CommandLineLogging#wiki-1CommandLineLoggingLogHostName">log.hostname</a> </li></ul>
-</li></ul>
-
-
-
-  </li><li><a href="CommandLine#wiki-1CommandLineSchedulerInc">Command-Line Options for Communication</a> <ul><li><a href="CommandLineScheduler#wiki-1CommandLineSchedulerThreads">scheduler.threads</a> </li><li><a href="CommandLineScheduler#wiki-1CommandLineSchedulerBackend">scheduler.backend</a> </li><li><a href="CommandLineScheduler#wiki-1CommandLineSchedulerShowIoBackends">show-io-backends</a> </li></ul>
-
-
-
-  </li><li><a href="CommandLine#wiki-1CommandLineRandomInc">Command-Line Options for Random Numbers</a> <ul><li><a href="CommandLineRandom#wiki-1CommandLineRandomGenerator">random.generator</a> </li><li><a href="CommandLineRandom#wiki-1CommandLineRandomGenerator">random.no-seed</a> </li></ul>
-
-
-
-  </li></ul>
-</li></ul>
-
-
-
+<ul><li><a href="CommandLine">Command-Line Options</a> 
   </li><li><a href="JSModules">JavaScript Modules</a> <ul><li>User Modules <ul><li><a href="JSModuleGraph">Module "graph"</a> </li></ul>
 </li><li>System Modules <ul><li><a href="JSModuleActions">Module "actions"</a> </li><li><a href="JSModuleConsole">Module "console"</a> </li><li><a href="JSModuleFs">Module "fs"</a> </li><li><a href="JSModuleInternal">Module "internal"</a> </li></ul>
 </li></ul>
