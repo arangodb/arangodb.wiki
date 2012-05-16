@@ -223,11 +223,20 @@ AQL supports the usage of bind parameters, thus allowing to separate the query t
 
 Using bind parameters, the meaning of an existing query cannot be changed. Bind parameters can be used everywhere in a query where literals can be used.
 
-The syntax for bind parameters is <tt>@name</tt> where <tt>name</tt> is the actual parameter name. The bind parameter values need to be passed when the query is executed, but not as part of the query text but in a separate data structure.
+The syntax for bind parameters is <tt>@name</tt> where <tt>name</tt> is the actual parameter name. The bind parameter values need to be passed along with the query when it is executed, but not as part of the query text itself. Please refer to the <a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> manual section for information about how to pass the bind parameter values to the server.
 
     FOR u IN users
       FILTER u.id == @id && u.name == @name
       RETURN u
+ 
+
+Bind parameter names must start with any of the letters <tt>a</tt> to <tt>z</tt> (both in lower and upper case) and can be followed by any letter or numeric digit or the underscore symbol.
+
+A special type of bind parameter exists for injecting collection names. This type of bind parameter has a name prefixed with an additional <tt>@</tt> symbol (thus when using the bind parameter in a query, two <tt>@</tt> symbols must be used.
+
+    FOR u IN @@collection
+      FILTER u.active == true
+        RETURN u
  
 
 <a name="1AqlTypeOrder"></a>
