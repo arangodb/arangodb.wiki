@@ -1,0 +1,63 @@
+# ArangoDB Importer
+
+This manual describes the ArangoDB importer <tt>arangoimp</tt>, which can be used for bulk imports.
+
+<hr>
+
+<ul><li><a href="ImpManualBasics">ArangoDB Importer</a> <ul><li><a href="ImpManualBasics#wiki-1ImpManualBasicsJson">Importing JSON-encoded Data</a> </li><li><a href="ImpManualBasics#wiki-1ImpManualBasicsCsv">Importing CSV Data</a> </li></ul>
+</li></ul>
+
+
+
+<hr>
+
+ The most convenient method to import a lot of data into AvocadoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
+
+Let's assume you want to import user records into an existing collection named "users" on the server.
+
+<a name="1ImpManualBasicsJson"></a>
+
+## Importing JSON-encoded Data
+
+Let's further assume the import at hand is encoded in JSON. We'll be using these example user records to import:
+
+    { "name" : { "first" : "John", "last" : "Connor" }, "active" : true, "age" : 25, "likes" : [ "swimming"] }
+    { "name" : { "first" : "Jim", "last" : "O'Brady" }, "age" : 19, "likes" : [ "hiking", "singing" ] }
+    { "name" : { "first" : "Lisa", "last" : "Jones" }, "dob" : "1981-04-09", "likes" : [ "running" ] }
+
+
+To import these records, all you need to do is to put them into a file (with one line for each record to import) and run the following command:
+
+<tt>arangoimp --file "data.json" --type json --collection "users"</tt>
+
+This will transfer the data to the server, import the records, and print a status summary.
+
+As the import file already contains the data in JSON format, attribute names and data types are fully preserved. As can be seen in the example data, there is no need for all data records to have the same attribute names or types. Records can be homogenous.
+
+<a name="1ImpManualBasicsCsv"></a>
+
+## Importing CSV Data
+
+<tt>arangoimp</tt> also offers the possibility to import data from CSV files. This comes handy when the data at hand is in CSV format already and you don't want to spend time converting them to JSON for the import.
+
+To import data from a CSV file, make sure your file contains the attribute names in the first row. All the following lines in the file will be interpreted as data records and will be imported.
+
+The CSV import requires the data to have a homogenuous struct. All records must have exactly the same amount of columns as there are headers.
+
+The cell values can have different data types though. If a cell does not have any value, it can be left empty in the file. These values will not be imported so the attributes will not "be there" in document created. Values enclosed in quotes will be imported as strings, so to import numeric values, boolean values or the null value, don't enclose the value into the quotes in your file.
+
+We'll be using the following import for the CSV import:
+
+    "first","name","age","active","dob"
+    "John","Connor",25,true,
+    "Jim","O'Brady",19,,
+    "Lisa","Jones",,,"1981-04-09"
+
+
+The command line to execute the import then is:
+
+<tt>arangoimp --file "data.csv" --type csv --collection "users"</tt>
+
+Note that the quote and separator characters can be adjusted via the <em>--quote</em> and <em>--separator</em> arguments when invoking avocimp. 
+
+
