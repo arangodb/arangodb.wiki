@@ -1,6 +1,7 @@
 # ArangoDB's DBA Manual
 
-<ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> </li></ul>
+<ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsDurability">Mostly Memory/Durability</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsMvcc">AppendOnly/MVCC</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfig">Configuration</a> </li></ul>
+</li></ul>
 
 
 

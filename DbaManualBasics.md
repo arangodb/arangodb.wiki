@@ -2,11 +2,75 @@
 
 <hr>
 
-<ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> </li></ul>
+<ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsDurability">Mostly Memory/Durability</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsMvcc">AppendOnly/MVCC</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfig">Configuration</a> </li></ul>
+</li></ul>
 
 
 
 <hr>
+
+ 
+
+<a name="1DbaManualBasicsDurability"></a>
+
+## Mostly Memory/Durability
+
+Database documents are stored in memory-mapped files. Per default, these memory-mapped files are synced frequently - storing all documents securely at once (durability).
+
+<a name="1DbaManualBasicsMvcc"></a>
+
+## AppendOnly/MVCC
+
+Instead of overwriting existing documents, a completely new version of the document is generated. The two benefits are:
+
+<ul><li>Objects can be stored coherently and compactly in the main memory.</li><li>Objects are preserved-isolated writing and reading transactions allow accessing these objects for parallel operations.</li></ul>
+
+
+The system collects obsolete versions as garbage, recognizing them as forsaken. Garbage collection is asynchronous and runs parallel to other processes.
+
+<a name="1DbaManualBasicsConfig"></a>
+
+## Configuration
+
+<hr>
+
+<tt>&lt;b><em>collection</em>.properties()</b></tt><hr>
+
+ Returns an object containing all collection properties.
+
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
+
+
+<ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
+
+
+<hr>
+
+<tt>&lt;b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
+
+ Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
+
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
+
+
+Note that it is not possible to change the journal size after creation.
+
+<b>Examples</b>
+
+
+
+Read all properties
+
+    arango> db.examples.properties()
+    { "waitForSync" : false, "journalSize" : 33554432 }
+
+
+Change a property
+
+    arango> db.examples.properties({ waitForSync : false })
+    { "waitForSync" : false, "journalSize" : 33554432 }
+ 
+
 
  
 
