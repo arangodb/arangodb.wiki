@@ -6,7 +6,7 @@ If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt>
 
 <hr>
 
-<ul><li><a href="SimpleQueries">Simple Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray</a> </li></ul>
+<ul><li><a href="SimpleQueries">Simple Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryRange">collection.range</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryNear">collection.near</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">collection.within</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">collection.geo</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryLimit">query.limit</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip">query.skip</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesCursor">Sequential Access and Cursors</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext">query.hasNext</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext">query.next</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryDispose">query.dispose</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount">query.count</a> </li></ul>
@@ -69,7 +69,7 @@ You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the r
 
 An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute. If you use
 
-<tt>{ a : { c : 1 }}</tt>
+<tt>{ a : { c : 1 } }</tt>
 
 as example, then you will find all documents, such that the attribute <tt>a</tt> contains a document of the form <tt>{c : 1 }</tt>. E.g., the document
 
@@ -77,7 +77,7 @@ as example, then you will find all documents, such that the attribute <tt>a</tt>
 
 will match, but the document
 
-<tt>{ a : { c : 1, b : 1 }}</tt>
+<tt>{ a : { c : 1, b : 1 } }</tt>
 
 will not.
 
@@ -89,7 +89,7 @@ then you will find all documents, which contain a sub-document in <tt>a</tt> tha
 
 <tt>{ a : { c : 1 }, b : 1 }</tt> and
 
-<tt>{ a : { c : 1, b : 1 }}</tt>
+<tt>{ a : { c : 1, b : 1 } }</tt>
 
 will match.
 
@@ -137,7 +137,7 @@ Use <tt>next</tt> to loop over all documents:
 
 <tt>&lt;b><em>collection</em>.firstExample(<em>example</em>)</b></tt><hr>
 
- Returns the a document of a collection that match the specified example or <tt>null</tt>. The example must be specified as paths and values. See <a href="group#wiki-#wiki-SimpleQuery#wiki-1gad5400b47defbb181e306315ba94bb918">JSF_ArangoCollection_prototype_byExample</a> for details.
+ Returns the a document of a collection that match the specified example or <tt>null</tt>. The example must be specified as paths and values. See <tt>byExample</tt> for details.
 
 <hr>
 
@@ -151,6 +151,34 @@ Use <tt>next</tt> to loop over all documents:
 
     arango> db.users.firstExample("name", 1237);
     { "_id" : "100225/83049373", "_rev" : 83049373, "name" : 1237 }
+  
+
+
+
+
+<a name="1SimpleQueryRange"></a>
+ <hr>
+
+<tt>&lt;b><em>collection</em>.range(<em>attribute</em>, <em>left</em>, <em>right</em>)</b></tt><hr>
+
+ Selects all documents of a collection such that the <em>attribute</em> is greater or equal than <em>left</em> and strictly less than <em>right</em>.
+
+You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
+
+An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
+
+<b>Examples</b>
+
+
+
+Use <tt>toArray</tt> to get all documents at once:
+
+    arangod> l = db.skip.range("age", 10, 13).toArray();
+    [
+      { "_id" : "2097590/4260278", "_rev" : 4260278, "age" : 10 },
+      { "_id" : "2097590/4325814", "_rev" : 4325814, "age" : 11 }, 
+      { "_id" : "2097590/4391350", "_rev" : 4391350, "age" : 12 }
+    ]
   
 
 

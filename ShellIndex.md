@@ -1,28 +1,23 @@
-# ArangoDB Interface for Indexes
+# Handling Indexes
 
-This is an introduction to ArangoDB's interface for indexs in general. There are special sections for
+This is an introduction to ArangoDB's interface for indexs in general. There are special sections for <a href="IndexCap">cap constraints</a>, <a href="IndexGeo">geo-spatial indexes</a>, <a href="IndexHash">hash indexes</a>, and <a href="IndexSkiplist">skip-lists</a>.
 
-<ol><li><a href="IndexCap">Cap Constraint</a> </li><li><a href="IndexGeo">Geo Indexes</a> </li><li><a href="IndexHash">Hash Indexes</a> </li><li><a href="IndexSkiplist">Skip-Lists</a> </li></ol>
+<hr>
+
+<ul><li><a href="ShellIndex">Handling Indexes</a> <ul><li><a href="ShellIndex#wiki-1ShellIndexIntro">Indexes, Identifiers, Handles</a> </li><li><a href="ShellIndex#wiki-1ShellIndexResource">Address and ETag of an Index</a> </li><li><a href="ShellIndex#wiki-1ShellIndexShell">Working with Indexes</a> <ul><li><a href="ShellIndex#wiki-1ShellIndexCollectionMethods">Collection Methods</a> <ul><li><a href="ShellIndex#wiki-1ShellIndexRead">collection.index</a> </li><li><a href="ShellIndex#wiki-1ShellIndexReadAll">collection.getIndexes</a> </li><li><a href="ShellIndex#wiki-1ShellIndexDelete">collection.dropIndex</a> </li></ul>
+</li><li><a href="ShellIndex#wiki-1ShellIndexDatabaseMethods">Database Methods</a> <ul><li><a href="ShellIndex#wiki-1ShellIndexDbRead">db._index</a> </li><li><a href="ShellIndex#wiki-1ShellIndexDbDelete">db._dropIndex</a> </li></ul>
+</li></ul>
 
 
+
+  </li></ul>
+</li></ul>
 
 
 
 <hr>
 
- <ol><li><a href="ShellIndex#wiki-1ShellIndexIntro">Indexes, Identifiers, Handles</a> </li><li><a href="ShellIndex#wiki-1ShellIndexResource">Address and ETag of an Index</a> </li><li><a href="ShellIndex#wiki-1ShellIndexShell">Working with Indexes</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexCollectionMethods">Collection Methods</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexRead">collection.index(index-handle)</a> </li><li><a href="ShellIndex#wiki-1ShellIndexReadAll">collection.getIndexes()</a> </li><li><a href="ShellIndex#wiki-1ShellIndexDelete">collection.dropIndex(index)</a> </li></ol>
-</li><li><a href="ShellIndex#wiki-1ShellIndexDatabaseMethods">Database Methods</a> <ol><li><a href="ShellIndex#wiki-1ShellIndexDbRead">db._index(index-handle)</a> </li><li><a href="ShellIndex#wiki-1ShellIndexDbDelete">db._dropIndex(index)</a> </li></ol>
-</li></ol>
-
-
-
-  </li></ol>
-
-
-
- <hr>
-
-
+ 
 
 <a name="1ShellIndexIntro"></a>
 

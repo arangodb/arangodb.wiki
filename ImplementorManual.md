@@ -28,7 +28,7 @@
 
 
 
- <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
+ <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleRange">POST /_api/simple/range</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
 
 
 
@@ -47,7 +47,12 @@
 
 
 
- <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureUniqueConstraint">POST /_api/index</a> </li></ul>
+ <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureHash">POST /_api/index</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpByExample">POST /_api/simple/by-example</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpFirstExample">POST /_api/simple/first-example</a> </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a> </li><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">POST /_api/simple/range</a> </li></ul>
 </li></ul>
 
 
@@ -81,7 +86,8 @@
 
 
   </li><li>Advanced Topics <ul><li><a href="ArangoErrors">Error codes and meanings</a> </li></ul>
-</li><li>Under Construction <ul><li>Skip-Lists are MISSING </li></ul>
+</li><li>Under Construction <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a> </li><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">POST /_api/simple/range</a> </li></ul>
+</li></ul>
 
 
 

@@ -1,17 +1,17 @@
 # Accessing Hash Indexes via Http
 
-If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExample">/_api/simple/by-example</a> will use this index to execute the query-by-example.
+If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExample">/_api/simple/by-example</a> will use this index to execute a query-by-example.
 
 <hr>
 
-<ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureUniqueConstraint">POST /_api/index</a> </li></ul>
+<ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureHash">POST /_api/index</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpByExample">POST /_api/simple/by-example</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpFirstExample">POST /_api/simple/first-example</a> </li></ul>
 </li></ul>
 
 
 
 <hr>
 
- <a name="1IndexHashHttpEnsureUniqueConstraint"></a>
+ <a name="1IndexHashHttpEnsureHash"></a>
  <hr>
 
 <em>POST /_api/index</em> (creates a hash index)<hr>
@@ -82,6 +82,160 @@ Creating a hash index:
       "isNewlyCreated": true,
       "unique": false,
       "error": false
+    }
+ 
+
+
+
+
+<a name="1IndexHashHttpByExample"></a>
+ <hr>
+
+<em>PUT /_api/simple/by-example</em> (executes simple query "by-example")<hr>
+
+
+
+<b>PUT /_api/simple/by-example</b>
+
+This will find all documents matching a given example.
+
+The call expects a JSON hash array as body with the following attributes:
+
+<ul><li><tt>collection</tt>: The identifier or name of the collection to query.</li></ul>
+
+
+<ul><li><tt>example</tt>: The example.</li></ul>
+
+
+<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
+
+
+<ul><li><tt>limit</tt>: The maximal amount of documents to return. (optional)</li></ul>
+
+
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+
+<b>Examples</b>
+
+
+
+Matching an attribute:
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
+    { "collection" : "3179705695", "example" : [ { "i" : 1 } ] }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "result": [
+        { "a": { "k": 2, "j": 2 }, "i": 1, "_rev": 3181802847, "_id": "3179705695/3181802847" },
+        { "a": { "j": 1 }, "i": 1, "_rev": 3181475167, "_id": "3179705695/3181475167" },
+        { "a": { "k": 1, "j": 1 }, "i": 1, "_rev": 3181737311, "_id": "3179705695/3181737311" },
+        { "i": 1, "_rev": 3181147487, "_id": "3179705695/3181147487" }
+      ],
+      "count": 4,
+      "error": false,
+      "hasMore": false,
+      "code": 201
+    }
+
+
+Matching an attribute which is a sub-document:
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
+    { "collection" : "3179705695", "example" : [ { "a" : { "j" : 1 } } ] }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "result": [
+        { "a": { "j": 1 }, "i": 1, "_rev": 3181475167, "_id": "3179705695/3181475167" }
+      ],
+      "count": 1,
+      "error": false,
+      "hasMore": false,
+      "code": 201
+    }
+
+
+Matching an attribute within a sub-document:
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/by-example
+    { "collection" : "3179705695", "example" : [ "a.j", 1 ] }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "result": [
+        { "a": { "j": 1 }, "i": 1, "_rev": 3181475167, "_id": "3179705695/3181475167" },
+        { "a": { "k": 1, "j": 1 }, "i": 1, "_rev": 3181737311, "_id": "3179705695/3181737311" }
+      ],
+      "count": 2,
+      "error": false,
+      "hasMore": false,
+      "code": 201
+    }
+ 
+
+
+
+
+<a name="1IndexHashHttpFirstExample"></a>
+ <hr>
+
+<em>PUT /_api/simple/first-example</em> (executes simple query "first-example")<hr>
+
+
+
+<b>PUT /_api/simple/first-example</b>
+
+This will return the first document matching a given example.
+
+The call expects a JSON hash array as body with the following attributes:
+
+<ul><li><tt>collection</tt>: The identifier or name of the collection to query.</li></ul>
+
+
+<ul><li><tt>example</tt>: The example.</li></ul>
+
+
+Returns a result containing the document or <tt>HTTP 404</tt> if no document matched the example.
+
+<b>Examples</b>
+
+
+
+If a matching document was found:
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/first-example
+    { "collection" : "666351134", "example" : [ "a.j", 1, "a.k", 1 ] }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "error": false,
+      "code": 200,
+      "document": { "_rev": 668382750, "_id": "666351134/668382750", "a": { "k": 1, "j": 1, "l" : 10 }, "i": 1 }
+    }
+
+
+If no document was found:
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/first-example
+    { "collection" : "666351134", "example" : [ "a.j", 1, "a.k", 2 ] }
+    
+    HTTP/1.1 404 Not Found
+    content-type: application/json
+    
+    {
+      "errorMessage": "no match",
+      "error": true,
+      "code": 404,
+      "errorNum": 404
     }
  
 

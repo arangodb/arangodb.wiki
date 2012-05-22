@@ -4,7 +4,7 @@ This is an introduction to ArangoDB's Http interface for simple queries.
 
 <hr>
 
-<ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
+<ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleRange">POST /_api/simple/range</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
 
 
 
@@ -198,12 +198,6 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>example</tt>: The example.</li></ul>
 
 
-<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
-
-
-<ul><li><tt>limit</tt>: The maximal amount of documents to return. (optional)</li></ul>
-
-
 Returns a result containing the document or <tt>HTTP 404</tt> if no document matched the example.
 
 <b>Examples</b>
@@ -238,6 +232,67 @@ If no document was found:
       "error": true,
       "code": 404,
       "errorNum": 404
+    }
+ 
+
+
+
+
+<a name="1HttpSimpleRange"></a>
+ <hr>
+
+<em>PUT /_api/simple/range</em> (executes simple range query)<hr>
+
+
+
+<b>PUT /_api/simple/range</b>
+
+This will find all documents within a given range. You must declare a skip-list index on the attribute in order to be able to use a range query.
+
+The call expects a JSON hash array as body with the following attributes:
+
+<ul><li><tt>collection</tt>: The identifier or name of the collection to query.</li></ul>
+
+
+<ul><li><tt>attribute</tt>: The attribute path to check.</li></ul>
+
+
+<ul><li><tt>left</tt>: The lower bound.</li></ul>
+
+
+<ul><li><tt>right</tt>: The upper bound.</li></ul>
+
+
+<ul><li><tt>closed</tt>: If true, use intervall including <tt>left</tt> and <tt>right</tt>, otherwise exclude <tt>right</tt>, but include <tt>left</tt>.</li></ul>
+
+
+<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
+
+
+<ul><li><tt>limit</tt>: The maximal amount of documents to return. (optional)</li></ul>
+
+
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+
+<b>Examples</b>
+
+
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/range
+    { "collection" : "6328369086", "attribute" : "i", "left" : 2, "right" : 4 }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "code": 201,
+      "result": [
+        { "_id": "6328369086/6329876414", "i": 2, "_rev": 6329876414 },
+        { "_id": "6328369086/6329941950", "i": 3, "_rev": 6329941950 }
+      ],
+      "count": 2,
+      "hasMore": false,
+      "error": false
     }
  
 
