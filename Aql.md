@@ -570,11 +570,11 @@ Function names are not case-sensitive.
 
 As mentioned before, some of the operators expect their operands to have a certain data type. For example, the logical operators expect their operands to be boolean values, and the arithmetic operators expect their operands to be numeric values. If an operation is performed with operands of an unexpect type, the operation will fail with an error. To avoid such failures, value types can be converted explicitly in a query. This is called type casting.
 
-In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. AQL offers several type cast functions for this task. Each of the these functions takes an operand of any data type and returns a result value of type corresponding to the function name (e.g. <tt>TONUMBER()</tt> will return a number value):
+In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. AQL offers several type cast functions for this task. Each of the these functions takes an operand of any data type and returns a result value of type corresponding to the function name (e.g. <tt>TO_NUMBER()</tt> will return a number value):
 
-<ul><li><tt>TONULL(<em>value</em>)</tt>: converts the <em>value</em> into a <tt>null</tt> value. This function will always return <tt>null</tt>.</li><li><tt>TOBOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to false.</li><li>Numbers are converted to true if they are unequal to 0, and to false otherwise.</li><li>Strings are converted to true if they are non-empty, and to false otherwise.</li><li>Lists are converted to true if they are non-empty, and to false otherwise.</li><li>Documents are converted to true if they are non-empty, and to false otherwise.</li></ul>
-</li><li><tt>TONUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, false, lists, and documents are converted to the value <tt>0</tt>.</li><li>true is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
-</li><li><tt>TOSTRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li>false is converted to the string <tt>"false"</tt>, true to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
+<ul><li><tt>TO_BOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to false.</li><li>Numbers are converted to true if they are unequal to 0, and to false otherwise.</li><li>Strings are converted to true if they are non-empty, and to false otherwise.</li><li>Lists are converted to true if they are non-empty, and to false otherwise.</li><li>Documents are converted to true if they are non-empty, and to false otherwise.</li></ul>
+</li><li><tt>TO_NUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, false, lists, and documents are converted to the value <tt>0</tt>.</li><li>true is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
+</li><li><tt>TO_STRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li>false is converted to the string <tt>"false"</tt>, true to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
 </li></ul>
 
 
@@ -586,7 +586,7 @@ AQL also offers functions to check the data type of a value at runtime. The foll
 
 The following type check functions are available:
 
-<ul><li><tt>ISNULL(<em>value</em>)</tt>: checks whether <em>value</em> is a <tt>null</tt> value</li><li><tt>ISBOOL(<em>value</em>)</tt>: checks whether <em>value</em> is a boolean value</li><li><tt>ISNUMBER(<em>value</em>)</tt>: checks whether <em>value</em> is a numeric value</li><li><tt>ISSTRING(<em>value</em>)</tt>: checks whether <em>value</em> is a string value</li><li><tt>ISLIST(<em>value</em>)</tt>: checks whether <em>value</em> is a list value</li><li><tt>ISDOCUMENT(<em>value</em>)</tt>: checks whether <em>value</em> is a document value</li></ul>
+<ul><li><tt>IS_NULL(<em>value</em>)</tt>: checks whether <em>value</em> is a <tt>null</tt> value</li><li><tt>IS_BOOL(<em>value</em>)</tt>: checks whether <em>value</em> is a boolean value</li><li><tt>IS_NUMBER(<em>value</em>)</tt>: checks whether <em>value</em> is a numeric value</li><li><tt>IS_STRING(<em>value</em>)</tt>: checks whether <em>value</em> is a string value</li><li><tt>IS_LIST(<em>value</em>)</tt>: checks whether <em>value</em> is a list value</li><li><tt>IS_DOCUMENT(<em>value</em>)</tt>: checks whether <em>value</em> is a document value</li></ul>
 
 
 <a name="1AqlFunctionsString"></a>
@@ -595,7 +595,7 @@ The following type check functions are available:
 
 For string processing, AQL offers the following functions:
 
-<ul><li><tt>CONCAT(<em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as in <em>value1</em> to <em>valuen</em>. <tt>null</tt> values are ignored.</li><li><tt>CONCATSEPARATOR(<em>separator</em>, <em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as arguments <em>value1</em> to <em>valuen</em> using the <em>separator</em> string. <tt>null</tt> values are ignored.</li><li><tt>CHARLENGTH(<em>value</em>)</tt>: return the number of characters in <em>value</em></li><li><tt>LOWER(<em>value</em>)</tt>: lower-case <em>value</em></li><li><tt>UPPER(<em>value</em>)</tt>: upper-case <em>value</em></li><li><tt>SUBSTRING(<em>value</em>, <em>offset</em>, <em>length</em>)</tt>: return a substring of <em>value</em>, starting at <em>offset</em> and with a maximum length of <em>length</em> characters. Offsets start at position 0.</li></ul>
+<ul><li><tt>CONCAT(<em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as in <em>value1</em> to <em>valuen</em>. <tt>null</tt> values are ignored.</li><li><tt>CONCAT_SEPARATOR(<em>separator</em>, <em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as arguments <em>value1</em> to <em>valuen</em> using the <em>separator</em> string. <tt>null</tt> values are ignored.</li><li><tt>CHAR_LENGTH(<em>value</em>)</tt>: return the number of characters in <em>value</em></li><li><tt>LOWER(<em>value</em>)</tt>: lower-case <em>value</em></li><li><tt>UPPER(<em>value</em>)</tt>: upper-case <em>value</em></li><li><tt>SUBSTRING(<em>value</em>, <em>offset</em>, <em>length</em>)</tt>: return a substring of <em>value</em>, starting at <em>offset</em> and with a maximum length of <em>length</em> characters. Offsets start at position 0.</li></ul>
 
 
 <a name="1AqlFunctionsNumeric"></a>
@@ -604,7 +604,7 @@ For string processing, AQL offers the following functions:
 
 AQL offers some numeric functions for calculations. The following functions are supported:
 
-<ul><li><tt>FLOOR(<em>value</em>)</tt>: returns the integer closest but not greater to <em>value</em></li><li><tt>CEIL(<em>value</em>)</tt>: returns the integer closest but not less than <em>value</em></li><li><tt>ROUND(<em>value</em>)</tt>: returns the integer closest to <em>value</em></li><li><tt>ABS(<em>value</em>)</tt>: returns the absolute part of <em>value</em></li><li><tt>RAND()</tt>: returns a random number between 0 and 1</li></ul>
+<ul><li><tt>FLOOR(<em>value</em>)</tt>: returns the integer closest but not greater to <em>value</em></li><li><tt>CEIL(<em>value</em>)</tt>: returns the integer closest but not less than <em>value</em></li><li><tt>ROUND(<em>value</em>)</tt>: returns the integer closest to <em>value</em></li><li><tt>ABS(<em>value</em>)</tt>: returns the absolute part of <em>value</em></li><li><tt>RAND()</tt>: returns a pseudo-random number between 0 and 1</li></ul>
 
 
 <a name="1AqlFunctionsList"></a>
@@ -658,6 +658,15 @@ Example calls:
     FOR p IN PATHS(friends, friendrelations, "outbound") 
       FILTER p.source._id == "123456/123456" && LENGTH(p.edges) == 2
       RETURN p.vertices[*].name
+
+
+<a name="1AqlFunctionsControl"></a>
+
+#### Control flow functions
+
+AQL offers the following functions to let the user control the flow of operations:
+
+<ul><li><tt>NOT_NULL(<em>condition</em>, <em>alternative</em>)</tt>: returns <em>condition</em> if it is not <tt>null</tt>, and <em>alternative</em> otherwise.</li></ul>
 
 
 <a name="1AqlFunctionsMisc"></a>
