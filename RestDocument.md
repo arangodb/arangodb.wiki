@@ -4,7 +4,7 @@ This is an introduction to ArangoDB's REST interface for documents.
 
 <hr>
 
-<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /document?collection=collection-identifier</a> </li></ul>
+<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /_api/document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /_api/document?collection=collection-identifier</a> </li></ul>
 
 
 
@@ -77,11 +77,11 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. All documents are found under the URI:
 
-<tt>[http://](http://)<em>server</em>:<em>port</em>/document/<em>document-handle</em></tt>
+<tt>[http://](http://)<em>server</em>:<em>port</em>/_api/document/<em>document-handle</em></tt>
 
 For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>7254820/362549736</tt>, then the URL of that document is:
 
-<tt>[http://localhost:8529/document/7254820/362549736](http://localhost:8529/document/7254820/362549736)</tt>
+<tt>[http://localhost:8529/_api/document/7254820/362549736](http://localhost:8529/_api/document/7254820/362549736)</tt>
 
 Each document also has a document revision or etag with is returned in the "ETag" header field when requesting a document.
 
@@ -96,11 +96,11 @@ If you want to update or delete a document, then you can use the "If-Match" head
 <a name="1RestDocumentRead"></a>
  <hr>
 
-<em>GET /document</em> (reads a document)<hr>
+<em>GET /_api/document</em> (reads a document)<hr>
 
 
 
-<b>GET /document/<em>document-handle</em></b>
+<b>GET /_api/document/<em>document-handle</em></b>
 
 Returns the document identified by <em>document-handle</em>. The returned document contains two special attributes: <tt>_id</tt> containing the document handle and <tt>_rev</tt> containing the revision.
 
@@ -112,16 +112,13 @@ If the "If-None-Match" header is given, then it must contain exactly one etag. T
 
 If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
-If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
-
-
 <b>Examples</b>
 
 
 
 Use a document handle:
 
-    > curl -X GET --dump - http://localhost:8529/document/73482/28411694
+    > curl -X GET --dump - http://localhost:8529/_api/document/73482/28411694
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -136,7 +133,7 @@ Use a document handle:
 
 Use a document handle and an etag:
 
-    > curl -X GET '-H if-none-match: "28542766"' --dump - http://localhost:8529/document/73482/28542766
+    > curl -X GET '-H if-none-match: "28542766"' --dump - http://localhost:8529/_api/document/73482/28542766
     
     HTTP/1.1 304 Not Modified
     content-type: text/plain;charset=utf-8
@@ -145,13 +142,13 @@ Use a document handle and an etag:
 
 Unknown document handle:
 
-    > curl -X GET --dump - http://localhost:8529/document/73482/234567
+    > curl -X GET --dump - http://localhost:8529/_api/document/73482/234567
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
     
     {
-      "errorMessage": "document /document/73482/234567 not found",
+      "errorMessage": "document /_api/document/73482/234567 not found",
       "errorNum": 1202,
       "code": 404,
       "error": true
@@ -164,11 +161,11 @@ Unknown document handle:
 <a name="1RestDocumentCreate"></a>
  <hr>
 
-<em>POST /document</em> (creates a document)<hr>
+<em>POST /_api/document</em> (creates a document)<hr>
 
 
 
-<b>POST /document?collection=<em>collection-identifier</em></b>
+<b>POST /_api/document?collection=<em>collection-identifier</em></b>
 
 Creates a new document in the collection identified by the <em>collection-identifier</em>. A JSON representation of the document must be passed as the body of the POST request.
 
@@ -182,12 +179,9 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 If the body does not contain a valid JSON representation of an document, then a <tt>HTTP 400</tt> is returned and the body of the response contains an error document.
 
-<b>POST /document?collection=<em>collection-name</em> &createCollection=<em>create</em></b>
+<b>POST /_api/document?collection=<em>collection-name</em> &createCollection=<em>create</em></b>
 
 Instead of a <em>collection-identifier</em>, a <em>collection-name</em> can be used. If <em>createCollection</em> is true, then the collection is created if it does not exists.
-
-If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
-
 
 <b>Examples</b>
 
@@ -195,12 +189,12 @@ If you are implementing a client api, then you should use the alternative path <
 
 Create a document given a collection identifier <tt>161039</tt> for the collection named <tt>demo</tt>. Note that the revision identifier might or might by equal to the last part of the document handle. It generally will be equal, but there is no guaranty.
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=73482
     { "Hallo" : "World" }
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    location: /document/73482/26445614
+    location: /_api/document/73482/26445614
     etag: "26445614"
     
     {
@@ -212,12 +206,12 @@ Create a document given a collection identifier <tt>161039</tt> for the collecti
 
 Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=2957066
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=2957066
     { "Hallo" : "World" }
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    location: /document/2957066/26576686
+    location: /_api/document/2957066/26576686
     etag: "26576686"
     
     {
@@ -229,12 +223,12 @@ Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
 
 Create a document in a known, named collection
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionBasics
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=example
     { "Hallo" : "World" }
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    location: /document/73482/26707758
+    location: /_api/document/73482/26707758
     etag: "26707758"
     
     {
@@ -246,7 +240,7 @@ Create a document in a known, named collection
 
 Create a document in a new, named collection
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=UnitTestsCollectionNamed1332797687&createCollection=true
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=example&createCollection=true
     { "Hallo" : "World" }
     
     HTTP/1.1 202 Accepted
@@ -263,14 +257,14 @@ Create a document in a new, named collection
 
 Unknown collection identifier:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=123456
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=123456
     {}
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
     
     {
-      "errorMessage": "collection /collection/123456 not found",
+      "errorMessage": "collection /_api/collection/123456 not found",
       "errorNum": 1203,
       "code": 404,
       "error": true
@@ -279,7 +273,7 @@ Unknown collection identifier:
 
 Illegal document:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/document?collection=73482
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=73482
     { 1 : 2 }
     
     HTTP/1.1 400 Bad Request
@@ -299,11 +293,11 @@ Illegal document:
 <a name="1RestDocumentUpdate"></a>
  <hr>
 
-<em>PUT /document</em> (updates a document)<hr>
+<em>PUT /_api/document</em> (updates a document)<hr>
 
 
 
-<b>PUT /document/<em>document-handle</em></b>
+<b>PUT /_api/document/<em>document-handle</em></b>
 
 Updates the document identified by <em>document-handle</em>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
 
@@ -315,16 +309,13 @@ If the document does not exists, then a <tt>HTTP 404</tt> is returned and the bo
 
 If an etag is supplied in the "If-Match" header field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is performed.
 
-<b>PUT /document/<em>document-handle</em>?policy=<em>policy</em></b>
+<b>PUT /_api/document/<em>document-handle</em>?policy=<em>policy</em></b>
 
 As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last</tt>, then the last write will win.
 
-<b>PUT /document/<em>collection-identifier</em>/<em>document-identifier</em>?rev=<em>etag</em></b>
+<b>PUT /_api/document/<em>collection-identifier</em>/<em>document-identifier</em>?rev=<em>etag</em></b>
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of an "ETag" header. You must never supply both the "ETag" header and the <tt>rev</tt> parameter.
-
-If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
-
 
 <b>Examples</b>
 
@@ -332,7 +323,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 Using document handle:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/29853486
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/document/73482/29853486
     { "World" : "Hallo" }
     
     HTTP/1.1 200 OK
@@ -347,14 +338,14 @@ Using document handle:
 
 Unknown document handle:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/234567
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/document/73482/234567
     {}
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
     
     {
-      "errorMessage": "document /document/73482/234567 not found",
+      "errorMessage": "document /_api/document/73482/234567 not found",
       "errorNum": 1202,
       "code": 404,
       "error": true
@@ -363,7 +354,7 @@ Unknown document handle:
 
 Produce a revision conflict:
 
-    > curl --data @- -X PUT '-H if-match: "30050093"' --dump - http://localhost:8529/document/73482/30050094
+    > curl --data @- -X PUT '-H if-match: "30050093"' --dump - http://_api/localhost:8529/document/73482/30050094
     { "World" : "Hallo" }
     
     HTTP/1.1 412 Precondition Failed
@@ -378,7 +369,7 @@ Produce a revision conflict:
 
 Last write wins:
 
-    > curl --data @- -X PUT '-H if-match: "30246701"' --dump - http://localhost:8529/document/73482/30246702?policy=last
+    > curl --data @- -X PUT '-H if-match: "30246701"' --dump - http://localhost:8529/_api/document/73482/30246702?policy=last
     { "World" : "Hallo" }
     
     HTTP/1.1 200 OK
@@ -393,7 +384,7 @@ Last write wins:
 
 Alternative to header field:
 
-    > curl --data @- -X PUT --dump - http://localhost:8529/document/73482/30443310?rev=30443309
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/document/73482/30443310?rev=30443309
     { "World" : "Hallo" }
     
     HTTP/1.1 412 Precondition Failed
@@ -412,11 +403,11 @@ Alternative to header field:
 <a name="1RestDocumentDelete"></a>
  <hr>
 
-<em>DELETE /document</em> (deletes a document)<hr>
+<em>DELETE /_api/document</em> (deletes a document)<hr>
 
 
 
-<b>DELETE /document/<em>document-handle</em></b>
+<b>DELETE /_api/document/<em>document-handle</em></b>
 
 Deletes the document identified by <em>document-handle</em>. If the document exists and could be deleted, then a <tt>HTTP 204</tt> is returned.
 
@@ -426,16 +417,13 @@ If the document does not exists, then a <tt>HTTP 404</tt> is returned and the bo
 
 If an etag is supplied in the "If-Match" field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 412</tt> conflict is returned and no delete is performed.
 
-<b>DELETE /document/<em>document-handle</em>?policy=<em>policy</em></b>
+<b>DELETE /_api/document/<em>document-handle</em>?policy=<em>policy</em></b>
 
 As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last</tt>, then the last write will win.
 
-<b>DELETE /document/<em>document-handle</em>?rev=<em>etag</em></b>
+<b>DELETE /_api/document/<em>document-handle</em>?rev=<em>etag</em></b>
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of an "If-Match" header. You must never supply both the "If-Match" header and the <tt>rev</tt> parameter.
-
-If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
-
 
 <b>Examples</b>
 
@@ -443,7 +431,7 @@ If you are implementing a client api, then you should use the alternative path <
 
 Using document handle:
 
-    > curl -X DELETE --dump - http://localhost:8529/document/73482/30967598
+    > curl -X DELETE --dump - http://localhost:8529/_api/document/73482/30967598
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -457,13 +445,13 @@ Using document handle:
 
 Unknown document handle:
 
-    > curl -X DELETE --dump - http://localhost:8529/document/73482/234567
+    > curl -X DELETE --dump - http://localhost:8529/_api/document/73482/234567
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
     
     {
-      "errorMessage": "document /document/73482/234567 not found",
+      "errorMessage": "document /_api/document/73482/234567 not found",
       "errorNum": 1202,
       "code": 404,
       "error": true
@@ -472,7 +460,7 @@ Unknown document handle:
 
 Revision conflict:
 
-    > curl -X DELETE '-H if-match: "31098669"' --dump - http://localhost:8529/document/73482/31098670
+    > curl -X DELETE '-H if-match: "31098669"' --dump - http://localhost:8529/_api/document/73482/31098670
     
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
@@ -490,22 +478,19 @@ Revision conflict:
 <a name="1RestDocumentHead"></a>
  <hr>
 
-<em>HEAD /document</em> (reads a document header)<hr>
+<em>HEAD /_api/document</em> (reads a document header)<hr>
 
 
 
-<b>HEAD /document/<em>document-handle</em></b>
+<b>HEAD /_api/document/<em>document-handle</em></b>
 
 Like <tt>GET</tt>, but only returns the header fields and not the body. You can use this call to get the current revision of a document or check if the document was deleted.
-
-If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
-
 
 <b>Examples</b>
 
 
 
-    > curl -X HEAD --dump - http://localhost:8529/document/73482/29591342
+    > curl -X HEAD --dump - http://localhost:8529/_api/document/73482/29591342
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -518,24 +503,21 @@ If you are implementing a client api, then you should use the alternative path <
 <a name="1RestDocumentReadAll"></a>
  <hr>
 
-<em>GET /document</em> (reads all document)<hr>
+<em>GET /_api/document</em> (reads all document)<hr>
 
 
 
-<b>GET /document?collection=<em>collection-identifier</em></b>
+<b>GET /_api/document?collection=<em>collection-identifier</em></b>
 
 Returns a list of all URI for all documents from the collection identified by <em>collection-identifier</em>.
 
 Instead of a <em>collection-identifier</em>, a collection name can be given.
 
-If you are implementing a client api, then you should use the alternative path <tt>/_api/document</tt>.
-
-
 <b>Examples</b>
 
 
 
-    > curl -X GET --dump - http://localhost:8529/document?collection=6627082
+    > curl -X GET --dump - http://localhost:8529/_api/document?collection=6627082
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8

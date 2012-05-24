@@ -2,7 +2,7 @@
 
 <hr>
 
-<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
+<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlComments">Comments</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlOperations">High-level operations</a> <ul><li><a href="Aql#wiki-1AqlOperationFor">FOR</a> </li><li><a href="Aql#wiki-1AqlOperationReturn">RETURN</a> </li><li><a href="Aql#wiki-1AqlOperationFilter">FILTER</a> </li><li><a href="Aql#wiki-1AqlOperationSort">SORT</a> </li><li><a href="Aql#wiki-1AqlOperationLimit">LIMIT</a> </li><li><a href="Aql#wiki-1AqlOperationLet">LET</a> </li><li><a href="Aql#wiki-1AqlOperationCollect">COLLECT</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlAdvanced">Advanced features</a> <ul><li><a href="Aql#wiki-1AqlSubqueries">Subqueries</a> </li><li><a href="Aql#wiki-1AqlExpansion">Variable expansion</a> </li></ul>
 </li></ul>
@@ -92,6 +92,17 @@ Please refer to the <a href="ArangoErrors">Error codes and meanings</a> page for
 ### Whitespace
 
 Whitespace can be used in the query text to increase its readability. However, for the parser any whitespace (spaces, carriage returns, line feeds, and tab stops) does not have any special meaning except that it separates individual tokens in the query. Whitespace within strings or names must be enclosed in quotes in order to be preserved.
+
+<a name="1AqlComments"></a>
+
+### Comments
+
+Comments can be embedded at any position in a query. The text contained in the comment is ignored by the language parser. Comments cannot be nested, meaning the comment text may not contain another comment.
+
+    /* this is a comment */ RETURN 1
+    
+    /* these */ RETURN /* are */ 1 /* multiple */ + /* comments */ 1
+ 
 
 <a name="1AqlKeywords"></a>
 
@@ -540,7 +551,16 @@ AQL supports functions to allow more complex computations. Functions can be call
     FUNCTIONAME(arguments)
 
 
-<tt>FUNCTIONNAME</tt> is the name of the function to be called, and <tt>arguments</tt> is a comma-separated list of function arguments. If a function does not need any arguments, the argument list can be left empty. However, even if the argument list is empty the parentheses around it are still mandatory to make function calls distinguishable from variable names. Function names are not case-sensitive.
+where <tt>FUNCTIONNAME</tt> is the name of the function to be called, and <tt>arguments</tt> is a comma-separated list of function arguments. If a function does not need any arguments, the argument list can be left empty. However, even if the argument list is empty the parentheses around it are still mandatory to make function calls distinguishable from variable names.
+
+Some example function calls:
+
+    HAS(user, "name")
+    LENGTH(friends)
+    COLLECTIONS()
+
+
+Function names are not case-sensitive.
 
 <a name="1AqlFunctionsCasting"></a>
 
@@ -548,23 +568,33 @@ AQL supports functions to allow more complex computations. Functions can be call
 
 As mentioned before, some of the operators expect their operands to have a certain data type. For example, the logical operators expect their operands to be boolean values, and the arithmetic operators expect their operands to be numeric values. If an operation is performed with operands of an unexpect type, the operation will fail with an error. To avoid such failures, value types can be converted explicitly in a query. This is called type casting.
 
-In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. The following type cast functions are available:
+In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. AQL offers several type cast functions for this task. Each of the these functions takes an operand of any data type and returns a result value of type corresponding to the function name (e.g. <tt>TONUMBER()</tt> will return a number value):
 
-<ul><li><tt>TONULL</tt>: takes an input operand of any type and returns a <tt>null</tt> value</li><li><tt>TOBOOL</tt>: takes an input operand of any type and converts it into the appropriate boolean value</li><li><tt>TONUMBER</tt>: takes an input operand of any type and converts it into a numeric value</li><li><tt>TOSTRING</tt>: takes an input operand of any type and converts it into a string value</li></ul>
+<ul><li><tt>TONULL(<em>value</em>)</tt>: converts the <em>value</em> into a <tt>null</tt> value. This function will always return <tt>null</tt>.</li><li><tt>TOBOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to false.</li><li>Numbers are converted to true if they are unequal to 0, and to false otherwise.</li><li>Strings are converted to true if they are non-empty, and to false otherwise.</li><li>Lists are converted to true if they are non-empty, and to false otherwise.</li><li>Documents are converted to true if they are non-empty, and to false otherwise.</li></ul>
+</li><li><tt>TONUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, false, lists, and documents are converted to the value <tt>0</tt>.</li><li>true is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
+</li><li><tt>TOSTRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li>false is converted to the string <tt>"false"</tt>, true to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
+</li></ul>
 
-
-Each of the above functions takes an operand of any data type and returns a result value of the requested type.
 
 <a name="1AqlFunctionsChecking"></a>
 
 #### Type check functions
 
-AQL also offers functions to check the data type of a value at runtime. The following type check functions are available:
+AQL also offers functions to check the data type of a value at runtime. The following type check functions are available. Each of these functions takes an argument of any data type and returns true if the value has the type that is checked for, and false otherwise.
 
-<ul><li><tt>ISNULL</tt>: checks whether the argument is a <tt>null</tt> value</li><li><tt>ISBOOL</tt>: checks whether the argument is a boolean value</li><li><tt>ISNUMBER</tt>: checks whether the argument is a numeric value</li><li><tt>ISSTRING</tt>: checks whether the argument is a string value</li><li><tt>ISLIST</tt>: checks whether the argument is a list value</li><li><tt>ISDOCUMENT</tt>: checks whether the argument is a document value</li></ul>
+The following type check functions are available:
+
+<ul><li><tt>ISNULL(<em>value</em>)</tt>: checks whether <em>value</em> is a <tt>null</tt> value</li><li><tt>ISBOOL(<em>value</em>)</tt>: checks whether <em>value</em> is a boolean value</li><li><tt>ISNUMBER(<em>value</em>)</tt>: checks whether <em>value</em> is a numeric value</li><li><tt>ISSTRING(<em>value</em>)</tt>: checks whether <em>value</em> is a string value</li><li><tt>ISLIST(<em>value</em>)</tt>: checks whether <em>value</em> is a list value</li><li><tt>ISDOCUMENT(<em>value</em>)</tt>: checks whether <em>value</em> is a document value</li></ul>
 
 
-Each of the above functions accepts an operand of any type and returns a boolean result value.
+<a name="1AqlFunctionsString"></a>
+
+#### String functions
+
+For string processing, AQL offers the following functions:
+
+<ul><li><tt>CONCAT(<em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as in <em>value1</em> to <em>valuen</em>. <tt>null</tt> values are ignored.</li><li><tt>CONCATSEPARATOR(<em>separator</em>, <em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as arguments <em>value1</em> to <em>valuen</em> using the <em>separator</em> string. <tt>null</tt> values are ignored.</li><li><tt>CHARLENGTH(<em>value</em>)</tt>: return the number of characters in <em>value</em></li><li><tt>LOWER(<em>value</em>)</tt>: lower-case <em>value</em></li><li><tt>UPPER(<em>value</em>)</tt>: upper-case <em>value</em></li><li><tt>SUBSTRING(<em>value</em>, <em>offset</em>, <em>length</em>)</tt>: return a substring of <em>value</em>, starting at <em>offset</em> and with a maximum length of <em>length</em> characters. Offsets start at position 0.</li></ul>
+
 
 <a name="1AqlFunctionsNumeric"></a>
 
@@ -572,16 +602,7 @@ Each of the above functions accepts an operand of any type and returns a boolean
 
 AQL offers some numeric functions for calculations. The following functions are supported:
 
-<ul><li><tt>FLOOR</tt>: returns the integer closest but not greater to the specified value</li><li><tt>CEIL</tt>: returns the integer closest but not less than the specified value</li><li><tt>ROUND</tt>: returns the integer closest to the specified value</li><li><tt>ABS</tt>: returns the absolute value</li><li><tt>RAND</tt>: returns a random number between 0 and 1</li></ul>
-
-
-<a name="1AqlFunctionsString"></a>
-
-#### String functions
-
-AQL offers the following string-related functions:
-
-<ul><li><tt>CONCAT</tt>: concatenate the strings passed as arguments and return the result string</li><li><tt>CONCATSEPARATOR</tt>: concatenate the strings passed as arguments using the separator string passed in the first argument</li><li><tt>CHARLENGTH</tt>: return the number of characters in a string</li><li><tt>LOWER</tt>: lower-case the string passed</li><li><tt>UPPER</tt>: upper-case the string passed</li><li><tt>SUBSTRING</tt>: return a substring of the string passed, starting at an offset and with a length of count characters</li></ul>
+<ul><li><tt>FLOOR(<em>value</em>)</tt>: returns the integer closest but not greater to <em>value</em></li><li><tt>CEIL(<em>value</em>)</tt>: returns the integer closest but not less than <em>value</em></li><li><tt>ROUND(<em>value</em>)</tt>: returns the integer closest to <em>value</em></li><li><tt>ABS(<em>value</em>)</tt>: returns the absolute part of <em>value</em></li><li><tt>RAND()</tt>: returns a random number between 0 and 1</li></ul>
 
 
 <a name="1AqlFunctionsList"></a>
@@ -590,10 +611,61 @@ AQL offers the following string-related functions:
 
 AQL supports the following functions to operate on list values:
 
-<ul><li><tt>LENGTH</tt>: returns the length (number of elements) of a list</li><li><tt>MIN</tt>: returns the smallest element of a list</li><li><tt>MAX</tt>: returns the greatest element of a list</li></ul>
+<ul><li><tt>LENGTH(<em>list</em>)</tt>: returns the length (number of elements) of <em>list</em></li><li><tt>MIN(<em>list</em>)</tt>: returns the smallest element of <em>list</em>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li><tt>MAX(<em>list</em>)</tt>: returns the greatest element of <em>list</em>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li><tt>SUM(<em>list</em>)</tt>: returns the sum of values of the elements in <em>list</em>. This requires the elements in <em>list</em> to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li><tt>REVERSE(<em>list</em>)</tt>: returns the elements in <em>list</em> in reversed order.</li><li><tt>FIRST(<em>list</em>)</tt>: returns the first element in <em>list</em> or <tt>null</tt> if the list is empty.</li><li><tt>LAST(<em>list</em>)</tt>: returns the last element in <em>list</em> or <tt>null</tt> if the list is empty.</li><li><tt>UNIQUE(<em>list</em>)</tt>: returns all unique elements in <em>list</em>. To determine uniqueness, the function will use the comparison order defined in <a href="Aql#wiki-1AqlTypeOrder">Type and value order</a>. Calling this function might return the unique elements in any order.</li></ul>
 
 
-Apart from these functions, AQL also offers several language constructs (e.g. <tt>FOR</tt>, <tt>SORT</tt>, <tt>LIMT</tt>, <tt>COLLECT</tt>) to operate on lists.
+Apart from these functions, AQL also offers several language constructs (e.g. <tt>FOR</tt>, <tt>SORT</tt>, <tt>LIMIT</tt>, <tt>COLLECT</tt>) to operate on lists.
+
+<a name="1AqlFunctionsDocument"></a>
+
+#### Document functions
+
+AQL supports the following functions to operate on document values:
+
+<ul><li><tt>MERGE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambigious, the merged result will contain the values of the documents contained later in the argument list.</li><li><tt>HAS(<em>document</em>, <em>attributename</em>)</tt>: returns true if <em>document</em> has an attribute named <em>attributename</em>, and false otherwise.</li></ul>
+
+
+<a name="1AqlFunctionsGeo"></a>
+
+#### Geo functions
+
+AQL offers the following functions to filter data based on geo indexes:
+
+<ul><li><tt>NEAR(<em>collection</em>, <em>latitude</em>, <em>longitude</em>, <em>limit</em>, <em>distancename</em>)</tt>: returns at most <em>limit</em> documents from collection <em>collection</em> that are near <em>latitude</em> and <em>longitude</em>. The result contains at <em>limit</em> documents, returned in any order. If more than <em>limit</em> documents qualify, it is undefined which of the qualifying documents are returned. Optionally, the distances between the specified coordinate (<em>latitude</em> and <em>longitude</em>) and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the <em>distancename</em> argument. The result documents will contain the distance value in an attribute of that name.</li><li><tt>WITHIN(<em>collection</em>, <em>latitude</em>, <em>longitude</em>, <em>radius</em>, <em>distancename</em>)</tt>: returns all documents from collection <em>collection</em> that are within a radius of <em>radius</em> around that specified coordinate (<em>latitude</em> and <em>longitude</em>). The order in which the result documents are returned is undefined. Optionally, the distance between the coordinate and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the <em>distancename</em> argument. The result documents will contain the distance value in an attribute of that name.</li></ul>
+
+
+Note: these functions require the collection <em>collection</em> to have at least one geo index. If no geo index can be found, calling this function will fail with an error.
+
+<a name="1AqlFunctionsGraph"></a>
+
+#### Graph functions
+
+AQL has the following functions to traverse graphs:
+
+<ul><li><tt>PATHS(<em>vertexcollection</em>, <em>edgecollection</em>, <em>direction</em>, <em>followcycles</em>)</tt>: returns a list of paths through the graph defined by the nodes in the collection <em>vertexcollection</em> and edges in the collection <em>edgecollection</em>. For each vertex in <em>vertexcollection</em>, it will determine the paths through the graph depending on the value of <em>direction</em>:<ul><li><tt>"outbound"</tt>: follow all paths that start at the current vertex and lead to another vertex</li><li><tt>"inbound"</tt>: follow all paths that lead from another vertex to the current vertex</li><li><tt>"any"</tt>: combination of <tt>"outbound"</tt> and <tt>"inbound"</tt>. The default value for <em>direction</em> is <tt>"outbound"</tt>. If <em>followcycles</em> is true, cyclic paths will be followed as well. This is turned off by default.</li></ul>
+</li></ul>
+
+
+The result of the function is a list of paths. Paths of length 0 will also be returned. Each path is a document consisting of the following attributes:<ul><li><em>vertices</em>: list of vertices visited along the path</li><li><em>edges</em>: list of edges visited along the path (might be empty)</li><li><em>source</em>: start vertex of path</li><li><em>destination</em>: destination vertex of path</li></ul>
+
+
+Example calls:
+
+    PATHS(friends, friendrelations, "outbound", false)
+    
+    FOR p IN PATHS(friends, friendrelations, "outbound") 
+      FILTER p.source._id == "123456/123456" && LENGTH(p.edges) == 2
+      RETURN p.vertices[*].name
+
+
+<a name="1AqlFunctionsMisc"></a>
+
+#### Miscellaneous functions
+
+Finally, AQL supports the following functions that do not belong to any of the other function categories:
+
+<ul><li><tt>COLLECTIONS()</tt>: returns a list of collections. Each collection is returned as a document with attributes <tt>name</tt> and <tt>_id</tt>.</li></ul>
+
 
 <a name="1AqlOperations"></a>
 

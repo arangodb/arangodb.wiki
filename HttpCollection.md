@@ -231,11 +231,6 @@ It is possible to specify a name instead of an identifier. In this case the resp
 
 <b>GET /_api/collection/<em>collection-identifier</em>/properties</b>
 
-Deprecated
-<b>GET /_api/collection/<em>collection-identifier</em>/parameter</b>
-
-
-
 In addition to the above, the result will always contain the <tt>waitForSync</tt> and the <tt>journalSize</tt> properties. This is achieved by forcing a load of the underlying collection.
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.</li></ul>
@@ -537,11 +532,6 @@ If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is re
 
 
 <b>PUT /_api/collection/<em>collection-identifier</em>/properties</b>
-
-Deprecated
-<b>PUT /_api/collection/<em>collection-identifier</em>/parameter</b>
-
-
 
 Changes the properties of a collection. Expects an object with the attribute(s)
 
