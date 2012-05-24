@@ -27,6 +27,8 @@ In its purpose, AQL is similar to the Structured Query Language (SQL), but the t
 
 AQL currently supports reading data only. That means you can use the language to issue read-requests on your database, but modifying data via AQL is currently not supported.
 
+For some example queries, please refer to the page <a href="AqlExamples">ArangoDB Query Language (AQL) Examples</a>.
+
 <a name="1AqlQueryResults"></a>
 
 ## Query results

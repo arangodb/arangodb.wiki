@@ -11,7 +11,7 @@ This manual describes the ArangoDB importer <tt>arangoimp</tt>, which can be use
 
 <hr>
 
- The most convenient method to import a lot of data into AvocadoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
+ The most convenient method to import a lot of data into ArangoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
 
 Let's assume you want to import user records into an existing collection named "users" on the server.
 
@@ -58,6 +58,6 @@ The command line to execute the import then is:
 
 <tt>arangoimp --file "data.csv" --type csv --collection "users"</tt>
 
-Note that the quote and separator characters can be adjusted via the <em>--quote</em> and <em>--separator</em> arguments when invoking avocimp. 
+Note that the quote and separator characters can be adjusted via the <em>--quote</em> and <em>--separator</em> arguments when invoking arangoimp. 
 
 
