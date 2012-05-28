@@ -80,7 +80,7 @@ Compile the program by executing
 
 This will compile the ArangoDB and create a binary of the server in
 
-<tt>./arangodb</tt>
+<tt>./arangod</tt>
 
 <a name="1CompilingAIOTest"></a>
 
@@ -88,7 +88,7 @@ This will compile the ArangoDB and create a binary of the server in
 
 Check the binary by starting it using the command line.
 
-<tt>./arango --server.http-port 12345 /tmp/vocbase</tt>
+<tt>./arangod --server.http-port 12345 /tmp/vocbase</tt>
 
 This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to any address. You should see the startup messages
 

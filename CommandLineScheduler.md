@@ -21,7 +21,7 @@
 
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
-<hr>
+ <hr>
 
 <tt>&lt;b>--show-io-backends</b></tt><hr>
 

@@ -111,14 +111,14 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 <a name="1CommandLineDaemon"></a>
-<hr>
+ <hr>
 
 <tt>&lt;b>--daemon</b></tt><hr>
 
  Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
-<hr>
+ <hr>
 
 <tt>&lt;b>--supervisor</b></tt><hr>
 
@@ -277,7 +277,7 @@ The default is <tt>true</tt>.
 
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
-<hr>
+ <hr>
 
 <tt>&lt;b>--show-io-backends</b></tt><hr>
 
