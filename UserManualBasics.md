@@ -16,7 +16,7 @@ The ArangoDB database groups documents into collections. Collections and documen
 
 The ArangoDB database packages comes with various programs:
 
-<ul><li><tt>arangod</tt>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="UserManualBasics#wiki-1UserManualServerStartStop">Starting the ArangoDB Server</a>.</li><li><tt>arangosh</tt>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a>.</li><li><tt>arangoimp</tt>: A bulk importer for the ArangoDB server. See UserManualImporterStartStop.</li></ul>
+<ul><li><tt>arangod</tt>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="UserManualBasics#wiki-1UserManualServerStartStop">Starting the ArangoDB Server</a>.</li><li><tt>arangosh</tt>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a>.</li><li><tt>arangoimp</tt>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB Importer Manual</a></li></ul>
 
 
 <hr>
