@@ -111,14 +111,14 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 <a name="1CommandLineDaemon"></a>
- <hr>
+<hr>
 
 <tt>&lt;b>--daemon</b></tt><hr>
 
  Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
- <hr>
+<hr>
 
 <tt>&lt;b>--supervisor</b></tt><hr>
 
@@ -203,6 +203,18 @@ This parameter is related to the parameter uid.
 <a name="1CommandLineArangoDirectory"></a>
  <hr>
 
+<tt>&lt;b>--ruby.startup-directory <em>directory</em></b></tt><hr>
+
+ Specifies the <em>directory</em> path to alternate startup MRuby files. Normally, the server will start using built-in MRuby core functionality. To override the core functionality with a different implementation, this option can be used. number of action threads for MRuby
+
+<hr>
+
+<tt>&lt;b>--ruby.action-threads <em>number</em></b></tt><hr>
+
+ Specifies the <em>number</em> of threads that are spawned to handle action requests using MRuby. path to the database
+
+<hr>
+
 <tt>&lt;b>--database.directory <em>directory</em></b></tt><hr>
 
  The directory containing the collections and data-files. Defaults to <tt>/var/lib/arango</tt>.
@@ -277,7 +289,7 @@ The default is <tt>true</tt>.
 
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
- <hr>
+<hr>
 
 <tt>&lt;b>--show-io-backends</b></tt><hr>
 
