@@ -27,7 +27,7 @@ It is possible to define a hash index on one or more attributes (or paths) of a 
 <a name="1IndexHashShellEnsureUniqueConstraint"></a>
  <hr>
 
-<tt>&lt;b>ensureUniqueConstraint(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
+<tt><b>ensureUniqueConstraint(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
  Creates a unique hash index on all documents using <em>field1</em>, <em>field2</em>, ... as attribute paths. At least one attribute path must be given.
 
@@ -67,7 +67,7 @@ In case that the index was successfully created, the index identifier is returne
 <a name="1IndexHashShellEnsureHashIndex"></a>
  <hr>
 
-<tt>&lt;b>ensureHashIndex(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
+<tt><b>ensureHashIndex(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
  Creates a unique hash index on all documents using <em>field1</em>, <em>field2</em>, ... as attribute paths. At least one attribute path must be given.
 

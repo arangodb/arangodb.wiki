@@ -75,7 +75,7 @@ Because the index handle is unique within the database, you can leave out the <e
 <a name="1ShellIndexRead"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.index(<em>index-handle</em>)</b></tt><hr>
+<tt><b><em>collection</em>.index(<em>index-handle</em>)</b></tt><hr>
 
  Returns the index with <em>index-handle</em> or null if no such index exists.
 
@@ -97,7 +97,7 @@ Because the index handle is unique within the database, you can leave out the <e
 <a name="1ShellIndexReadAll"></a>
  <hr>
 
-<tt>&lt;b>getIndexes()</b></tt><hr>
+<tt><b>getIndexes()</b></tt><hr>
 
  Returns a list of all indexes defined for the collection.
 
@@ -140,13 +140,13 @@ Because the index handle is unique within the database, you can leave out the <e
 <a name="1ShellIndexDelete"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.dropIndex(<em>index</em>)</b></tt><hr>
+<tt><b><em>collection</em>.dropIndex(<em>index</em>)</b></tt><hr>
 
  Drops the index. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.dropIndex(<em>index-handle</em>)</b></tt><hr>
+<tt><b><em>collection</em>.dropIndex(<em>index-handle</em>)</b></tt><hr>
 
  Same as above. Instead of an index an index handle can be given.
 
@@ -183,7 +183,7 @@ Because the index handle is unique within the database, you can leave out the <e
 <a name="1ShellIndexDbRead"></a>
  <hr>
 
-<tt>&lt;b>db._index(<em>index-handle</em>)</b></tt><hr>
+<tt><b>db._index(<em>index-handle</em>)</b></tt><hr>
 
  Returns the index with <em>index-handle</em> or null if no such index exists.
 
@@ -205,13 +205,13 @@ Because the index handle is unique within the database, you can leave out the <e
 <a name="1ShellIndexDbDelete"></a>
  <hr>
 
-<tt>&lt;b>db._dropIndex(<em>index</em>)</b></tt><hr>
+<tt><b>db._dropIndex(<em>index</em>)</b></tt><hr>
 
  Drops the <em>index</em>. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
 <hr>
 
-<tt>&lt;b>db._dropIndex(<em>index-handle</em>)</b></tt><hr>
+<tt><b>db._dropIndex(<em>index-handle</em>)</b></tt><hr>
 
  Drops the index with <em>index-handle</em>.
 

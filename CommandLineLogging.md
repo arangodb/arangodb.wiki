@@ -9,7 +9,7 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 <a name="1CommandLineLoggingLogFile"></a>
  <hr>
 
-<tt>&lt;b>--log.file <em>filename</em></b></tt><hr>
+<tt><b>--log.file <em>filename</em></b></tt><hr>
 
  This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that, if the file named by <em>filename</em> does not exist, it will be created. However, if the file already exists, output is appended to the file. Use <tt>+</tt> to log to standard error. Use <tt>-</tt> to log to standard output. Use <tt>""</tt> to disable logging to file. 
 
@@ -19,7 +19,7 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 <a name="1CommandLineLoggingLogSeverity"></a>
  <hr>
 
-<tt>&lt;b>--log.severity <em>severity</em></b></tt><hr>
+<tt><b>--log.severity <em>severity</em></b></tt><hr>
 
  This parameter provides a set of standard log severities which can be used. The currently accepted <em>severities</em> are:
 
@@ -34,7 +34,7 @@ The default is all.
 <a name="1CommandLineLoggingLogSyslog"></a>
  <hr>
 
-<tt>&lt;b>--log.syslog <em>arg</em></b></tt><hr>
+<tt><b>--log.syslog <em>arg</em></b></tt><hr>
 
  If this option is set, then in addition to output being directed to the standard output (or to a specified file, in the case that the command line log.file option was set), log output is also sent to the system logging facility. The <em>arg</em> is the system log facility to use. See syslog for further details.
 
@@ -50,11 +50,11 @@ The value of <em>arg</em> depends on your syslog configuration. In general it wi
 <a name="1CommandLineLoggingLogLevel"></a>
  <hr>
 
-<tt>&lt;b>--log.level <em>level</em></b></tt><hr>
+<tt><b>--log.level <em>level</em></b></tt><hr>
 
  <hr>
 
-<tt>&lt;b>--log <em>level</em></b></tt><hr>
+<tt><b>--log <em>level</em></b></tt><hr>
 
  Allows the user to choose the level of information which is logged by the server. The argument <em>level</em> is specified as a string and can be one of the values listed below. Note that, fatal errors, that is, errors which cause the server to terminate, are always logged irrespective of the log level assigned by the user. The variant <tt>log.level</tt> can be used in configuration files, the variant <tt>log</tt> for command line options.
 
@@ -114,7 +114,7 @@ Note that, setting the log level to trace will also result in all errors, warnin
 <a name="1CommandLineLoggingLogLineNumber"></a>
  <hr>
 
-<tt>&lt;b>--log.line-number</b></tt><hr>
+<tt><b>--log.line-number</b></tt><hr>
 
  Normally, if an human readable fatal, error, warning or info message is logged, no information about the file and line number is provided. The file and line number is only logged for debug and trace message. This option can be use to always log these pieces of information. 
 
@@ -124,7 +124,7 @@ Note that, setting the log level to trace will also result in all errors, warnin
 <a name="1CommandLineLoggingLogPrefix"></a>
  <hr>
 
-<tt>&lt;b>--log.prefix <em>prefix</em></b></tt><hr>
+<tt><b>--log.prefix <em>prefix</em></b></tt><hr>
 
  This option is used specify an prefix to logged text. 
 
@@ -134,7 +134,7 @@ Note that, setting the log level to trace will also result in all errors, warnin
 <a name="1CommandLineLoggingLogThread"></a>
  <hr>
 
-<tt>&lt;b>--log.thread</b></tt><hr>
+<tt><b>--log.thread</b></tt><hr>
 
  Whenever log output is generated, the process ID is written as part of the log information. Setting this option appends the thread id of the calling thread to the process id. For example,
 
@@ -156,7 +156,7 @@ when this command line option is set.
 <a name="1CommandLineLoggingLogApplication"></a>
  <hr>
 
-<tt>&lt;b>--log.application <em>name</em></b></tt><hr>
+<tt><b>--log.application <em>name</em></b></tt><hr>
 
  Specifies the <em>name</em> of the application which should be logged if this item of information is to be logged. 
 
@@ -166,7 +166,7 @@ when this command line option is set.
 <a name="1CommandLineLoggingLogFacility"></a>
  <hr>
 
-<tt>&lt;b>--log.facility <em>name</em></b></tt><hr>
+<tt><b>--log.facility <em>name</em></b></tt><hr>
 
  Specifies the name of the server instance which should be logged if this item of information is to be logged. 
 
@@ -176,7 +176,7 @@ when this command line option is set.
 <a name="1CommandLineLoggingLogFormat"></a>
  <hr>
 
-<tt>&lt;b>--log.format <em>format</em></b></tt><hr>
+<tt><b>--log.format <em>format</em></b></tt><hr>
 
  If the log output is machine (or machine readable), then this parameter allows you to configure the format of the output. The following placeholders are available:
 
@@ -196,7 +196,7 @@ The default format is
 <a name="1CommandLineLoggingLogHostName"></a>
  <hr>
 
-<tt>&lt;b>--log.hostname <em>name</em></b></tt><hr>
+<tt><b>--log.hostname <em>name</em></b></tt><hr>
 
  Specifies the <em>name</em> of the operating environment (the "hostname") which should be logged if this item of information is to be logged. Note that there is no default hostname. 
 

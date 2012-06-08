@@ -31,7 +31,7 @@ A geo-spatial constraint makes the same assumptions, but documents not fulfillin
 <a name="1IndexGeoShellEnsureGeoIndex"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.ensureGeoIndex(<em>location</em>)</b></tt><hr>
+<tt><b><em>collection</em>.ensureGeoIndex(<em>location</em>)</b></tt><hr>
 
  Creates a geo-spatial index on all documents using <em>location</em> as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
@@ -39,7 +39,7 @@ In case that the index was successfully created, the index identifier is returne
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b></tt><hr>
+<tt><b><em>collection</em>.ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b></tt><hr>
 
  As above which the exception, that the order within the list is longitude followed by latitude. This corresponds to the format described in
 
@@ -47,7 +47,7 @@ In case that the index was successfully created, the index identifier is returne
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.ensureGeoIndex(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
+<tt><b><em>collection</em>.ensureGeoIndex(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
 
  Creates a geo-spatial index on all documents using <em>latitude</em> and <em>longitude</em> as paths the latitude and the longitude. The value of the attribute <em>latitude</em> and of the attribute <em>longitude</em> must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
 
@@ -123,15 +123,15 @@ Create an geo index for a hash array attribute:
 <a name="1IndexGeoShellEnsureGeoConstraint"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <em>ignore-null</em>)</b></tt><hr>
+<tt><b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <em>ignore-null</em>)</b></tt><hr>
 
  <hr>
 
-<tt>&lt;b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <tt>true</tt>, <em>ignore-null</em>)</b></tt><hr>
+<tt><b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <tt>true</tt>, <em>ignore-null</em>)</b></tt><hr>
 
  <hr>
 
-<tt>&lt;b><em>collection</em>.ensureGeoConstraint(<em>latitude</em>, <em>longitude</em>, <em>ignore-null</em>)</b></tt><hr>
+<tt><b><em>collection</em>.ensureGeoConstraint(<em>latitude</em>, <em>longitude</em>, <em>ignore-null</em>)</b></tt><hr>
 
  Works like <tt>ensureGeoIndex</tt> but requires that the documents contain a valid geo definition. If <em>ignore-null</em> is true, then documents with a null in <em>location</em> or at least one null in <em>latitude</em> or <em>longitude</em> are ignored. 
 
@@ -143,7 +143,7 @@ Create an geo index for a hash array attribute:
 <a name="1IndexGeoShellGeo"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.geo(<em>location</em>)</b></tt><hr>
+<tt><b><em>collection</em>.geo(<em>location</em>)</b></tt><hr>
 
 
 
@@ -151,7 +151,7 @@ The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spa
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.geo(<em>location</em>, <tt>true</tt>)</b></tt><hr>
+<tt><b><em>collection</em>.geo(<em>location</em>, <tt>true</tt>)</b></tt><hr>
 
 
 
@@ -159,7 +159,7 @@ The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spa
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.geo(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
+<tt><b><em>collection</em>.geo(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
 
 
 
@@ -210,7 +210,7 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
 <a name="1IndexGeoShellNear"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
 
 
 
@@ -223,7 +223,7 @@ In order to use the <tt>near</tt> operator, a geo index must be defined for the 
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b></tt><hr>
 
 
 
@@ -234,7 +234,7 @@ Unlike with multiple explicit limits, <em>limit</em> will raise the implicit def
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance()</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance()</b></tt><hr>
 
 
 
@@ -242,7 +242,7 @@ This will add an attribute <tt>distance</tt> to all documents returned, which co
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance(<em>name</em>)</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance(<em>name</em>)</b></tt><hr>
 
 
 
@@ -274,7 +274,7 @@ If you need the distance as well, then you can use the <tt>distance</tt> operato
 <a name="1IndexGeoShellWithin"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>)</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>)</b></tt><hr>
 
 
 
@@ -284,7 +284,7 @@ In order to use the <tt>within</tt> operator, a geo index must be defined for th
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance()</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance()</b></tt><hr>
 
 
 
@@ -292,7 +292,7 @@ This will add an attribute <tt>_distance</tt> to all documents returned, which c
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance(<em>name</em>)</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance(<em>name</em>)</b></tt><hr>
 
 
 

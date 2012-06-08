@@ -15,7 +15,7 @@ The following functions are used internally.
 <a name="1JSModuleInternalExecute"></a>
  <hr>
 
-<tt>&lt;b>internal.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b></tt><hr>
+<tt><b>internal.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b></tt><hr>
 
  Executes the <em>script</em> with the <em>sandbox</em> as context. Global variables assigned inside the <em>script</em>, will be visible in the <em>sandbox</em> object after execution. The <em>filename</em> is used for displaying error messages.
 
@@ -29,7 +29,7 @@ If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current context
 <a name="1JSModuleInternalLoad"></a>
  <hr>
 
-<tt>&lt;b>internal.load(<em>filename</em>)</b></tt><hr>
+<tt><b>internal.load(<em>filename</em>)</b></tt><hr>
 
  Reads in a files and executes the contents in the current context. 
 
@@ -41,7 +41,7 @@ If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current context
 <a name="1JSModuleInternalLog"></a>
  <hr>
 
-<tt>&lt;b>internal.log(<em>level</em>, <em>message</em>)</b></tt><hr>
+<tt><b>internal.log(<em>level</em>, <em>message</em>)</b></tt><hr>
 
  Logs the <em>message</em> at the given log <em>level</em>.
 
@@ -58,7 +58,7 @@ Valid log-level are:
 <a name="1JSModuleInternalLogLevel"></a>
  <hr>
 
-<tt>&lt;b>internal.logLevel()</b></tt><hr>
+<tt><b>internal.logLevel()</b></tt><hr>
 
  Returns the current log-level as string.
 
@@ -68,7 +68,7 @@ Valid log-level are:
 
 <hr>
 
-<tt>&lt;b>internal.logLevel(<em>level</em>)</b></tt><hr>
+<tt><b>internal.logLevel(<em>level</em>)</b></tt><hr>
 
  Changes the current log-level. Valid log-level are:
 
@@ -87,7 +87,7 @@ Valid log-level are:
 <a name="1JSModuleInternalOutput"></a>
  <hr>
 
-<tt>&lt;b>internal.output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b></tt><hr>
+<tt><b>internal.output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b></tt><hr>
 
  Outputs the arguments to standard output.
 
@@ -103,7 +103,7 @@ Valid log-level are:
 <a name="1JSModuleInternalProcessStat"></a>
  <hr>
 
-<tt>&lt;b>internal.processStat()</b></tt><hr>
+<tt><b>internal.processStat()</b></tt><hr>
 
  Returns information about the current process:
 
@@ -146,7 +146,7 @@ Valid log-level are:
 <a name="1JSModuleInternalRead"></a>
  <hr>
 
-<tt>&lt;b>internal.read(<em>filename</em>)</b></tt><hr>
+<tt><b>internal.read(<em>filename</em>)</b></tt><hr>
 
  Reads in a files and returns the content as string. 
 
@@ -158,7 +158,7 @@ Valid log-level are:
 <a name="1JSModuleInternalSPrintF"></a>
  <hr>
 
-<tt>&lt;b>internal.sprintf(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
+<tt><b>internal.sprintf(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
 
  Formats the arguments according to the format string <em>format</em>. 
 
@@ -170,7 +170,7 @@ Valid log-level are:
 <a name="1JSModuleInternalTime"></a>
  <hr>
 
-<tt>&lt;b>internal.time()</b></tt><hr>
+<tt><b>internal.time()</b></tt><hr>
 
  Returns the current time in seconds.
 

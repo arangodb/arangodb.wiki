@@ -27,7 +27,7 @@ It is possible to define a skip-list index on one or more attributes (or paths) 
 <a name="1IndexSkiplistShellEnsureUniqueSkiplist"></a>
  <hr>
 
-<tt>&lt;b>ensureUniqueSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
+<tt><b>ensureUniqueSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
  Creates a skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
 
@@ -69,7 +69,7 @@ In case that the index was successfully created, the index identifier is returne
 <a name="1IndexSkiplistShellEnsureSkiplist"></a>
  <hr>
 
-<tt>&lt;b>ensureSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
+<tt><b>ensureSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
  Creates a multi skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
 

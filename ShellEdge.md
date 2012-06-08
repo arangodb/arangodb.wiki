@@ -38,7 +38,7 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 <a name="1ShellEdgeCreate"></a>
  <hr>
 
-<tt>&lt;b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>)</b></tt><hr>
+<tt><b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>)</b></tt><hr>
 
  Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
@@ -62,13 +62,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 <a name="1ShellEdgeEdges"></a>
  <hr>
 
-<tt>&lt;b><em>edge-collection</em>.edges(<em>vertex</em>)</b></tt><hr>
+<tt><b><em>edge-collection</em>.edges(<em>vertex</em>)</b></tt><hr>
 
  The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <em>vertex</em>.
 
 <hr>
 
-<tt>&lt;b><em>edge-collection</em>.edges(<em>vertices</em>)</b></tt><hr>
+<tt><b><em>edge-collection</em>.edges(<em>vertices</em>)</b></tt><hr>
 
  The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
 
@@ -94,13 +94,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 <a name="1ShellEdgeInEdges"></a>
  <hr>
 
-<tt>&lt;b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b></tt><hr>
+<tt><b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b></tt><hr>
 
  The <tt>edges</tt> operator finds all edges ending in (inbound) <em>vertex</em>.
 
 <hr>
 
-<tt>&lt;b><em>edge-collection</em>.inEdges(<em>vertices</em>)</b></tt><hr>
+<tt><b><em>edge-collection</em>.inEdges(<em>vertices</em>)</b></tt><hr>
 
  The <tt>edges</tt> operator finds all edges ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
 
@@ -129,13 +129,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 <a name="1ShellEdgeOutEdges"></a>
  <hr>
 
-<tt>&lt;b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b></tt><hr>
+<tt><b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b></tt><hr>
 
  The <tt>edges</tt> operator finds all edges starting from (outbound) <em>vertices</em>.
 
 <hr>
 
-<tt>&lt;b><em>edge-collection</em>.outEdges(<em>vertices</em>)</b></tt><hr>
+<tt><b><em>edge-collection</em>.outEdges(<em>vertices</em>)</b></tt><hr>
 
  The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <em>vertices</em>, which must a list of documents or document handles.
 

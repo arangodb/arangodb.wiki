@@ -22,7 +22,7 @@ The action module provides the infrastructure for defining HTTP actions.
 <a name="1JSModuleActionsDefineHttp"></a>
  <hr>
 
-<tt>&lt;b>actions.defineHttp(<em>options</em>)</b></tt><hr>
+<tt><b>actions.defineHttp(<em>options</em>)</b></tt><hr>
 
  Defines a new action. The <em>options</em> are as follows:
 
@@ -68,7 +68,7 @@ Normally the parameters are passed to the callback as strings. You can use the <
 <a name="1JSModuleActionsResultError"></a>
  <hr>
 
-<tt>&lt;b>actions.resultError(<em>req</em>, <em>res</em>, <em>code</em>, <em>errorNum</em>, <em>errorMessage</em>, <em>headers</em>, <em>keyvals</em>)</b></tt><hr>
+<tt><b>actions.resultError(<em>req</em>, <em>res</em>, <em>code</em>, <em>errorNum</em>, <em>errorMessage</em>, <em>headers</em>, <em>keyvals</em>)</b></tt><hr>
 
  The functions generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message <em>errorMessage</em>, <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing <em>code</em>, <tt>errorNum</tt> containing <em>errorNum</em>, and <tt>errorMessage</tt> containing the error message <em>errorMessage</em>. <em>keyvals</em> are mixed into the result. 
 
@@ -80,7 +80,7 @@ Normally the parameters are passed to the callback as strings. You can use the <
 <a name="1JSModuleActionsGetErrorMessage"></a>
  <hr>
 
-<tt>&lt;b>actions.getErrorMessage(<em>code</em>)</b></tt><hr>
+<tt><b>actions.getErrorMessage(<em>code</em>)</b></tt><hr>
 
  Returns the error message for an error code. 
 
@@ -96,7 +96,7 @@ Normally the parameters are passed to the callback as strings. You can use the <
 <a name="1JSModuleActionsResultOk"></a>
  <hr>
 
-<tt>&lt;b>actions.resultOk(<em>req</em>, <em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em></b></tt><hr>
+<tt><b>actions.resultOk(<em>req</em>, <em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em></b></tt><hr>
 
 )}
 
@@ -110,7 +110,7 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 <a name="1JSModuleActionsResultBad"></a>
  <hr>
 
-<tt>&lt;b>actions.resultBad(<em>req</em>, <em>res</em>, <em>error-code</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
+<tt><b>actions.resultBad(<em>req</em>, <em>res</em>, <em>error-code</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
 
@@ -122,7 +122,7 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 <a name="1JSModuleActionsResultNotFound"></a>
  <hr>
 
-<tt>&lt;b>actions.resultNotFound(<em>req</em>, <em>res</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
+<tt><b>actions.resultNotFound(<em>req</em>, <em>res</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
 
@@ -134,7 +134,7 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 <a name="1JSModuleActionsResultUnsupported"></a>
  <hr>
 
-<tt>&lt;b>actions.resultUnsupported(<em>req</em>, <em>res</em>, <em>headers</em>)</b></tt><hr>
+<tt><b>actions.resultUnsupported(<em>req</em>, <em>res</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
 
@@ -150,7 +150,7 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 <a name="1JSModuleActionsCollectionNotFound"></a>
  <hr>
 
-<tt>&lt;b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>headers</em>)</b></tt><hr>
+<tt><b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
 
@@ -162,7 +162,7 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 <a name="1JSModuleActionsIndexNotFound"></a>
  <hr>
 
-<tt>&lt;b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>index</em>, <em>headers</em>)</b></tt><hr>
+<tt><b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>index</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
 
@@ -174,7 +174,7 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 <a name="1JSModuleActionsResultException"></a>
  <hr>
 
-<tt>&lt;b>actions.resultException(<em>req</em>, <em>res</em>, <em>err</em>, <em>headers</em>)</b></tt><hr>
+<tt><b>actions.resultException(<em>req</em>, <em>res</em>, <em>err</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
 

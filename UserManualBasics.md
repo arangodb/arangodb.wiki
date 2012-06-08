@@ -64,7 +64,7 @@ The following command-line options are frequently used. For a full list of optio
 
 <hr>
 
-<tt>&lt;b><em>database-directory</em></b></tt><hr>
+<tt><b><em>database-directory</em></b></tt><hr>
 
 
 
@@ -72,11 +72,11 @@ Uses the <em>database-directory</em> as base directory. There is an alternative 
 
 <hr>
 
-<tt>&lt;b>--help</b></tt><hr>
+<tt><b>--help</b></tt><hr>
 
  <hr>
 
-<tt>&lt;b>-h</b></tt><hr>
+<tt><b>-h</b></tt><hr>
 
  Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
 
@@ -85,7 +85,7 @@ Uses the <em>database-directory</em> as base directory. There is an alternative 
 
 <hr>
 
-<tt>&lt;b>--log <em>level</em></b></tt><hr>
+<tt><b>--log <em>level</em></b></tt><hr>
 
 
 
@@ -93,19 +93,19 @@ Allows the user to choose the level of information which is logged by the server
 
 <hr>
 
-<tt>&lt;b>--server.http-port <em>port</em></b></tt><hr>
+<tt><b>--server.http-port <em>port</em></b></tt><hr>
 
  Specifies the <em>port</em> for HTTP requests by clients. This will bind to any address available. If you do not specify an admin port, then the http port will serve both client and administration request. If you have higher security requirements, you can use a special administration port.
 
 <hr>
 
-<tt>&lt;b>--server.http-port <em>address</em>:<em>port</em></b></tt><hr>
+<tt><b>--server.http-port <em>address</em>:<em>port</em></b></tt><hr>
 
  Specifies the <em>address</em> and <em>port</em> for HTTP requests by clients. This will bind to the given <em>address</em>, which can be a numeric value like <tt>192.168.1.1</tt> or a name.
 
 <hr>
 
-<tt>&lt;b>--port <em>port</em></b></tt><hr>
+<tt><b>--port <em>port</em></b></tt><hr>
 
  This variant can be used as command line option. 
 
@@ -114,7 +114,7 @@ Allows the user to choose the level of information which is logged by the server
 
 <hr>
 
-<tt>&lt;b>--daemon</b></tt><hr>
+<tt><b>--daemon</b></tt><hr>
 
 
 

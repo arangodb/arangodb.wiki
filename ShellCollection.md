@@ -81,7 +81,7 @@ This call will either return the collection named <em>collection-name</em> or cr
 <a name="1ShellCollectionDrop"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.drop()</b></tt><hr>
+<tt><b><em>collection</em>.drop()</b></tt><hr>
 
  Drops a <em>collection</em> and all its indexes.
 
@@ -104,7 +104,7 @@ Drops a collection:
 <a name="1ShellCollectionTruncate"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.truncate()</b></tt><hr>
+<tt><b><em>collection</em>.truncate()</b></tt><hr>
 
  Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
 
@@ -131,7 +131,7 @@ Truncates a collection:
 <a name="1ShellCollectionProperties"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.properties()</b></tt><hr>
+<tt><b><em>collection</em>.properties()</b></tt><hr>
 
  Returns an object containing all collection properties.
 
@@ -143,7 +143,7 @@ Truncates a collection:
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
+<tt><b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
 
  Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
 
@@ -174,7 +174,7 @@ Change a property
 <a name="1ShellCollectionFigures"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.figures()</b></tt><hr>
+<tt><b><em>collection</em>.figures()</b></tt><hr>
 
  Returns an object containing all collection figures.
 
@@ -195,7 +195,7 @@ Change a property
 <a name="1ShellCollectionLoad"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.load()</b></tt><hr>
+<tt><b><em>collection</em>.load()</b></tt><hr>
 
  Loads a collection into memory.
 
@@ -216,7 +216,7 @@ Change a property
 <a name="1ShellCollectionUnload"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.unload()</b></tt><hr>
+<tt><b><em>collection</em>.unload()</b></tt><hr>
 
  Starts unloading a collection into memory. Note that unloading is deferred until all query have finished.
 
@@ -237,7 +237,7 @@ Change a property
 <a name="1ShellCollectionRename"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.rename(<em>new-name</em>)</b></tt><hr>
+<tt><b><em>collection</em>.rename(<em>new-name</em>)</b></tt><hr>
 
  Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. If it is an error is thrown.
 
@@ -262,13 +262,13 @@ Change a property
 <a name="1ShellCollectionRead"></a>
  <hr>
 
-<tt>&lt;b>db._collection(<em>collection-identifier</em>)</b></tt><hr>
+<tt><b>db._collection(<em>collection-identifier</em>)</b></tt><hr>
 
  Returns the collection with the given identifier or null if no such collection exists.
 
 <hr>
 
-<tt>&lt;b>db._collection(<em>collection-name</em>)</b></tt><hr>
+<tt><b>db._collection(<em>collection-name</em>)</b></tt><hr>
 
  Returns the collection with the given name or null if no such collection exists.
 
@@ -300,13 +300,13 @@ Unknown collection:
 <a name="1ShellCollectionCreate"></a>
  <hr>
 
-<tt>&lt;b>db._create(<em>collection-name</em>)</b></tt><hr>
+<tt><b>db._create(<em>collection-name</em>)</b></tt><hr>
 
  Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
 
 <hr>
 
-<tt>&lt;b>db._create(<em>collection-name</em>, <em>properties</em>)</b></tt><hr>
+<tt><b>db._create(<em>collection-name</em>, <em>properties</em>)</b></tt><hr>
 
  <em>properties</em> must be an object, with the following attribues:
 
@@ -342,7 +342,7 @@ With properties:
 <a name="1ShellCollectionReadAll"></a>
  <hr>
 
-<tt>&lt;b>db._collections()</b></tt><hr>
+<tt><b>db._collections()</b></tt><hr>
 
  Returns all collections of the given database.
 
@@ -362,7 +362,7 @@ With properties:
 <a name="1ShellCollectionReadShortCut"></a>
  <hr>
 
-<tt>&lt;b>db.<em>collection-name</em></b></tt><hr>
+<tt><b>db.<em>collection-name</em></b></tt><hr>
 
  Returns the collection with the given <em>collection-name</em>. If no such collection exists, create a collection named <em>collection-name</em> with the default properties.
 
@@ -380,19 +380,19 @@ With properties:
 <a name="1ShellCollectionDropDb"></a>
  <hr>
 
-<tt>&lt;b>db._drop(<em>collection</em>)</b></tt><hr>
+<tt><b>db._drop(<em>collection</em>)</b></tt><hr>
 
  Drops a <em>collection</em> and all its indexes.
 
 <hr>
 
-<tt>&lt;b>db._drop(<em>collection-identifier</em>)</b></tt><hr>
+<tt><b>db._drop(<em>collection-identifier</em>)</b></tt><hr>
 
  Drops a collection identified by <em>collection-identifier</em> and all its indexes. No error is thrown if there is no such collection.
 
 <hr>
 
-<tt>&lt;b>db._drop(<em>collection-name</em>)</b></tt><hr>
+<tt><b>db._drop(<em>collection-name</em>)</b></tt><hr>
 
  Drops a collection named <em>collection-name</em> and all its indexes. No error is thrown if there is no such collection.
 
@@ -424,19 +424,19 @@ Drops a collection identified by name:
 <a name="1ShellCollectionTruncateDb"></a>
  <hr>
 
-<tt>&lt;b>db._truncate(<em>collection</em>)</b></tt><hr>
+<tt><b>db._truncate(<em>collection</em>)</b></tt><hr>
 
  Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
 
 <hr>
 
-<tt>&lt;b>db._truncate(<em>collection-identifier</em>)</b></tt><hr>
+<tt><b>db._truncate(<em>collection-identifier</em>)</b></tt><hr>
 
  Truncates a collection identified by <em>collection-identified</em>. No error is thrown if there is no such collection.
 
 <hr>
 
-<tt>&lt;b>db._truncate(<em>collection-name</em>)</b></tt><hr>
+<tt><b>db._truncate(<em>collection-name</em>)</b></tt><hr>
 
  Truncates a collection named <em>collection-name</em>. No error is thrown if there is no such collection.
 

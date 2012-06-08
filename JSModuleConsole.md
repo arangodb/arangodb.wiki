@@ -15,7 +15,7 @@ The implementation follows the CommonJS specification [Console](http://wiki.comm
 <a name="1JSModuleConsoleDebug"></a>
  <hr>
 
-<tt>&lt;b>console.debug(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
+<tt><b>console.debug(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
 
  Formats the arguments according to <em>format</em> and logs the result as debug message.
 
@@ -32,7 +32,7 @@ String substitution patterns, which can be used in <em>format</em>.
 <a name="1JSModuleConsoleError"></a>
  <hr>
 
-<tt>&lt;b>console.error(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
+<tt><b>console.error(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
 
  Formats the arguments according to <em>format</em> and logs the result as error message. 
 
@@ -44,7 +44,7 @@ String substitution patterns, which can be used in <em>format</em>.
 <a name="1JSModuleConsoleInfo"></a>
  <hr>
 
-<tt>&lt;b>console.info(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
+<tt><b>console.info(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
 
  Formats the arguments according to <em>format</em> and logs the result as info message. 
 
@@ -56,7 +56,7 @@ String substitution patterns, which can be used in <em>format</em>.
 <a name="1JSModuleConsoleLog"></a>
  <hr>
 
-<tt>&lt;b>console.log(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
+<tt><b>console.log(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
 
  Formats the arguments according to <em>format</em> and logs the result as log message. 
 
@@ -68,7 +68,7 @@ String substitution patterns, which can be used in <em>format</em>.
 <a name="1JSModuleConsoleWarn"></a>
  <hr>
 
-<tt>&lt;b>console.warn(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
+<tt><b>console.warn(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
 
  Formats the arguments according to <em>format</em> and logs the result as warn message. 
 

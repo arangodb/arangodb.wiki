@@ -35,11 +35,11 @@
 <a name="1CommandLineHelp"></a>
  <hr>
 
-<tt>&lt;b>--help</b></tt><hr>
+<tt><b>--help</b></tt><hr>
 
  <hr>
 
-<tt>&lt;b>-h</b></tt><hr>
+<tt><b>-h</b></tt><hr>
 
  Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
 
@@ -49,11 +49,11 @@
 <a name="1CommandLineVersion"></a>
  <hr>
 
-<tt>&lt;b>--version</b></tt><hr>
+<tt><b>--version</b></tt><hr>
 
  <hr>
 
-<tt>&lt;b>-v</b></tt><hr>
+<tt><b>-v</b></tt><hr>
 
  Prints the version of the server and exits. 
 
@@ -63,11 +63,11 @@
 <a name="1CommandLineConfiguration"></a>
  <hr>
 
-<tt>&lt;b>--configuration <em>filename</em></b></tt><hr>
+<tt><b>--configuration <em>filename</em></b></tt><hr>
 
  <hr>
 
-<tt>&lt;b>-c <em>filename</em></b></tt><hr>
+<tt><b>-c <em>filename</em></b></tt><hr>
 
  Specifies the name of the configuration file to use.
 
@@ -113,21 +113,21 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 <a name="1CommandLineDaemon"></a>
 <hr>
 
-<tt>&lt;b>--daemon</b></tt><hr>
+<tt><b>--daemon</b></tt><hr>
 
  Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
 <hr>
 
-<tt>&lt;b>--supervisor</b></tt><hr>
+<tt><b>--supervisor</b></tt><hr>
 
  Executes the server in supervisor mode. In the event that the server unexpectedly terminates due to an internal error, the supervisor will automatically restart the server. Setting this flag automatically implies that the server will run as a daemon. Note that, as with the daemon flag, this flag requires that the pid-file parameter will set.
 
 <a name="1CommandLineUid"></a>
  <hr>
 
-<tt>&lt;b>--uid <em>uid</em></b></tt><hr>
+<tt><b>--uid <em>uid</em></b></tt><hr>
 
  The name (identity) of the user the server will run as. If this parameter is not specified, the server will not attempt to change its UID, so that the UID used by the server will be the same as the UID of the user who started the server. If this parameter is specified, then the server will change its UID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files). This is useful when the server must be started with raised privileges (in certain environments) but security considerations require that these privileges be dropped once the server has started work.
 
@@ -139,7 +139,7 @@ Observe that this parameter cannot be used to bypass operating system security. 
 <a name="1CommandLineGid"></a>
  <hr>
 
-<tt>&lt;b>--gid <em>gid</em></b></tt><hr>
+<tt><b>--gid <em>gid</em></b></tt><hr>
 
  The name (identity) of the group the server will run as. If this parameter is not specified, then the server will not attempt to change its GID, so that the GID the server runs as will be the primary group of the user who started the server. If this parameter is specified, then the server will change its GID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files).
 
@@ -151,7 +151,7 @@ This parameter is related to the parameter uid.
 <a name="1CommandLinePidFile"></a>
  <hr>
 
-<tt>&lt;b>--pid-file <em>filename</em></b></tt><hr>
+<tt><b>--pid-file <em>filename</em></b></tt><hr>
 
  The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
 
@@ -165,19 +165,19 @@ This parameter is related to the parameter uid.
 <a name="1CommandLineArangoHttpPort"></a>
  <hr>
 
-<tt>&lt;b>--server.http-port <em>port</em></b></tt><hr>
+<tt><b>--server.http-port <em>port</em></b></tt><hr>
 
  Specifies the <em>port</em> for HTTP requests by clients. This will bind to any address available. If you do not specify an admin port, then the http port will serve both client and administration request. If you have higher security requirements, you can use a special administration port.
 
 <hr>
 
-<tt>&lt;b>--server.http-port <em>address</em>:<em>port</em></b></tt><hr>
+<tt><b>--server.http-port <em>address</em>:<em>port</em></b></tt><hr>
 
  Specifies the <em>address</em> and <em>port</em> for HTTP requests by clients. This will bind to the given <em>address</em>, which can be a numeric value like <tt>192.168.1.1</tt> or a name.
 
 <hr>
 
-<tt>&lt;b>--port <em>port</em></b></tt><hr>
+<tt><b>--port <em>port</em></b></tt><hr>
 
  This variant can be used as command line option. 
 
@@ -187,13 +187,13 @@ This parameter is related to the parameter uid.
 <a name="1CommandLineArangoAdminPort"></a>
  <hr>
 
-<tt>&lt;b>--server.admin-port <em>port</em></b></tt><hr>
+<tt><b>--server.admin-port <em>port</em></b></tt><hr>
 
  Specifies the <em>port</em> for HTTP requests by the administrator. This will bind to any address available.
 
 <hr>
 
-<tt>&lt;b>--server.admin-port <em>address</em>:<em>port</em></b></tt><hr>
+<tt><b>--server.admin-port <em>address</em>:<em>port</em></b></tt><hr>
 
  Specifies the <em>port</em> for HTTP requests by the administrator. This will bind to the given <em>address</em>, which can be a numeric value like 192.168.1.1 or a name. 
 
@@ -203,25 +203,25 @@ This parameter is related to the parameter uid.
 <a name="1CommandLineArangoDirectory"></a>
  <hr>
 
-<tt>&lt;b>--ruby.startup-directory <em>directory</em></b></tt><hr>
+<tt><b>--ruby.startup-directory <em>directory</em></b></tt><hr>
 
  Specifies the <em>directory</em> path to alternate startup MRuby files. Normally, the server will start using built-in MRuby core functionality. To override the core functionality with a different implementation, this option can be used. number of action threads for MRuby
 
 <hr>
 
-<tt>&lt;b>--ruby.action-threads <em>number</em></b></tt><hr>
+<tt><b>--ruby.action-threads <em>number</em></b></tt><hr>
 
  Specifies the <em>number</em> of threads that are spawned to handle action requests using MRuby. path to the database
 
 <hr>
 
-<tt>&lt;b>--database.directory <em>directory</em></b></tt><hr>
+<tt><b>--database.directory <em>directory</em></b></tt><hr>
 
  The directory containing the collections and data-files. Defaults to <tt>/var/lib/arango</tt>.
 
 <hr>
 
-<tt>&lt;b><em>directory</em></b></tt><hr>
+<tt><b><em>directory</em></b></tt><hr>
 
  When using the command line version, you can simply supply the database directory as argument.
 
@@ -243,7 +243,7 @@ This parameter is related to the parameter uid.
 <a name="1CommandLineArangoMaximalJournalSize"></a>
  <hr>
 
-<tt>&lt;b>--database.maximal-journal-size <em>size</em></b></tt><hr>
+<tt><b>--database.maximal-journal-size <em>size</em></b></tt><hr>
 
  Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
 
@@ -255,7 +255,7 @@ The default is <tt>32MB</tt>.
 <a name="1CommandLineArangoRemoveOnDrop"></a>
  <hr>
 
-<tt>&lt;b>--database.remove-on-drop <em>flag</em></b></tt><hr>
+<tt><b>--database.remove-on-drop <em>flag</em></b></tt><hr>
 
  If <tt>true</tt> and you drop a collection, then they directory and all associated datafiles will be removed from disk. If <tt>false</tt>, then they collection directory will be renamed to <tt>deleted-...</tt>, but remains on hard disk. To restore such a dropped collection, you can rename the directory back to <tt>collection-...</tt>, but you must also edit the file <tt>parameter.json</tt> inside the directory.
 
@@ -271,7 +271,7 @@ The default is <tt>true</tt>.
 <a name="1CommandLineSchedulerThreads"></a>
  <hr>
 
-<tt>&lt;b>--scheduler.threads <em>arg</em></b></tt><hr>
+<tt><b>--scheduler.threads <em>arg</em></b></tt><hr>
 
  An integer argument which sets the number of threads to use in the IO scheduler. The default is 1. 
 
@@ -281,7 +281,7 @@ The default is <tt>true</tt>.
 <a name="1CommandLineSchedulerBackend"></a>
  <hr>
 
-<tt>&lt;b>--scheduler.backend <em>arg</em></b></tt><hr>
+<tt><b>--scheduler.backend <em>arg</em></b></tt><hr>
 
  The I/O method used by the event handler. The default (if this option is not specified) is to try all recommended backends. This is platform specific. See libev for further details and the meaning of select, poll and epoll. 
 
@@ -291,7 +291,7 @@ The default is <tt>true</tt>.
 <a name="1CommandLineSchedulerShowIoBackends"></a>
 <hr>
 
-<tt>&lt;b>--show-io-backends</b></tt><hr>
+<tt><b>--show-io-backends</b></tt><hr>
 
  If this option is specified, then the server will list available backends and exit. This option is useful only when used in conjunction with the option scheduler.backend. An integer is returned (which is platform dependent) which indicates available backends on your platform. See libev for further details and for the meaning of the integer returned. This describes the allowed integers for <tt>scheduler.backend</tt>, see <a href="CommandLineScheduler">here</a> for details. 
 
@@ -314,13 +314,13 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 <a name="1CommandLineRandomGenerator"></a>
  <hr>
 
-<tt>&lt;b>--random.generator <em>arg</em></b></tt><hr>
+<tt><b>--random.generator <em>arg</em></b></tt><hr>
 
  The argument is an integer (1,2,3 or 4) which sets the manner in which random numbers are generated. The default method (3) is to use the a non-blocking random (or pseudorandom) number generator supplied by the operating system. Specifying an argument of 2, uses a blocking random (or pseudorandom) number generator. Specifying an argument 1 sets a pseudorandom number generator using an implication of the Mersenne Twister MT19937 algorithm. Algorithm 4 is a combination of the blocking random number generator and the Mersenne Twister.
 
 <hr>
 
-<tt>&lt;b>--random.no-seed</b></tt><hr>
+<tt><b>--random.no-seed</b></tt><hr>
 
  By default, the random generator is seeded. Setting this option causes the random number generator not to be seeded. (Seeding the random number generator only occurs if the generator is set to Mersenne, refer to random.generator for details.) 
 

@@ -26,7 +26,7 @@ If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt>
 <a name="1SimpleQueryAll"></a>
  <hr>
 
-<tt>&lt;b>all()</b></tt><hr>
+<tt><b>all()</b></tt><hr>
 
  Selects all documents of a collection and returns a cursor. You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
@@ -61,7 +61,7 @@ Use <tt>next</tt> to loop over all documents:
 <a name="1SimpleQueryByExample"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.byExample(<em>example</em>)</b></tt><hr>
+<tt><b><em>collection</em>.byExample(<em>example</em>)</b></tt><hr>
 
  Selects all documents of a collection that match the specified example and returns a cursor.
 
@@ -95,7 +95,7 @@ will match.
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.byExample(<em>path1</em>, <em>value1</em>, ...)</b></tt><hr>
+<tt><b><em>collection</em>.byExample(<em>path1</em>, <em>value1</em>, ...)</b></tt><hr>
 
  As alternative you can supply a list of paths and values.
 
@@ -135,13 +135,13 @@ Use <tt>next</tt> to loop over all documents:
 <a name="1SimpleQueryFirstExample"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.firstExample(<em>example</em>)</b></tt><hr>
+<tt><b><em>collection</em>.firstExample(<em>example</em>)</b></tt><hr>
 
  Returns the a document of a collection that match the specified example or <tt>null</tt>. The example must be specified as paths and values. See <tt>byExample</tt> for details.
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.firstExample(<em>path1</em>, <em>value1</em>, ...)</b></tt><hr>
+<tt><b><em>collection</em>.firstExample(<em>path1</em>, <em>value1</em>, ...)</b></tt><hr>
 
  As alternative you can supply a list of paths and values.
 
@@ -159,7 +159,7 @@ Use <tt>next</tt> to loop over all documents:
 <a name="1SimpleQueryRange"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.range(<em>attribute</em>, <em>left</em>, <em>right</em>)</b></tt><hr>
+<tt><b><em>collection</em>.range(<em>attribute</em>, <em>left</em>, <em>right</em>)</b></tt><hr>
 
  Selects all documents of a collection such that the <em>attribute</em> is greater or equal than <em>left</em> and strictly less than <em>right</em>.
 
@@ -187,7 +187,7 @@ Use <tt>toArray</tt> to get all documents at once:
 <a name="1SimpleQueryCollectionCount"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.count()</b></tt><hr>
+<tt><b><em>collection</em>.count()</b></tt><hr>
 
  Returns the number of living documents in the collection.
 
@@ -205,7 +205,7 @@ Use <tt>toArray</tt> to get all documents at once:
 <a name="1SimpleQueryToArray"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.toArray()</b></tt><hr>
+<tt><b><em>collection</em>.toArray()</b></tt><hr>
 
  Converts the collection into an array of documents. Never use this call in a production environment. 
 
@@ -225,7 +225,7 @@ It is possible to define more than one geo-spatial index per collection. In this
 <a name="1SimpleQueryNear"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
 
 
 
@@ -238,7 +238,7 @@ In order to use the <tt>near</tt> operator, a geo index must be defined for the 
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b></tt><hr>
 
 
 
@@ -249,7 +249,7 @@ Unlike with multiple explicit limits, <em>limit</em> will raise the implicit def
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance()</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance()</b></tt><hr>
 
 
 
@@ -257,7 +257,7 @@ This will add an attribute <tt>distance</tt> to all documents returned, which co
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance(<em>name</em>)</b></tt><hr>
+<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance(<em>name</em>)</b></tt><hr>
 
 
 
@@ -287,7 +287,7 @@ If you need the distance as well, then you can use the <tt>distance</tt> operato
 <a name="1SimpleQueryWithin"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>)</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>)</b></tt><hr>
 
 
 
@@ -297,7 +297,7 @@ In order to use the <tt>within</tt> operator, a geo index must be defined for th
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance()</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance()</b></tt><hr>
 
 
 
@@ -305,7 +305,7 @@ This will add an attribute <tt>_distance</tt> to all documents returned, which c
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance(<em>name</em>)</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance(<em>name</em>)</b></tt><hr>
 
 
 
@@ -335,7 +335,7 @@ To find all documents within a radius of 2000 km use:
 <a name="1SimpleQueryGeo"></a>
  <hr>
 
-<tt>&lt;b><em>collection</em>.geo(<em>location</em>)</b></tt><hr>
+<tt><b><em>collection</em>.geo(<em>location</em>)</b></tt><hr>
 
 
 
@@ -343,7 +343,7 @@ The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spa
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.geo(<em>location</em>, <tt>true</tt>)</b></tt><hr>
+<tt><b><em>collection</em>.geo(<em>location</em>, <tt>true</tt>)</b></tt><hr>
 
 
 
@@ -351,7 +351,7 @@ The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spa
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.geo(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
+<tt><b><em>collection</em>.geo(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
 
 
 
@@ -408,7 +408,7 @@ If, for example, you display the result of a user search, then you are in genera
 <a name="1SimpleQueryLimit"></a>
  <hr>
 
-<tt>&lt;b><em>query</em>.limit(<em>number</em>)</b></tt><hr>
+<tt><b><em>query</em>.limit(<em>number</em>)</b></tt><hr>
 
  Limits a result to the first <em>number</em> documents. Specifying a limit of <tt>0</tt> returns no documents at all. If you do not need a limit, just do not add the limit operator. The limit must be non-negative.
 
@@ -440,7 +440,7 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 <a name="1SimpleQuerySkip"></a>
  <hr>
 
-<tt>&lt;b><em>query</em>.skip(<em>number</em>)</b></tt><hr>
+<tt><b><em>query</em>.skip(<em>number</em>)</b></tt><hr>
 
  Skips the first <em>number</em> documents. If <em>number</em> is positive, then skip the number of documents. If <em>number</em> is negative, then the total amount N of documents must be known and the results starts at position (N + <em>number</em>).
 
@@ -472,7 +472,7 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 <a name="1SimpleQueryHasNext"></a>
  <hr>
 
-<tt>&lt;b><em>cursor</em>.hasNext()</b></tt><hr>
+<tt><b><em>cursor</em>.hasNext()</b></tt><hr>
 
  The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor still has documents. In this case the next document can be accessed using the <tt>next</tt> operator, which will advance the cursor.
 
@@ -495,7 +495,7 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 <a name="1SimpleQueryNext"></a>
  <hr>
 
-<tt>&lt;b><em>cursor</em>.next()</b></tt><hr>
+<tt><b><em>cursor</em>.next()</b></tt><hr>
 
  If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying cursor of the simple query still has documents. In this case the next document can be accessed using the <tt>next</tt> operator, which will advance the underlying cursor. If you use <tt>next</tt> on an exhausted cursor, then <tt>undefined</tt> is returned.
 
@@ -513,7 +513,7 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 <a name="1SimpleQueryDispose"></a>
  <hr>
 
-<tt>&lt;b><em>cursor</em>.dispose()</b></tt><hr>
+<tt><b><em>cursor</em>.dispose()</b></tt><hr>
 
  If you are no longer interested in any further results, you should call <tt>dispose</tt> in order to free any resources associated with the cursor. After calling <tt>dispose</tt> you can no longer access the cursor. 
 
@@ -523,7 +523,7 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 <a name="1SimpleQueryCount"></a>
  <hr>
 
-<tt>&lt;b><em>cursor</em>.count()</b></tt><hr>
+<tt><b><em>cursor</em>.count()</b></tt><hr>
 
  The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found.
 
@@ -532,7 +532,7 @@ Not all simple queries support counting. In this case <tt>null</tt> is returned.
 
 <hr>
 
-<tt>&lt;b><em>cursor</em>.count(<tt>true</tt>)</b></tt><hr>
+<tt><b><em>cursor</em>.count(<tt>true</tt>)</b></tt><hr>
 
  If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>.
 

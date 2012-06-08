@@ -34,7 +34,7 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.properties()</b></tt><hr>
+<tt><b><em>collection</em>.properties()</b></tt><hr>
 
  Returns an object containing all collection properties.
 
@@ -46,7 +46,7 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 
 <hr>
 
-<tt>&lt;b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
+<tt><b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
 
  Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
 
