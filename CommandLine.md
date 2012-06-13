@@ -111,14 +111,14 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 <a name="1CommandLineDaemon"></a>
-<hr>
+ <hr>
 
 <tt><b>--daemon</b></tt><hr>
 
  Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
-<hr>
+ <hr>
 
 <tt><b>--supervisor</b></tt><hr>
 
@@ -205,13 +205,25 @@ This parameter is related to the parameter uid.
 
 <tt><b>--ruby.startup-directory <em>directory</em></b></tt><hr>
 
- Specifies the <em>directory</em> path to alternate startup MRuby files. Normally, the server will start using built-in MRuby core functionality. To override the core functionality with a different implementation, this option can be used. number of action threads for MRuby
+ Specifies the <em>directory</em> path to alternate startup MRuby files. Normally, the server will start using built-in MRuby core functionality. To override the core functionality with a different implementation, this option can be used. semicolon separated list of module directories
+
+<hr>
+
+<tt><b>--javascript.modules-path <em>directory</em></b></tt><hr>
+
+ Specifies the <em>directory</em> path with user defined JavaScript modules. Multiple paths can be specified separated with commas. path to the system action directory
+
+<hr>
+
+<tt><b>--ruby.action-directory <em>directory</em></b></tt><hr>
+
+ Specifies the <em>directory</em> containg the system defined MRuby files that can be invoked as actions. number of action threads for MRuby
 
 <hr>
 
 <tt><b>--ruby.action-threads <em>number</em></b></tt><hr>
 
- Specifies the <em>number</em> of threads that are spawned to handle action requests using MRuby. path to the database
+ Specifies the <em>number</em> of threads that are spawned to handle MRuby action requests using MRuby. path to the database
 
 <hr>
 
@@ -289,7 +301,7 @@ The default is <tt>true</tt>.
 
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
-<hr>
+ <hr>
 
 <tt><b>--show-io-backends</b></tt><hr>
 

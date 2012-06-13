@@ -1,10 +1,10 @@
-# HTTP Interface for Cursors
+# HTTP Interface for AQL Query Cursors
 
 This is an introduction to ArangoDB's Http interface for Queries. Results of AQL and simple queries are returned as cursors in order to batch the communication between server and client. Each call returns a number of documents in a batch and an indication, if these was the last batch. Depending on the query the total number of documents in the result might or might not be known. In order to free server resources the client should delete the cursor as soon as it is no longer needed.
 
 <hr>
 
-<ul><li><a href="HttpCursor">HTTP Interface for Cursors</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ul>
+<ul><li><a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ul>
 </li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ul>
 
 

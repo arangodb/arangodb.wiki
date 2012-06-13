@@ -18,12 +18,17 @@
 
 
 
-  </li><li>Light-Weight HTTP for Queries <ul><li><a href="HttpCursor">HTTP Interface for Cursors</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ul>
+  </li><li>Light-Weight HTTP for Queries and Cursors <ul><li><a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ul>
 </li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ul>
 
 
 
   </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="HttpQueries">HTTP Interface for AQL Queries</a> <ul><li><a href="HttpQueries#wiki-1HttpExplainPost">POST /_api/explain</a> </li><li><a href="HttpQueries#wiki-1HttpQueryPost">POST /_api/query</a>  </li></ul>
 </li></ul>
 
 

@@ -113,7 +113,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 

@@ -138,7 +138,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>geo</tt>: If given, the identifier of the geo-index to use. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 
@@ -244,7 +244,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>geo</tt>: If given, the identifier of the geo-index to use. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 

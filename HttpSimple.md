@@ -47,7 +47,7 @@ Returns all documents of a collections. The call expects an JSON object as body 
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. The <tt>skip</tt> is applied before the <tt>limit</tt> restriction. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 
@@ -109,7 +109,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 
@@ -272,7 +272,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 
@@ -335,7 +335,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>geo</tt>: If given, the identifier of the geo-index to use. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 
@@ -441,7 +441,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>geo</tt>: If given, the identifier of the geo-index to use. (optional)</li></ul>
 
 
-Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for Cursors</a> for details.
+Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
 <b>Examples</b>
 
