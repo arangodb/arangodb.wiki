@@ -89,7 +89,7 @@ Uses the <em>database-directory</em> as base directory. There is an alternative 
 
 
 
-Allows the user to choose the level of information which is logged by the server. The <em>level</em> is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLineLogging">here</a>.
+Allows the user to choose the level of information which is logged by the server. The <em>level</em> is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
 
 <hr>
 

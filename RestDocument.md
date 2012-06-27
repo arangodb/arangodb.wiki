@@ -179,9 +179,9 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 If the body does not contain a valid JSON representation of an document, then a <tt>HTTP 400</tt> is returned and the body of the response contains an error document.
 
-<b>POST /_api/document?collection=<em>collection-name</em> &createCollection=<em>create</em></b>
+<b>POST /_api/document?collection=<em>collection-name</em> &createCollection=<em>create-flag</em></b>
 
-Instead of a <em>collection-identifier</em>, a <em>collection-name</em> can be used. If <em>createCollection</em> is true, then the collection is created if it does not exists.
+Instead of a <em>collection-identifier</em>, a <em>collection-name</em> can be used. If <em>create-flag</em> has a value of <tt>true</tt> or <tt>yes</tt>, then the collection is created if it does not yet exist. Other values for <em>create-flag</em> will be ignored so the collection must be present for the operation to succeed.
 
 <b>Examples</b>
 

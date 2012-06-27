@@ -2,7 +2,7 @@
 
 <hr>
 
-<ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a> <ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBFirstSteps">First Steps using arangosh</a> </li></ul>
+<ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a> <ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBServerStart">Starting the ArangoDB server</a> </li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBFirstSteps">First Steps using arangosh</a> </li></ul>
 </li></ul>
 
 
@@ -11,9 +11,9 @@
 
  
 
-<a name="1FirstStepsArangoDBFirstSteps"></a>
+<a name="1FirstStepsArangoDBServerStart"></a>
 
-## First Steps using arangosh
+## Starting the ArangoDB server
 
 Create an empty directory, which will hold the database:
 
@@ -24,6 +24,10 @@ First start the ArgangoDB server. You can start it as daemon and redirect the ou
 <tt>> ./arangod --daemon --pid-file /tmp/arangod.pid --log.file /tmp/arangod.log /tmp/vocbase</tt>
 
 This will start the ArangoDB server process, store its process identifier in the file <tt>/tmp/arangod.pid</tt> and write the output to <tt>/tmp/arangod.log</tt>. The database files will live in <tt>/tmp/vocbase</tt>.
+
+<a name="1FirstStepsArangoDBFirstSteps"></a>
+
+## First Steps using arangosh
 
 Start the ArangoDB JavaScript shell.
 
