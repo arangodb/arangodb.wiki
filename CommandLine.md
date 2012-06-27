@@ -115,6 +115,26 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
  Executes the server in supervisor mode. In the event that the server unexpectedly terminates due to an internal error, the supervisor will automatically restart the server. Setting this flag automatically implies that the server will run as a daemon. Note that, as with the daemon flag, this flag requires that the pid-file parameter will set.
 
+    > ./arangod --supervisor --pid-file /var/run/arangodb.pid /tmp/vocbase/
+    2012-06-27T15:58:28Z [10133] INFO starting up in supervisor mode
+
+
+As can be seen (e.g. by executing the ps command), this will start a supervisor process and the actual database process:
+
+    > ps fax | grep arangod
+    10137 ?        Ssl    0:00 ./arangod --supervisor --pid-file /var/run/arangodb.pid /tmp/vocbase/
+    10142 ?        Sl     0:00  \_ ./arangod --supervisor --pid-file /var/run/arangodb.pid /tmp/vocbase/
+
+
+When the database process terminates unexpectedly, the supervisor process will start up a new database process:
+
+    > kill -SIGSEGV 10142
+    
+    > ps fax | grep arangod
+    10137 ?        Ssl    0:00 ./arangod --supervisor --pid-file /var/run/arangodb.pid /tmp/vocbase/
+    10168 ?        Sl     0:00  \_ ./arangod --supervisor --pid-file /var/run/arangodb.pid /tmp/vocbase/
+
+
 <a name="1CommandLineUid"></a>
  <hr>
 
@@ -209,7 +229,6 @@ This parameter is related to the parameter uid.
 
 
     > ./arangod /tmp/vocbase
-    2012-05-13T12:37:08Z [8145] INFO no user init file '/home/fceller/.arango/arango.conf' found
     2012-05-13T12:37:08Z [8145] INFO using built-in JavaScript startup files
     2012-05-13T12:37:08Z [8145] INFO ArangoDB (version 0.5.0) is ready for business
     2012-05-13T12:37:08Z [8145] INFO HTTP client/admin port: 127.0.0.1:8529

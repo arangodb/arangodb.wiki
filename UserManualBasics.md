@@ -43,7 +43,6 @@ You should never start more than one server for the same database, independent f
 The following command starts the ArangoDB database in server mode. You will be able to access the server using HTTP requests on port 8529. See <a href="UserManualBasics#wiki-1UserManualServerStartStopOptions">below</a> for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.
 
     > ./arangod /tmp/vocbase
-    2012-05-13T12:37:08Z [8145] INFO no user init file '/home/fceller/.arango/arango.conf' found
     2012-05-13T12:37:08Z [8145] INFO using built-in JavaScript startup files
     2012-05-13T12:37:08Z [8145] INFO ArangoDB (version 0.5.0) is ready for business
     2012-05-13T12:37:08Z [8145] INFO HTTP client/admin port: 127.0.0.1:8529
