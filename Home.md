@@ -52,9 +52,7 @@ See also Packagist: [http://packagist.org/packages/triagens/ArangoDb](http://pac
 
 ### Python
 
-<a name="1HomeREST"></a>
-
-### REST
+There is a Python client available in a separate project: [https://github.com/joymax/arango-python](https://github.com/joymax/arango-python)
 
 <a name="1HomeRuby"></a>
 
