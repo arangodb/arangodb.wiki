@@ -268,11 +268,16 @@ In addition to the above, the result also contains the number of documents and a
 <ul><li><tt>figures.dead.deletion</tt>: The total number of deletion markers.</li></ul>
 
 
-<ul><li><tt>figures.datafiles.count</tt>: The number of active datafiles.</li></ul>
+<ul><li><tt>figures.datafiles.count</tt>: The number of active datafiles.</li><li><tt>figures.datafiles.fileSize</tt>: The total filesize of datafiles.</li></ul>
+
+
+<ul><li><tt>figures.journals.count</tt>: The number of journal files.</li><li><tt>figures.journals.fileSize</tt>: The total filesize of journal files.</li></ul>
 
 
 <ul><li><tt>journalSize</tt>: The maximal size of the journal in bytes.</li></ul>
 
+
+Note: the filesizes of shapes and compactor files are not reported.
 
 <b>Examples</b>
 
