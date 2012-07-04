@@ -308,7 +308,9 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 
 <tt><b>--log.file <em>filename</em></b></tt><hr>
 
- This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that, if the file named by <em>filename</em> does not exist, it will be created. However, if the file already exists, output is appended to the file. Use <tt>+</tt> to log to standard error. Use <tt>-</tt> to log to standard output. Use <tt>""</tt> to disable logging to file. 
+ This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that if the file named by <em>filename</em> does not exist, it will be created. If the file cannot be created (e.g. due to missing file privileges), the server will refuse to start. If the specified file already exists, output is appended to that file.
+
+Use <tt>+</tt> to log to standard error. Use <tt>-</tt> to log to standard output. Use <tt>""</tt> to disable logging to file. 
 
 
 
