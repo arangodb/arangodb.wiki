@@ -178,7 +178,7 @@ Change a property
 
  Returns an object containing all collection figures.
 
-<ul><li><tt>alive.count</tt>: The number of living documents.</li><li><tt>alive.size</tt>: The total size in bytes used by all living documents.</li><li><tt>dead.count</tt>: The number of dead documents.</li><li><tt>dead.size</tt>: The total size in bytes used by all dead documents.</li><li><tt>dead.deletion</tt>: The total number of deletion markers.</li><li><tt>datafiles.count</tt>: The number of active datafiles.</li></ul>
+<ul><li><tt>alive.count</tt>: The number of living documents.</li><li><tt>alive.size</tt>: The total size in bytes used by all living documents.</li><li><tt>dead.count</tt>: The number of dead documents.</li><li><tt>dead.size</tt>: The total size in bytes used by all dead documents.</li><li><tt>dead.deletion</tt>: The total number of deletion markers.</li><li><tt>datafiles.count</tt>: The number of active datafiles.</li><li><tt>datafiles.fileSize</tt>: The total filesize of the active datafiles.</li><li><tt>journals.count</tt>: The number of journal files.</li><li><tt>journals.fileSize</tt>: The total filesize of the journal files.</li></ul>
 
 
 <b>Examples</b>

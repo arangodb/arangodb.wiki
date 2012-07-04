@@ -346,7 +346,12 @@ Using an identifier and requesting the figures of the collection:
       "code": 200,
       "figures": {
         "datafiles": {
-          "count": 1
+          "count": 0,
+          "fileSize": 0
+        },
+        "journals": {
+          "count": 0,
+          "fileSize": 33554432 
         },
         "alive": {
           "size": 0,
