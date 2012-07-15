@@ -54,6 +54,11 @@
  
 
 
+ <ul><li><a href="DbaManualAuthentication">Authentication and Authorisation</a> <ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationCommandLine">Command-Line Options for the Authentication and Authorisation</a> </li></ul>
+</li></ul>
+
+
+
  
 
 

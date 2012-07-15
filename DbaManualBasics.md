@@ -53,7 +53,10 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
 
-Note that it is not possible to change the journal size after creation.
+<ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
+
+
+Note that it is not possible to change the journal size after the journal or datafile has been created. Changing this parameter will only effect newly created journals. Also note that you cannot lower the journal size to less then size of the largest document already stored in the collection.
 
 <b>Examples</b>
 

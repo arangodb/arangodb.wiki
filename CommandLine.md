@@ -3,7 +3,7 @@
 <hr>
 
 <ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
-</li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoHttpPort">server.http-port</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoAdminPort">server.admin-port</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAdminInterface">server.disable-admin-interface</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-drop</a> </li></ul>
+</li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoHttpPort">server.http-port</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoAdminPort">server.admin-port</a> </li><li><a href="DbaManualAuthentication#wiki-1CommandLineArangoHttpAuth">server.http-auth</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAdminInterface">server.disable-admin-interface</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-drop</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLogging">Command-Line Options for Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingGeneral">General Logging Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogFile">log.file</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSeverity">log.severity</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSyslog">log.syslog</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLoggingHuman">Human Readable Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogLevel">log.level</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogLineNumber">log.line-number</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogPrefix">log.prefix</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogThread">log.thread</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFilter">log.filter</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLoggingMachine">Maschine Readable Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogApplication">log.application</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFacility">log.facility</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFormat">log.format</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogHostName">log.hostname</a> </li></ul>
@@ -102,14 +102,14 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 <a name="1CommandLineDaemon"></a>
-<hr>
+ <hr>
 
 <tt><b>--daemon</b></tt><hr>
 
  Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
-<hr>
+ <hr>
 
 <tt><b>--supervisor</b></tt><hr>
 
@@ -211,8 +211,19 @@ This parameter is related to the parameter uid.
 
 
 
+<a name="1CommandLineArangoHttpAuth"></a>
+ <hr>
+
+<tt><b>--server.http-auth <em>flag</em></b></tt><hr>
+
+ If <em>flag</em> is <tt>yes</tt>, then the HTTP access is secured with "HTTP Basic
+    Authentication". The user and sha256 of the password are stored in a collection <tt>_users</tt>. 
+
+
+
+
 <a name="1CommandLineArangoDisableAdminInterface"></a>
-<hr>
+ <hr>
 
 <tt><b>--disable-admin-interface</b></tt><hr>
 
@@ -257,6 +268,18 @@ The default is <tt>32MB</tt>.
 
 
 
+<a name="1CommandLineArangoWaitForSync"></a>
+ <hr>
+
+<tt><b>--database.wait-for-size <em>boolean</em></b></tt><hr>
+
+ Default wait-for-sync value. Can be overwritten when creating a new collection.
+
+The default is <tt>false</tt>. 
+
+
+
+
 <a name="1CommandLineArangoRemoveOnDrop"></a>
  <hr>
 
@@ -294,7 +317,7 @@ The default is <tt>true</tt>.
 
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
-<hr>
+ <hr>
 
 <tt><b>--show-io-backends</b></tt><hr>
 

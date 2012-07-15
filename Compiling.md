@@ -80,7 +80,7 @@ Compile the program by executing
 
 This will compile the ArangoDB and create a binary of the server in
 
-<tt>./arangod</tt>
+<tt>./bin/arangod</tt>
 
 <a name="1CompilingAIOTest"></a>
 
@@ -88,14 +88,13 @@ This will compile the ArangoDB and create a binary of the server in
 
 Check the binary by starting it using the command line.
 
-<tt>./arangod --server.http-port 12345 /tmp/vocbase</tt>
+<tt>./bin/arangod --server.http-port 12345 /tmp/vocbase</tt>
 
 This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to any address. You should see the startup messages
 
     > ./arangod --server.http-port 12345 /tmp/vocbase
-    2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 0.0.8 [exported]) is ready for business
-    2012-02-05T13:23:52Z  [455] INFO HTTP client port: 12345
-    2012-02-05T13:23:52Z  [455] INFO HTTP admin port: localhost:8530
+    2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 1.X.Y) is ready for business
+    2012-02-05T13:23:52Z  [455] INFO HTTP client/admin port: 12345
     2012-02-05T13:23:52Z  [455] INFO Have Fun!
 
 
@@ -109,6 +108,8 @@ This should produce a JSON object like
 
 as result.
 
+Note that starting arangodb in this way will result in error messages being displayed, because the paths are not yet set up. This will be corrected in the next step.
+
 <a name="1CompilingAIOInstall"></a>
 
 ### Install
@@ -118,6 +119,22 @@ Install everything by executing
 <tt>make install</tt>
 
 You must be root to do this or at least have write permission to the corresponding directories.
+
+The server will by default be installed in
+
+<tt>/usr/sbin/arangod</tt>
+
+The configuration file will be installed in
+
+<tt>/etc/arangodb/arangod.conf</tt>
+
+The database will be installed in
+
+<tt>/var/arangodb</tt>
+
+The arango shell will be installed in
+
+<tt>/usr/bin/arangosh</tt>
 
 <a name="1CompilingDevel"></a>
 

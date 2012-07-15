@@ -4,7 +4,7 @@ The implementation follows the CommonJS specification [Console](http://wiki.comm
 
 <hr>
 
- <ol><li><a href="JSModuleConsole#wiki-1JSModuleConsoleDebug">console.debug</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleError">console.error</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleInfo">console.info</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleLog">console.log</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleWarn">console.warn</a> </li></ol>
+ <ol><li><a href="JSModuleConsole#wiki-1JSModuleConsoleDebug">console.debug</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleError">console.error</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleInfo">console.info</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleLog">console.log</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleWarn">console.warn</a> </li><li><a href="JSModuleConsole#wiki-1JSModuleConsoleGetline">console.getline</a> </li></ol>
 
 
 
@@ -71,6 +71,18 @@ String substitution patterns, which can be used in <em>format</em>.
 <tt><b>console.warn(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
 
  Formats the arguments according to <em>format</em> and logs the result as warn message. 
+
+
+ <hr>
+
+
+
+<a name="1JSModuleConsoleGetline"></a>
+ <hr>
+
+<tt><b>console.getline()</b></tt><hr>
+
+ Reads in a line from the console. 
 
 
  
