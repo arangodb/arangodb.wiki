@@ -1,6 +1,7 @@
 # ArangoDB's Installation Manual
 
-<ul><li><a href="Installing">Installing the ArangoDB</a> <ul><li><a href="Installing#wiki-1MacOSX">MacOSX</a> <ul><li><a href="Installing#wiki-1MacOSXHomebrew">MacOSXHomebrew</a> </li></ul>
+<ul><li><a href="Installing">Installing the ArangoDB</a> <ul><li><a href="Installing#wiki-1BinaryPackages">Binary Packages</a>  </li><li><a href="Installing#wiki-1PackagesManager">Install ArangoDB by a package manager</a> <ul><li><a href="Installing#wiki-1OpenSUSE">OpenSUSE</a> </li><li><a href="Installing#wiki-1CentOS">CentOS</a> </li><li><a href="Installing#wiki-1Debian">Debian and Ubuntu</a> </li></ul>
+</li><li><a href="Installing#wiki-1MacOSX">MacOSX</a> <ul><li><a href="Installing#wiki-1MacOSXHomebrew">MacOSXHomebrew</a> </li></ul>
 </li></ul>
 </li></ul>
 
