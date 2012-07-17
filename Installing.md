@@ -31,7 +31,7 @@ You can find various binary packages here:
 
 Add the repository as follows:
 
-<pre> zypper addrepo -r -t YUM http://www.arangodb.org/repositories/openSUSE-12.1 ArangoDB
+<pre> zypper addrepo -f -t YUM http://www.arangodb.org/repositories/openSUSE-12.1 ArangoDB
 </pre>
 
 Update repository data:
