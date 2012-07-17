@@ -14,7 +14,7 @@ The devel version requires a complete development environment, while the all-in-
 
 <hr>
 
-<ul><li><a href="Compiling">Compiling the ArangoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
+<ul><li><a href="Compiling">Compiling the ArangoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a> </li><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
 </li><li><a href="Compiling#wiki-1CompilingDevel">Devel Version</a> <ul><li><a href="Compiling#wiki-1CompilingDevelPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceDevel">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingDevelSetup">Setup</a>  </li><li><a href="Compiling#wiki-1CompilingDevelConfigure">Configure</a>  </li></ul>
 </li></ul>
 </li></ul>
@@ -24,6 +24,18 @@ The devel version requires a complete development environment, while the all-in-
 <hr>
 
  
+
+<a name="1CompilingAmazonMicroInstance"></a>
+
+## Amazon Micro Instance
+
+@sohgoh has reported that it is very easy to install ArangoDB on a Amazon Micro Instance:
+
+<pre> > sudo yum install readline-devel
+ > ./configure
+ > make
+ > make install
+</pre>
 
 <a name="1CompilingAIO"></a>
 
