@@ -26,12 +26,8 @@ Actions are user defined functions and are stored in JavaScript files in a direc
  copydetails JS_DefineSystemAction
 
 <a name="1DefineActionActionResult"></a>
-
-
-<a name="1DefineActionActionError"></a>
-
-
-<a name="1DefineActionQueryResult"></a>
+ <a name="1DefineActionActionError"></a>
+ <a name="1DefineActionQueryResult"></a>
  copydetails JSF_queryResult
 
 <a name="1DefineActionQueryReferences"></a>

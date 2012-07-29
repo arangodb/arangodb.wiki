@@ -102,14 +102,14 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 <a name="1CommandLineDaemon"></a>
- <hr>
+<hr>
 
 <tt><b>--daemon</b></tt><hr>
 
  Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
- <hr>
+<hr>
 
 <tt><b>--supervisor</b></tt><hr>
 
@@ -223,7 +223,7 @@ This parameter is related to the parameter uid.
 
 
 <a name="1CommandLineArangoDisableAdminInterface"></a>
- <hr>
+<hr>
 
 <tt><b>--disable-admin-interface</b></tt><hr>
 
@@ -317,7 +317,7 @@ The default is <tt>true</tt>.
 
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
- <hr>
+<hr>
 
 <tt><b>--show-io-backends</b></tt><hr>
 
