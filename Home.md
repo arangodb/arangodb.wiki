@@ -40,6 +40,18 @@ ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May
 
 ### C# / LINQ
 
+<a name="1HomeNodeJS"></a>
+
+### Node.JS
+
+There is a Node.JS client from Anders Elo available in a separate project: [https://github.com/kaerus/arango-client](https://github.com/kaerus/arango-client)
+
+<a name="1HomePerl"></a>
+
+### Perl
+
+@hide_o_55 is currently developing a Perl client.
+
 <a name="1HomePHP"></a>
 
 ### PHP
