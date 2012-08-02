@@ -28,9 +28,17 @@ Let's further assume the import at hand is encoded in JSON. We'll be using these
 
 To import these records, all you need to do is to put them into a file (with one line for each record to import) and run the following command:
 
-<tt>arangoimp --file "data.json" --type json --collection "users"</tt>
+<tt>./arangoimp --file "data.json" --type json --collection "users"</tt>
 
 This will transfer the data to the server, import the records, and print a status summary.
+
+By default, the endpoint <tt>tcp://127.0.0.1:8529</tt> will be used. If you want to specify a different endpoint, you can use the --server.endpoint option. You probably want to specify a database user and password as well. You can do so by using the options --server.username and --server.password. If you do not specify a password, you will be prompted for one.
+
+<tt>./arangoimp --server.endpoint tcp://127.0.0.1:8529 --server.username root --file "data.json" --type json --collection "users"</tt>
+
+Note that the collection (<tt>users</tt> in this case) must already exist or the import will fail. If you want to create a new collection with the import data, you need to specify the --create-collection option.
+
+<tt>./arangoimp --file "data.json" --type json --collection "users" --create-collection true</tt>
 
 As the import file already contains the data in JSON format, attribute names and data types are fully preserved. As can be seen in the example data, there is no need for all data records to have the same attribute names or types. Records can be homogenous.
 

@@ -3,7 +3,7 @@
 <hr>
 
 <ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
-</li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoHttpPort">server.http-port</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoAdminPort">server.admin-port</a> </li><li><a href="DbaManualAuthentication#wiki-1CommandLineArangoHttpAuth">server.http-auth</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAdminInterface">server.disable-admin-interface</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-drop</a> </li></ul>
+</li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoEndpoint">server.endpoint</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAuthentication">server.disable-authentication</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeyFile">server.keyfile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoCaFile">server.cafile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslProtocol">server.ssl-protocol</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCacheMode">server.ssl-cache</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslOptions">server.ssl-options</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCipherList">server.ssl-cipher-list</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-drop</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLogging">Command-Line Options for Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingGeneral">General Logging Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogFile">log.file</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSeverity">log.severity</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSyslog">log.syslog</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLoggingHuman">Human Readable Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogLevel">log.level</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogLineNumber">log.line-number</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogPrefix">log.prefix</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogThread">log.thread</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFilter">log.filter</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLoggingMachine">Maschine Readable Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogApplication">log.application</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFacility">log.facility</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFormat">log.format</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogHostName">log.hostname</a> </li></ul>
@@ -173,51 +173,190 @@ This parameter is related to the parameter uid.
 
 ## Command-Line Options for the ArangoDB
 
-<a name="1CommandLineArangoHttpPort"></a>
+<a name="1CommandLineArangoEndpoint"></a>
  <hr>
 
-<tt><b>--server.http-port <em>port</em></b></tt><hr>
+<tt><b>--server.endpoint <em>endpoint</em></b></tt><hr>
 
- Specifies the <em>port</em> for HTTP requests by clients. This will bind to any address available. If you do not specify an admin port, then the http port will serve both client and administration request. If you have higher security requirements, you can use a special administration port.
+ Specifies an <em>endpoint</em> for HTTP requests by clients. Endpoints have the following pattern:<ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li><li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li><li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li><li>ssl://[ipv6-address]:port - TCP/IP endpoint, using IPv6, SSL encryption</li><li>unix:///path/to/socket - Unix domain socket endpoint</li></ul>
+
+
+If a TCP/IP endpoint is specified without a port number, then the default port (8529) will be used. If multiple endpoints need to be used, the option can be repeated multiple times.
+
+<b>Examples</b>
+
+
+
+    > ./arangod --server.endpoint tcp://127.0.0.1:8529 --server.endpoint ssl://127.0.0.1:8530 -server.keyfile server.pem /tmp/vocbase
+    2012-07-26T07:07:47Z [8161] INFO using SSL protocol version 'TLSv1'
+    2012-07-26T07:07:48Z [8161] INFO using endpoint 'ssl://127.0.0.1:8530' for http ssl requests
+    2012-07-26T07:07:48Z [8161] INFO using endpoint 'tcp://127.0.0.1:8529' for http tcp requests
+    2012-07-26T07:07:49Z [8161] INFO ArangoDB (version 1.1.alpha) is ready for business
+    2012-07-26T07:07:49Z [8161] INFO Have Fun!
+
+
+Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile optionn. 
+
+
+
+
+<a name="1CommandLineArangoDisableAuthentication"></a>
+ disable authentication for ALL client requests
 
 <hr>
 
-<tt><b>--server.http-port <em>address</em>:<em>port</em></b></tt><hr>
+<tt><b>--server.disable-authentication <em>value</em></b></tt><hr>
 
- Specifies the <em>address</em> and <em>port</em> for HTTP requests by clients. This will bind to the given <em>address</em>, which can be a numeric value like <tt>192.168.1.1</tt> or a name.
+ Setting <em>value</em> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
-<hr>
-
-<tt><b>--port <em>port</em></b></tt><hr>
-
- This variant can be used as command line option. 
+The default value is <tt>false</tt>. 
 
 
 
 
-<a name="1CommandLineArangoAdminPort"></a>
+<a name="1CommandLineArangoKeyFile"></a>
  <hr>
 
-<tt><b>--server.admin-port <em>port</em></b></tt><hr>
+<tt><b>--server.keyfile <em>filename</em></b></tt><hr>
 
- Specifies the <em>port</em> for HTTP requests by the administrator. This will bind to any address available.
+ If SSL encryption is used, this option must be used to specify the filename of the server private key. The file must be PEM formatted and contain both the certificate and the server's private key.
 
-<hr>
+The file specified by <em>filename</em> should have the following structure:
 
-<tt><b>--server.admin-port <em>address</em>:<em>port</em></b></tt><hr>
+    -----BEGIN CERTIFICATE-----
+    
+    (base64 encoded certificate)
+    
+    -----END CERTIFICATE-----
+    -----BEGIN RSA PRIVATE KEY-----
+    
+    (base64 encoded private key)
+    
+    -----END RSA PRIVATE KEY-----
 
- Specifies the <em>port</em> for HTTP requests by the administrator. This will bind to the given <em>address</em>, which can be a numeric value like 192.168.1.1 or a name. 
+
+You may use certificates issued by a Certificate Authority or self-signed certificates. Self-signed certificates can be created by a tool of your choice. When using OpenSSL for creating the self-signed certificate, the following commands should create a valid keyfile:
+
+    # create private key in file "server.key"
+    openssl genrsa -des3 -out server.key 1024
+    
+    # create certificate signing request (csr) in file "server.csr"
+    openssl req -new -key server.key -out server.csr
+    
+    # copy away original private key to "server.key.org"
+    cp server.key server.key.org
+    
+    # remove passphrase from the private key
+    openssl rsa -in server.key.org -out server.key
+    
+    # sign the csr with the key, creates certificate PEM file "server.crt"
+    openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+    
+    # combine certificate and key into single PEM file "server.pem"
+    cat server.crt server.key > server.pem
+
+
+For further information please check the manuals of the tools you use to create the certificate.
+
+Note: the --server.keyfile option must be set if the server is started with at least one SSL endpoint. 
 
 
 
 
-<a name="1CommandLineArangoHttpAuth"></a>
+<a name="1CommandLineArangoCaFile"></a>
  <hr>
 
-<tt><b>--server.http-auth <em>flag</em></b></tt><hr>
+<tt><b>--server.cafile <em>filename</em></b></tt><hr>
 
- If <em>flag</em> is <tt>yes</tt>, then the HTTP access is secured with "HTTP Basic
-    Authentication". The user and sha256 of the password are stored in a collection <tt>_users</tt>. 
+ This option can be used to specify a file with CA certificates that are sent to the client whenever the server requests a client certificate. If the file is specified, The server will only accept client requests with certificates issued by these CAs. Do not specify this option if you want clients to be able to connect without specific certificates.
+
+The certificates in <em>filename</em> must be PEM formatted.
+
+Note: this option is only relevant if at least one SSL endpoint is used. 
+
+
+
+
+<a name="1CommandLineArangoSslProtocol"></a>
+ <hr>
+
+<tt><b>--server.ssl-protocol <em>value</em></b></tt><hr>
+
+ Use this option to specify the default encryption protocol to be used. The following variants are available:<ul><li>1: SSLv2</li><li>2: SSLv23</li><li>3: SSLv3</li><li>4: TLSv1</li></ul>
+
+
+The default <em>value</em> is 4 (i.e. TLSv1).
+
+Note: this option is only relevant if at least one SSL endpoint is used. 
+
+
+
+
+<a name="1CommandLineArangoSslCacheMode"></a>
+ <hr>
+
+<tt><b>--server.ssl-cache <em>value</em></b></tt><hr>
+
+ Set to true if SSL session caching should be used.
+
+<em>value</em> has a default value of <tt>false</tt> (i.e. no caching).
+
+Note: this option is only relevant if at least one SSL endpoint is used, and only if the client supports sending the session id. 
+
+
+
+
+<a name="1CommandLineArangoSslOptions"></a>
+ <hr>
+
+<tt><b>--server.ssl-options <em>value</em></b></tt><hr>
+
+ This option can be used to set various SSL-related options. Individual option values must be combined using bitwise OR.
+
+Which options are available on your platform is determined by the OpenSSL version you use. The list of options available on your platform might be retrieved by the following shell command:
+
+    > grep "#define SSL_OP_.*" /usr/include/openssl/ssl.h
+    
+    #define SSL_OP_MICROSOFT_SESS_ID_BUG                    0x00000001L
+    #define SSL_OP_NETSCAPE_CHALLENGE_BUG                   0x00000002L
+    #define SSL_OP_LEGACY_SERVER_CONNECT                    0x00000004L
+    #define SSL_OP_NETSCAPE_REUSE_CIPHER_CHANGE_BUG         0x00000008L
+    #define SSL_OP_SSLREF2_REUSE_CERT_TYPE_BUG              0x00000010L
+    #define SSL_OP_MICROSOFT_BIG_SSLV3_BUFFER               0x00000020L
+    ...
+
+
+A description of the options can be found online in the OpenSSL documentation at: [http://www.openssl.org/docs/ssl/SSL_CTX_set_options.html](http://www.openssl.org/docs/ssl/SSL_CTX_set_options.html)
+
+Note: this option is only relevant if at least one SSL endpoint is used. 
+
+
+
+
+<a name="1CommandLineArangoSslCipherList"></a>
+ <hr>
+
+<tt><b>--server.ssl-cipher-list <em>cipher-list</em></b></tt><hr>
+
+ This option can be used to restrict the server to certain SSL ciphers only, and to define the relative usage preference of SSL ciphers.
+
+The format of <em>cipher-list</em> is documented in the OpenSSL documentation.
+
+To check which ciphers are available on your platform, you may use the following shell command:
+
+    > openssl ciphers -v
+    
+    ECDHE-RSA-AES256-SHA    SSLv3 Kx=ECDH     Au=RSA  Enc=AES(256)  Mac=SHA1
+    ECDHE-ECDSA-AES256-SHA  SSLv3 Kx=ECDH     Au=ECDSA Enc=AES(256)  Mac=SHA1
+    DHE-RSA-AES256-SHA      SSLv3 Kx=DH       Au=RSA  Enc=AES(256)  Mac=SHA1
+    DHE-DSS-AES256-SHA      SSLv3 Kx=DH       Au=DSS  Enc=AES(256)  Mac=SHA1
+    DHE-RSA-CAMELLIA256-SHA SSLv3 Kx=DH       Au=RSA  Enc=Camellia(256) Mac=SHA1
+    ...
+
+
+The default value for <em>cipher-list</em> is "ALL".
+
+Note: this option is only relevant if at least one SSL endpoint is used. 
 
 
 
@@ -225,7 +364,7 @@ This parameter is related to the parameter uid.
 <a name="1CommandLineArangoDisableAdminInterface"></a>
 <hr>
 
-<tt><b>--disable-admin-interface</b></tt><hr>
+<tt><b>--server.disable-admin-interface</b></tt><hr>
 
  If this option is specified, then the HTML admininstration interface at URL [http://server:port/](http://server:port/) will be disabled and cannot used by any user at all.
 

@@ -100,19 +100,19 @@ This will compile the ArangoDB and create a binary of the server in
 
 Check the binary by starting it using the command line.
 
-<tt>./bin/arangod --server.http-port 12345 /tmp/vocbase</tt>
+<tt>./arangod --server.endpoint tcp://127.0.0.1:12345 /tmp/vocbase</tt>
 
-This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to any address. You should see the startup messages
+This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to IP address 127.0.0.1. You should see the startup messages
 
-    > ./arangod --server.http-port 12345 /tmp/vocbase
-    2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 1.X.Y) is ready for business
-    2012-02-05T13:23:52Z  [455] INFO HTTP client/admin port: 12345
+    > ./arangod --server.endpoint tcp://127.0.0.1:12345 /tmp/vocbase
+    2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 1.x.y) is ready for business
+    2012-02-05T13:23:52Z  [455] INFO HTTP client port: 12345
     2012-02-05T13:23:52Z  [455] INFO Have Fun!
 
 
 Use your favorite browser to access the URL
 
-<tt>[http://localhost:12345/version](http://localhost:12345/version)</tt>
+<tt>[http://127.0.0.1:12345/version](http://127.0.0.1:12345/version)</tt>
 
 This should produce a JSON object like
 

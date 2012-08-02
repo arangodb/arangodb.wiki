@@ -106,7 +106,7 @@ Each document also has a document revision or etag with is returned in the <tt>_
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
-An error is thrown if the document does not exists.
+An error is thrown if the document does not exist.
 
 The document must be part of the <em>collection</em>; otherwise, an error is thrown.
 
