@@ -142,7 +142,7 @@ Because the index handle is unique within the database, you can leave out the <e
 
 <tt><b><em>collection</em>.dropIndex(<em>index</em>)</b></tt><hr>
 
- Drops the index. If the index does not exist, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
+ Drops the index. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
 <hr>
 

@@ -29,10 +29,6 @@ This will start the ArangoDB server process, store its process identifier in the
 
 ## First Steps using arangosh
 
-<a name="1FirstStepsArangoDBConnecting"></a>
-
-### Connecting to the server
-
 Start the ArangoDB JavaScript shell.
 
     > ./arangosh
@@ -43,11 +39,11 @@ Start the ArangoDB JavaScript shell.
      \__,_|_|  \__,_|_| |_|\__, |\___/|___/_| |_|
                            |___/                 
     
-    Welcome to arangosh 0.5.0. Copyright (c) 2012 triAGENS GmbH.
+    Welcome to arangosh 1.x.y. Copyright (c) 2012 triAGENS GmbH.
     Using Google V8 3.9.4 JavaScript engine.
     Using READLINE 6.1.
     
-    Connected to Arango DB 127.0.0.1:8529 Version 0.5.0
+    Connected to Arango DB 127.0.0.1:8529 Version 1.x.y
     
     ------------------------------------- Help -------------------------------------
     Predefined objects:                                                 
@@ -65,18 +61,7 @@ Start the ArangoDB JavaScript shell.
     arangosh>
  
 
-This gives you a prompt, where you can issue JavaScript commands.
-
-You might need to specify the endpoint, username and password in order to run the shell on your system. You can use the options --server.endpoint, --server.username and --server.password for this. If you do not specify a password, arangosh will prompt for one.
-
-    > ./arangosh --server.endpoint tcp://127.0.0.1:8529 --server.username root
-
-
-<a name="1FirstStepsArangoDBQuerying"></a>
-
-### Querying
-
-All documents are stored in collections. All collections are stored in a database.
+This gives you a prompt, where you can issue JavaScript commands. All documents are stored in collections. All collections are stored in a database.
 
     arangosh> db;
     [object ArangoDatabase]

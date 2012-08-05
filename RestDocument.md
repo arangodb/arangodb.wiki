@@ -305,7 +305,7 @@ Note the updated document passed in the body of the request normally also contai
 
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the new document revision.
 
-If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
 If an etag is supplied in the "If-Match" header field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is performed.
 
@@ -413,7 +413,7 @@ Deletes the document identified by <em>document-handle</em>. If the document exi
 
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the known document revision.
 
-If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
 If an etag is supplied in the "If-Match" field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 412</tt> conflict is returned and no delete is performed.
 
