@@ -1,7 +1,7 @@
 # ArangoDB 1.0.beta4
 
  
-/// @section ArangoDB @VERSION
+/// @section ArangoDB (@VERSION)
 /// 
 
 My colleagues and I started developing a document-store, which focuses on durability of the data taking advantage of new technologies like SSD, support for graph and geo algorithms needed in social networks, ease of use for the developer and minimal effort to operate for the administrator. The design goals are described [here](http://www.arangodb.org/).
@@ -26,14 +26,14 @@ The documentation is still far from complete. Please contact [us](http://www.ara
 
 ## ArangoDB's Administrator Manuals
 
-<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual (1.0.beta4)</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1ArangoDBAPIManual"></a>
 
 ## ArangoDB's Developer Manuals
 
-<ul><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors (1.0.beta4)</a> </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors (1.0.beta4)</a> </li><li><a href="wiki/RefManual">ArangoDB Reference Manual (1.0.beta4)</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1HomeApi"></a>
