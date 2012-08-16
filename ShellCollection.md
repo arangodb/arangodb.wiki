@@ -35,7 +35,7 @@ The most import call is the call to create a new collection, see <a href="ShellC
 
 
 
-<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> and <tt>-</tt>. However, the first character must be a letter. 
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). However, the first character must be a letter. 
 
 
 
@@ -68,7 +68,7 @@ There is a short-cut
 
 <tt>db.<em>collection-name</em></tt>
 
-This call will either return the collection named <em>collection-name</em> or create a new one which that name and a set of default properties.
+This call will either return the collection named <em>collection-name</em> or create a new one with that name and a set of default properties.
 
 <a name="1ShellCollectionShell"></a>
 

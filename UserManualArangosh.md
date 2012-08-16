@@ -58,7 +58,7 @@ In general the Arango Shells prints its as output to standard output channel usi
 
 <hr>
 
-<tt><b>start_pretty_print()</b></tt><hr>
+<tt><b>stop_pretty_print()</b></tt><hr>
 
  The functions disable the pretty printer, switching back to the standard JSON output format. 
 

@@ -1,4 +1,4 @@
-# Compiling the ArangoDB from scratch
+# Compiling ArangoDB from scratch
 
 The following sections describe how to compile and build the ArangoDB from scratch. The ArangoDB will compile on most Linux and Mac OS X systems. It assumes that you use the GNU C++ compiler to compile the source. The ArangoDB has been tested with the GNU C++ compiler, but should compile with any Posix compliant compiler. Please let us know, whether you successfully compiled it with another C++ compiler.
 
@@ -14,7 +14,7 @@ The devel version requires a complete development environment, while the all-in-
 
 <hr>
 
-<ul><li><a href="Compiling">Compiling the ArangoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a> </li><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
+<ul><li><a href="Compiling">Compiling ArangoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a> </li><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
 </li><li><a href="Compiling#wiki-1CompilingDevel">Devel Version</a> <ul><li><a href="Compiling#wiki-1CompilingDevelPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceDevel">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingDevelSetup">Setup</a>  </li><li><a href="Compiling#wiki-1CompilingDevelConfigure">Configure</a>  </li></ul>
 </li></ul>
 </li></ul>
@@ -108,7 +108,7 @@ This will start up the ArangoDB and listen for HTTP requests on port 12345 bound
     2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 1.X.Y) is ready for business
     2012-02-05T13:23:52Z  [455] INFO HTTP client/admin port: 12345
     2012-02-05T13:23:52Z  [455] INFO Have Fun!
-
+ 
 
 Use your favorite browser to access the URL
 
@@ -116,11 +116,11 @@ Use your favorite browser to access the URL
 
 This should produce a JSON object like
 
-<tt>{"server":"arango","version":"0.0.8 [exported]"}</tt>
+<tt>{"server":"arango","version":"1.x.y"}</tt>
 
 as result.
 
-Note that starting arangodb in this way will result in error messages being displayed, because the paths are not yet set up. This will be corrected in the next step.
+Note that starting ArangoDB in this way will result in error messages being displayed, because the paths are not yet set up. This will be corrected in the next step.
 
 <a name="1CompilingAIOInstall"></a>
 

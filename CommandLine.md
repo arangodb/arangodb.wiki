@@ -270,7 +270,7 @@ The default is <tt>32MB</tt>.
 <a name="1CommandLineArangoWaitForSync"></a>
  <hr>
 
-<tt><b>--database.wait-for-size <em>boolean</em></b></tt><hr>
+<tt><b>--database.wait-for-sync <em>boolean</em></b></tt><hr>
 
  Default wait-for-sync value. Can be overwritten when creating a new collection.
 

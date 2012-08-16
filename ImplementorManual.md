@@ -90,6 +90,11 @@
 
 
 
+  </li><li>Interface for bulk imports <ul><li><a href="HttpImport">HTTP Interface for bulk imports</a> <ul><li><a href="HttpImport#wiki-1HttpImportSelfContained">Importing self-contained documents</a>  </li><li><a href="HttpImport#wiki-1HttpImportHeaderData">Importing headers and values</a>  </li></ul>
+</li></ul>
+
+
+
   </li><li>Advanced Topics <ul><li><a href="ArangoErrors">Error codes and meanings</a> </li></ul>
 </li><li>Under Construction <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a> </li><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">POST /_api/simple/range</a> </li></ul>
 </li></ul>

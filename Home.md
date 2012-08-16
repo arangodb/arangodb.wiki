@@ -1,4 +1,4 @@
-# ArangoDB
+# ArangoDB 1.0.beta4
 
 My colleagues and I started developing a document-store, which focuses on durability of the data taking advantage of new technologies like SSD, support for graph and geo algorithms needed in social networks, ease of use for the developer and minimal effort to operate for the administrator. The design goals are described [here](http://www.arangodb.org/).
 
@@ -6,28 +6,28 @@ The ArangoDB consists of a server, a separate shell, which allows you to adminis
 
  The HTML and PDF versions of the manual can be found [here](http://www.arangodb.org/manuals). 
 
-ArangoDB is currently pre-alpha. We want to have a version 1 ready by end of May 2012, a multi server version is planned for the third quarter of 2012. The document is still far from complete. Please contact [us](http://www.arangodb.org/connect), if you have any questions.
+The documentation is still far from complete. Please contact [us](http://www.arangodb.org/connect), if you have any questions.
 
 
 
 
 <a name="1ArangoDBUserManual"></a>
 
-## ArgangoDB's User Manuals (Version 1.0.beta2)
+## ArgangoDB's User Manuals
 
 <ul><li><a href="wiki/UserManual">ArangoDB's User Manual</a> </li><li><a href="wiki/DbaManual">ArangoDB's DBA Manual</a> </li><li><a href="wiki/ImpManual">ArangoDB Importer Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1ArangoDBAdminManual"></a>
 
-## ArangoDB's Administrator Manuals (Version 1.0.beta2)
+## ArangoDB's Administrator Manuals
 
 <ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1ArangoDBAPIManual"></a>
 
-## ArangoDB's Developer Manuals (Version 1.0.beta2)
+## ArangoDB's Developer Manuals
 
 <ul><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors</a> </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
