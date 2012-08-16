@@ -1,4 +1,4 @@
-# ArangoDB's User Manual
+# ArangoDB's User Manual (1.0.beta4)
 
 <ul><li><a href="UserManualBasics">About ArangoDB</a> <ul><li><a href="UserManualBasics#wiki-1UserManualServerStartStop">Starting the ArangoDB Server</a> <ul><li><a href="UserManualBasics#wiki-1UserManualServerStartStopOptions">Frequently Used Options</a> </li></ul>
 </li><li><a href="UserManualBasics#wiki-1UserManualServerFE">ArangoDB's Front-End</a> </li><li><a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a> <ul><li><a href="UserManualBasics#wiki-1UserManualShellStartStopOptions">Command-Line Options</a> </li></ul>

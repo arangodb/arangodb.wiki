@@ -19,7 +19,7 @@ The documentation is still far from complete. Please contact [us](http://www.ara
 
 ## ArgangoDB's User Manuals
 
-<ul><li><a href="wiki/UserManual">ArangoDB's User Manual</a> </li><li><a href="wiki/DbaManual">ArangoDB's DBA Manual</a> </li><li><a href="wiki/ImpManual">ArangoDB Importer Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/UserManual">ArangoDB's User Manual (1.0.beta4)</a> </li><li><a href="wiki/DbaManual">ArangoDB's DBA Manual (1.0.beta4)</a> </li><li><a href="wiki/ImpManual">ArangoDB Importer Manual (1.0.beta4)</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1ArangoDBAdminManual"></a>
@@ -33,7 +33,7 @@ The documentation is still far from complete. Please contact [us](http://www.ara
 
 ## ArangoDB's Developer Manuals
 
-<ul><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors</a> </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
+<ul><li><a href="wiki/ImplementorManual">ArangoDB's Reference Manual for API Implementors (1.0.beta4)</a> </li><li><a href="wiki/RefManual">ArangoDB Reference Manual</a> </li><li><a href="wiki/Glossary">Glossary</a> </li></ul>
 
 
 <a name="1HomeApi"></a>
