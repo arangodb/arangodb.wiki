@@ -43,7 +43,7 @@ If the collection already contains documents and you try to create a unique skip
 
 Creating a skiplist:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/109061392
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=109061392
     { "type" : "skiplist", "unique" : false, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -55,7 +55,7 @@ Creating a skiplist:
         "a",
         "b"
       ],
-      "id": "172249273/173166777",
+      "id": "109061392/173166777",
       "type": "skiplist",
       "isNewlyCreated": true,
       "unique": false,

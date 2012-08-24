@@ -102,7 +102,7 @@ All other attributes are type-dependent.
       "fields": [
         "_id"
       ],
-      "id": "178409657/0",
+      "id": "117843216/0",
       "type": "primary",
       "error": false
     }
@@ -134,7 +134,7 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 Creating an unique constraint:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/102901008
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=102901008
     { "type" : "hash", "unique" : true, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -146,7 +146,7 @@ Creating an unique constraint:
         "a",
         "b"
       ],
-      "id": "167137465/168054969",
+      "id": "102901008/168054969",
       "type": "hash",
       "isNewlyCreated": true,
       "unique": true,
@@ -156,7 +156,7 @@ Creating an unique constraint:
 
 Creating a hash index:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/105981200
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=105981200
     { "type" : "hash", "unique" : false, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -168,7 +168,7 @@ Creating a hash index:
         "a",
         "b"
       ],
-      "id": "169693369/171069625",
+      "id": "105981200/171069625",
       "type": "hash",
       "isNewlyCreated": true,
       "unique": false,
@@ -178,7 +178,7 @@ Creating a hash index:
 
 Creating a skip-list:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/109061392
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=109061392
     { "type" : "skiplist", "unique" : false, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -190,7 +190,7 @@ Creating a skip-list:
         "a",
         "b"
       ],
-      "id": "172249273/173166777",
+      "id": "109061392/173166777",
       "type": "skiplist",
       "isNewlyCreated": true,
       "unique": false,
@@ -200,7 +200,7 @@ Creating a skip-list:
 
 Creating a unique skip-list:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/112141584
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=112141584
     { "type" : "skiplist", "unique" : true, "fields" : [ "a", "b" ] }
     
     HTTP/1.1 201 Created
@@ -212,7 +212,7 @@ Creating a unique skip-list:
         "a",
         "b"
       ],
-      "id": "174805177/175722681",
+      "id": "112141584/175722681",
       "type": "skiplist",
       "isNewlyCreated": true,
       "unique": true,
@@ -282,17 +282,17 @@ Return information about all indexes:
           "fields": [
             "_id"
           ],
-          "id": "176836793/0",
+          "id": "115221776/0",
           "type": "primary"
         }
       ],
       "error": false,
       "identifiers": {
-        "176836793/0": {
+        "115221776/0": {
           "fields": [
             "_id"
           ],
-          "id": "176836793/0",
+          "id": "115221776/0",
           "type": "primary"
         }
       }

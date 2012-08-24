@@ -57,7 +57,7 @@ If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is re
 
 Creating a geo index with a location attribute:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/95560976
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=95560976
     { "type" : "geo", "fields" : [ "b" ] }
     
     HTTP/1.1 201 Created
@@ -69,7 +69,7 @@ Creating a geo index with a location attribute:
       "fields": [
         "b"
       ],
-      "id": "161370297/162222265",
+      "id": "95560976/162222265",
       "type": "geo1",
       "constraint" : false,
       "isNewlyCreated": true,
@@ -79,7 +79,7 @@ Creating a geo index with a location attribute:
 
 Creating a geo index with latitude and longitude attributes:
 
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/index/99886352
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=99886352
     { "type" : "geo", "fields" : [ "e", "f" ] }
     
     HTTP/1.1 201 Created
@@ -91,7 +91,7 @@ Creating a geo index with latitude and longitude attributes:
         "e",
         "f"
       ],
-      "id": "164647097/165564601",
+      "id": "99886352/165564601",
       "type": "geo2",
       "constraint" : false,
       "isNewlyCreated": true,

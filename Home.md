@@ -44,6 +44,12 @@ The documentation is still far from complete. Please contact [us](http://www.ara
 
 ### C# / LINQ
 
+<a name="1HomeD"></a>
+
+### D
+
+@repeatedly has developed a driver for the programming language D: [https://github.com/repeatedly/reed](https://github.com/repeatedly/reed)
+
 <a name="1HomeNodeJS"></a>
 
 ### Node.JS
