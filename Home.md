@@ -40,49 +40,7 @@ The documentation is still far from complete. Please contact [us](http://www.ara
 
 ## API
 
-<a name="1HomeCLINQ"></a>
-
-### C# / LINQ
-
-<a name="1HomeD"></a>
-
-### D
-
-@repeatedly has developed a driver for the programming language D: [https://github.com/repeatedly/reed](https://github.com/repeatedly/reed)
-
-<a name="1HomeNodeJS"></a>
-
-### Node.JS
-
-There is a Node.JS client from Anders Elo available in a separate project: [https://github.com/kaerus/arango-client](https://github.com/kaerus/arango-client)
-
-<a name="1HomePerl"></a>
-
-### Perl
-
-@hide_o_55 is currently developing a Perl client.
-
-<a name="1HomePHP"></a>
-
-### PHP
-
-There is a PHP client available in a separate project: [https://github.com/triAGENS/ArangoDB-PHP](https://github.com/triAGENS/ArangoDB-PHP)
-
-See also Packagist: [http://packagist.org/packages/triagens/ArangoDb](http://packagist.org/packages/triagens/ArangoDb)
-
-<a name="1HomePython"></a>
-
-### Python
-
-There is a Python client available in a separate project: [https://github.com/joymax/arango-python](https://github.com/joymax/arango-python)
-
-<a name="1HomeRuby"></a>
-
-### Ruby
-
-There is a Ruby client available in a separate project: [https://github.com/triAGENS/Ashikawa](https://github.com/triAGENS/Ashikawa)
-
-A discussion group can be found here: [https://groups.google.com/forum/#!forum/ashikawa](https://groups.google.com/forum/#!forum/ashikawa)
+Though arangoDB is yet a young project, a couple of people started to add APIs for different programming languages/frameworks. See [http://www.arangodb.org/api](http://www.arangodb.org/api)
 
 <a name="1HomeStayInContact"></a>
 
