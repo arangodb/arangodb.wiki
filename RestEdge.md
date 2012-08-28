@@ -59,7 +59,9 @@ For example: Assume that the document handle, which is stored in the <tt>_id</tt
 ## Working with Edges using REST
 
 <a name="1RestEdgeRead"></a>
- <hr>
+
+
+<hr>
 
 <em>GET /_api/edge</em> (reads an edge)<hr>
 
@@ -70,7 +72,9 @@ For example: Assume that the document handle, which is stored in the <tt>_id</tt
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeCreate"></a>
- <hr>
+
+
+<hr>
 
 <em>POST /_api/edge</em> (creates an edge)<hr>
 
@@ -126,7 +130,9 @@ Read an edge:
 
 
 <a name="1RestEdgeUpdate"></a>
- <hr>
+
+
+<hr>
 
 <em>PUT /_api/edge</em> (updates an edge)<hr>
 
@@ -137,7 +143,9 @@ Read an edge:
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeDelete"></a>
- <hr>
+
+
+<hr>
 
 <em>DELETE /_api/edge</em> (deletes an edge)<hr>
 
@@ -148,7 +156,9 @@ See <a href="RestDocument">REST Interface for Documents</a> for details.
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeHead"></a>
- <hr>
+
+
+<hr>
 
 <em>GET /_api/edge</em> (reads an edge header)<hr>
 
@@ -159,7 +169,9 @@ See <a href="RestDocument">REST Interface for Documents</a> for details.
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeEdges"></a>
- <hr>
+
+
+<hr>
 
 <em>GET /_api/edges</em> (reads in- or outbound edges)<hr>
 
