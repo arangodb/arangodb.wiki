@@ -32,7 +32,7 @@ To import these records, all you need to do is to put them into a file (with one
 
 This will transfer the data to the server, import the records, and print a status summary.
 
-As the import file already contains the data in JSON format, attribute names and data types are fully preserved. As can be seen in the example data, there is no need for all data records to have the same attribute names or types. Records can be homogenous.
+As the import file already contains the data in JSON format, attribute names and data types are fully preserved. As can be seen in the example data, there is no need for all data records to have the same attribute names or types. Records can be inhomogenous.
 
 <a name="1ImpManualBasicsCsv"></a>
 
