@@ -221,7 +221,7 @@ Change a property
 
 <tt><b><em>collection</em>.unload()</b></tt><hr>
 
- Starts unloading a collection into memory. Note that unloading is deferred until all query have finished.
+ Starts unloading a collection from memory. Note that unloading is deferred until all query have finished.
 
 <b>Examples</b>
 
@@ -305,7 +305,7 @@ Unknown collection:
 
 <tt><b>db._create(<em>collection-name</em>)</b></tt><hr>
 
- Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+ Creates a new document collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
 
 <hr>
 
@@ -317,6 +317,9 @@ Unknown collection:
 
 
 <ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+
+
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
 
 
 <b>Examples</b>

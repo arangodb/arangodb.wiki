@@ -4,7 +4,7 @@ This is an introduction to ArangoDB's REST interface for documents.
 
 <hr>
 
-<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /_api/document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /_api/document?collection=collection-identifier</a> </li></ul>
+<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /_api/document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentReplace">PUT /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PATCH /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /_api/document?collection=collection-identifier</a> </li></ul>
 
 
 
@@ -46,8 +46,6 @@ For example:
 
 
 All documents contain two special fields, the document handle in <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
-
-Some examples in the manual assume that you have created some example collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
 
 <b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
 
@@ -290,7 +288,7 @@ Illegal document:
 
 
 
-<a name="1RestDocumentUpdate"></a>
+<a name="1RestDocumentReplace"></a>
  <hr>
 
 <em>PUT /_api/document</em> (updates a document)<hr>
@@ -299,13 +297,13 @@ Illegal document:
 
 <b>PUT /_api/document/<em>document-handle</em></b>
 
-Updates the document identified by <em>document-handle</em>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
+Completely updates (i.e. replaces) the document identified by <em>document-handle</em>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
 
-Note the updated document passed in the body of the request normally also contains the <em>document-handle</em> in the attribute <tt>_id</tt> and the revision in <tt>_rev</tt>. These attributes, however, are ignored. Only the URI and the "ETag" header are relevant in order to avoid confusion when using proxies.
+If the new document passed in the body of the request contains the <em>document-handle</em> in the attribute <tt>_id</tt> and the revision in <tt>_rev</tt>, these attributes will be ignored. Only the URI and the "ETag" header are relevant in order to avoid confusion when using proxies.
 
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the new document revision.
 
-If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
 If an etag is supplied in the "If-Match" header field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is performed.
 
@@ -400,6 +398,99 @@ Alternative to header field:
 
 
 
+<a name="1RestDocumentUpdate"></a>
+ <hr>
+
+<em>PATCH /_api/document</em> (patches a document)<hr>
+
+
+
+<b>PATCH /_api/document/<em>document-handle</em></b>
+
+Partially updates the document identified by <em>document-handle</em>. The body of the request must contain a JSON document with the attributes to patch (the patch document). All attributes from the patch document will be added to the existing document if they do not yet exist, and overwritten in the existing document if they do exist there.
+
+Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>.
+
+The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the new document revision.
+
+If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+
+<b>Examples</b>
+
+
+
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681
+    { "hello": "world" }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "_rev": 11916057,
+      "_id": "73482/7229681",
+      "error": false
+    }
+    
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681
+    { "numbers": { "one": 1, "two": 2, "three": 3, "empty": null } }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "_rev": 12309273,
+      "_id": "73482/7229681",
+      "error": false
+    }
+    
+    > curl -X GET --dump - http://localhost:8529/_api/document/73482/7229681
+    { "numbers": { "one": 1, "two": 2, "three": 3, "empty": null } }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "hello": "world",
+      "numbers": {
+        "empty": null,
+        "one": 1,
+        "two": 2,
+        "three": 3
+      },
+      "_rev": 12309273,
+      "_id": "73482/7229681"
+    }
+    
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681?keepNull=false
+    { "hello": null, "numbers": { "four": 4 } }
+    
+    {
+      "_rev": 12571417,
+      "_id": "73482/7229681",
+      "error": false
+    }
+    
+    > curl -X GET --dump - http://localhost:8529/_api/document/73482/7229681
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "numbers": {
+        "empty": null,
+        "one": 1,
+        "two": 2,
+        "three": 3,
+        "four": 4,
+      },
+      "_rev": 12571417,
+      "_id": "73482/7229681"
+    }
+ 
+
+
+
+
 <a name="1RestDocumentDelete"></a>
  <hr>
 
@@ -413,7 +504,7 @@ Deletes the document identified by <em>document-handle</em>. If the document exi
 
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the known document revision.
 
-If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
 If an etag is supplied in the "If-Match" field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 412</tt> conflict is returned and no delete is performed.
 

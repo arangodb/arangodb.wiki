@@ -148,7 +148,7 @@ Valid log-level are:
 
 <tt><b>internal.read(<em>filename</em>)</b></tt><hr>
 
- Reads in a files and returns the content as string. 
+ Reads in a file and returns the content as string. 
 
 
  <hr>

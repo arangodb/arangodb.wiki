@@ -81,7 +81,7 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
-<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore.</li></ul>
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
 
 
 <b>Examples</b>
@@ -224,6 +224,10 @@ The result is an objects describing the collection with the following attributes
 
 
 Every other status indicates a corrupted collection.
+
+<ul><li><tt>type</tt>: The type of the collection as number.<ul><li>2: document collection (normal case)</li><li>3: edges collection</li></ul>
+</li></ul>
+
 
 If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 

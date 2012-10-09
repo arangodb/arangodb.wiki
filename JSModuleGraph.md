@@ -44,7 +44,7 @@ The graph module provides basic functions dealing with graph structures. The exa
 
     arango> var Graph = require("graph").Graph;
     
-    arango> new Graph("graph", db.vertices, edges.edges);
+    arango> new Graph("graph", db.vertices, db.edges);
     Graph("graph")
     
     arango> new Graph("graph", "vertices", "edges");

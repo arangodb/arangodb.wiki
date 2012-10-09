@@ -129,7 +129,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>distance</tt>: If given, the attribute key used to store the distance. (optional)</li></ul>
 
 
-<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
+<ul><li><tt>skip</tt>: The number of documents to skip in the query. (optional)</li></ul>
 
 
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. The <tt>skip</tt> is applied before the <tt>limit</tt> restriction. The default is 100. (optional)</li></ul>
@@ -229,10 +229,10 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>longitude</tt>: The longitude of the coordinate.</li></ul>
 
 
-<ul><li><tt>radius</tt>: The maximal radius.</li></ul>
+<ul><li><tt>radius</tt>: The maximal radius (in meters).</li></ul>
 
 
-<ul><li><tt>distance</tt>: If given, the attribute key used to store the distance. (optional)</li></ul>
+<ul><li><tt>distance</tt>: If given, the result attribute key used to store the distance values (optional). If specified, distances are returned in meters.</li></ul>
 
 
 <ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>

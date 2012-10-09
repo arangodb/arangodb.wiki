@@ -49,8 +49,6 @@ For example:
 
 All documents contain two special fields, the document handle in <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
 
-Some examples in the manual assume that you have created some example collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
-
 <b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
 
 
@@ -106,7 +104,7 @@ Each document also has a document revision or etag with is returned in the <tt>_
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
-An error is thrown if the document does not exists.
+An error is thrown if the document does not exist.
 
 The document must be part of the <em>collection</em>; otherwise, an error is thrown.
 
@@ -148,21 +146,7 @@ An error is raised if the handle is invalid:
 
 
 <a name="1ShellDocumentCreate"></a>
- <hr>
-
-<tt><b><em>collection</em>.save(<em>data</em>)</b></tt><hr>
-
- Creates a new document in the <em>collection</em> from the given <em>data</em>. The <em>data</em> must be an hash array. It must not contain attributes starting with <tt>_</tt>.
-
-The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the document handle of the newly created document, the attribute <tt>_rev</tt> contains the document revision.
-
-<b>Examples</b>
-
-
-
-    arango> db.example.save({ Hallo : "World" })
-    { "_id" : "1432124/3175486", "_rev" : 3175486 }
- 
+ This function makes the distinction between document and edge collections and dispatches the request to the collection's specialised save function 
 
 
 

@@ -32,7 +32,7 @@ The URL, which can be used to access the action. This path might contain slashes
 
 <em>options.prefix</em>
 
-If <tt>false</tt>, then only use the action for excat matches. The default is <tt>true</tt>.
+If <tt>false</tt>, then only use the action for exact matches. The default is <tt>true</tt>.
 
 <em>options.context</em>
 

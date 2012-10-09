@@ -35,7 +35,9 @@ Download and import GPG-PublicKey
  rpm --import RPM-GPG-KEY-www.arangodb.org
 </pre>
 
-Add a repository file <tt>/etc/yum.repos.d/arangodb.repo</tt> <pre> [ArangoDB]
+Add a repository file <tt>/etc/yum.repos.d/arangodb.repo</tt>
+
+<pre> [ArangoDB]
  name=ArangoDB Repository for CentOS
  failovermethod=priority
  baseurl=http://www.arangodb.org/repositories/CentOS-6.3
@@ -44,7 +46,7 @@ Add a repository file <tt>/etc/yum.repos.d/arangodb.repo</tt> <pre> [ArangoDB]
  gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-www.arangodb.org
 </pre>
 
-Update repository data:
+Update the repository data:
 
 <pre> yum clean metadata
  yum update
@@ -105,7 +107,7 @@ Add the repository as follows:
 <pre> zypper addrepo -f -t YUM http://www.arangodb.org/repositories/openSUSE-12.1 ArangoDB
 </pre>
 
-Update repository data:
+Update the repository data:
 
 <pre> zypper refresh
 </pre>

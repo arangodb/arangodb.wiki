@@ -1,6 +1,7 @@
-# ArangoDB's DBA Manual (1.0.1)
+# ArangoDB's DBA Manual (1.1.0)
 
-<ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsDurability">Mostly Memory/Durability</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsMvcc">AppendOnly/MVCC</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfig">Configuration</a> </li></ul>
+<ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsDurability">Mostly Memory/Durability</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsMvcc">AppendOnly/MVCC</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfig">Configuration</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfigGlobal">Global Configuration</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfigCollection">Per Collection Configuration</a> </li></ul>
+</li></ul>
 </li></ul>
 
 

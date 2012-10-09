@@ -2,7 +2,7 @@
 
 <hr>
 
-<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlComments">Comments</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
+<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlHowToUse">How to invoke AQL</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlComments">Comments</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlOperations">High-level operations</a> <ul><li><a href="Aql#wiki-1AqlOperationFor">FOR</a> </li><li><a href="Aql#wiki-1AqlOperationReturn">RETURN</a> </li><li><a href="Aql#wiki-1AqlOperationFilter">FILTER</a> </li><li><a href="Aql#wiki-1AqlOperationSort">SORT</a> </li><li><a href="Aql#wiki-1AqlOperationLimit">LIMIT</a> </li><li><a href="Aql#wiki-1AqlOperationLet">LET</a> </li><li><a href="Aql#wiki-1AqlOperationCollect">COLLECT</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlAdvanced">Advanced features</a> <ul><li><a href="Aql#wiki-1AqlSubqueries">Subqueries</a> </li><li><a href="Aql#wiki-1AqlExpansion">Variable expansion</a> </li></ul>
 </li></ul>
@@ -28,6 +28,40 @@ In its purpose, AQL is similar to the Structured Query Language (SQL), but the t
 AQL currently supports reading data only. That means you can use the language to issue read-requests on your database, but modifying data via AQL is currently not supported.
 
 For some example queries, please refer to the page <a href="AqlExamples">ArangoDB Query Language (AQL) Examples</a>.
+
+<a name="1AqlHowToUse"></a>
+
+## How to invoke AQL
+
+You can run AQL queries from your application via the HTTP REST API. The full API description is available at <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a>.
+
+You can also run AQL queries from arangosh. To do so, first create an ArangoStatement object as follows: <pre> arangosh> stmt = db._createStatement( { "query": "FOR i IN [ 1, 2 ] RETURN i * 2" } );
+ [object ArangoStatement]
+</pre>
+
+To execute the query, use the <tt>execute</tt> method: <pre> arangosh> c = stmt.execute();
+ [object ArangoQueryCursor]
+</pre> This has executed the query. The query results are available in a cursor now. The cursor can return all its results at once using the <tt>elements</tt> method: <pre> arangosh> c.elements();
+ [2, 4]
+</pre>
+
+To execute a query using bind parameters, you need to create a statement first and then bind the parameters to it before execution: <pre> arangosh> stmt = db._createStatement( { "query": "FOR i IN [ @one, @two ] RETURN i * 2" } );
+ [object ArangoStatement]
+ arangosh> stmt.bind("one", 1);
+ arangosh> stmt.bind("two", 2);
+ arangosh> c = stmt.execute();
+ [object ArangoQueryCursor]
+</pre> The cursor results can then be dumped or traversed: <pre> arangosh> while (c.hasNext()) { print(c.next()); }
+ 2
+ 4
+</pre> Please note that each cursor can be used exactly once as they are forward-only. Once all cursor results have been dumped or iterated, the cursor is empty. To iterate through the results again, the query needs to be re-executed.
+
+Please also note that when using bind parameters, you must not re-declare an existing bind parameter because this will be considered an error: <pre> arangosh> stmt = db._createStatement( { "query": "FOR i IN [ @one, @two ] RETURN i * 2" } );
+ [object ArangoStatement]
+ arangosh> stmt.bind("one", 1);
+ arangosh> stmt.bind("one", 1);
+ JavaScript exception in file 'client/client.js' at 771,9: redeclaration of bind parameter
+</pre>
 
 <a name="1AqlQueryResults"></a>
 

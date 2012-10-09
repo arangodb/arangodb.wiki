@@ -50,9 +50,9 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
     { "_id" : "86294/1528086", "_rev" : 1528086 }
     arango> v2 = db.vertex.save({ name : "vertex 2" });
     { "_id" : "86294/1593622", "_rev" : 1593622 }
-    arango> e1 = edges.relation.save(v1, v2, { label : "knows" });
+    arango> e1 = db.relation.save(v1, v2, { label : "knows" });
     { "_id" : "1659158/3100950", "_rev" : 3100950 }
-    arango> edges._document(e1);
+    arango> db._document(e1);
     { "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }
   
 
@@ -76,7 +76,7 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 
-    arango> edges.relation.edges("86294/1593622");
+    arango> db.relation.edges("86294/1593622");
     [
       {
         "_id" : "1659158/3100950", 
@@ -108,9 +108,9 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 
-    arango> edges.relation.inEdges("86294/1528086");
+    arango> db.relation.inEdges("86294/1528086");
     [ ]
-    arango> edges.relation.inEdges("86294/1593622");
+    arango> db.relation.inEdges("86294/1593622");
     [
       {
         "_id" : "1659158/3100950",
@@ -143,7 +143,7 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 
-    arango> edges.relation.outEdges("86294/1528086");
+    arango> db.relation.outEdges("86294/1528086");
     [
       {
         "_id" : "1659158/3100950",
@@ -154,7 +154,7 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
         "knows"
       }
     ]
-    arango> edges.relation.outEdges("86294/1593622");
+    arango> db.relation.outEdges("86294/1593622");
     [ ]
  
 

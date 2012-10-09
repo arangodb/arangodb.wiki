@@ -1,15 +1,19 @@
 # Simple Queries
 
-Simple queries can be used if the query condition is straight forward, i. e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one query criteria. In the following sections we describe the JavaScript shell interface for simple queries, which you can use within the ArangoDB shell and within actions and transactions. For other languages see the corresponding language API documentation.
+Simple queries can be used if the query condition is straight forward, i.e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one query criteria. In the following sections we describe the JavaScript shell interface for simple queries, which you can use within the ArangoDB shell and within actions and transactions. For other languages see the corresponding language API documentation.
 
 If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt> to iterate over the result set or <tt>toArray</tt> to convert it to an array.
+
+If the number of query results is expected to be big, it is possible to limit the amount of documents transferred between the server and the client to a specific value. This value is called <tt>batchSize</tt>. The <tt>batchSize</tt> can optionally be set before or when a simple query is executed. If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
+
+The initial <tt>batchSize</tt> value can be set using the <tt>setBatchSize</tt> method that is available for each type of simple query, or when the simple query is executed using its <tt>execute</tt> method. If no <tt>batchSize</tt> value is specified, the server will pick a reasonable default value.
 
 <hr>
 
 <ul><li><a href="SimpleQueries">Simple Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryRange">collection.range</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryNear">collection.near</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">collection.within</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">collection.geo</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryLimit">query.limit</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip">query.skip</a> </li></ul>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesCursor">Sequential Access and Cursors</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext">query.hasNext</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext">query.next</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryDispose">query.dispose</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount">query.count</a> </li></ul>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesCursor">Sequential Access and Cursors</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext">query.hasNext</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext">query.next</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySetBatchSize">query.setBatchSize</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGetBatchSize">query.getBatchSize</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryExecute">query.execute</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryDispose">query.dispose</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount">query.count</a> </li></ul>
 </li></ul>
 </li></ul>
 
@@ -216,7 +220,7 @@ Use <tt>toArray</tt> to get all documents at once:
 
 ## Geo Queries
 
-The ArangoDB allows to selects documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbors that is a magnitude faster than a simple R* index.
+The ArangoDB allows to select documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbors that is a magnitude faster than a simple R* index.
 
 In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like <tt>[-10, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10, lat: +30}</tt>. In order to find all documents within a given radius around a coordinate use the <tt>within</tt> operator. In order to find all documents near a given document use the <tt>near</tt> operator.
 
@@ -506,6 +510,44 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
     arango> db.five.all().next();
     { _id : 159896:1798296, _rev : 1798296, doc : 3 }
  
+
+
+
+
+<a name="1SimpleQuerySetBatchSize"></a>
+ <hr>
+
+<tt><b><em>cursor</em>.setBatchSize(<em>number</em>)</b></tt><hr>
+
+ Sets the batch size for queries. The batch size determines how many results are at most transferred from the server to the client in one chunk. 
+
+
+
+
+<a name="1SimpleQueryGetBatchSize"></a>
+ <hr>
+
+<tt><b><em>cursor</em>.getBatchSize()</b></tt><hr>
+
+ Returns the batch size for queries. If the returned value is undefined, the server will determine a sensible batch size for any following requests. 
+
+
+
+
+<a name="1SimpleQueryExecute"></a>
+ <hr>
+
+<tt><b><em>query</em>.execute(<em>batchSize</em>)</b></tt><hr>
+
+ Executes a simple query. If the optional <em>batchSize</em> value is specified, the server will return at most <tt>batchSize</tt> values in one roundtrip. The <em>batchSize</em> cannot be adjusted after the query is first executed.
+
+Note that there is no need to explicitly call the execute method if another means of fetching the query results is chosen. The following two approaches lead to the same result: <pre> result = db.users.all().toArray();
+ q = db.users.all(); q.execute(); result = [ ]; while (q.hasNext()) { result.push(q.next()); }
+</pre>
+
+The following two alternatives both use a <em>batchSize</em> and return the same result: <pre> q = db.users.all(); q.setBatchSize(20); q.execute(); while (q.hasNext()) { print(q.next()); }
+ q = db.users.all(); q.execute(20); while (q.hasNext()) { print(q.next()); }
+</pre> 
 
 
 

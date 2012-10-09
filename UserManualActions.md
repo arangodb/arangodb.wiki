@@ -4,10 +4,7 @@ Please note, that user Actions in ArangoDB are still preliminary and details are
 
 <hr>
 
-<ul><li><a href="UserManualActions">Arango Actions</a> <ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatches">Matching an URL</a> <ul><li><a href="UserManualActions#wiki-1UserManualActionsMatchesExact">Exact Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesPrefix">Prefix Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesParameterized">Parameterized Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesConstraint">Constraint Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesOptional">Optional Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesMethod">Method Restriction</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatching">More on Matching</a> </li></ul>
-</li><li><a href="UserManualActions#wiki-1UserManualActionsHelloJson">A Hello World Example for JSON</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsContent">Delivering Content</a> <ul><li><a href="UserManualActions#wiki-1UserManualActionsContentStatic">Static Content</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsContentAction">A Simple Action</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsContentController">Action Controller</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsContentPrefix">Prefix Action Controller</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsContentMethod">Method Restriction</a> </li></ul>
-</li><li><a href="UserManualActions#wiki-1UserManualActionsReqRes">Requests and Responses</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages</a> <ul><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedRedirects">Redirects</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">Routing Bundles</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedMiddleware">Writing Middleware</a> </li></ul>
-</li></ul>
+<ul><li><a href="UserManualActions">Arango Actions</a> <ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsHelloJson">A Hello World Example for JSON</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsEcho">A Dynamic Example</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsDYO">Define Your Own Callback</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages</a> </li></ul>
 </li></ul>
 
 
@@ -60,169 +57,20 @@ The server needs to know what function to call or what document to deliver if it
 For the above example, add the following document to the_routing} collection:
 
 <pre> arangosh> db._routing.save({ 
- ........>   url: { match: "/hello/world" },
- ........>   content: { 
+ ........>   path: "/hello/world", 
+ ........>   callback: { 
  ........>     contentType: "text/html", 
  ........>     body: "<html><body>Hello World</body></html>" }});
 </pre>
 
 In order to activate the new routing, you must either restart the server or call the internal reload function.
 
-<pre> arangosh> require("org/arangodb/routing").reload()
+<pre> arangosh> require("internal").reloadRouting()
 </pre>
 
 Now use the browser and access
 
 <tt>[http://localhost:8529/hello/world](http://localhost:8529/hello/world)</tt>
-
-You should see the <tt>Hello World</tt> in our browser.
-
-<a name="1UserManualActionsMatches"></a>
-
-## Matching an URL
-
-There are a lot of options for the <tt>url</tt> attribute. If you define different routing for the same path, then the following simple rule is applied in order to determine which match wins: If there are two matches, then the more specific wins. I. e, if there is a wildcard match and an exact match, the exact match is prefered. If there is a short and a long match, the longer match wins.
-
-<a name="1UserManualActionsMatchesExact"></a>
-
-### Exact Match
-
-If the definition is
-
-<pre> { url: { match: "/hello/world" } }
-</pre>
-
-then the match must be exact. Only the request for <tt>/hello/world</tt> will match, everything else, e. g. <tt>/hello/world/my</tt> or <tt>/hello/world2</tt>, will not match.
-
-The following definition is a short-cut for an exact match.
-
-<pre> { url: "/hello/world" }
-</pre>
-
-<a name="1UserManualActionsMatchesPrefix"></a>
-
-### Prefix Match
-
-If the definition is
-
-<pre> { url: { match: "/hello/world/*" } }
-</pre>
-
-then the match can be a prefix match. The requests for <tt>/hello/world</tt>, <tt>/hello/world/my</tt>, and <tt>/hello/world/how/are/you</tt> will all match. However <tt>/hello/world2</tt> does not match. Prefix matches within an URL part, i. e. <tt>/hello/world*</tt>, are not allowed. The wildcard must occur at the end, i. e.
-
-<pre> /hello/*/world 
-</pre>
-
-is also disallowed.
-
-If you define two routes
-
-<pre> { url: { match: "/hello/world/*" } }
- { url: { match: "/hello/world/emil" } }
-</pre>
-
-then the second route will be used for <tt>/hello/world/emil</tt> because it is more specific.
-
-<a name="1UserManualActionsMatchesParameterized"></a>
-
-### Parameterized Match
-
-A parameterized match is similar to a prefix match, but the parameters are also allowed inside the URL path.
-
-If the definition is
-
-<pre> { url: { match: "/hello/:name/world" } }
-</pre>
-
-then the URL must have three parts, the first part being <tt>hello</tt> and the third part <tt>world</tt>. For example, <tt>/hello/emil/world</tt> will match, while <tt>/hello/emil/meyer/world</tt> will not.
-
-<a name="1UserManualActionsMatchesConstraint"></a>
-
-### Constraint Match
-
-A constraint match is similar to a parameterized match, but the parameters carries a constraint.
-
-If the definition is
-
-<pre> { url: { match: "/hello/:name/world", constraint: { name: "/[a-z]+/" } }
-</pre>
-
-then the URL must have three parts, the first part being <tt>hello</tt> and the third part <tt>world</tt>. The second part must be all lowercase.
-
-It is possible to use more then one constraint for the same URL part.
-
-<pre> { url: { match: "/hello/:name|:id/world",
-          constraint: { name: "/[a-z]+/", id: "/[0-9]+/" } }
-</pre>
-
-<a name="1UserManualActionsMatchesOptional"></a>
-
-### Optional Match
-
-An optional match is similar to a parameterized match, but the last parameter is optional.
-
-If the definition is
-
-<pre> { url: { match: "/hello/:name?", constraint: { name: "/[a-z]+/" } }
-</pre>
-
-then the URL <tt>/hello</tt> and <tt>/hello/emil</tt> will match.
-
-If the definitions are
-
-<pre> { url: { match: "/hello/world" } }
- { url: { match: "/hello/:name", constraint: { name: "/[a-z]+/" } }
- { url: { match: "/hello/*" } }
-</pre>
-
-then the URL <tt>/hello/world</tt> will be matched by the first route, because it is the most specific. The URL <tt>/hello/you</tt> will be matched by the second route, because it is more specific than the prefix match.
-
-<a name="1UserManualActionsMatchesMethod"></a>
-
-### Method Restriction
-
-You can restrict the match to specific methods.
-
-If the definition is
-
-<pre> { url: { match: "/hello/world", methods: [ "post", "put" ] }
-</pre>
-
-then only <tt>POST</tt> and <tt>PUT</tt> requests will match.
-
-<a name="1UserManualActionsMatching"></a>
-
-### More on Matching
-
-Remember that the more specific match wins.
-
-<ul><li>A match without parameter or wildcard is more specific than a match with parameters or wildcard.</li><li>A match with parameter is more specific than a match with a wildcard.</li><li>If there is more than one parameter, specificity is applied from left to right.</li></ul>
-
-
-Consider the following definitions
-
-<pre> (1) { url: { match: "/hello/world" } }
- (2) { url: { match: "/hello/:name", constraint: { name: "/[a-z]+/" } }
- (3) { url: { match: "/:something/world" }
- (4) { url: { match: "/hello/*" } }
-</pre>
-
-Then
-
-<ul><li><tt>/hello/world</tt> is match by (1)</li><li><tt>/hello/emil</tt> is match by (2)</li><li><tt>/your/world</tt> is match by (3)</li><li><tt>/hello/you</tt> is match by (4)</li></ul>
-
-
-You can write the following document into the <tt>_routing</tt> collection to test the above examples.
-
-<pre> {
-   routes: [
-     { url: { match: "/hello/world" }, content: "route 1" },
-     { url: { match: "/hello/:name|:id", constraint: { name: "/[a-z]+/", id: "/[0-9]+/" } }, content: "route 2" },
-     { url: { match: "/:something/world" }, content: "route 3" },
-     { url: { match: "/hello/*" }, content: "route 4" },
-   ]
- }
-</pre>
 
 <a name="1UserManualActionsHelloJson"></a>
 
@@ -231,8 +79,8 @@ You can write the following document into the <tt>_routing</tt> collection to te
 If you change the example slightly, then a JSON object will be delivered.
 
 <pre> arangosh> db._routing.save({ 
- ........>   url: "/hello/json", 
- ........>   content: { 
+ ........>   path: "/hello/json", 
+ ........>   callback: { 
  ........>     contentType: "application/json", 
  ........>     body: "{ \"hello\" : \"world\" }" }});
  arangosh> require("internal").reloadRouting()
@@ -248,144 +96,11 @@ Depending on your browser and installed add-ons you will either see the JSON obj
  { "hello" : "world" }
 </pre>
 
-<a name="1UserManualActionsContent"></a>
+<a name="1UserManualActionsEcho"></a>
 
-## Delivering Content
+## A Dynamic Example
 
-There are a lot of different ways on how to deliver content. We have already seen the simplest one, where static content is delivered. The fun, however, starts when delivering dynamic content.
-
-<a name="1UserManualActionsContentStatic"></a>
-
-### Static Content
-
-You can specify a body and a content-type.
-
-<pre> { content: {
-     contentType: "text/html",
-     body: "<html><body>Hallo World</body></html>"
-   }
- }
-</pre>
-
-If the content type is <tt>text/plain</tt> then you can use the short-cut
-
-<pre> { content: "Hallo World" }
-</pre>
-
-<a name="1UserManualActionsContentAction"></a>
-
-### A Simple Action
-
-The simplest dynamic action is:
-
-<pre> { action: "org/arangodb/actions/echoRequest" }
-</pre>
-
-It is not possible to store functions directly in the routing table, but you can call functions defined in modules. In the above example the function can be accessed from JavaScript as:
-
-<tt>require("org/arangodb/actions").echoRequest</tt>
-
-The function <tt>echoRequest</tt> is pre-defined. It takes the request objects and echos it in the response.
-
-The signature of such a function must be
-
-<pre> function (req, res, next, options)
-</pre>
-
-For example
-
-<pre> arangosh> db._routing.save({ 
- ........>   url: "/hello/echo",
- ........>   action: "org/arangodb/actions/echoRequest" });
-</pre>
-
-Reload the routing and check
-
-<tt>[http://127.0.0.1:8529/hello/echo](http://127.0.0.1:8529/hello/echo)</tt>
-
-You should see something like
-
-<pre> {
-     "request": {
-         "path": "/hello/echo",
-         "headers": {
-             "accept-encoding": "gzip, deflate",
-             "accept-language": "de-de,de;q=0.8,en-us;q=0.5,en;q=0.3",
-             "connection": "keep-alive",
-             "content-length": "0",
-             "host": "localhost:8529",
-             "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:15.0) Gecko/20100101 Firefox/15.0"
-         },
-         "requestType": "GET",
-         "parameters": { }
-     },
-     "options": { }
- }
-</pre>
-
-The request might contain <tt>path</tt>, <tt>prefix</tt>, <tt>suffix</tt>, and <tt>urlParameters</tt> attributes. <tt>path</tt> is the complete path as supplied by the user and always available. If a prefix was matched, then this prefix is stored in the attribute <tt>prefix</tt> and the remaining URL parts are stored as an array in <tt>suffix</tt>. If one or more parameters were matched, then the parameter values are stored in <tt>urlParameters</tt>.
-
-For example, if the url description is
-
-<pre> { url: { match: "/hello/:name/:action" } }
-</pre>
-
-and you request the path <tt>/hello/emil/jump</tt>, then the request object will contain the following attribute
-
-<pre> urlParameters: { name: "emil", action: "jump" } }
-</pre>
-
-<a name="1UserManualActionsContentController"></a>
-
-### Action Controller
-
-As an alternative to the simple action, you can use controllers. A controller is a module, defines the function <tt>get</tt>, <tt>put</tt>, <tt>post</tt>, <tt>delete</tt>, <tt>head</tt>, <tt>patch</tt>. If a request of the corresponding type is matched, the function will be called.
-
-For example
-
-<pre> arangosh> db._routing.save({ 
- ........>   url: "/hello/echo",
- ........>   action: { controller: "org/arangodb/actions/echoController" } });
-</pre>
-
-<a name="1UserManualActionsContentPrefix"></a>
-
-### Prefix Action Controller
-
-The controller is selected when the definition is read. There is a more flexible, but slower and maybe insecure variant, the prefix controller.
-
-Assume that the url is a prefix match
-
-<pre> { url: { match: /hello/*" } }
-</pre>
-
-You can use
-
-<pre> { prefixController: "org/arangodb/actions" }
-</pre>
-
-to define a prefix controller. If the URL <tt>/hello/echoController</tt> is given, then the module <tt>org/arangodb/actions/echoController</tt> is used.
-
-If you use an prefix controller, you should make certain that no unwanted actions are available under the prefix.
-
-<a name="1UserManualActionsContentMethod"></a>
-
-### Method Restriction
-
-You can restrict the match to specific methods.
-
-If the definition is
-
-<pre> { controller: "org/arangodb/actions/echoController", methods: [ "post", "put" ] }
-</pre>
-
-then only <tt>POST</tt> and <tt>PUT</tt> requests will match.
-
-<a name="1UserManualActionsReqRes"></a>
-
-## Requests and Responses
-
-The controller must define handler functions which take a request object and fill the response object.
+The above examples deliver static content, which is fine for an example. But the real power of actions lies in dynamic actions which use JavaScript to construct the result.
 
 A very simple example is the function <tt>echoRequest</tt> defined in the module <tt>org/arangodb/actions</tt>.
 
@@ -400,11 +115,17 @@ A very simple example is the function <tt>echoRequest</tt> defined in the module
  }
 </pre>
 
-Install it as
+That functions accepts a request and returns this request as JSON object.
+
+It is not possible to store functions directly in the routing table, but you can call functions defined in modules. In the above example the function can be accessed from JavaScript as:
+
+<tt>require("org/arangodb/actions").echoRequest</tt>
+
+You can use it in the routing collection by specifying the name <tt>"org/arangodb/actions/echoRequest"</tt>.
 
 <pre> arangosh> db._routing.save({ 
- ........>   url: "/echo",
- ........>   action: "org/arangodb/actions/echoRequest" });
+ ........>   path: "/hello/echo",
+ ........>   callback: "org/arangodb/actions/echoRequest" });
 </pre>
 
 Reload the routing and check
@@ -436,27 +157,27 @@ You should see something like
  }
 </pre>
 
-Note that
+Please note that
 
 <pre> arangosh> db._routing.save({ 
- ........>   url: "/echo",
- ........>   action: "org/arangodb/actions/echoRequest" });
+ ........>   path: "/hello/echo",
+ ........>   callback: "org/arangodb/actions/echoRequest" });
 </pre>
 
 is a short-cut for
 
 <pre> arangosh> db._routing.save({ 
- ........>   url: "/echo",
- ........>   action: { do: "org/arangodb/actions/echoRequest" } });
+ ........>   path: "/hello/echo-long",
+ ........>   callback: {
+ ........>     for: "org/arangodb/actions",
+ ........>     do: "echoRequest" }});
 </pre>
 
-The latter form allows you to pass options to the called function:
+The verbose form allows you to pass options to the called function:
 
-<pre> arangosh> db._routing.save({ 
- ........>   url: "/echo",
- ........>   action: {
- ........>     do: "org/arangodb/actions/echoRequest",
- ........>     options: { "Hallo": "World" } } });
+<pre> arangosh> a = db._routing.firstExample({path: "/hello/echo-long"});
+ arangosh> a.callback.options = { option: "my option1" };
+ arangosh> db._replace(a, a);
 </pre>
 
 You should now see the options in the result.
@@ -472,58 +193,79 @@ You should now see the options in the result.
  }
 </pre>
 
+<a name="1UserManualActionsDYO"></a>
+
+## Define Your Own Callback
+
+You can define your own callbacks by adding a new module to ArangoDB. In order to avoid name clashes modules should be named
+
+<tt>tld/domain/modulename</tt>
+
+where <tt>domain.tld</tt> is your domain name. For development you can store your code in files in the filesystem, see MODULES_PATH and MODULES.
+
+However, when you are finished with the development, you can rollout the module code by storing it inside the <tt>_modules</tt> collection.
+
+Create a file <tt>hello-world.js</tt> with the following content:
+
+<pre> var actions = require("org/arangodb/actions");
+ 
+ exports.helloWorld = function (req, res) {
+   res.contentType = "text/html";
+   res.responseCode = actions.HTTP_OK;
+   res.body = "<html><body>Hello World!</body></html>";
+ };
+</pre>
+
+Load this file as new module <tt>de/celler/hello-world</tt> into the database
+
+<pre> arangosh> require("internal").defineModule("de/celler/hello-world", "hello-world.js");
+</pre>
+
+Define a corresponding routing
+
+<pre> arangosh> db._routing.save({ 
+ ........>   path: "/my/echo",
+ ........>   callback: "de/celler/hello-world/helloWorld" });
+ arangosh> require("internal").reloadRouting()
+</pre>
+
+and check it
+
+<tt>[http://localhost:8529/my/echo](http://localhost:8529/my/echo)</tt>
+
 <a name="1UserManualActionsAdvanced"></a>
 
 ## Advanced Usages
 
 For detailed information see the reference manual.
 
-<a name="1UserManualActionsAdvancedRedirects"></a>
+<a name="1UserManualActionsAdvancedPrefix"></a>
 
-### Redirects
+### Using Prefixes
 
-Use the following for a permanent redirect:
+All the above definitions require an exact match. If you set the <tt>prefix</tt> attribute to <tt>true</tt>, additional paths are ignored and the URL also results in a match.
 
 <pre> arangosh> db._routing.save({ 
- ........>   url: "/",
- ........>   action: {
- ........>     do: "org/arangodb/actions/redirectRequest", 
- ........>     options: { 
- ........>       permanently: true,
- ........>       destination: "http://somewhere.else/" } } });
+ ........>   path: "/hello",
+ ........>   prefix: true,
+ ........>   callback: "org/arangodb/actions/echoRequest" });
 </pre>
 
-<a name="1UserManualActionsAdvancedBundles"></a>
+Now try
 
-### Routing Bundles
+<tt>[http://localhost:8529/hello/this/is/ignored/but/available/in/path](http://localhost:8529/hello/this/is/ignored/but/available/in/path)</tt>
 
-Instead of adding all routes for package separately, you can specify a bundle.
+The complete path is available in the <tt>path</tt> attribute, while the matched prefix is available in the <tt>prefix</tt> attribute.
 
 <pre> {
-   routes: [ 
-     { url: "/url1", content: "..." },
-     { url: "/url2", content: "..." },
-     { url: "/url3", content: "..." },
-     ... 
-   ]
+     "request": {
+         "prefix": "/hello",
+         "path": "/hello/this/is/ignored/but/available/in/path",
+         ...
+     },
+     "options": { }
  }
 </pre>
-
-The advantage is, that you can put all your routes into one document and use a common prefix.
-
-<pre> {
-   urlPrefix: "/test",
-
-   routes: [ 
-     { url: "/url1", content: "..." },
-     { url: "/url2", content: "..." },
-     { url: "/url3", content: "..." },
-     ... 
-   ]
- }
-</pre>
-
-will define the URL <tt>/test/url1</tt>, <tt>/test/url2</tt>, and <tt>/test/url3</tt>.
 
 <a name="1UserManualActionsAdvancedMiddleware"></a>
 
@@ -541,10 +283,23 @@ Assume, you want to log every request. In this case you can easily define an act
 This functions is available as <tt>org/arangodb/actions/logRequest</tt>. You need to tell ArangoDB that it is should use a prefix match and that the shortest match should win in this case:
 
 <pre> arangosh> db._routing.save({ 
- ........>   middleware: [
- ........>     { url: { match: "/*" }, action: "org/arangodb/actions/logRequest" }
- ........>   ]
- ........> });
+ ........>   path: "/",
+ ........>   topdown: true,
+ ........>   prefix: true,
+ ........>   callback: "org/arangodb/actions/logRequest" });
+</pre>
+
+<a name="1UserManualActionsAdvancedeRedirect"></a>
+
+### Redirects
+
+Use the following for a permanent redirect:
+
+<pre> arangosh> db._routing.save({ 
+ ........>   path: "/",
+ ........>   topdown: true,
+ ........>   prefix: true,
+ ........>   callback: { redirect: "http://somewhere.else.org/hallo" });
 </pre> 
 
 
