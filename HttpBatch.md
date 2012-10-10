@@ -6,7 +6,7 @@ To mititage this problem, ArangoDB offers a batch request API that clients can u
 
 Clients can use ArangoDB's batch API by issuing a multipart HTTP POST request to the URL <tt>/_api/batch</tt> handler. The handler will accept the request if the Content-Type is <tt>multipart/form-data</tt> and a boundary string is specified. ArangoDB will then decompose the batch request into its individual parts using this boundary. This also means that the boundary string itself must not be contained in any of the parts. When ArangoDB has split the multipart request into its individual parts, it will process all parts sequentially as if it were a standalone request. When all parts are processed, ArangoDB will generate a multipart HTTP response that contains one part for each part operation result. For example, if you send a multipart request with 5 parts, ArangoDB will send back a multipart response with 5 parts as well.
 
-The server expects each part message to start with exactly the following literal: <tt>Content-Type: application/x-arango-batchpart</tt>, followed by two Windows linebreaks (i.e. <tt>\r\\n\r\\n</tt>). Any deviation will lead to the part being rejected or incorrectly interpreted. The part request payload, formatted as a regular HTTP request, must follow this literal directly.
+The server expects each part message to start with exactly the following "header": <tt>Content-Type: application/x-arango-batchpart</tt>. You can optionally specify a <tt>Content-Id</tt> "header" to uniquely identify each part message. The server will return the <tt>Content-Id</tt> in its response if it is specified. Otherwise, the server will not send a Content-Id "header" back. The server will not validate the uniqueness of the Content-Id. After the mandatory <tt>Content-Type</tt> and the optional <tt>Content-Id</tt> header, two Windows linebreaks (i.e. <tt>\r\\n\r\\n</tt>) must follow. Any deviation of this structure might lead to the part being rejected or incorrectly interpreted. The part request payload, formatted as a regular HTTP request, must follow the two Windows linebreaks literal directly.
 
 Note that the literal <tt>Content-Type: application/x-arango-batchpart</tt> technically is the header of the MIME part, and the HTTP request (including its headers) is the body part of the MIME part.
 
@@ -17,18 +17,21 @@ The following example will send a batch with 3 individual document creation oper
     > curl -X POST --data-binary @- --header "Content-Type: multipart/form-data; boundary=XXXsubpartXXX" http://localhost:8529/_api/batch
     --XXXsubpartXXX
     Content-Type: application/x-arango-batchpart
+    Content-Id: 1
     
     POST /_api/document?collection=xyz&createCollection=true HTTP/1.1
     
     {"a":1,"b":2,"c":3}
     --XXXsubpartXXX
     Content-Type: application/x-arango-batchpart
+    Content-Id: 2
     
     POST /_api/document?collection=xyz HTTP/1.1
     
     {"a":1,"b":2,"c":3,"d":4}
     --XXXsubpartXXX
     Content-Type: application/x-arango-batchpart
+    Content-Id: 3
     
     POST /_api/document?collection=xyz HTTP/1.1
     
@@ -47,6 +50,7 @@ Each part operation will return its own status value. As the part operation resu
     
     --XXXsubpartXXX
     Content-Type: application/x-arango-batchpart
+    Content-Id: 1
     
     HTTP/1.1 202 Accepted
     location: /_api/document/101059/9514299
@@ -57,6 +61,7 @@ Each part operation will return its own status value. As the part operation resu
     {"error":false,"_id":"101059/9514299","_rev":9514299}
     --XXXsubpartXXX
     Content-Type: application/x-arango-batchpart
+    Content-Id: 2
     
     HTTP/1.1 202 Accepted
     location: /_api/document/101059/9579835
@@ -67,6 +72,7 @@ Each part operation will return its own status value. As the part operation resu
     {"error":false,"_id":"101059/9579835","_rev":9579835}
     --XXXsubpartXXX
     Content-Type: application/x-arango-batchpart
+    Content-Id: 3
     
     HTTP/1.1 202 Accepted
     location: /_api/document/101059/9645371

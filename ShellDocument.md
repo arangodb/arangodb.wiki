@@ -170,6 +170,12 @@ If there is a conflict, i. e. if the revision of the <tt>document</tt> does not 
 
 <hr>
 
+<tt><b><em>collection</em>.replace(<em>document</em>, <em>data</em>, true, <em>waitForSync</em>)</b></tt><hr>
+
+ The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+<hr>
+
 <tt><b><em>collection</em>.replace(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
 
  As before. Instead of document a <em>document-handle</em> can be passed as first argument.
@@ -213,6 +219,12 @@ Use a document handle:
 <tt><b><em>collection</em>.remove(<em>document</em>, true)</b></tt><hr>
 
  Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+
+<hr>
+
+<tt><b><em>collection</em>.remove(<em>document</em>, true, <em>waitForSync</em>)</b></tt><hr>
+
+ The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 <hr>
 
@@ -308,6 +320,12 @@ If there is a conflict, i. e. if the revision of the <tt>document</tt> does not 
 
 <hr>
 
+<tt><b><em>db</em>._replace(<em>document</em>, <em>data</em>, true, <em>waitForSync</em>)</b></tt><hr>
+
+ The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+<hr>
+
 <tt><b><em>db</em>._replace(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
 
  As before. Instead of document a <em>document-handle</em> can be passed as first argument.
@@ -345,6 +363,12 @@ Create and update a document:
 <tt><b><em>db</em>._remove(<em>document</em>, true)</b></tt><hr>
 
  Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+
+<hr>
+
+<tt><b><em>db</em>._remove(<em>document</em>, true, <em>waitForSync</em>)</b></tt><hr>
+
+ The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 <hr>
 

@@ -173,9 +173,11 @@ The body of the response contains a JSON object with the same information. The a
 
 If the collection parameter <tt>waitForSync</tt> is <tt>false</tt>, then a <tt>HTTP 202</tt> is returned in order to indicate that the document has been accepted but not yet stored.
 
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
 If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
-If the body does not contain a valid JSON representation of an document, then a <tt>HTTP 400</tt> is returned and the body of the response contains an error document.
+If the body does not contain a valid JSON representation of a document, then a <tt>HTTP 400</tt> is returned and the body of the response contains an error document.
 
 <b>POST /_api/document?collection=<em>collection-name</em> &createCollection=<em>create-flag</em></b>
 
@@ -202,7 +204,7 @@ Create a document given a collection identifier <tt>161039</tt> for the collecti
     }
  
 
-Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
+Create a document in a collection with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>.
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=2957066
     { "Hallo" : "World" }
@@ -215,6 +217,23 @@ Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
     {
       "_rev": 26576686,
       "_id": "2957066/26576686",
+      "error": false
+    }
+ 
+
+Create a document in a collection with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>, but with using <em>waitForSync</em> URL parameter.
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=2957066&waitForSync=true
+    { "Hello" : "World" }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json; charset=utf-8
+    location: /_api/document/2957066/26449614
+    etag: "26449614"
+    
+    {
+      "_rev": 26449614,
+      "_id": "2957066/26449614",
       "error": false
     }
  
@@ -300,6 +319,8 @@ Illegal document:
 Completely updates (i.e. replaces) the document identified by <em>document-handle</em>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
 
 If the new document passed in the body of the request contains the <em>document-handle</em> in the attribute <tt>_id</tt> and the revision in <tt>_rev</tt>, these attributes will be ignored. Only the URI and the "ETag" header are relevant in order to avoid confusion when using proxies.
+
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the new document revision.
 
@@ -411,6 +432,8 @@ Partially updates the document identified by <em>document-handle</em>. The body 
 
 Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>.
 
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the new document revision.
 
 If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
@@ -515,6 +538,8 @@ As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last<
 <b>DELETE /_api/document/<em>document-handle</em>?rev=<em>etag</em></b>
 
 You can also supply the etag using the parameter <tt>rev</tt> instead of an "If-Match" header. You must never supply both the "If-Match" header and the <tt>rev</tt> parameter.
+
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 <b>Examples</b>
 

@@ -42,6 +42,12 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
  Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
 
+<hr>
+
+<tt><b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>, <em>waitForSync</em>)</b></tt><hr>
+
+ The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
 <b>Examples</b>
 
 

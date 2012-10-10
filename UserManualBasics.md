@@ -161,7 +161,7 @@ Runs the server as a daemon (as a background process).
 
 ## ArangoDB's Front-End
 
-The ArangoDB server has a graphical front-end, which allows you to inspect the current state of the server. You can read the front-end using the following URL:
+The ArangoDB server has a graphical front-end, which allows you to inspect the current state of the server from within your browser. You can use the front-end using the following URL:
 
 <tt>[http://localhost:8529/_admin](http://localhost:8529/_admin)</tt>
 
@@ -169,9 +169,7 @@ Unless you have loaded an application into the ArangoDB server, which remaps the
 
 <tt>[http://localhost:8529/](http://localhost:8529/)</tt>.
 
- 
-
-The front-end allows you the browser through the collections and documents. If you need to administrate the database, please use the ArangoDB shell described in the next section.
+The front-end allows you to browse through the collections and documents. If you need to administrate the database, please use the ArangoDB shell described in the next section.
 
 <a name="1UserManualShellStartStop"></a>
 
