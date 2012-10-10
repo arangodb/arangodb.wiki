@@ -427,7 +427,7 @@ If there is a conflict, i. e. if the revision of the <tt>document</tt> does not 
 
 
 
-Create and update a document:
+Create and replace a document:
 
     arango> a1 = db.example.save({ a : 1 });
     { "_id" : "116308/1717678", "_rev" : 1717678 }
@@ -449,7 +449,11 @@ Create and update a document:
 
 <tt><b><em>db</em>._update(<em>document</em>, <em>data</em>, <em>overwrite</em>, <em>keepNull</em>, <em>waitForSync</em>)</b></tt><hr>
 
- The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+ Updates an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then patched with the <em>data</em> given as second argument. The optional <em>overwrite</em> parameter can be used to control the behavior in case of version conflicts (see below). The optional <em>keepNull</em> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <em>keepNull</em> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <em>data</em> with <tt>null</tt> values will be removed from the target document.
+
+The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
@@ -464,8 +468,6 @@ If there is a conflict, i. e. if the revision of the <tt>document</tt> does not 
 <tt><b><em>db</em>._update(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
 
  As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 <b>Examples</b>
 
