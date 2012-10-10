@@ -606,9 +606,10 @@ As mentioned before, some of the operators expect their operands to have a certa
 
 In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. AQL offers several type cast functions for this task. Each of the these functions takes an operand of any data type and returns a result value of type corresponding to the function name (e.g. <tt>TO_NUMBER()</tt> will return a number value):
 
-<ul><li><tt>TO_BOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to false.</li><li>Numbers are converted to true if they are unequal to 0, and to false otherwise.</li><li>Strings are converted to true if they are non-empty, and to false otherwise.</li><li>Lists are converted to true if they are non-empty, and to false otherwise.</li><li>Documents are converted to true if they are non-empty, and to false otherwise.</li></ul>
-</li><li><tt>TO_NUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, false, lists, and documents are converted to the value <tt>0</tt>.</li><li>true is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
-</li><li><tt>TO_STRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li>false is converted to the string <tt>"false"</tt>, true to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
+<ul><li><tt>TO_BOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to <tt>false</tt>.</li><li>Numbers are converted to <tt>true</tt> if they are unequal to 0, and to <tt>false</tt> otherwise.</li><li>Strings are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Lists are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Documents are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li></ul>
+</li><li><tt>TO_NUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, <tt>false</tt>, lists, and documents are converted to the value <tt>0</tt>.</li><li><tt>true</tt> is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
+</li><li><tt>TO_STRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li><tt>false</tt> is converted to the string <tt>"false"</tt>, <tt>true</tt> to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
+</li><li><tt>TO_LIST(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a list value as follows:<ul><li><tt>null</tt> is converted to an empty list</li><li>Boolean values, numbers, and strings are converted to a list containing the original value as its single element</li><li>Documents are converted to a list containing their attribute values as list elements</li></ul>
 </li></ul>
 
 
@@ -700,7 +701,7 @@ Example calls:
 
 AQL offers the following functions to let the user control the flow of operations:
 
-<ul><li><tt>NOT_NULL(<em>condition</em>, <em>alternative</em>)</tt>: returns <em>condition</em> if it is not <tt>null</tt>, and <em>alternative</em> otherwise.</li></ul>
+<ul><li><tt>NOT_NULL(<em>check</em>, <em>alternative</em>)</tt>: returns <em>check</em> if it is not <tt>null</tt>, and <em>alternative</em> otherwise.</li><li><tt>NOT_LIST(<em>check</em>, <em>alternative</em>)</tt>: returns <em>check</em> if it is a list, and <em>alternative</em> otherwise.</li></ul>
 
 
 <a name="1AqlFunctionsMisc"></a>
