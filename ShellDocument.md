@@ -4,8 +4,8 @@ This is an introduction to ArangoDB's interface for documents and how handle doc
 
 <hr>
 
-<ul><li><a href="ShellDocument">Handling Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove</a> </li></ul>
-</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove</a> </li></ul>
+<ul><li><a href="ShellDocument">Handling Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentReplace">collection.replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.update</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove</a> </li></ul>
+</li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbReplace">db._replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._update</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove</a> </li></ul>
 </li></ul>
 
 
@@ -151,7 +151,7 @@ An error is raised if the handle is invalid:
 
 
 
-<a name="1ShellDocumentUpdate"></a>
+<a name="1ShellDocumentReplace"></a>
  <hr>
 
 <tt><b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b></tt><hr>
@@ -202,6 +202,99 @@ Use a document handle:
 
     arango> a5 = db.example.replace("1432124/3903044", { a : 5 });
     { "_id" : "1432124/3903044", "_rev" : 4099652, "_oldRev" : 4034116 }
+  
+
+
+
+
+<a name="1ShellDocumentUpdate"></a>
+ <hr>
+
+<tt><b><em>collection</em>.update(<em>document</em>, <em>data</em>, <em>overwrite</em>, <em>keepNull</em>, <em>waitForSync</em>)</b></tt><hr>
+
+ Updates an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then patched with the <em>data</em> given as second argument. The optional <em>overwrite</em> parameter can be used to control the behavior in case of version conflicts (see below). The optional <em>keepNull</em> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <em>keepNull</em> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <em>data</em> with <tt>null</tt> values will be removed from the target document.
+
+The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+
+If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
+
+<hr>
+
+<tt><b><em>collection</em>.update(<em>document</em>, <em>data</em>, true)</b></tt><hr>
+
+ As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+
+<hr>
+
+<tt><b><em>collection</em>.update(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
+    arango> a1 = db.example.save({"a" : 1});
+    { error : false, _id : "17170323/18612115", _rev : 18612115 }
+    arango> a2 = db.example.update(a1, {"b" : 2, "c" : 3});
+    { error : false, _id : "17170323/18612115", _rev : 18874259 }
+    arango> a3 = db.example.update(a1, {"d" : 4});
+    JavaScript exception in file 'client/client.js' at 1876,7: [ArangoError 1200: precondition failed]
+    !      throw new ArangoError(requestResult);
+    !      ^
+    arango> a4 = db.example.update(a2, {"e" : 5, "f" : 6 });
+    { error : false, _id : "17170323/18612115", _rev : 19267475 }
+    arango> db.example.document(a4);
+    { a : 1, b : 2, c : 3, e : 5, f : 6, _id : "17170323/18612115", _rev : 19267475 }
+    
+    arango> a5 = db.example.update(a4, {"a" : 1, c : 9, e : 42 });
+    { error : false, _id : "17170323/18612115", _rev : 19333011 }
+    arango> db.example.document(a5);
+    { a : 1, b : 2, c : 9, e : 42, f : 6, _id : "17170323/18612115", _rev : 19333011 }
+ 
+
+Use a document handle:
+
+    arango> a6 = db.example.update("17170323/18612115", { "x" : 1, "y" : 2 });
+    { error : false, _id : "17170323/18612115", _rev : 19595155 }
+ 
+
+Use the keepNull parameter to remove attributes with null values:
+
+    arango> db.example.save({"a" : 1});
+    { error : false, _id : "17170323/19988371", _rev : 19988371 }
+    arango> db.example.update("17170323/19988371", { "b" : null, "c" : null, "d" : 3 });
+    { error : false, _id : "17170323/19988371", _rev : 20119443 }
+    arango> db.example.document("17170323/19988371");
+    { b : null, c : null, a : 1, d : 3, _id : "17170323/19988371", _rev : 20119443 }
+    
+    arango> db.example.update("17170323/19988371", { "a" : null }, false, false);
+    { error : false, _id : "17170323/19988371", _rev : 20250515 }
+    arango> db.example.document("17170323/19988371");
+    { b : null, c : null, d : 3, _id : "17170323/19988371", _rev : 20250515 }
+    arango> db.example.update("17170323/19988371", { "b" : null, "c": null, "d": null }, false, false);
+    { error : false, _id : "17170323/19988371", _rev : 20381587 }
+    arango> db.example.document("17170323/19988371");
+    { _id : "17170323/19988371", _rev : 20381587 }
+ 
+
+Patching array values:
+
+    arango> db.example.save({"a" : { "one" : 1, "two" : 2, "three" : 3 }, "b" : { }});
+    { error : false, _id : "17170323/20774803", _rev : 20774803 }
+    arango> db.example.update("17170323/20774803", {"a" : { "four" : 4 }, "b" : { "b1" : 1 }});
+    { error : false, _id : "17170323/20774803", _rev : 21168019 }
+    arango> db.example.document("17170323/20774803");
+    { a : { one : 1, two : 2, three : 3, four : 4 }, b : { b1 : 1 }, _id : "17170323/20774803", _rev : 21168019 }
+    
+    arango> db.example.update("17170323/20774803", {"a" : { "one" : null }, "b" : null }, false, false);
+    { error : false, _id : "17170323/20774803", _rev : 21364627 }
+    arango> db.example.document("17170323/20774803");
+    { a : { two : 2, three : 3, four : 4 }, _id : "17170323/20774803", _rev : 21364627 }
   
 
 
@@ -303,7 +396,7 @@ Returns the document:
 
 
 
-<a name="1ShellDocumentDbUpdate"></a>
+<a name="1ShellDocumentDbReplace"></a>
  <hr>
 
 <tt><b><em>db</em>._replace(<em>document</em>, <em>data</em>)</b></tt><hr>
@@ -346,6 +439,50 @@ Create and update a document:
     !        ^
     arango> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "116308/1717678", "_rev" : 1848750, "_oldRev" : 1783214 }
+  
+
+
+
+
+<a name="1ShellDocumentDbUpdate"></a>
+ <hr>
+
+<tt><b><em>db</em>._update(<em>document</em>, <em>data</em>, <em>overwrite</em>, <em>keepNull</em>, <em>waitForSync</em>)</b></tt><hr>
+
+ The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+
+If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
+
+<hr>
+
+<tt><b><em>db</em>._update(<em>document</em>, <em>data</em>, true)</b></tt><hr>
+
+ As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+
+<hr>
+
+<tt><b><em>db</em>._update(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
+
+ As before. Instead of document a <em>document-handle</em> can be passed as first argument.
+
+The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+<b>Examples</b>
+
+
+
+Create and update a document:
+
+    arango> a1 = db.example.save({ a : 1 });
+    { error : false, _id : "17170323/19660691", _rev : 19660691 }
+    arango> a2 = db._update(a1, { b : 2 });
+    { error : false, _id : "17170323/19660691", _rev : 19791763 }
+    arango> a3 = db._update(a1, { c : 3 });
+    JavaScript exception in file 'client/client.js' at 2364,13: [ArangoError 1200: precondition failed]
+    !      throw new ArangoError(requestResult);
+    !            ^
+    arango> a4 = db.example.update(a1, { c : 3 }, true);
+    { error : false, _id : "17170323/19660691", _rev : 19857299 }
   
 
 
