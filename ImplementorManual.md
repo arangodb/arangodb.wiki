@@ -83,7 +83,12 @@
 
 
 
- <ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a> </li><li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConfigDescription">GET /_admin/config/description</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConfigConfiguration">GET /_admin/config/configuration</a> </li></ul>
+ <ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a> </li><li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li></ul>
+</li></ul>
+
+
+
+ <ul><li><a href="HttpMisc">HTTP Interface for Miscellaneous functions</a> <ul><li><a href="HttpMisc#wiki-1HttpMiscVersion">GET /_admin/version</a> </li><li><a href="HttpMisc#wiki-1HttpMiscTime">GET /_admin/time</a> </li><li><a href="HttpMisc#wiki-1HttpMiscEcho">GET /_admin/echo</a> </li></ul>
 </li></ul>
 
 
@@ -98,12 +103,7 @@
 
 
   </li><li>Advanced Topics <ul><li><a href="ArangoErrors">Error codes and meanings</a> </li></ul>
-</li><li>Under Construction <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a> </li><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">POST /_api/simple/range</a> </li></ul>
-</li></ul>
-
-
-
- <ul><li><a href="Key-Value">REST Interface for storing key-value pairs</a> <ul><li><a href="Key-Value#wiki-1Key-ValuePost">POST /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValuePut">PUT /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueGet">GET /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueDelete">DELETE /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueSearch">GET /_api/keys/collection-name/prefix</a> </li></ul>
+</li><li>Under Construction <ul><li><a href="Key-Value">REST Interface for storing key-value pairs</a> <ul><li><a href="Key-Value#wiki-1Key-ValuePost">POST /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValuePut">PUT /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueGet">GET /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueDelete">DELETE /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueSearch">GET /_api/keys/collection-name/prefix</a> </li></ul>
 </li></ul>
 </li></ul>
 

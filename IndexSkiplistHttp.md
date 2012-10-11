@@ -91,7 +91,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>right</tt>: The upper bound.</li></ul>
 
 
-<ul><li><tt>closed</tt>: If true, use intervall including <tt>left</tt> and <tt>right</tt>, otherwise exclude <tt>right</tt>, but include <tt>left</tt>.</li></ul>
+<ul><li><tt>closed</tt>: If true, use interval including <tt>left</tt> and <tt>right</tt>, otherwise exclude <tt>right</tt>, but include <tt>left</tt>.</li></ul>
 
 
 <ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>

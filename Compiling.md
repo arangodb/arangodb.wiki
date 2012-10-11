@@ -29,7 +29,7 @@ The devel version requires a complete development environment, while the all-in-
 
 ## Amazon Micro Instance
 
-@sohgoh has reported that it is very easy to install ArangoDB on a Amazon Micro Instance:
+@sohgoh has reported that it is very easy to install ArangoDB on an Amazon Micro Instance:
 
 <pre> > sudo yum install readline-devel
  > ./configure
@@ -54,7 +54,7 @@ Verify that your system contains:
 
 In addition you will need the following library:
 
-<ul><li>the GNU readline library</li></ul>
+<ul><li>the GNU readline library</li><li>the OpenSSL library</li></ul>
 
 
 Under Mac OS X you also need to install:
@@ -179,7 +179,7 @@ Verify that your system contains
 
 In addition you will need the following libraries
 
-<ul><li>libev in version 3 or 4</li><li>Google's V8 engine</li><li>the GNU readline library</li><li>the Boost test framework</li></ul>
+<ul><li>libev in version 3 or 4</li><li>Google's V8 engine</li><li>the GNU readline library</li><li>the OpenSSL library</li><li>the Boost test framework</li></ul>
 
 
 To compile Google V8 yourself, you will also need Python 2 and SCons.
@@ -188,7 +188,7 @@ Some distributions, for example Centos 5, provide only very out-dated versions o
 
 Install or download the prerequisites
 
-<ul><li>Google's V8 engine (see code.google.com/p/v8)</li><li>SCons for compiling V8 (see www.scons.org)</li><li>libev (see software.schmorp.de/pkg/libev.html)</li></ul>
+<ul><li>Google's V8 engine (see [http://code.google.com/p/v8](http://code.google.com/p/v8))</li><li>SCons for compiling V8 (see [http://www.scons.org](http://www.scons.org))</li><li>libev (see [http://software.schmorp.de/pkg/libev.html](http://software.schmorp.de/pkg/libev.html))</li><li>OpenSSL ([http://openssl.org/](http://openssl.org/))</li></ul>
 
 
 if neccessary. Most linux systems already supply RPM or DEP for these packages. Please note that you have to install the development packages.

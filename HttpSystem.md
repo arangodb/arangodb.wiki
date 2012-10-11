@@ -4,7 +4,7 @@ This is an introduction to ArangoDB's Http interface for administration and moni
 
 <hr>
 
-<ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a> </li><li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConfigDescription">GET /_admin/config/description</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConfigConfiguration">GET /_admin/config/configuration</a> </li></ul>
+<ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a> </li><li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li></ul>
 </li></ul>
 
 
@@ -111,7 +111,7 @@ The call returns an object with the following attributes:
 
 
 
-<b>GET /_admin/connection-statistics?granalurity=<em>granularity</em>&figures=<em>figures</em>&length=<em>length</em></b>
+<b>GET /_admin/connection-statistics?granularity=<em>granularity</em>&figures=<em>figures</em>&length=<em>length</em></b>
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
@@ -210,7 +210,7 @@ The current figures:
 
 
 
-<b>GET /_admin/request-statistics?granalurity=<em>granularity</em>&figures=<em>figures</em>&length=<em>length</em></b>
+<b>GET /_admin/request-statistics?granularity=<em>granularity</em>&figures=<em>figures</em>&length=<em>length</em></b>
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
@@ -379,34 +379,6 @@ The current figures:
       }
     }
  
-
-
-
-
-<a name="1HttpSystemConfigDescription"></a>
- <hr>
-
-<em>GET /_admin/config/description</em> (reads the configuration desciption)<hr>
-
-
-
-<b>GET /_admin/config/desciption</b>
-
-The call returns an object describing the configuration. 
-
-
-
-
-<a name="1HttpSystemConfigConfiguration"></a>
- <hr>
-
-<em>GET /_admin/config/configuration</em> (reads the configuration)<hr>
-
-
-
-<b>GET /_admin/config/configuration</b>
-
-The call returns an object containing configuration. 
 
 
  
