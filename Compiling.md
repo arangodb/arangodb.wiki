@@ -179,7 +179,7 @@ Verify that your system contains
 
 In addition you will need the following libraries
 
-<ul><li>libev in version 3 or 4</li><li>Google's V8 engine</li><li>the GNU readline library</li><li>the OpenSSL library</li><li>the Boost test framework</li></ul>
+<ul><li>libev in version 3 or 4</li><li>Google's V8 engine</li><li>the GNU readline library</li><li>the OpenSSL library</li><li>the Boost test framework library (boost_unit_test_framework)</li></ul>
 
 
 To compile Google V8 yourself, you will also need Python 2 and SCons.

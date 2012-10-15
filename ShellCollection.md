@@ -305,7 +305,10 @@ Unknown collection:
 
 <tt><b>db._create(<em>collection-name</em>)</b></tt><hr>
 
- Creates a new document collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+ Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+
+The type of the collection is automatically determined by the object that <em>_create</em> is invoked with:<ul><li>if invoked on <tt>db</tt>, a document collection will be created</li><li>if invoked on <tt>edges</tt>, an edge collection will be created</li></ul>
+
 
 <hr>
 

@@ -84,6 +84,10 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
 
 
+<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for <em>type</em> are valid:<ul><li><tt>2</tt>: document collections</li><li><tt>3</tt>: edge collection</li></ul>
+</li></ul>
+
+
 <b>Examples</b>
 
 
@@ -101,6 +105,24 @@ Creates an new collection with a given name. The request must contain an object 
       "waitForSync": false,
       "id": 179665369,
       "status": 3,
+      "type" : 2,
+      "error": false
+    }
+    
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/collection
+    { "name" : "UnitTestsCollectionEdges", "type" : 3 }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    location: /_api/collection/184354432
+    
+    {
+      "name": "UnitTestsCollectionEdges",
+      "code": 200,
+      "waitForSync": false,
+      "id": 184354432,
+      "status": 3,
+      "type": 3,
       "error": false
     }
  
