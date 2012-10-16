@@ -33,7 +33,7 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 ## Documents, Identifiers, Handles
 
-<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_form</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
+<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
 
 
 

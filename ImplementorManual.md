@@ -102,7 +102,7 @@
 
 
 
-  </li><li>Advanced Topics <ul><li><a href="ArangoErrors">Error codes and meanings</a> </li></ul>
+  </li><li>Advanced Topics <ul><li><a href="Communication">HTTP Handling in ArangoDB</a> </li><li><a href="ArangoErrors">Error codes and meanings</a> </li></ul>
 </li><li>Under Construction <ul><li><a href="Key-Value">REST Interface for storing key-value pairs</a> <ul><li><a href="Key-Value#wiki-1Key-ValuePost">POST /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValuePut">PUT /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueGet">GET /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueDelete">DELETE /_api/key/collection-name/key</a> </li><li><a href="Key-Value#wiki-1Key-ValueSearch">GET /_api/keys/collection-name/prefix</a> </li></ul>
 </li></ul>
 </li></ul>
