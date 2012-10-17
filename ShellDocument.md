@@ -15,7 +15,7 @@ This is an introduction to ArangoDB's interface for documents and how handle doc
 
 
 
-<hr>
+ <hr>
 
  
 

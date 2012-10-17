@@ -19,7 +19,7 @@ The initial <tt>batchSize</tt> value can be set using the <tt>setBatchSize</tt> 
 
 
 
-<hr>
+ <hr>
 
  
 

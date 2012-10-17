@@ -9,7 +9,7 @@ This is an introduction to ArangoDB's Http interface for administration and moni
 
 
 
-<hr>
+ <hr>
 
  <a name="1HttpSystemLog"></a>
  <hr>

@@ -10,7 +10,7 @@ This is an introduction to ArangoDB's geo indexes.
 
 
 
-<hr>
+ <hr>
 
  
 

@@ -10,7 +10,7 @@ This is an introduction to ArangoDB's hash indexes.
 
 
 
-<hr>
+ <hr>
 
  
 

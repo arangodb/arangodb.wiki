@@ -15,7 +15,7 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 
 
 
-<hr>
+ <hr>
 
  
 

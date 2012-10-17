@@ -6,7 +6,7 @@
 
 
 
-<hr>
+ <hr>
 
  AranagoDB uses append-only journals. Data corruption should only occur when the database server is killed. In this case, the corruption should only occur in the last object(s) being written to the journal.
 

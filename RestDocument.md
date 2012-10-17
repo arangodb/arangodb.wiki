@@ -13,7 +13,7 @@ This is an introduction to ArangoDB's REST interface for documents.
 
 
 
-<hr>
+ <hr>
 
  
 

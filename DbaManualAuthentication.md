@@ -7,7 +7,7 @@
 
 
 
-<hr>
+ <hr>
 
  ArangoDB only provides a very simple authentication interface and no authorisation. We plan to add authorisation features in later releases, which will allow the administrator to restrict access to collections and queries to certain users, given them either read or write access.
 

@@ -28,7 +28,7 @@ The ArangoDB database packages comes with various programs:
 
 
 
-<hr>
+ <hr>
 
  
 

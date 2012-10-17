@@ -14,7 +14,7 @@ This is an introduction to ArangoDB's Http interface for Queries. Results of AQL
 
 
 
-<hr>
+ <hr>
 
  To run a select query, the query details need to be shipped from the client to the server via a HTTP POST request.
 

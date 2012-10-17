@@ -10,7 +10,7 @@
 
 
 
-<hr>
+ <hr>
 
  
 
@@ -193,13 +193,15 @@ Due to the backticks, <tt>filter</tt> and <tt>sort</tt> are interpreted as names
 
 Collection names can be used in queries as they are. If a collection happens to have the same name as a keyword, the name must be enclosed in backticks.
 
-Allowed characters in collection names are the letters <tt>a</tt> to <tt>z</tt> (both in lower and upper case) and the numbers <tt>0</tt> to <tt>9</tt> and the the underscore (<tt>_</tt>) symbol. A collection name must start with either a letter or a number, but not with an underscore.
+Please refer to the <a href="NamingConventions">Naming Conventions in ArangoDB</a> about collection name naming conventions.
 
 <a name="1AqlAttributeNames"></a>
 
 #### Attribute names
 
-When referring to attributes of documents from a collection, the fully qualified attribute name must be used. This is because multiple collections with ambigious attribute names might be used in a query. To avoid any ambiguity, it is not allowed to refer to an unqualified attribute name.
+When referring to attributes of documents from a collection, the fully qualified attribute name must be used. This is because multiple collections with ambiguous attribute names might be used in a query. To avoid any ambiguity, it is not allowed to refer to an unqualified attribute name.
+
+Please refer to the <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information about the attribute naming conventions.
 
     FOR u IN users
       FOR f IN friends
@@ -438,7 +440,7 @@ If a list element is itself a compound value (a list or a document), then the co
 
 Two documents operands are compared by checking attribute names and value. The attribute names are compared first. Before attribute names are compared, a combined list of all attribute names from both operands is created and sorted lexicographically. This means that the order in which attributes are declared in a document is not relevant when comparing two documents.
 
-The combined and sorted list of attribute names is then traversed, and the respective attributes from the two compared operands are then looked up. If one of the documents does not have an attribute with the sought name, its attribute value is considered to be <tt>null</tt>. Finally, the attribute value of both documents is compared using the beforementioned data type and value comparison. The comparisons are performed for all document attributes until there is an unambigious comparison result. If an unambigious comparison result is found, the comparison is finished. If there is no unambigious comparison result, the two compared documents are considered equal.
+The combined and sorted list of attribute names is then traversed, and the respective attributes from the two compared operands are then looked up. If one of the documents does not have an attribute with the sought name, its attribute value is considered to be <tt>null</tt>. Finally, the attribute value of both documents is compared using the beforementioned data type and value comparison. The comparisons are performed for all document attributes until there is an unambiguous comparison result. If an unambiguous comparison result is found, the comparison is finished. If there is no unambiguous comparison result, the two compared documents are considered equal.
 
     [ ] < [ 0 ]
     [ 1 ] < [ 2 ]
@@ -659,7 +661,33 @@ Apart from these functions, AQL also offers several language constructs (e.g. <t
 
 AQL supports the following functions to operate on document values:
 
-<ul><li><tt>MERGE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambigious, the merged result will contain the values of the documents contained later in the argument list.</li><li><tt>HAS(<em>document</em>, <em>attributename</em>)</tt>: returns true if <em>document</em> has an attribute named <em>attributename</em>, and false otherwise.</li></ul>
+<ul><li><tt>MERGE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.</li></ul>
+
+
+For example, two documents with distinct attribute names can easily be merged into one: <pre>   RETURN MERGE(
+     { "user1" : { "name" : "J" } }, 
+     { "user2" : { "name" : "T" } }
+   )
+   [ { "user1" : { "name" : "J" }, 
+       "user2" : { "name" : "T" } } ]
+</pre> When merging documents with identical attribute names, the attribute values of the latter documents will be used in the end result: <pre>   return MERGE(
+     { "users" : { "name" : "J" } }, 
+     { "users" : { "name" : "T" } }
+   )
+   [ { "users" : { "name" : "T" } } ]
+</pre> Please note that merging will only be done for top-level attributes. If you wish to merge sub-attributes, you should consider using <tt>MERGE_RECURSIVE</tt> instead.
+
+<ul><li><tt>MERGE_RECURSIVE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: recursively merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.</li></ul>
+
+
+For example, two documents with distinct attribute names can easily be merged into one: <pre>   RETURN MERGE_RECURSIVE(
+     { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA" } } }, 
+     { "user-1" : { "age" : 42, "livesIn" : { "state" : "CA" } } }
+   )
+   [ { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA", "state" : "CA" }, "age" : 42 } } ]
+</pre>
+
+<ul><li><tt>HAS(<em>document</em>, <em>attributename</em>)</tt>: returns <tt>true</tt> if <em>document</em> has an attribute named <em>attributename</em>, and <tt>false</tt> otherwise.</li></ul>
 
 
 <a name="1AqlFunctionsGeo"></a>

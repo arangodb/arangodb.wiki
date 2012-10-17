@@ -13,7 +13,7 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 
-<hr>
+ <hr>
 
  
 
