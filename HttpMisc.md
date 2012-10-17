@@ -9,7 +9,7 @@ This is an overview of ArangoDB's HTTP interface for miscellaneous functions.
 
 
 
- <hr>
+<hr>
 
  <a name="1HttpMiscVersion"></a>
  <hr>

@@ -25,7 +25,7 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 
 
- <hr>
+<hr>
 
  
 

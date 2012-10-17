@@ -10,7 +10,7 @@ This is an introduction to ArangoDB's size restrictions aka cap for collections.
 
 
 
- <hr>
+<hr>
 
  
 

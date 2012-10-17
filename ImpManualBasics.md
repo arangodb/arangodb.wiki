@@ -9,7 +9,7 @@ This manual describes the ArangoDB importer <tt>arangoimp</tt>, which can be use
 
 
 
- <hr>
+<hr>
 
  The most convenient method to import a lot of data into ArangoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
 

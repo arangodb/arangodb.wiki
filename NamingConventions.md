@@ -11,7 +11,7 @@ Users can pick names for their collections as desired, provided the following na
 <ul><li>Collection names must only consist of the letters <tt>a</tt> to <tt>z</tt> (both in lower and upper case), the numbers <tt>0</tt> to <tt>9</tt>, the the underscore (<tt>_</tt>), or the dash (<tt>-</tt>) symbol. This also means that any non-ASCII collection names are not allowed.</li></ul>
 
 
-<ul><li>Regular collection names must start with either a letter or a number, and not with the underscore or the dash symbol. Collection names starting with either an underscore or a dash are considered to be system collections that are for ArangoDB's internal use only. System collection names should not be used by end users for their own collections.</li></ul>
+<ul><li>Regular collection names must start with a letter, and not a number, the underscore or the dash symbol. Collection names starting with either a number, an underscore or a dash are considered to be system collections that are for ArangoDB's internal use only. System collection names should not be used by end users for their own collections.</li></ul>
 
 
 <ul><li>The maximum allowed length of a collection name is 64 bytes.</li></ul>

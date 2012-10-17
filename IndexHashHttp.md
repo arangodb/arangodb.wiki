@@ -9,7 +9,7 @@ If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExam
 
 
 
- <hr>
+<hr>
 
  <a name="1IndexHashHttpEnsureHash"></a>
  <hr>

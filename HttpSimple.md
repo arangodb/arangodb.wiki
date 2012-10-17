@@ -13,7 +13,7 @@ This is an introduction to ArangoDB's Http interface for simple queries.
 
 
 
- <hr>
+<hr>
 
  
 

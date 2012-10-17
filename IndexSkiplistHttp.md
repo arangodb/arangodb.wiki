@@ -9,7 +9,7 @@ If a suitable skip-list index exists, then <a href="HttpSimple#wiki-1HttpSimpleR
 
 
 
- <hr>
+<hr>
 
  <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
  <hr>

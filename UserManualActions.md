@@ -12,7 +12,7 @@ Please note, that user Actions in ArangoDB are still preliminary and details are
 
 
 
- <hr>
+<hr>
 
  
 

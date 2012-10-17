@@ -13,7 +13,7 @@ This is an introduction to ArangoDB's Http interface for indexes in general. The
 
 
 
- <hr>
+<hr>
 
  
 
