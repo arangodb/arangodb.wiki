@@ -35,7 +35,7 @@ The most import call is the call to create a new collection, see <a href="ShellC
 
 
 
-<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). However, the first character must be a letter. 
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
 
 
 
@@ -242,7 +242,9 @@ Change a property
 
 <tt><b><em>collection</em>.rename(<em>new-name</em>)</b></tt><hr>
 
- Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. If it is an error is thrown.
+ Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. <em>new-name</em> must also be a valid collection name. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
+
+If renaming fails for any reason, an error is thrown.
 
 <b>Examples</b>
 
@@ -305,7 +307,7 @@ Unknown collection:
 
 <tt><b>db._create(<em>collection-name</em>)</b></tt><hr>
 
- Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+ Creates a new collection named <em>collection-name</em>. If the collection name already exists or if the name format is invalid, an error is thrown. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
 
 The type of the collection is automatically determined by the object that <em>_create</em> is invoked with:<ul><li>if invoked on <tt>db</tt>, a document collection will be created</li><li>if invoked on <tt>edges</tt>, an edge collection will be created</li></ul>
 

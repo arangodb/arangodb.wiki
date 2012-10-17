@@ -21,7 +21,7 @@ This is an introduction to ArangoDB's REST interface for documents.
 
 ## Documents, Identifiers, Handles
 
-<b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
+<b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is uniquely identified by its document handle. 
 
 
 
