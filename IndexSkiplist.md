@@ -9,7 +9,8 @@ This is an introduction to ArangoDB's skip-lists.
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  
 
@@ -24,7 +25,7 @@ It is possible to define a skip-list index on one or more attributes (or paths) 
 ## Accessing Skip-List Indexes from the Shell
 
 <a name="1IndexSkiplistShellEnsureUniqueSkiplist"></a>
-<hr>
+ <hr>
 
 <tt><b>ensureUniqueSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
@@ -64,8 +65,9 @@ In case that the index was successfully created, the index identifier is returne
 
 
 
+
 <a name="1IndexSkiplistShellEnsureSkiplist"></a>
-<hr>
+ <hr>
 
 <tt><b>ensureSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
@@ -102,6 +104,7 @@ In case that the index was successfully created, the index identifier is returne
       "_id" : "48956356:74843076" }
     ...more results...
  
+
 
  
 

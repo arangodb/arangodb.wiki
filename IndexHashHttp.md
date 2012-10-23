@@ -8,11 +8,17 @@ If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExam
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  <a name="1IndexHashHttpEnsureHash"></a>
-    <hr><em>POST /_api/index</em> (creates a hash index)<hr><br>  
- <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
+ <hr>
+
+<em>POST /_api/index</em> (creates a hash index)<hr>
+
+
+
+<b>POST /_api/index?collection=<em>collection-identifier</em></b>
 
 Creates a hash index for the collection <em>collection-identifier</em>, if it does not already exist. The call expects an object containing the index details.
 
@@ -81,8 +87,9 @@ Creating a hash index:
 
 
 
+
 <a name="1IndexHashHttpByExample"></a>
-<hr>
+ <hr>
 
 <em>PUT /_api/simple/by-example</em> (executes simple query "by-example")<hr>
 
@@ -175,8 +182,9 @@ Matching an attribute within a sub-document:
 
 
 
+
 <a name="1IndexHashHttpFirstExample"></a>
-<hr>
+ <hr>
 
 <em>PUT /_api/simple/first-example</em> (executes simple query "first-example")<hr>
 
@@ -230,6 +238,7 @@ If no document was found:
       "errorNum": 404
     }
  
+
 
  
 

@@ -6,11 +6,17 @@
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  <a name="1IndexCapHttpEnsureCapConstraint"></a>
-    <hr><em>POST /_api/index</em> (creates a cap constraint)<hr><br>  
- <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
+ <hr>
+
+<em>POST /_api/index</em> (creates a cap constraint)<hr>
+
+
+
+<b>POST /_api/index?collection=<em>collection-identifier</em></b>
 
 Creates a cap constraint for the collection <em>collection-identifier</em>, if it does not already exist. Expects an object containing the index details.
 
@@ -45,6 +51,7 @@ Creating a cap collection
       "error": false
     }
  
+
 
  
 

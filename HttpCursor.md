@@ -1,6 +1,6 @@
 # HTTP Interface for AQL Query Cursors
 
-This is an introduction to ArangoDB's Http interface for Queries. Results of AQL and simple queries are returned as cursors in order to batch the communication between server and client. Each call returns a number of documents in a batch and an indication, if the current batch has been the final batch. Depending on the query, the total number of documents in the result set might or might not be known in advance. In order to free server resources the client should delete the cursor as soon as it is no longer needed.
+This is an introduction to ArangoDB's Http interface for Queries. Results of AQL and simple queries are returned as cursors in order to batch the communication between server and client. Each call returns a number of documents in a batch and an indication, if these was the last batch. Depending on the query the total number of documents in the result might or might not be known. In order to free server resources the client should delete the cursor as soon as it is no longer needed.
 
 <hr>
 
@@ -8,11 +8,13 @@ This is an introduction to ArangoDB's Http interface for Queries. Results of AQL
 </li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ul>
 
 
+
   </li></ul>
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  To run a select query, the query details need to be shipped from the client to the server via a HTTP POST request.
 
@@ -177,7 +179,7 @@ Do not do this:
 ## Accessing Cursors via HTTP
 
 <a name="1HttpCursorPost"></a>
-<hr>
+ <hr>
 
 <em>POST /_api/cursor</em> (creates a cursor)<hr>
 
@@ -306,8 +308,9 @@ Bad queries:
 
 
 
+
 <a name="1HttpCursorPostQuery"></a>
-<hr>
+ <hr>
 
 <em>POST /_api/query</em> (parses a query)<hr>
 
@@ -362,8 +365,9 @@ Invalid query:
 
 
 
+
 <a name="1HttpCursorPut"></a>
-<hr>
+ <hr>
 
 <em>PUT /_api/cursor</em> (reads next batch from a cursor)<hr>
 
@@ -444,9 +448,15 @@ Unknown identifier
 
 
 
+
 <a name="1HttpCursorDelete"></a>
-    <hr><em>DELETE /_api/cursor</em> (deletes a cursor)<hr><br>  
- <tt><b>DELETE /_api/cursor/<em>cursor-identifier</em></b></tt>
+ <hr>
+
+<em>DELETE /_api/cursor</em> (deletes a cursor)<hr>
+
+
+
+<b>DELETE /_api/cursor/<em>cursor-identifier</em></b>
 
 Deletes the cursor and frees the resources associated with it.
 
@@ -473,6 +483,7 @@ Note: the server will also destroy abandoned cursors automatically after a certa
       "error": false
     }
  
+
 
  
 

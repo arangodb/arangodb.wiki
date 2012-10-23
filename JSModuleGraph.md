@@ -16,6 +16,7 @@ The graph module provides basic functions dealing with graph structures. The exa
 </li></ol>
 
 
+
  <hr>
 
 
@@ -25,7 +26,7 @@ The graph module provides basic functions dealing with graph structures. The exa
 ## Graph Constructors and Methods
 
 <a name="1JSModuleGraphGraphConstructor"></a>
-<hr>
+ <hr>
 
 <tt><b>Graph(<em>name</em>, <em>vertices</em>, <em>edges</em>)</b></tt><hr>
 
@@ -43,19 +44,20 @@ The graph module provides basic functions dealing with graph structures. The exa
 
     arango> var Graph = require("graph").Graph;
     
-    arango> new Graph("graph", db.vertices, db.edges);
+    arango> new Graph("graph", db.vertices, edges.edges);
     Graph("graph")
     
     arango> new Graph("graph", "vertices", "edges");
     Graph("graph")
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphAddEdge"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.addEdge(<em>out</em>, <em>in</em>, <em>id</em>)</b></tt><hr>
 
@@ -97,12 +99,13 @@ The graph module provides basic functions dealing with graph structures. The exa
     Edge(4)
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphAddVertex"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.addVertex(<em>id</em>)</b></tt><hr>
 
@@ -133,12 +136,13 @@ With given properties:
     123
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphGetEdges"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.getEdges()</b></tt><hr>
 
@@ -158,12 +162,13 @@ With given properties:
     Edge(<graph>, "2141724:4636053")
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphGetVertex"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.getVertex(<em>id</em>)</b></tt><hr>
 
@@ -180,12 +185,13 @@ With given properties:
     Vertex(1)
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphGetVertices"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.getVertices()</b></tt><hr>
 
@@ -205,12 +211,13 @@ With given properties:
     Vertex(18364)
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphRemoveVertex"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.removeVertex(<em>vertex</em>)</b></tt><hr>
 
@@ -235,12 +242,13 @@ With given properties:
     [ ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphRemoveEdge"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.removeEdge(<em>vertex</em>)</b></tt><hr>
 
@@ -265,16 +273,18 @@ With given properties:
     [ ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphGraphDrop"></a>
-<hr>
+ <hr>
 
 <tt><b><em>graph</em>.drop()</b></tt><hr>
 
  Drops the graph, the vertices, and the edges. Handle with care. 
+
 
 
 
@@ -283,7 +293,7 @@ With given properties:
 ## Vertex Methods
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.addInEdge(<em>peer</em>, <em>id</em>)</b></tt><hr>
 
@@ -325,12 +335,13 @@ With given properties:
     [ Edge("K"), Edge("2 -> 1"), Edges("D") ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexAddOutEdge"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.addOutEdge(<em>peer</em>)</b></tt><hr>
 
@@ -373,12 +384,13 @@ With given properties:
     Edge(4)
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexEdges"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.edges()</b></tt><hr>
 
@@ -404,12 +416,13 @@ With given properties:
     [  Edge("1->2") ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexGetId"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.getId()</b></tt><hr>
 
@@ -426,12 +439,13 @@ With given properties:
     "1"
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexGetInEdges"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.getInEdges(<em>label</em>, ...)</b></tt><hr>
 
@@ -466,12 +480,13 @@ With given properties:
     [ Edge(3), Edge(4) ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexGetOutEdges"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.getOutEdges(<em>label</em>, ...)</b></tt><hr>
 
@@ -506,12 +521,13 @@ With given properties:
     [ Edge(3), Edge(4) ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexGetProperty"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.getProperty(<em>name</em>)</b></tt><hr>
 
@@ -528,12 +544,13 @@ With given properties:
     Hugo
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexGetPropertyKeys"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.getPropertyKeys()</b></tt><hr>
 
@@ -556,12 +573,13 @@ With given properties:
     [ "name", "email" ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexProperties"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.properties()</b></tt><hr>
 
@@ -578,12 +596,13 @@ With given properties:
     { name : "Hugo" }
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphVertexSetProperty"></a>
-<hr>
+ <hr>
 
 <tt><b><em>vertex</em>.setProperty(<em>name</em>, <em>value</em>)</b></tt><hr>
 
@@ -608,12 +627,13 @@ With given properties:
 
 
 
+
 <a name="1JSModuleGraphEdge"></a>
 
 ## Edge Methods
 
 <a name="1JSModuleGraphEdgeGetId"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.getId()</b></tt><hr>
 
@@ -633,12 +653,13 @@ With given properties:
     1
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphEdgeGetInVertex"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.getInVertex()</b></tt><hr>
 
@@ -658,12 +679,13 @@ With given properties:
     Vertex(1)
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphEdgeGetLabel"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.getLabel()</b></tt><hr>
 
@@ -683,12 +705,13 @@ With given properties:
     knows
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphEdgeGetOutVertex"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.getOutVertex()</b></tt><hr>
 
@@ -708,12 +731,13 @@ With given properties:
     Vertex(1)
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphEdgeGetProperty"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.getProperty(<em>name</em>)</b></tt><hr>
 
@@ -733,12 +757,13 @@ With given properties:
     10
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphEdgeGetPropertyKeys"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.getPropertyKeys()</b></tt><hr>
 
@@ -764,12 +789,13 @@ With given properties:
     [ "weight", "name" ]
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphEdgeProperties"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.properties()</b></tt><hr>
 
@@ -789,12 +815,13 @@ With given properties:
     { "weight" : 10 }
  
 
+
  <hr>
 
 
 
 <a name="1JSModuleGraphEdgeSetProperty"></a>
-<hr>
+ <hr>
 
 <tt><b><em>edge</em>.setProperty(<em>name</em>, <em>value</em>)</b></tt><hr>
 
@@ -819,6 +846,7 @@ With given properties:
     arango> e.getPropert("weight")
     20
  
+
 
  
 

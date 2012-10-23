@@ -4,7 +4,7 @@ The following sections describe how to compile and build the ArangoDB from scrat
 
 There are possibilities:
 
-<ul><li>all-in-one: this version contains the source code of the ArangoDB, all generated files from the autotools, FLEX, and BISON as well as a version of V8, libev, and ICU.</li></ul>
+<ul><li>all-in-one: this version contains the source code of the ArangoDB, all generated files from the autotools, FLEX, and BISON as well as a version of V8, libev and boost</li></ul>
 
 
 <ul><li>devel: this version contains the development version of the ArangoDB. Use this branch, if you want to make changes to ArangoDB source.</li></ul>
@@ -14,13 +14,14 @@ The devel version requires a complete development environment, while the all-in-
 
 <hr>
 
-<ul><li><a href="Compiling">Compiling ArangoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a>  </li><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
+<ul><li><a href="Compiling">Compiling ArangoDB from scratch</a> <ul><li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a> </li><li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a> <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingAIOConfigure">Configure</a>  </li><li><a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>  </li><li><a href="Compiling#wiki-1CompilingAIOTest">Test</a>  </li><li><a href="Compiling#wiki-1CompilingAIOInstall">Install</a>  </li></ul>
 </li><li><a href="Compiling#wiki-1CompilingDevel">Devel Version</a> <ul><li><a href="Compiling#wiki-1CompilingDevelPrerequisites">Basic System Requirements</a>  </li><li><a href="Compiling#wiki-1DownloadSourceDevel">Download the Source</a>  </li><li><a href="Compiling#wiki-1CompilingDevelSetup">Setup</a>  </li><li><a href="Compiling#wiki-1CompilingDevelConfigure">Configure</a>  </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  
 
@@ -28,15 +29,13 @@ The devel version requires a complete development environment, while the all-in-
 
 ## Amazon Micro Instance
 
-@sohgoh has reported that it is very easy to install ArangoDB on an Amazon Micro Instance:
+@sohgoh has reported that it is very easy to install ArangoDB on a Amazon Micro Instance:
 
-<pre>> sudo yum install readline-devel
-> ./configure
-> make
-> make install
+<pre> > sudo yum install readline-devel
+ > ./configure
+ > make
+ > make install
 </pre>
-
-For detailed instructions the following section.
 
 <a name="1CompilingAIO"></a>
 
@@ -51,9 +50,9 @@ Verify that your system contains:
 <ul><li>the GNU C++ compiler "g++" and standard C++ libraries</li><li>the GNU make</li></ul>
 
 
-In addition you will need the following library:
+In addition you will need the following libraries:
 
-<ul><li>the GNU readline library</li><li>the OpenSSL library</li></ul>
+<ul><li>the GNU readline library</li><li>the GNU ncurses library in version 5 or 6</li></ul>
 
 
 Under Mac OS X you also need to install:
@@ -75,13 +74,11 @@ Download the latest source using GIT:
 
 Switch into the ArangoDB directory
 
-<pre>cd ArangoDB
-</pre>
+<tt>cd ArangoDB</tt>
 
 In order to configure the build environment execute
 
-<pre>./configure --enable-all-in-one-v8 --enable-all-in-one-libev --enable-all-in-one-icu
-</pre>
+<tt>./configure</tt>
 
 to setup the makefiles. This will check the various system characteristics and installed libraries.
 
@@ -91,13 +88,11 @@ to setup the makefiles. This will check the various system characteristics and i
 
 Compile the program by executing
 
-<pre>make
-</pre>
+<tt>make</tt>
 
 This will compile the ArangoDB and create a binary of the server in
 
-<pre>./bin/arangod
-</pre>
+<tt>./bin/arangod</tt>
 
 <a name="1CompilingAIOTest"></a>
 
@@ -105,28 +100,23 @@ This will compile the ArangoDB and create a binary of the server in
 
 Check the binary by starting it using the command line.
 
-<pre>./arangod --server.endpoint tcp://127.0.0.1:12345 --server.disable-authentication true /tmp/vocbase
-</pre>
+<tt>./bin/arangod --server.http-port 12345 /tmp/vocbase</tt>
 
-This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to IP address 127.0.0.1. You should see the startup messages
+This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to any address. You should see the startup messages
 
-    > ./arangod --server.endpoint tcp://127.0.0.1:12345 /tmp/vocbase
-    2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 1.x.y) is ready for business
-    2012-02-05T13:23:52Z  [455] INFO HTTP client port: 12345
+    > ./arangod --server.http-port 12345 /tmp/vocbase
+    2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 1.X.Y) is ready for business
+    2012-02-05T13:23:52Z  [455] INFO HTTP client/admin port: 12345
     2012-02-05T13:23:52Z  [455] INFO Have Fun!
-
-
-If it fails with a message about the database directory, please make sure the database directory you specified (/tmp/vocbase in the above example) exists and can be written into.
+ 
 
 Use your favorite browser to access the URL
 
-<pre>http://127.0.0.1:12345/version
-</pre>
+<tt>[http://localhost:12345/version](http://localhost:12345/version)</tt>
 
 This should produce a JSON object like
 
-<pre>{"server" : "arango", "version" : "1.x.y"}
-</pre>
+<tt>{"server":"arango","version":"1.x.y"}</tt>
 
 as result.
 
@@ -138,30 +128,25 @@ Note that starting ArangoDB in this way will result in error messages being disp
 
 Install everything by executing
 
-<pre>make install
-</pre>
+<tt>make install</tt>
 
 You must be root to do this or at least have write permission to the corresponding directories.
 
 The server will by default be installed in
 
-<pre>/usr/sbin/arangod
-</pre>
+<tt>/usr/sbin/arangod</tt>
 
 The configuration file will be installed in
 
-<pre>/etc/arangodb/arangod.conf
-</pre>
+<tt>/etc/arangodb/arangod.conf</tt>
 
 The database will be installed in
 
-<pre>/var/arangodb
-</pre>
+<tt>/var/arangodb</tt>
 
 The arango shell will be installed in
 
-<pre>/usr/bin/arangosh
-</pre>
+<tt>/usr/bin/arangosh</tt>
 
 <a name="1CompilingDevel"></a>
 
@@ -173,21 +158,21 @@ The arango shell will be installed in
 
 Verify that your system contains
 
-<ul><li>the GNU C++ compiler "g++" and standard C++ libraries</li><li>the GNU autotools (autoconf, automake)</li><li>the GNU make</li><li>the GNU scanner generator FLEX, at least version 2.3.35</li><li>the GNU parser generator BISON, at least version 2.4</li><li>Python, version 2 or 3</li></ul>
+<ul><li>the GNU C++ compiler "g++" and standard C++ libraries</li><li>the GNU autotools (autoconf, automake)</li><li>the GNU make</li><li>the GNU scanner generator FLEX, at least version 2.3.35</li><li>the GNU parser generator BISON, at least version 2.4</li></ul>
 
 
 In addition you will need the following libraries
 
-<ul><li>libev in version 3 or 4</li><li>Google's V8 engine</li><li>the GNU readline library</li><li>the OpenSSL library</li><li>the Boost test framework library (boost_unit_test_framework)</li></ul>
+<ul><li>libev in version 3 or 4</li><li>Google's V8 engine</li><li>the GNU readline library</li><li>the GNU ncurses library in version 5 or 6</li><li>boost header files, at least version 1.33</li></ul>
 
 
-To compile Google V8 yourself, you will also need Python 2 and SCons.
+To compile Google V8 yourself, you will also need SCons.
 
 Some distributions, for example Centos 5, provide only very out-dated versions of FLEX, BISON, and the V8 engine. In that case you need to compile newer versions of the programs and/or libraries.
 
 Install or download the prerequisites
 
-<ul><li>Google's V8 engine (see [http://code.google.com/p/v8](http://code.google.com/p/v8))</li><li>SCons for compiling V8 (see [http://www.scons.org](http://www.scons.org))</li><li>libev (see [http://software.schmorp.de/pkg/libev.html](http://software.schmorp.de/pkg/libev.html))</li><li>OpenSSL ([http://openssl.org/](http://openssl.org/))</li></ul>
+<ul><li>boost development package (see www.boost.org)</li><li>Google's V8 engine (see code.google.com/p/v8)</li><li>SCons for compiling V8 (see www.scons.org)</li><li>libev (see software.schmorp.de/pkg/libev.html)</li></ul>
 
 
 if neccessary. Most linux systems already supply RPM or DEP for these packages. Please note that you have to install the development packages.
@@ -198,8 +183,7 @@ if neccessary. Most linux systems already supply RPM or DEP for these packages. 
 
 Download the latest source using GIT:
 
-<pre>git clone git://github.com/triAGENS/ArangoDB.git
-</pre>
+<tt>git clone git://github.com/triAGENS/ArangoDB.git</tt>
 
 <a name="1CompilingDevelSetup"></a>
 
@@ -207,13 +191,11 @@ Download the latest source using GIT:
 
 Switch into the ArangoDB directory
 
-<pre>cd ArangoDB
-</pre>
+<tt>cd ArangoDB</tt>
 
 The source tarball contains a pre-generated "configure" script. You can regenerate this script by using the GNU auto tools. In order to do so, execute
 
-<pre>make setup
-</pre>
+<tt>make setup</tt>
 
 This will call aclocal, autoheader, automake, and autoconf in the correct order.
 
@@ -223,29 +205,12 @@ This will call aclocal, autoheader, automake, and autoconf in the correct order.
 
 In order to configure the build environment execute
 
-<pre>./configure --disable-all-in-one-v8 --disable-all-in-one-libev --disable-all-in-one-icu --enable-maintainer-mode
-</pre>
+<tt>./configure --disable-all-in-one --enable-bison --enable-flex</tt>
 
-to setup the makefiles. This will check for the various system characteristics and installed libraries.
+to setup the makefiles. This will check for the various system characteristics and installed libraries. If the configure scripts fail to find the boost library, check that C++ is installed and working and that the boost-devel package was successfully installed.
 
-Now continue with <a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>.
+Specifying <tt>disable-all-in-one</tt> will tell the build system to use the installed system versions of boost, V8, and libev instead of compiling these libaries in the make run.
 
-The following configuration options exists:
-
-<tt>--enable-all-in-one-libev</tt> tells the build system to use the bundled version of LIBEV instead of using the system version.
-
-<tt>--disable-all-in-one-libev</tt> tells the build system to use the installed system version of LIBEV instead of compiling the supplied version from the 3rdParty directory in the make run.
-
-<tt>--enable-all-in-one-v8</tt> tells the build system to use the bundled version of V8 instead of using the system version.
-
-<tt>--disable-all-in-one-v8</tt> tells the build system to use the installed system version of V8 instead of compiling the supplied version from the 3rdParty directory in the make run.
-
-<tt>--enable-all-in-one-icu</tt> tells the build system to use the bundled version of ICU instead of using the system version.
-
-<tt>--disable-all-in-one-icu</tt> tells the build system to use the installed system version of ICU instead of compiling the supplied version from the 3rdParty directory in the make run.
-
-<tt>--enable-maintainer-mode</tt> tells the build system to use BISON and FLEX to regenerate the parser and scanner files. If disabled, the supplied files will be used so you cannot make changes to the parser and scanner files. You need at least BISON 2.4.1 and FLEX 2.5.35. This option also allows you to make changes to the error messages file, which is converted to js and C header files using Python. You will need Python 2 or 3 for this. Furthermore, this option enables additional test cases to be executed in a <tt>make unittests</tt> run. You also need to install the Boost test framework for this.
-
-<tt>--enable-arangob</tt> tells the build system to also build the arangob benchmark tool. The binary will be built in the bin subdirectory. 
+Now continue with <a href="Compiling#wiki-1CompilingAIOCompile">Compile</a>. 
 
 

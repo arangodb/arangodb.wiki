@@ -10,11 +10,13 @@ This is an introduction to ArangoDB's Http interface for collections.
 </li></ul>
 
 
+
   </li></ul>
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  
 
@@ -26,11 +28,14 @@ This is an introduction to ArangoDB's Http interface for collections.
 
 
 
+
 <b>Collection Identifier</b>: A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
 
 
 
-<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
+
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). However, the first character must be a letter. 
+
 
 
 
@@ -57,7 +62,7 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 ### Creating and Deleting Collections
 
 <a name="1HttpCollectionCreate"></a>
-<hr>
+ <hr>
 
 <em>POST /_api/collection</em> (creates a collection)<hr>
 
@@ -76,11 +81,7 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
-<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
-
-
-<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for <em>type</em> are valid:<ul><li><tt>2</tt>: document collections</li><li><tt>3</tt>: edge collection</li></ul>
-</li></ul>
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore.</li></ul>
 
 
 <b>Examples</b>
@@ -100,33 +101,21 @@ Creates an new collection with a given name. The request must contain an object 
       "waitForSync": false,
       "id": 179665369,
       "status": 3,
-      "type" : 2,
-      "error": false
-    }
-    
-    > curl --data @- -X POST --dump - http://localhost:8529/_api/collection
-    { "name" : "UnitTestsCollectionEdges", "type" : 3 }
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    location: /_api/collection/184354432
-    
-    {
-      "name": "UnitTestsCollectionEdges",
-      "code": 200,
-      "waitForSync": false,
-      "id": 184354432,
-      "status": 3,
-      "type": 3,
       "error": false
     }
  
 
 
 
+
 <a name="1HttpCollectionDelete"></a>
-    <hr><em>DELETE /_api/collection</em> (deletes a collection)<hr><br>  
- <tt><b>DELETE /_api/collection/<em>collection-identifier</em></b></tt>
+ <hr>
+
+<em>DELETE /_api/collection</em> (deletes a collection)<hr>
+
+
+
+<b>DELETE /_api/collection/<em>collection-identifier</em></b>
 
 Deletes a collection identified by <em>collection-identified</em>.
 
@@ -176,8 +165,9 @@ Using a name:
 
 
 
+
 <a name="1HttpCollectionTruncate"></a>
-<hr>
+ <hr>
 
 <em>PUT /_api/collection/.../truncate</em> (truncates a collection)<hr>
 
@@ -207,12 +197,13 @@ Removes all documents from the collection, but leaves the indexes intact.
 
 
 
+
 <a name="1HttpCollectionReading"></a>
 
 ### Getting Information about a Collection
 
 <a name="1HttpCollectionRead"></a>
-<hr>
+ <hr>
 
 <em>GET /_api/collection</em> (reads a collection)<hr>
 
@@ -233,10 +224,6 @@ The result is an objects describing the collection with the following attributes
 
 
 Every other status indicates a corrupted collection.
-
-<ul><li><tt>type</tt>: The type of the collection as number.<ul><li>2: document collection (normal case)</li><li>3: edges collection</li></ul>
-</li></ul>
-
 
 If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
 
@@ -391,8 +378,9 @@ Using an identifier and requesting the figures of the collection:
 
 
 
+
 <a name="1HttpCollectionReadAll"></a>
-<hr>
+ <hr>
 
 <em>GET /_api/collection</em> (reads all collections)<hr>
 
@@ -449,13 +437,19 @@ Return information about all collections:
 
 
 
+
 <a name="1HttpCollectionChanging"></a>
 
 ### Modifying a Collection
 
 <a name="1HttpCollectionLoad"></a>
-    <hr><em>PUT /_api/collection/.../load</em> (loads a collection)<hr><br>  
- <tt><b>PUT /_api/collection/<em>collection-identifier</em>/load</b></tt>
+ <hr>
+
+<em>PUT /_api/collection/.../load</em> (loads a collection)<hr>
+
+
+
+<b>PUT /_api/collection/<em>collection-identifier</em>/load</b>
 
 Loads a collection into memory. On success an object with the following
 
@@ -496,9 +490,15 @@ It is possible to specify a name instead of an identifier.
 
 
 
+
 <a name="1HttpCollectionUnload"></a>
-    <hr><em>PUT /_api/collection/.../unload</em> (unloads a collection)<hr><br>  
- <tt><b>PUT /_api/collection/<em>collection-identifier</em>/unload</b></tt>
+ <hr>
+
+<em>PUT /_api/collection/.../unload</em> (unloads a collection)<hr>
+
+
+
+<b>PUT /_api/collection/<em>collection-identifier</em>/unload</b>
 
 Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following
 
@@ -533,8 +533,9 @@ If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is re
 
 
 
+
 <a name="1HttpCollectionProperties"></a>
-<hr>
+ <hr>
 
 <em>PUT /_api/collection/.../properties</em> (changes the properties of a collection)<hr>
 
@@ -581,8 +582,9 @@ If returns an object with the attributes
 
 
 
+
 <a name="1HttpCollectionRename"></a>
-<hr>
+ <hr>
 
 <em>PUT /_api/collection/.../rename</em> (renames a collection)<hr>
 
@@ -621,6 +623,7 @@ If returns an object with the attributes
       "error": false
     }
  
+
 
  
 

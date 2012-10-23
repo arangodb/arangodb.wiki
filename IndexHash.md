@@ -9,7 +9,8 @@ This is an introduction to ArangoDB's hash indexes.
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  
 
@@ -24,7 +25,7 @@ It is possible to define a hash index on one or more attributes (or paths) of a 
 ## Accessing Hash Indexes from the Shell
 
 <a name="1IndexHashShellEnsureUniqueConstraint"></a>
-<hr>
+ <hr>
 
 <tt><b>ensureUniqueConstraint(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
@@ -62,8 +63,9 @@ In case that the index was successfully created, the index identifier is returne
 
 
 
+
 <a name="1IndexHashShellEnsureHashIndex"></a>
-<hr>
+ <hr>
 
 <tt><b>ensureHashIndex(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
 
@@ -89,6 +91,7 @@ In case that the index was successfully created, the index identifier is returne
     arango> db.test.save({ a : null });
     { "_id" : "4873815/6708823", "_rev" : 6708823 }
  
+
 
  
 

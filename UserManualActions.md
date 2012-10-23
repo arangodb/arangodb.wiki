@@ -11,7 +11,8 @@ Please note, that user Actions in ArangoDB are still preliminary and details are
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  
 
@@ -45,11 +46,11 @@ The client API or browser sends a HTTP request to the ArangoDB server and the se
 
 In the following example, we want to define action in ArangoDB, so that the server returns the HTML document
 
-<pre><html>
- <body>
-  Hello World
- </body>
-</html>
+<pre> <html>
+  <body>
+   Hello World
+  </body>
+ </html>
 </pre>
 
 if asked <tt>GET /hello/world</tt>.
@@ -58,16 +59,16 @@ The server needs to know what function to call or what document to deliver if it
 
 For the above example, add the following document to the_routing} collection:
 
-<pre>arangosh> db._routing.save({ 
-........>   url: { match: "/hello/world" },
-........>   content: { 
-........>     contentType: "text/html", 
-........>     body: "<html><body>Hello World</body></html>" }});
+<pre> arangosh> db._routing.save({ 
+ ........>   url: { match: "/hello/world" },
+ ........>   content: { 
+ ........>     contentType: "text/html", 
+ ........>     body: "<html><body>Hello World</body></html>" }});
 </pre>
 
 In order to activate the new routing, you must either restart the server or call the internal reload function.
 
-<pre>arangosh> require("internal").reloadRouting()
+<pre> arangosh> require("internal").reloadRouting()
 </pre>
 
 Now use the browser and access
@@ -88,14 +89,14 @@ There are a lot of options for the <tt>url</tt> attribute. If you define differe
 
 If the definition is
 
-<pre>{ url: { match: "/hello/world" } }
+<pre> { url: { match: "/hello/world" } }
 </pre>
 
 then the match must be exact. Only the request for <tt>/hello/world</tt> will match, everything else, e. g. <tt>/hello/world/my</tt> or <tt>/hello/world2</tt>, will not match.
 
 The following definition is a short-cut for an exact match.
 
-<pre>{ url: "/hello/world" }
+<pre> { url: "/hello/world" }
 </pre>
 
 <a name="1UserManualActionsMatchesPrefix"></a>
@@ -104,20 +105,20 @@ The following definition is a short-cut for an exact match.
 
 If the definition is
 
-<pre>{ url: { match: "/hello/world/*" } }
+<pre> { url: { match: "/hello/world/*" } }
 </pre>
 
 then the match can be a prefix match. The requests for <tt>/hello/world</tt>, <tt>/hello/world/my</tt>, and <tt>/hello/world/how/are/you</tt> will all match. However <tt>/hello/world2</tt> does not match. Prefix matches within an URL part, i. e. <tt>/hello/world*</tt>, are not allowed. The wildcard must occur at the end, i. e.
 
-<pre>/hello/*/world 
+<pre> /hello/*/world 
 </pre>
 
 is also disallowed.
 
 If you define two routes
 
-<pre>{ url: { match: "/hello/world/*" } }
-{ url: { match: "/hello/world/emil" } }
+<pre> { url: { match: "/hello/world/*" } }
+ { url: { match: "/hello/world/emil" } }
 </pre>
 
 then the second route will be used for <tt>/hello/world/emil</tt> because it is more specific.
@@ -130,7 +131,7 @@ A parameterized match is similar to a prefix match, but the parameters are also 
 
 If the definition is
 
-<pre>{ url: { match: "/hello/:name/world" } }
+<pre> { url: { match: "/hello/:name/world" } }
 </pre>
 
 then the URL must have three parts, the first part being <tt>hello</tt> and the third part <tt>world</tt>. For example, <tt>/hello/emil/world</tt> will match, while <tt>/hello/emil/meyer/world</tt> will not.
@@ -143,15 +144,15 @@ A constraint match is similar to a parameterized match, but the parameters carri
 
 If the definition is
 
-<pre>{ url: { match: "/hello/:name/world", constraint: { name: "/[a-z]+/" } }
+<pre> { url: { match: "/hello/:name/world", constraint: { name: "/[a-z]+/" } }
 </pre>
 
 then the URL must have three parts, the first part being <tt>hello</tt> and the third part <tt>world</tt>. The second part must be all lowercase.
 
 It is possible to use more then one constraint for the same URL part.
 
-<pre>{ url: { match: "/hello/:name|:id/world",
-         constraint: { name: "/[a-z]+/", id: "/[0-9]+/" } }
+<pre> { url: { match: "/hello/:name|:id/world",
+          constraint: { name: "/[a-z]+/", id: "/[0-9]+/" } }
 </pre>
 
 <a name="1UserManualActionsMatchesOptional"></a>
@@ -162,16 +163,16 @@ An optional match is similar to a parameterized match, but the last parameter is
 
 If the definition is
 
-<pre>{ url: { match: "/hello/:name?", constraint: { name: "/[a-z]+/" } }
+<pre> { url: { match: "/hello/:name?", constraint: { name: "/[a-z]+/" } }
 </pre>
 
 then the URL <tt>/hello</tt> and <tt>/hello/emil</tt> will match.
 
 If the definitions are
 
-<pre>{ url: { match: "/hello/world" } }
-{ url: { match: "/hello/:name", constraint: { name: "/[a-z]+/" } }
-{ url: { match: "/hello/*" } }
+<pre> { url: { match: "/hello/world" } }
+ { url: { match: "/hello/:name", constraint: { name: "/[a-z]+/" } }
+ { url: { match: "/hello/*" } }
 </pre>
 
 then the URL <tt>/hello/world</tt> will be matched by the first route, because it is the most specific. The URL <tt>/hello/you</tt> will be matched by the second route, because it is more specific than the prefix match.
@@ -184,7 +185,7 @@ You can restrict the match to specific methods.
 
 If the definition is
 
-<pre>{ url: { match: "/hello/world", methods: [ "post", "put" ] }
+<pre> { url: { match: "/hello/world", methods: [ "post", "put" ] }
 </pre>
 
 then only <tt>POST</tt> and <tt>PUT</tt> requests will match.
@@ -200,10 +201,10 @@ Remember that the more specific match wins.
 
 Consider the following definitions
 
-<pre>(1) { url: { match: "/hello/world" } }
-(2) { url: { match: "/hello/:name", constraint: { name: "/[a-z]+/" } }
-(3) { url: { match: "/:something/world" }
-(4) { url: { match: "/hello/*" } }
+<pre> (1) { url: { match: "/hello/world" } }
+ (2) { url: { match: "/hello/:name", constraint: { name: "/[a-z]+/" } }
+ (3) { url: { match: "/:something/world" }
+ (4) { url: { match: "/hello/*" } }
 </pre>
 
 Then
@@ -213,14 +214,14 @@ Then
 
 You can write the following document into the <tt>_routing</tt> collection to test the above examples.
 
-<pre>{
-  routes: [
-    { url: { match: "/hello/world" }, content: "route 1" },
-    { url: { match: "/hello/:name|:id", constraint: { name: "/[a-z]+/", id: "/[0-9]+/" } }, content: "route 2" },
-    { url: { match: "/:something/world" }, content: "route 3" },
-    { url: { match: "/hello/*" }, content: "route 4" },
-  ]
-}
+<pre> {
+   routes: [
+     { url: { match: "/hello/world" }, content: "route 1" },
+     { url: { match: "/hello/:name|:id", constraint: { name: "/[a-z]+/", id: "/[0-9]+/" } }, content: "route 2" },
+     { url: { match: "/:something/world" }, content: "route 3" },
+     { url: { match: "/hello/*" }, content: "route 4" },
+   ]
+ }
 </pre>
 
 <a name="1UserManualActionsHelloJson"></a>
@@ -229,12 +230,12 @@ You can write the following document into the <tt>_routing</tt> collection to te
 
 If you change the example slightly, then a JSON object will be delivered.
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/hello/json", 
-........>   content: { 
-........>     contentType: "application/json", 
-........>     body: "{ \"hello\" : \"world\" }" }});
-arangosh> require("internal").reloadRouting()
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/hello/json", 
+ ........>   content: { 
+ ........>     contentType: "application/json", 
+ ........>     body: "{ \"hello\" : \"world\" }" }});
+ arangosh> require("internal").reloadRouting()
 </pre>
 
 Again check with your browser
@@ -243,8 +244,8 @@ Again check with your browser
 
 Depending on your browser and installed add-ons you will either see the JSON object or a download dialog. If your browser wants to open an external application to display the JSON object, you can change the <tt>contentType</tt> to <tt>"text/plain"</tt> for the example. This makes it easier to check the example using a browser. Or use <tt>curl</tt> to access the server.
 
-<pre>bash> curl "http://127.0.0.1:8529/hello/json" && echo
-{ "hello" : "world" }
+<pre> bash> curl "http://127.0.0.1:8529/hello/json" && echo
+ { "hello" : "world" }
 </pre>
 
 <a name="1UserManualActionsContent"></a>
@@ -259,16 +260,16 @@ There are a lot of different ways on how to deliver content. We have already see
 
 You can specify a body and a content-type.
 
-<pre>{ content: {
-    contentType: "text/html",
-    body: "<html><body>Hallo World</body></html>"
-  }
-}
+<pre> { content: {
+     contentType: "text/html",
+     body: "<html><body>Hallo World</body></html>"
+   }
+ }
 </pre>
 
 If the content type is <tt>text/plain</tt> then you can use the short-cut
 
-<pre>{ content: "Hallo World" }
+<pre> { content: "Hallo World" }
 </pre>
 
 <a name="1UserManualActionsContentAction"></a>
@@ -277,7 +278,7 @@ If the content type is <tt>text/plain</tt> then you can use the short-cut
 
 The simplest dynamic action is:
 
-<pre>{ action: { controller: "org/arangodb/actions", do: "echoRequest" } }
+<pre> { action: { controller: "org/arangodb/actions", do: "echoRequest" } }
 </pre>
 
 It is not possible to store functions directly in the routing table, but you can call functions defined in modules. In the above example the function can be accessed from JavaScript as:
@@ -288,14 +289,14 @@ The function <tt>echoRequest</tt> is pre-defined. It takes the request objects a
 
 The signature of such a function must be
 
-<pre>function (req, res, options, next)
+<pre> function (req, res, options, next)
 </pre>
 
 For example
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/hello/echo",
-........>   action: "org/arangodb/actions/echoRequest" });
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/hello/echo",
+ ........>   action: "org/arangodb/actions/echoRequest" });
 </pre>
 
 Reload the routing and check
@@ -304,34 +305,34 @@ Reload the routing and check
 
 You should see something like
 
-<pre>{
-    "request": {
-        "path": "/hello/echo",
-        "headers": {
-            "accept-encoding": "gzip, deflate",
-            "accept-language": "de-de,de;q=0.8,en-us;q=0.5,en;q=0.3",
-            "connection": "keep-alive",
-            "content-length": "0",
-            "host": "localhost:8529",
-            "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:15.0) Gecko/20100101 Firefox/15.0"
-        },
-        "requestType": "GET",
-        "parameters": { }
-    },
-    "options": { }
-}
+<pre> {
+     "request": {
+         "path": "/hello/echo",
+         "headers": {
+             "accept-encoding": "gzip, deflate",
+             "accept-language": "de-de,de;q=0.8,en-us;q=0.5,en;q=0.3",
+             "connection": "keep-alive",
+             "content-length": "0",
+             "host": "localhost:8529",
+             "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:15.0) Gecko/20100101 Firefox/15.0"
+         },
+         "requestType": "GET",
+         "parameters": { }
+     },
+     "options": { }
+ }
 </pre>
 
 The request might contain <tt>path</tt>, <tt>prefix</tt>, <tt>suffix</tt>, and <tt>urlParameters</tt> attributes. <tt>path</tt> is the complete path as supplied by the user and always available. If a prefix was matched, then this prefix is stored in the attribute <tt>prefix</tt> and the remaining URL parts are stored as an array in <tt>suffix</tt>. If one or more parameters were matched, then the parameter values are stored in <tt>urlParameters</tt>.
 
 For example, if the url description is
 
-<pre>{ url: { match: "/hello/:name/:action" } }
+<pre> { url: { match: "/hello/:name/:action" } }
 </pre>
 
 and you request the path <tt>/hello/emil/jump</tt>, then the request object will contain the following attribute
 
-<pre>urlParameters: { name: "emil", action: "jump" } }
+<pre> urlParameters: { name: "emil", action: "jump" } }
 </pre>
 
 <a name="1UserManualActionsContentController"></a>
@@ -342,9 +343,9 @@ As an alternative to the simple action, you can use controllers. A controller is
 
 For example
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/hello/echo",
-........>   action: { controller: "org/arangodb/actions/echoController" } });
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/hello/echo",
+ ........>   action: { controller: "org/arangodb/actions/echoController" } });
 </pre>
 
 <a name="1UserManualActionsContentPrefix"></a>
@@ -355,12 +356,12 @@ The controller is selected when the definition is read. There is a more flexible
 
 Assume that the url is a prefix match
 
-<pre>{ url: { match: /hello/*" } }
+<pre> { url: { match: /hello/*" } }
 </pre>
 
 You can use
 
-<pre>{ action: { prefixController: "org/arangodb/actions" } }
+<pre> { action: { prefixController: "org/arangodb/actions" } }
 </pre>
 
 to define a prefix controller. If the URL <tt>/hello/echoController</tt> is given, then the module <tt>org/arangodb/actions/echoController</tt> is used.
@@ -369,7 +370,7 @@ If you use an prefix controller, you should make certain that no unwanted action
 
 The definition
 
-<pre>{ action: "org/arangodb/actions" }
+<pre> { action: "org/arangodb/actions" }
 </pre>
 
 is a short-cut for a prefix controller definition.
@@ -382,22 +383,22 @@ The controller must define handler functions which take a request object and fil
 
 A very simple example is the function <tt>echoRequest</tt> defined in the module <tt>org/arangodb/actions</tt>.
 
-<pre>function (req, res, options, next) {
-  var result;
-
-  result = { request: req, options: options };
-
-  res.responseCode = exports.HTTP_OK;
-  res.contentType = "application/json";
-  res.body = JSON.stringify(result);
-}
+<pre> function (req, res, options, next) {
+   var result;
+ 
+   result = { request: req, options: options };
+ 
+   res.responseCode = exports.HTTP_OK;
+   res.contentType = "application/json";
+   res.body = JSON.stringify(result);
+ }
 </pre>
 
 Install it as
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/echo",
-........>   action: "org/arangodb/actions/echoRequest" });
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/echo",
+ ........>   action: "org/arangodb/actions/echoRequest" });
 </pre>
 
 Reload the routing and check
@@ -406,63 +407,63 @@ Reload the routing and check
 
 You should see something like
 
-<pre>{
-    "request": {
-        "prefix": "/hello/echo",
-        "suffix": [
-            "hello",
-            "echo"
-        ],
-        "path": "/hello/echo",
-        "headers": {
-            "accept-encoding": "gzip, deflate",
-            "accept-language": "de-de,de;q=0.8,en-us;q=0.5,en;q=0.3",
-            "connection": "keep-alive",
-            "content-length": "0",
-            "host": "localhost:8529",
-            "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:15.0) Gecko/20100101 Firefox/15.0"
-        },
-        "requestType": "GET",
-        "parameters": { }
-    },
-    "options": { }
-}
+<pre> {
+     "request": {
+         "prefix": "/hello/echo",
+         "suffix": [
+             "hello",
+             "echo"
+         ],
+         "path": "/hello/echo",
+         "headers": {
+             "accept-encoding": "gzip, deflate",
+             "accept-language": "de-de,de;q=0.8,en-us;q=0.5,en;q=0.3",
+             "connection": "keep-alive",
+             "content-length": "0",
+             "host": "localhost:8529",
+             "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:15.0) Gecko/20100101 Firefox/15.0"
+         },
+         "requestType": "GET",
+         "parameters": { }
+     },
+     "options": { }
+ }
 </pre>
 
 Note that
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/echo",
-........>   action: "org/arangodb/actions/echoRequest" });
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/echo",
+ ........>   action: "org/arangodb/actions/echoRequest" });
 </pre>
 
 is a short-cut for
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/echo",
-........>   action: { do: "org/arangodb/actions/echoRequest" } });
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/echo",
+ ........>   action: { do: "org/arangodb/actions/echoRequest" } });
 </pre>
 
 The latter form allows you to pass options to the called function:
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/echo",
-........>   action: {
-........>     do: "org/arangodb/actions/echoRequest",
-........>     options: { "Hallo": "World" } } });
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/echo",
+ ........>   action: {
+ ........>     do: "org/arangodb/actions/echoRequest",
+ ........>     options: { "Hallo": "World" } } });
 </pre>
 
 You should now see the options in the result.
 
-<pre>{
-    "request": {
-        "prefix": "/hello/echo-long",
-        ...
-    },
-    "options": {
-        "option": "my option1"
-    }
-}
+<pre> {
+     "request": {
+         "prefix": "/hello/echo-long",
+         ...
+     },
+     "options": {
+         "option": "my option1"
+     }
+ }
 </pre>
 
 <a name="1UserManualActionsAdvanced"></a>
@@ -477,13 +478,13 @@ For detailed information see the reference manual.
 
 Use the following for a permanent redirect:
 
-<pre>arangosh> db._routing.save({ 
-........>   url: "/",
-........>   action: {
-........>     do: "org/arangodb/actions/redirectRequest", 
-........>     options: { 
-........>       permanently: true,
-........>       destination: "http://somewhere.else/" } } });
+<pre> arangosh> db._routing.save({ 
+ ........>   url: "/",
+ ........>   action: {
+ ........>     do: "org/arangodb/actions/redirectRequest", 
+ ........>     options: { 
+ ........>       permanently: true,
+ ........>       destination: "http://somewhere.else/" } } });
 </pre>
 
 <a name="1UserManualActionsAdvancedBundles"></a>
@@ -492,28 +493,28 @@ Use the following for a permanent redirect:
 
 Instead of adding all routes for package separately, you can specify a bundle.
 
-<pre>{
-  routes: [ 
-    { url: "/url1", content: "..." },
-    { url: "/url2", content: "..." },
-    { url: "/url3", content: "..." },
-    ... 
-  ]
-}
+<pre> {
+   routes: [ 
+     { url: "/url1", content: "..." },
+     { url: "/url2", content: "..." },
+     { url: "/url3", content: "..." },
+     ... 
+   ]
+ }
 </pre>
 
 The advantage is, that you can put all your routes into one document and use a common prefix.
 
-<pre>{
-  urlPrefix: "/test",
+<pre> {
+   urlPrefix: "/test",
 
-  routes: [ 
-    { url: "/url1", content: "..." },
-    { url: "/url2", content: "..." },
-    { url: "/url3", content: "..." },
-    ... 
-  ]
-}
+   routes: [ 
+     { url: "/url1", content: "..." },
+     { url: "/url2", content: "..." },
+     { url: "/url3", content: "..." },
+     ... 
+   ]
+ }
 </pre>
 
 will define the URL <tt>/test/url1</tt>, <tt>/test/url2</tt>, and <tt>/test/url3</tt>.
@@ -524,20 +525,20 @@ will define the URL <tt>/test/url1</tt>, <tt>/test/url2</tt>, and <tt>/test/url3
 
 Assume, you want to log every request. In this case you can easily define an action for the whole url-space <tt>/</tt>. This action simply logs the requests, calls the next in line, and logs the response.
 
-<pre>exports.logRequest = function (req, res, options, next) {
-  console.log("received request: %s", JSON.stringify(req));
-  next();
-  console.log("produced response: %s", JSON.stringify(res));
-};
+<pre> exports.logRequest = function (req, res, options, next) {
+   console.log("received request: %s", JSON.stringify(req));
+   next();
+   console.log("produced response: %s", JSON.stringify(res));
+ };
 </pre>
 
 This functions is available as <tt>org/arangodb/actions/logRequest</tt>. You need to tell ArangoDB that it is should use a prefix match and that the shortest match should win in this case:
 
-<pre>arangosh> db._routing.save({ 
-........>   middleware: [
-........>     { url: { match: "/*" }, action: "org/arangodb/actions/logRequest" }
-........>   ]
-........> });
+<pre> arangosh> db._routing.save({ 
+ ........>   middleware: [
+ ........>     { url: { match: "/*" }, action: "org/arangodb/actions/logRequest" }
+ ........>   ]
+ ........> });
 </pre> 
 
 

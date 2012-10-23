@@ -7,11 +7,13 @@ This is an introduction to ArangoDB's Http interface for indexes in general. The
 <ul><li><a href="HttpIndex">HTTP Interface for Indexes</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index?collection=collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index?collection=index-handle</a> </li></ul>
 
 
+
   </li></ul>
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  
 
@@ -23,7 +25,9 @@ This is an introduction to ArangoDB's Http interface for indexes in general. The
 
 
 
+
 <b>Index Handle</b>: An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
+
 
 
 
@@ -31,7 +35,9 @@ This is an introduction to ArangoDB's Http interface for indexes in general. The
 
 
 
+
 <b>Hash Index</b>: A hash index is used to find documents based on examples. 
+
 
 
 
@@ -39,7 +45,9 @@ This is an introduction to ArangoDB's Http interface for indexes in general. The
 
 
 
+
 <b>Priority Queue</b>: A priority queue based on an attribute of the documents. 
+
 
 
 
@@ -62,7 +70,7 @@ For example: Assume that the index handle is <tt>7254820/63563528</tt> then the 
 ## Working with Indexes using HTTP
 
 <a name="1HttpIndexRead"></a>
-<hr>
+ <hr>
 
 <em>GET /_api/index</em> (reads an index)<hr>
 
@@ -102,13 +110,19 @@ All other attributes are type-dependent.
 
 
 
+
 <a name="1HttpIndexCreate"></a>
-    <hr><em>POST /_api/index</em> (creates an index)<hr><br>  
- <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
+ <hr>
+
+<em>POST /_api/index</em> (creates an index)<hr>
+
+
+
+<b>POST /_api/index?collection=<em>collection-identifier</em></b>
 
 Creates a new index in the collection <em>collection-identifier</em>. Expects an object containing the index details.
 
-See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details. By default, non-unique indexes will be created. To change this, use the <tt>unique</tt> attribute in the index details and set its value to <tt>true</tt>.
+See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details.
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
@@ -208,8 +222,9 @@ Creating a unique skip-list:
 
 
 
+
 <a name="1HttpIndexDelete"></a>
-<hr>
+ <hr>
 
 <em>DELETE /_api/index</em> (deletes an index)<hr>
 
@@ -237,8 +252,9 @@ Deletes an index with <em>index-handle</em>.
 
 
 
+
 <a name="1HttpIndexReadAll"></a>
-<hr>
+ <hr>
 
 <em>GET /_api/index</em> (reads all indexes of a collection)<hr>
 
@@ -282,6 +298,7 @@ Return information about all indexes:
       }
     }
  
+
 
  
 

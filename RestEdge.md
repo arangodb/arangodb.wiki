@@ -19,11 +19,13 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 <ul><li><a href="RestEdge">REST Interface for Edges</a> <ul><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ul><li><a href="RestEdge#wiki-1RestEdgeRead">GET /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /_api/edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeEdges">GET /_api/edges/collection-identifier?vertex=vertex-handle&directory=direction</a> </li></ul>
 
 
+
   </li></ul>
 </li></ul>
 
 
- <hr>
+
+<hr>
 
  
 
@@ -31,7 +33,8 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 ## Documents, Identifiers, Handles
 
-<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
+<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_form</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
+
 
 
 
@@ -118,6 +121,7 @@ Read an edge:
       "e": 1
     }
  
+
 
 
 
@@ -261,6 +265,7 @@ Out edges
       "error": false
     }
  
+
 
  
 
