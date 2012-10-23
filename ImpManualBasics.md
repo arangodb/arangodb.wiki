@@ -4,12 +4,11 @@ This manual describes the ArangoDB importer <tt>arangoimp</tt>, which can be use
 
 <hr>
 
-<ul><li><a href="ImpManualBasics">ArangoDB Importer</a> <ul><li><a href="ImpManualBasics#wiki-1ImpManualBasicsJson">Importing JSON-encoded Data</a> </li><li><a href="ImpManualBasics#wiki-1ImpManualBasicsCsv">Importing CSV Data</a> </li></ul>
+<ul><li><a href="ImpManualBasics">ArangoDB Importer</a> <ul><li><a href="ImpManualBasics#wiki-1ImpManualBasicsJson">Importing JSON-encoded Data</a> </li><li><a href="ImpManualBasics#wiki-1ImpManualBasicsCsv">Importing TSV Data</a> </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  The most convenient method to import a lot of data into ArangoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
 
@@ -44,7 +43,7 @@ As the import file already contains the data in JSON format, attribute names and
 
 <a name="1ImpManualBasicsCsv"></a>
 
-## Importing CSV Data
+## Importing TSV Data
 
 <tt>arangoimp</tt> also offers the possibility to import data from CSV files. This comes handy when the data at hand is in CSV format already and you don't want to spend time converting them to JSON for the import.
 
@@ -70,7 +69,7 @@ Note that the quote and separator characters can be adjusted via the <em>--quote
 
 <a name="1ImpManualBasicsCsv"></a>
 
-## Importing CSV Data
+## Importing TSV Data
 
 You may also import tab-separated values (TSV) from a file. This format is very simple: every line in the file represents a data record. There is no quoting or escaping. That also means that the separator character (which defaults to the tabstop symbol) must not be used anywhere in the actual data. As with CSV, the first line in the TSV file must contain the attribute names, and all lines must have an identical number of values.
 

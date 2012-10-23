@@ -8,11 +8,10 @@ This is an introduction to ArangoDB's Http interface for administration and moni
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  <a name="1HttpSystemLog"></a>
- <hr>
+<hr>
 
 <em>GET /_admin/log</em> (reads the log information)<hr>
 
@@ -68,9 +67,8 @@ Only return the log-entries containing the <em>text</em> string.
 
 
 
-
 <a name="1HttpSystemStatus"></a>
- <hr>
+<hr>
 
 <em>GET /_admin/status</em> (reads the system status)<hr>
 
@@ -103,9 +101,8 @@ The call returns an object with the following attributes:
 
 
 
-
 <a name="1HttpSystemConnectionStatistics"></a>
- <hr>
+<hr>
 
 <em>GET /_admin/connection-statistics</em> (reads the connection statistics)<hr>
 
@@ -177,7 +174,7 @@ A time-series:
         "distribution" : [[196260, 0, 105, 0], [624013, 0, 421, 0]]
       }
     }
- 
+
 
 The current figures:
 
@@ -198,13 +195,12 @@ The current figures:
         "distribution" : [761152, 0, 502, 0]
       }
     }
- 
 
 
 
 
 <a name="1HttpSystemRequestStatistics"></a>
- <hr>
+<hr>
 
 <em>GET /_admin/request-statistics</em> (reads the request statistics)<hr>
 
@@ -327,7 +323,7 @@ A time-series:
       }
     }
     
- 
+
 
 The current figures:
 
@@ -378,7 +374,6 @@ The current figures:
         "distribution" : [38611, 0, 0, 0, 0, 0]
       }
     }
- 
 
 
  

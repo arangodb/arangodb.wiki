@@ -20,8 +20,7 @@ The devel version requires a complete development environment, while the all-in-
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -31,10 +30,10 @@ The devel version requires a complete development environment, while the all-in-
 
 @sohgoh has reported that it is very easy to install ArangoDB on an Amazon Micro Instance:
 
-<pre> > sudo yum install readline-devel
- > ./configure
- > make
- > make install
+<pre>> sudo yum install readline-devel
+> ./configure
+> make
+> make install
 </pre>
 
 For detailed instructions the following section.
@@ -76,12 +75,12 @@ Download the latest source using GIT:
 
 Switch into the ArangoDB directory
 
-<pre> cd ArangoDB
+<pre>cd ArangoDB
 </pre>
 
 In order to configure the build environment execute
 
-<pre> ./configure --enable-all-in-one-v8 --enable-all-in-one-libev --enable-all-in-one-icu
+<pre>./configure --enable-all-in-one-v8 --enable-all-in-one-libev --enable-all-in-one-icu
 </pre>
 
 to setup the makefiles. This will check the various system characteristics and installed libraries.
@@ -92,12 +91,12 @@ to setup the makefiles. This will check the various system characteristics and i
 
 Compile the program by executing
 
-<pre> make
+<pre>make
 </pre>
 
 This will compile the ArangoDB and create a binary of the server in
 
-<pre> ./bin/arangod
+<pre>./bin/arangod
 </pre>
 
 <a name="1CompilingAIOTest"></a>
@@ -106,7 +105,7 @@ This will compile the ArangoDB and create a binary of the server in
 
 Check the binary by starting it using the command line.
 
-<pre> ./arangod --server.endpoint tcp://127.0.0.1:12345 --server.disable-authentication true /tmp/vocbase
+<pre>./arangod --server.endpoint tcp://127.0.0.1:12345 --server.disable-authentication true /tmp/vocbase
 </pre>
 
 This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to IP address 127.0.0.1. You should see the startup messages
@@ -115,18 +114,18 @@ This will start up the ArangoDB and listen for HTTP requests on port 12345 bound
     2012-02-05T13:23:52Z  [455] INFO ArangoDB (version 1.x.y) is ready for business
     2012-02-05T13:23:52Z  [455] INFO HTTP client port: 12345
     2012-02-05T13:23:52Z  [455] INFO Have Fun!
- 
+
 
 If it fails with a message about the database directory, please make sure the database directory you specified (/tmp/vocbase in the above example) exists and can be written into.
 
 Use your favorite browser to access the URL
 
-<pre> http://127.0.0.1:12345/version
+<pre>http://127.0.0.1:12345/version
 </pre>
 
 This should produce a JSON object like
 
-<pre> {"server" : "arango", "version" : "1.x.y"}
+<pre>{"server" : "arango", "version" : "1.x.y"}
 </pre>
 
 as result.
@@ -139,29 +138,29 @@ Note that starting ArangoDB in this way will result in error messages being disp
 
 Install everything by executing
 
-<pre> make install
+<pre>make install
 </pre>
 
 You must be root to do this or at least have write permission to the corresponding directories.
 
 The server will by default be installed in
 
-<pre> /usr/sbin/arangod
+<pre>/usr/sbin/arangod
 </pre>
 
 The configuration file will be installed in
 
-<pre> /etc/arangodb/arangod.conf
+<pre>/etc/arangodb/arangod.conf
 </pre>
 
 The database will be installed in
 
-<pre> /var/arangodb
+<pre>/var/arangodb
 </pre>
 
 The arango shell will be installed in
 
-<pre> /usr/bin/arangosh
+<pre>/usr/bin/arangosh
 </pre>
 
 <a name="1CompilingDevel"></a>
@@ -199,7 +198,7 @@ if neccessary. Most linux systems already supply RPM or DEP for these packages. 
 
 Download the latest source using GIT:
 
-<pre> git clone git://github.com/triAGENS/ArangoDB.git
+<pre>git clone git://github.com/triAGENS/ArangoDB.git
 </pre>
 
 <a name="1CompilingDevelSetup"></a>
@@ -208,12 +207,12 @@ Download the latest source using GIT:
 
 Switch into the ArangoDB directory
 
-<pre> cd ArangoDB
+<pre>cd ArangoDB
 </pre>
 
 The source tarball contains a pre-generated "configure" script. You can regenerate this script by using the GNU auto tools. In order to do so, execute
 
-<pre> make setup
+<pre>make setup
 </pre>
 
 This will call aclocal, autoheader, automake, and autoconf in the correct order.
@@ -224,7 +223,7 @@ This will call aclocal, autoheader, automake, and autoconf in the correct order.
 
 In order to configure the build environment execute
 
-<pre> ./configure --disable-all-in-one-v8 --disable-all-in-one-libev --disable-all-in-one-icu --enable-maintainer-mode
+<pre>./configure --disable-all-in-one-v8 --disable-all-in-one-libev --disable-all-in-one-icu --enable-maintainer-mode
 </pre>
 
 to setup the makefiles. This will check for the various system characteristics and installed libraries.

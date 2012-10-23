@@ -11,13 +11,11 @@ The most import call is the call to create a new collection, see <a href="ShellC
 </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -29,14 +27,11 @@ The most import call is the call to create a new collection, see <a href="ShellC
 
 
 
-
 <b>Collection Identifier</b>: A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
 
 
 
-
 <b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
-
 
 
 
@@ -79,7 +74,7 @@ This call will either return the collection named <em>collection-name</em> or cr
 ### Collection Methods
 
 <a name="1ShellCollectionDrop"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.drop()</b></tt><hr>
 
@@ -100,9 +95,8 @@ Drops a collection:
 
 
 
-
 <a name="1ShellCollectionTruncate"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.truncate()</b></tt><hr>
 
@@ -127,9 +121,8 @@ Truncates a collection:
 
 
 
-
 <a name="1ShellCollectionProperties"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.properties()</b></tt><hr>
 
@@ -173,9 +166,8 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionFigures"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.figures()</b></tt><hr>
 
@@ -194,9 +186,8 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionLoad"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.load()</b></tt><hr>
 
@@ -215,9 +206,8 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionUnload"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.unload()</b></tt><hr>
 
@@ -236,9 +226,8 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionRename"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.rename(<em>new-name</em>)</b></tt><hr>
 
@@ -259,13 +248,12 @@ If renaming fails for any reason, an error is thrown.
 
 
 
-
 <a name="1ShellCollectionDatabaseMethods"></a>
 
 ### Database Methods
 
 <a name="1ShellCollectionRead"></a>
- <hr>
+<hr>
 
 <tt><b>db._collection(<em>collection-identifier</em>)</b></tt><hr>
 
@@ -301,9 +289,8 @@ Unknown collection:
 
 
 
-
 <a name="1ShellCollectionCreate"></a>
- <hr>
+<hr>
 
 <tt><b>db._create(<em>collection-name</em>)</b></tt><hr>
 
@@ -349,9 +336,8 @@ With properties:
 
 
 
-
 <a name="1ShellCollectionReadAll"></a>
- <hr>
+<hr>
 
 <tt><b>db._collections()</b></tt><hr>
 
@@ -369,9 +355,8 @@ With properties:
 
 
 
-
 <a name="1ShellCollectionReadShortCut"></a>
- <hr>
+<hr>
 
 <tt><b>db.<em>collection-name</em></b></tt><hr>
 
@@ -387,9 +372,8 @@ With properties:
 
 
 
-
 <a name="1ShellCollectionDropDb"></a>
- <hr>
+<hr>
 
 <tt><b>db._drop(<em>collection</em>)</b></tt><hr>
 
@@ -431,9 +415,8 @@ Drops a collection identified by name:
 
 
 
-
 <a name="1ShellCollectionTruncateDb"></a>
- <hr>
+<hr>
 
 <tt><b>db._truncate(<em>collection</em>)</b></tt><hr>
 
@@ -480,7 +463,6 @@ Truncates a collection identified by name:
     arango> col.count();
     0
  
-
 
  
 

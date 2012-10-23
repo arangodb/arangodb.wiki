@@ -2,21 +2,11 @@
 
 We recently started a new open source project - a universal nosql database called AvocadoDB which became ArangoDB in May 2012.
 
-Key features include:
-
-<ul><li>Schema-free schemata let you combine the space efficiency of MySQL with the performance power of NoSQL </li><li>Use ArangoDB as an application server and fuse your application and database together for maximal throughput </li><li>JavaScript for all: no language zoo, you can use one language from your browser to your back-end </li><li>ArangoDB is multi-threaded - exploit the power of all your cores </li><li>Flexible data modeling: model your data as combination of key-value pairs, documents or graphs - perfect for social relations </li><li>Free index choice: use the correct index for your problem, be it a skip list or a n-gram search </li><li>Configurable durability: let the application decide if it needs more durability or more performance </li><li>No-nonsense storage: ArangoDB uses all of the power of modern storage hardware, like SSD and large caches </li><li>It is open source (Apache Licence 2.0) </li></ul>
-
-
-For more in-depth information
-
-<ul><li>read more on the [design goals of ArangoDB](http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives) </li><li>[watch the video](http://vimeo.com/36411892) - Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about. </li><li>or give it a [try](http://www.arangodb.org/try). </li></ul>
-
-
 The ArangoDB database groups documents into collections. Collections and documents can be accessed using queries. For simple queries involving just one collection and one search criteria, you can use a simple interface from within JavaScript code or other languages supported by an API. This interface allows you to select documents from one collection based on just one search criteria. For more complex queries, you can use the Arango Query Language (AQL), which is an evolution of SQL resp. UNQL for the NoSQL world. AQL allows you to use more then one collection, similar to joins from SQL, while still retaining the document and list structures like UNQL.
 
 The ArangoDB database packages comes with various programs:
 
-<ul><li><tt>arangod</tt>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="UserManualBasics#wiki-1UserManualServerStartStop">Starting the ArangoDB Server</a>.</li><li><tt>arangosh</tt>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a>.</li><li><tt>arangoimp</tt>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB Importer Manual (1.1.0)</a></li></ul>
+<ul><li><tt>arangod</tt>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="UserManualBasics#wiki-1UserManualServerStartStop">Starting the ArangoDB Server</a>.</li><li><tt>arangosh</tt>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a>.</li><li><tt>arangoimp</tt>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB Importer Manual (1.1.beta1)</a></li></ul>
 
 
 <hr>
@@ -27,8 +17,7 @@ The ArangoDB database packages comes with various programs:
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -46,7 +35,7 @@ The following command starts the ArangoDB database in server mode. You will be a
     2012-05-13T12:37:08Z [8145] INFO using built-in JavaScript startup files
     2012-05-13T12:37:08Z [8145] INFO ArangoDB (version 1.x.y) is ready for business
     2012-05-13T12:37:08Z [8145] INFO Have Fun!
- 
+
 
 After starting the server, point your favorite browser to:
 
@@ -66,7 +55,7 @@ You may require root privileges to execute these commands.
 
 If you compiled ArangoDB from source and did not use any installation package, or you are using non-default locations and/or multiple ArangoDB instances on the same host, you may want to start the server process manually. You can do so by invoking the arangod binary from the command line as shown before. To stop the database server gracefully, you can either pressCTRL-C or by send the SIGINT signal to the server process. On many systems, this can be achieved with the following command:
 
-<tt>kill -2 `pidof arangod`</tt>
+<tt>kill -2 <tt>pidof arangod</tt></tt>
 
 <a name="1UserManualServerStartStopOptions"></a>
 
@@ -91,7 +80,6 @@ Uses the <em>database-directory</em> as base directory. There is an alternative 
 <tt><b>-h</b></tt><hr>
 
  Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
-
 
 
 
@@ -124,8 +112,7 @@ If a TCP/IP endpoint is specified without a port number, then the default port (
     2012-07-26T07:07:49Z [8161] INFO Have Fun!
 
 
-Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile optionn. 
-
+Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile option. 
 
 
 
@@ -139,13 +126,11 @@ The default value is <tt>false</tt>.
 
 
 
-
 <hr>
 
 <tt><b>--server.keep-alive-timeout</b></tt><hr>
 
  Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
-
 
 
 
@@ -205,7 +190,7 @@ After the server has been <a href="UserManualBasics#wiki-1UserManualServerStartS
      > helpQueries                           query help                 
      > exit                                                             
     arangosh>
- 
+
 
 You might need to set additional options (endpoint, username, and password) when connecting:
 
@@ -240,7 +225,7 @@ Use <tt>--help</tt> to get a list of command-line options:
       --server.request-timeout <int64>           request timeout in seconds (default: 300)
       --server.username <string>                 username to use when connecting (default: "root")
       --use-pager                                use pager
- 
+
 
 <a name="1UserManualServerStartStopDebug"></a>
 
@@ -259,6 +244,6 @@ Never start the emergency console for a database which also has a server attache
     
     arango> db.geo.count();
     703
-  
+ 
 
 

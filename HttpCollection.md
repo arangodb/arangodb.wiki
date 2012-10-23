@@ -10,13 +10,11 @@ This is an introduction to ArangoDB's Http interface for collections.
 </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -28,14 +26,11 @@ This is an introduction to ArangoDB's Http interface for collections.
 
 
 
-
 <b>Collection Identifier</b>: A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
 
 
 
-
 <b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
-
 
 
 
@@ -62,7 +57,7 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 ### Creating and Deleting Collections
 
 <a name="1HttpCollectionCreate"></a>
- <hr>
+<hr>
 
 <em>POST /_api/collection</em> (creates a collection)<hr>
 
@@ -129,15 +124,9 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-
 <a name="1HttpCollectionDelete"></a>
- <hr>
-
-<em>DELETE /_api/collection</em> (deletes a collection)<hr>
-
-
-
-<b>DELETE /_api/collection/<em>collection-identifier</em></b>
+    <hr><em>DELETE /_api/collection</em> (deletes a collection)<hr><br>  
+ <tt><b>DELETE /_api/collection/<em>collection-identifier</em></b></tt>
 
 Deletes a collection identified by <em>collection-identified</em>.
 
@@ -187,9 +176,8 @@ Using a name:
 
 
 
-
 <a name="1HttpCollectionTruncate"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/collection/.../truncate</em> (truncates a collection)<hr>
 
@@ -219,13 +207,12 @@ Removes all documents from the collection, but leaves the indexes intact.
 
 
 
-
 <a name="1HttpCollectionReading"></a>
 
 ### Getting Information about a Collection
 
 <a name="1HttpCollectionRead"></a>
- <hr>
+<hr>
 
 <em>GET /_api/collection</em> (reads a collection)<hr>
 
@@ -404,9 +391,8 @@ Using an identifier and requesting the figures of the collection:
 
 
 
-
 <a name="1HttpCollectionReadAll"></a>
- <hr>
+<hr>
 
 <em>GET /_api/collection</em> (reads all collections)<hr>
 
@@ -463,19 +449,13 @@ Return information about all collections:
 
 
 
-
 <a name="1HttpCollectionChanging"></a>
 
 ### Modifying a Collection
 
 <a name="1HttpCollectionLoad"></a>
- <hr>
-
-<em>PUT /_api/collection/.../load</em> (loads a collection)<hr>
-
-
-
-<b>PUT /_api/collection/<em>collection-identifier</em>/load</b>
+    <hr><em>PUT /_api/collection/.../load</em> (loads a collection)<hr><br>  
+ <tt><b>PUT /_api/collection/<em>collection-identifier</em>/load</b></tt>
 
 Loads a collection into memory. On success an object with the following
 
@@ -516,15 +496,9 @@ It is possible to specify a name instead of an identifier.
 
 
 
-
 <a name="1HttpCollectionUnload"></a>
- <hr>
-
-<em>PUT /_api/collection/.../unload</em> (unloads a collection)<hr>
-
-
-
-<b>PUT /_api/collection/<em>collection-identifier</em>/unload</b>
+    <hr><em>PUT /_api/collection/.../unload</em> (unloads a collection)<hr><br>  
+ <tt><b>PUT /_api/collection/<em>collection-identifier</em>/unload</b></tt>
 
 Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following
 
@@ -559,9 +533,8 @@ If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is re
 
 
 
-
 <a name="1HttpCollectionProperties"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/collection/.../properties</em> (changes the properties of a collection)<hr>
 
@@ -608,9 +581,8 @@ If returns an object with the attributes
 
 
 
-
 <a name="1HttpCollectionRename"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/collection/.../rename</em> (renames a collection)<hr>
 
@@ -649,7 +621,6 @@ If returns an object with the attributes
       "error": false
     }
  
-
 
  
 

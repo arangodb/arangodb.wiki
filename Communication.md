@@ -29,9 +29,7 @@ The following should be noted about how ArangoDB handles client errors in its HT
 
 
 <ul><li>if clients request a HTTP method that is not supported by the server, ArangoDB will return with <tt>HTTP 405</tt> (Method Not Allowed). Generally supported methods are:<ul><li>GET</li><li>POST</li><li>PUT</li><li>DELETE</li><li>HEAD</li><li>PATCH</li></ul>
-</li></ul>
+Please note that not all server actions allow using all of these HTTP methods. You should look up up the supported methods for each method you intend to use in the manual. </li></ul>
 
-
-Please note that not all server actions allow using all of these HTTP methods. You should look up up the supported methods for each method you intend to use in the manual. 
 
 

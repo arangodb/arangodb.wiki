@@ -10,7 +10,6 @@ The action module provides the infrastructure for defining HTTP actions.
 </li></ol>
 
 
-
  <hr>
 
 
@@ -20,7 +19,7 @@ The action module provides the infrastructure for defining HTTP actions.
 ## Basics
 
 <a name="1JSModuleActionsDefineHttp"></a>
- <hr>
+<hr>
 
 <tt><b>actions.defineHttp(<em>options</em>)</b></tt><hr>
 
@@ -60,30 +59,27 @@ Normally the parameters are passed to the callback as strings. You can use the <
 <ul><li><tt>"collection"</tt> </li><li><tt>"collection-identifier"</tt> </li><li><tt>"collection-name"</tt> </li><li><tt>"number"</tt> </li><li><tt>"string"</tt> </li></ul>
 
 
-
  <hr>
 
 
 
 <a name="1JSModuleActionsResultError"></a>
- <hr>
+<hr>
 
 <tt><b>actions.resultError(<em>req</em>, <em>res</em>, <em>code</em>, <em>errorNum</em>, <em>errorMessage</em>, <em>headers</em>, <em>keyvals</em>)</b></tt><hr>
 
  The functions generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message <em>errorMessage</em>, <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing <em>code</em>, <tt>errorNum</tt> containing <em>errorNum</em>, and <tt>errorMessage</tt> containing the error message <em>errorMessage</em>. <em>keyvals</em> are mixed into the result. 
-
 
  <hr>
 
 
 
 <a name="1JSModuleActionsGetErrorMessage"></a>
- <hr>
+<hr>
 
 <tt><b>actions.getErrorMessage(<em>code</em>)</b></tt><hr>
 
  Returns the error message for an error code. 
-
 
  <hr>
 
@@ -94,7 +90,7 @@ Normally the parameters are passed to the callback as strings. You can use the <
 ## Standard HTTP Result Generators
 
 <a name="1JSModuleActionsResultOk"></a>
- <hr>
+<hr>
 
 <tt><b>actions.resultOk(<em>req</em>, <em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em></b></tt><hr>
 
@@ -102,42 +98,38 @@ Normally the parameters are passed to the callback as strings. You can use the <
 
 The functions defines a response. <em>code</em> is the status code to return. <em>result</em> is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value <em>code</em> to the <em>result</em>. 
 
-
  <hr>
 
 
 
 <a name="1JSModuleActionsResultBad"></a>
- <hr>
+<hr>
 
 <tt><b>actions.resultBad(<em>req</em>, <em>res</em>, <em>error-code</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
-
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultNotFound"></a>
- <hr>
+<hr>
 
 <tt><b>actions.resultNotFound(<em>req</em>, <em>res</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
-
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultUnsupported"></a>
- <hr>
+<hr>
 
 <tt><b>actions.resultUnsupported(<em>req</em>, <em>res</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
-
 
  <hr>
 
@@ -148,36 +140,33 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 ## ArangoDB Result Generators
 
 <a name="1JSModuleActionsCollectionNotFound"></a>
- <hr>
+<hr>
 
 <tt><b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
-
 
  <hr>
 
 
 
 <a name="1JSModuleActionsIndexNotFound"></a>
- <hr>
+<hr>
 
 <tt><b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>index</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
-
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultException"></a>
- <hr>
+<hr>
 
 <tt><b>actions.resultException(<em>req</em>, <em>res</em>, <em>err</em>, <em>headers</em>)</b></tt><hr>
 
  The functions generates an error response. 
-
 
  
 

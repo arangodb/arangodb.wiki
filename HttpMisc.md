@@ -8,11 +8,10 @@ This is an overview of ArangoDB's HTTP interface for miscellaneous functions.
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  <a name="1HttpMiscVersion"></a>
- <hr>
+<hr>
 
 <em>GET /_admin/version</em> (returns the server version number)<hr>
 
@@ -24,9 +23,8 @@ Returns an object containing the current server version in the <tt>version</tt> 
 
 
 
-
 <a name="1HttpMiscTime"></a>
- <hr>
+<hr>
 
 <em>GET /_admin/time</em> (returns the system time)<hr>
 
@@ -38,9 +36,8 @@ The call returns an object with the attribute <tt>time</tt>. This contains the c
 
 
 
-
 <a name="1HttpMiscEcho"></a>
- <hr>
+<hr>
 
 <em>GET /_admin/echo</em> (returns the current request)<hr>
 
@@ -57,7 +54,6 @@ The call returns an object with the following attributes:
 
 
 <ul><li><tt>parameters</tt>: list of URL parameters received </li></ul>
-
 
 
  

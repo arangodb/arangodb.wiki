@@ -8,8 +8,7 @@
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -31,35 +30,35 @@ You can find binary packages for various Linux distributions here:
 
 Download and import GPG-PublicKey
 
-<pre> wget -O RPM-GPG-KEY-www.arangodb.org http://www.arangodb.org/repositories/PublicKey
- rpm --import RPM-GPG-KEY-www.arangodb.org
+<pre>wget -O RPM-GPG-KEY-www.arangodb.org http://www.arangodb.org/repositories/PublicKey
+rpm --import RPM-GPG-KEY-www.arangodb.org
 </pre>
 
 Add a repository file <tt>/etc/yum.repos.d/arangodb.repo</tt>
 
-<pre> [ArangoDB]
- name=ArangoDB Repository for CentOS
- failovermethod=priority
- baseurl=http://www.arangodb.org/repositories/CentOS-6.3
- enabled=1
- gpgcheck=1
- gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-www.arangodb.org
+<pre>[ArangoDB]
+name=ArangoDB Repository for CentOS
+failovermethod=priority
+baseurl=http://www.arangodb.org/repositories/CentOS-6
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-www.arangodb.org
 </pre>
 
 Update the repository data:
 
-<pre> yum clean metadata
- yum update
+<pre>yum clean metadata
+yum update
 </pre>
 
 Search for arangodb:
 
-<pre> yum search arangodb
+<pre>yum search arangodb
 </pre>
 
 Install arangodb:
 
-<pre> yum install arangodb
+<pre>yum install arangodb
 </pre>
 
 <a name="1InstallingDebian"></a>
@@ -68,35 +67,35 @@ Install arangodb:
 
 Download and import GPG-PublicKey
 
-<pre> wget -O RPM-GPG-KEY-www.arangodb.org http://www.arangodb.org/repositories/PublicKey
- apt-key add RPM-GPG-KEY-www.arangodb.org
+<pre>wget -O RPM-GPG-KEY-www.arangodb.org http://www.arangodb.org/repositories/PublicKey
+apt-key add RPM-GPG-KEY-www.arangodb.org
 </pre>
 
-Add the corresponding repository in file <tt>/etc/apt/sources.list</tt>: <pre> deb http://www.arangodb.org/repositories Debian-6.0 main
-</pre> or <pre> deb http://www.arangodb.org/repositories LinuxMint-13 main
-</pre> or <pre> deb http://www.arangodb.org/repositories Ubuntu-11.10 main
+Add the corresponding repository in file <tt>/etc/apt/sources.list</tt>: <pre>deb http://www.arangodb.org/repositories Debian-6 main
+</pre> or <pre>deb http://www.arangodb.org/repositories LinuxMint-13 main
+</pre> or <pre>deb http://www.arangodb.org/repositories Ubuntu-11.10 main
 </pre>
 
 Update the repository data:
 
-<pre> aptitude update
+<pre>aptitude update
 </pre>
 
 Now you should be able to search for arangodb:
 
-<pre> aptitude search arangodb
+<pre>aptitude search arangodb
 </pre>
 
 In order to install arangodb:
 
-<pre> aptitude install arangodb
+<pre>aptitude install arangodb
 </pre>
 
 <a name="1Gentoo"></a>
 
 #### Gentoo
 
-Please use the  [portage](https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB) provided by @mgiken.
+Please use the  [portage](https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB)provided by @mgiken.
 
 <a name="1InstallingOpenSUSE"></a>
 
@@ -104,22 +103,22 @@ Please use the  [portage](https://github.com/mgiken/portage-overlay/tree/master/
 
 Add the repository as follows:
 
-<pre> zypper addrepo -f -t YUM http://www.arangodb.org/repositories/openSUSE-12.1 ArangoDB
+<pre>zypper addrepo -f -t YUM http://www.arangodb.org/repositories/openSUSE-12.1 ArangoDB
 </pre>
 
 Update the repository data:
 
-<pre> zypper refresh
+<pre>zypper refresh
 </pre>
 
 Search for arangodb:
 
-<pre> zypper search arangodb
+<pre>zypper search arangodb
 </pre>
 
 Install arangodb:
 
-<pre> zypper install arangodb
+<pre>zypper install arangodb
 </pre>
 
 <a name="1InstallingMacOSX"></a>
@@ -136,14 +135,14 @@ You can find the MacOSX packages here:
 
 If you are using [homebrew](http://mxcl.github.com/homebrew/), then you can install the ArangoDB using <tt>brew</tt> as follows:
 
-<pre> brew install arangodb
+<pre>brew install arangodb
 </pre>
 
 This will install the current stable version of ArangoDB within your Homebrew tree.
 
 If you want to install the latest version use:
 
-<pre> brew install --HEAD arangodb
+<pre>brew install --HEAD arangodb
 </pre> 
 
 

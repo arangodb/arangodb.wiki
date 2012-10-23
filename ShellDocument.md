@@ -9,13 +9,11 @@ This is an introduction to ArangoDB's interface for documents and how handle doc
 </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -24,7 +22,6 @@ This is an introduction to ArangoDB's interface for documents and how handle doc
 ## Documents, Identifiers, Handles
 
 <b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is uniquely identified by its document handle. 
-
 
 
 
@@ -53,19 +50,17 @@ All documents contain two special fields, the document handle in <tt>_id</tt> an
 
 
 
-
-<b>Document Identifier</b>: A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. 
-
+<b>Document Identifier</b>: A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. Currently, ArangoDB uses 64bit unsigned integers for document identifiers but this is an implementation detail that clients should not rely on. Additionally, as this datatype is not portable to all client languages, clients should rather use strings to store document identifiers locally. 
 
 
 
-<b>Document Revision</b>: As AvocaodDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revision of a document have smaller numbers. In order to find a particular revision of a document, you need the document handle and the document revision. 
+<b>Document Revision</b>: As ArangoDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revisions of a document have smaller numbers. Document revisions can be used to conditionally update, replace or delete documents in the database. In order to find a particular revision of a document, you need the document handle and the document revision.
+
+ArangoDB currently uses 64bit unsigned integer values for document revisions. As this datatype is not portable to all client languages, clients should rather use strings to store document revision ids locally. 
 
 
 
-
-<b>Document Etag</b>: The document revision enclosed in double quotes. 
-
+<b>Document Etag</b>: The document revision enclosed in double quotes. The revision is returned by several HTTP API methods in the <tt>Etag</tt> HTTP header. 
 
 
 
@@ -96,7 +91,7 @@ Each document also has a document revision or etag with is returned in the <tt>_
 ### Collection Methods
 
 <a name="1ShellDocumentRead"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.document(<em>document</em>)</b></tt><hr>
 
@@ -122,7 +117,7 @@ Returns the document for a document-handle:
 
     arango> db.example.document("1432124/2873916");
     { "_id" : "1432124/2873916", "_rev" : 2873916, "Hallo" : "World" }
- 
+
 
 An error is raised if the document is unknown:
 
@@ -131,7 +126,7 @@ An error is raised if the document is unknown:
       [ArangoError 1202: document not found: document not found]
     !db.example.document("1432124/123456");
     !           ^
- 
+
 
 An error is raised if the handle is invalid:
 
@@ -140,19 +135,17 @@ An error is raised if the handle is invalid:
       [ArangoError 10: bad parameter: <document-idenifier> must be a document identifier]
     !db.example.document("12345");
     !           ^
-  
-
+ 
 
 
 
 <a name="1ShellDocumentCreate"></a>
- This function makes the distinction between document and edge collections and dispatches the request to the collection's specialised save function 
-
+This function makes the distinction between document and edge collections and dispatches the request to the collection's specialised save function 
 
 
 
 <a name="1ShellDocumentReplace"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b></tt><hr>
 
@@ -196,19 +189,18 @@ Create and update a document:
     !                ^
     arango> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "1432124/3903044", "_rev" : 4034116, "_oldRev" : 3968580 }
- 
+
 
 Use a document handle:
 
     arango> a5 = db.example.replace("1432124/3903044", { a : 5 });
     { "_id" : "1432124/3903044", "_rev" : 4099652, "_oldRev" : 4034116 }
-  
-
+ 
 
 
 
 <a name="1ShellDocumentUpdate"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.update(<em>document</em>, <em>data</em>, <em>overwrite</em>, <em>keepNull</em>, <em>waitForSync</em>)</b></tt><hr>
 
@@ -255,13 +247,13 @@ Create and update a document:
     { error : false, _id : "17170323/18612115", _rev : 19333011 }
     arango> db.example.document(a5);
     { a : 1, b : 2, c : 9, e : 42, f : 6, _id : "17170323/18612115", _rev : 19333011 }
- 
+
 
 Use a document handle:
 
     arango> a6 = db.example.update("17170323/18612115", { "x" : 1, "y" : 2 });
     { error : false, _id : "17170323/18612115", _rev : 19595155 }
- 
+
 
 Use the keepNull parameter to remove attributes with null values:
 
@@ -280,7 +272,7 @@ Use the keepNull parameter to remove attributes with null values:
     { error : false, _id : "17170323/19988371", _rev : 20381587 }
     arango> db.example.document("17170323/19988371");
     { _id : "17170323/19988371", _rev : 20381587 }
- 
+
 
 Patching array values:
 
@@ -295,13 +287,12 @@ Patching array values:
     { error : false, _id : "17170323/20774803", _rev : 21364627 }
     arango> db.example.document("17170323/20774803");
     { a : { two : 2, three : 3, four : 4 }, _id : "17170323/20774803", _rev : 21364627 }
-  
-
+ 
 
 
 
 <a name="1ShellDocumentDelete"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.remove(<em>document</em>)</b></tt><hr>
 
@@ -341,7 +332,7 @@ Delete a document:
     JavaScript exception in file '(arango)' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
- 
+
 
 Delete a document with a conflict:
 
@@ -359,8 +350,7 @@ Delete a document with a conflict:
     JavaScript exception in file '(arango)' at 1,12: [ArangoError 1202: document not found: document not found]
     !db.example.document(a1);
     !           ^
-  
-
+ 
 
 
 
@@ -369,7 +359,7 @@ Delete a document with a conflict:
 ### Database Methods
 
 <a name="1ShellDocumentDbRead"></a>
- <hr>
+<hr>
 
 <tt><b><em>db</em>._document(<em>document</em>)</b></tt><hr>
 
@@ -395,9 +385,8 @@ Returns the document:
 
 
 
-
 <a name="1ShellDocumentDbReplace"></a>
- <hr>
+<hr>
 
 <tt><b><em>db</em>._replace(<em>document</em>, <em>data</em>)</b></tt><hr>
 
@@ -439,13 +428,12 @@ Create and replace a document:
     !        ^
     arango> a4 = db.example.replace(a1, { a : 4 }, true);
     { "_id" : "116308/1717678", "_rev" : 1848750, "_oldRev" : 1783214 }
-  
-
+ 
 
 
 
 <a name="1ShellDocumentDbUpdate"></a>
- <hr>
+<hr>
 
 <tt><b><em>db</em>._update(<em>document</em>, <em>data</em>, <em>overwrite</em>, <em>keepNull</em>, <em>waitForSync</em>)</b></tt><hr>
 
@@ -485,13 +473,12 @@ Create and update a document:
     !            ^
     arango> a4 = db.example.update(a1, { c : 3 }, true);
     { error : false, _id : "17170323/19660691", _rev : 19857299 }
-  
-
+ 
 
 
 
 <a name="1ShellDocumentDbDelete"></a>
- <hr>
+<hr>
 
 <tt><b><em>db</em>._remove(<em>document</em>)</b></tt><hr>
 
@@ -531,7 +518,7 @@ Delete a document:
     !   ^
     arango> db._delete(a1, true);
     false
- 
+
 
 Delete a document with a conflict:
 
@@ -549,8 +536,7 @@ Delete a document with a conflict:
     JavaScript exception in file '(arango)' at 1,4: [ArangoError 1202: document not found: document not found]
     !db._document(a1);
     !   ^
-  
-
+ 
 
  
 

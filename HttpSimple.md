@@ -7,13 +7,11 @@ This is an introduction to ArangoDB's Http interface for simple queries.
 <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleRange">POST /_api/simple/range</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -32,7 +30,7 @@ To limit the amount of results to be transferred in one batch, simple queries su
 If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
 
 <a name="1HttpSimpleAll"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/all</em> (executes simple query "all")<hr>
 
@@ -116,9 +114,8 @@ Using a <tt>batchSize</tt> value
 
 
 
-
 <a name="1HttpSimpleByExample"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/by-example</em> (executes simple query "by-example")<hr>
 
@@ -211,9 +208,8 @@ Matching an attribute within a sub-document:
 
 
 
-
 <a name="1HttpSimpleFirstExample"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/first-example</em> (executes simple query "first-example")<hr>
 
@@ -270,9 +266,8 @@ If no document was found:
 
 
 
-
 <a name="1HttpSimpleRange"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/range</em> (executes simple range query)<hr>
 
@@ -331,9 +326,8 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 
 
-
 <a name="1HttpSimpleNear"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/near</em> (executes simple query "near")<hr>
 
@@ -434,9 +428,8 @@ With distance:
 
 
 
-
 <a name="1HttpSimpleWithin"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/within</em> (executes simple query "within")<hr>
 
@@ -565,7 +558,6 @@ With distance:
       "error": false
     }
  
-
 
  
 

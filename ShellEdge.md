@@ -7,13 +7,11 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 <ul><li><a href="ShellEdge">Handling Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeIntro">Edges, Identifiers, Handles</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeShell">Working with Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeCreate">edge-collection.save</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeEdges">edge-collection.edges</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeInEdges">edge-collection.inEdges</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeOutEdges">edge-collection.outEdges</a> </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -21,13 +19,11 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 ## Edges, Identifiers, Handles
 
-<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles namely the start-point and the end-point of the edge. 
-
+<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
 
 
 
 <b>Edge Collection</b>: Edge collections are special collection where edge documents live. Instead of using <tt>db</tt>, one must use <tt>edges</tt> to access the edge collection. 
-
 
 
 
@@ -36,7 +32,7 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 ## Working with Edges
 
 <a name="1ShellEdgeCreate"></a>
- <hr>
+<hr>
 
 <tt><b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>)</b></tt><hr>
 
@@ -60,13 +56,12 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
     { "_id" : "1659158/3100950", "_rev" : 3100950 }
     arango> db._document(e1);
     { "_id" : "1659158/3100950", "_rev" : 3100950, "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }
-  
-
+ 
 
 
 
 <a name="1ShellEdgeEdges"></a>
- <hr>
+<hr>
 
 <tt><b><em>edge-collection</em>.edges(<em>vertex</em>)</b></tt><hr>
 
@@ -96,9 +91,8 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 
-
 <a name="1ShellEdgeInEdges"></a>
- <hr>
+<hr>
 
 <tt><b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b></tt><hr>
 
@@ -131,9 +125,8 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 
-
 <a name="1ShellEdgeOutEdges"></a>
- <hr>
+<hr>
 
 <tt><b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b></tt><hr>
 
@@ -163,7 +156,6 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
     arango> db.relation.outEdges("86294/1593622");
     [ ]
  
-
 
  
 

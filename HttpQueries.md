@@ -5,7 +5,7 @@ ArangoDB has an Http interface to syntactically validate AQL queries. Furthermor
 Both functionalities do not actually execute the supplied AQL query, but only inspect it and return meta information about it.
 
 <a name="1HttpExplainPost"></a>
- <hr>
+<hr>
 
 <em>POST /_api/explain</em> (explains a query)<hr>
 
@@ -137,9 +137,8 @@ Please note that the structure of the explain result data might change in future
 
 
 
-
 <a name="1HttpQueryPost"></a>
- <hr>
+<hr>
 
 <em>POST /_api/query</em> (parses a query)<hr>
 
@@ -191,7 +190,6 @@ Invalid query:
       "code": 400
     }
  
-
 
  
 

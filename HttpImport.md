@@ -8,8 +8,7 @@ ArangoDB provides an HTTP interface to import multiple documents at once into a 
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  The data uploaded must be provided in JSON format. There are two mechanisms to import the data:<ul><li>self-contained documents: in this case, each document contains all attribute names and values. Attribute names may be completely different among the documents uploaded</li><li>attribute names plus document data: in this case, the first document must be a JSON list containing the attribute names of the documents that follow. The following documents must be lists containing only the document data. Data will be mapped to the attribute names by attribute positions.</li></ul>
 

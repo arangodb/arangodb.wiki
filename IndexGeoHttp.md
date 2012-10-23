@@ -6,17 +6,11 @@
 </li></ul>
 
 
-
-<hr>
-
- <a name="1IndexGeoHttpEnsureGeo"></a>
  <hr>
 
-<em>GET /_api/index</em> (creates a geo-spatial index)<hr>
-
-
-
-<b>POST /_api/index?collection=<em>collection-identifier</em></b>
+ <a name="1IndexGeoHttpEnsureGeo"></a>
+    <hr><em>GET /_api/index</em> (creates a geo-spatial index)<hr><br>  
+ <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
 
 Creates a geo-spatial index in the collection <em>collection-identifier</em>, if it does not already exist. Expects an object containing the index details.
 
@@ -101,9 +95,8 @@ Creating a geo index with latitude and longitude attributes:
 
 
 
-
 <a name="1IndexGeoHttpNear"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/near</em> (executes simple query "near")<hr>
 
@@ -204,9 +197,8 @@ With distance:
 
 
 
-
 <a name="1IndexGeoHttpWithin"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/within</em> (executes simple query "within")<hr>
 
@@ -335,7 +327,6 @@ With distance:
       "error": false
     }
  
-
 
  
 

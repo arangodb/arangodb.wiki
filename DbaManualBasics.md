@@ -7,8 +7,7 @@
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -49,7 +48,6 @@ The default is <tt>32MB</tt>.
 
 
 
-
 <hr>
 
 <tt><b>--database.force-sync-shapes <em>boolean</em></b></tt><hr>
@@ -57,7 +55,6 @@ The default is <tt>32MB</tt>.
  Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regards of the value of waitForSync.
 
 The default is <tt>true</tt>. 
-
 
 
 
@@ -108,7 +105,6 @@ Change a property
     arango> db.examples.properties({ waitForSync : false })
     { "waitForSync" : false, "journalSize" : 33554432 }
  
-
 
  
 

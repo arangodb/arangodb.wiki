@@ -3,7 +3,7 @@
 <hr>
 
 <ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
-</li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoEndpoint">server.endpoint</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAuthentication">server.disable-authentication</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeepAliveTimeout">server.keep-alive-timeout</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeyFile">server.keyfile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoCaFile">server.cafile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslProtocol">server.ssl-protocol</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCacheMode">server.ssl-cache</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslOptions">server.ssl-options</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCipherList">server.ssl-cipher-list</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoForceSyncShapes">database.force-sync-shapes</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-compacted</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcFrequency">javascript.gc-frequency</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcInterval">javascript.gc-interval</a> </li></ul>
+</li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoEndpoint">server.endpoint</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAuthentication">server.disable-authentication</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeepAliveTimeout">server.keep-alive-timeout</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeyFile">server.keyfile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoCaFile">server.cafile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslProtocol">server.ssl-protocol</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCacheMode">server.ssl-cache</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslOptions">server.ssl-options</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCipherList">server.ssl-cipher-list</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoForceSyncShapes">database.force-sync-shapes</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-compacted</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcFrequency">javascript.gc-frequency</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcInterval">javascript.gc-interval</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsV8Options">javascript.v8-options</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLogging">Command-Line Options for Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingGeneral">General Logging Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogFile">log.file</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSeverity">log.severity</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSyslog">log.syslog</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLoggingHuman">Human Readable Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogLevel">log.level</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogLineNumber">log.line-number</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogPrefix">log.prefix</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogThread">log.thread</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFilter">log.filter</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLoggingMachine">Maschine Readable Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogApplication">log.application</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFacility">log.facility</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFormat">log.format</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogHostName">log.hostname</a> </li></ul>
@@ -14,8 +14,7 @@
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -24,7 +23,7 @@
 ## General Options
 
 <a name="1CommandLineHelp"></a>
- <hr>
+<hr>
 
 <tt><b>--help</b></tt><hr>
 
@@ -36,9 +35,8 @@
 
 
 
-
 <a name="1CommandLineVersion"></a>
- <hr>
+<hr>
 
 <tt><b>--version</b></tt><hr>
 
@@ -50,9 +48,8 @@
 
 
 
-
 <a name="1CommandLineConfiguration"></a>
- <hr>
+<hr>
 
 <tt><b>--configuration <em>filename</em></b></tt><hr>
 
@@ -100,16 +97,15 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 
-
 <a name="1CommandLineDaemon"></a>
- <hr>
+<hr>
 
 <tt><b>--daemon</b></tt><hr>
 
  Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
- <hr>
+<hr>
 
 <tt><b>--supervisor</b></tt><hr>
 
@@ -136,7 +132,7 @@ When the database process terminates unexpectedly, the supervisor process will s
 
 
 <a name="1CommandLineUid"></a>
- <hr>
+<hr>
 
 <tt><b>--uid <em>uid</em></b></tt><hr>
 
@@ -146,9 +142,8 @@ Observe that this parameter cannot be used to bypass operating system security. 
 
 
 
-
 <a name="1CommandLineGid"></a>
- <hr>
+<hr>
 
 <tt><b>--gid <em>gid</em></b></tt><hr>
 
@@ -158,14 +153,12 @@ This parameter is related to the parameter uid.
 
 
 
-
 <a name="1CommandLinePidFile"></a>
- <hr>
+<hr>
 
 <tt><b>--pid-file <em>filename</em></b></tt><hr>
 
  The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
-
 
 
 
@@ -174,7 +167,7 @@ This parameter is related to the parameter uid.
 ## Command-Line Options for the ArangoDB
 
 <a name="1CommandLineArangoEndpoint"></a>
- <hr>
+<hr>
 
 <tt><b>--server.endpoint <em>endpoint</em></b></tt><hr>
 
@@ -195,13 +188,12 @@ If a TCP/IP endpoint is specified without a port number, then the default port (
     2012-07-26T07:07:49Z [8161] INFO Have Fun!
 
 
-Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile optionn. 
-
+Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile option. 
 
 
 
 <a name="1CommandLineArangoDisableAuthentication"></a>
- <hr>
+<hr>
 
 <tt><b>--server.disable-authentication <em>value</em></b></tt><hr>
 
@@ -211,9 +203,8 @@ The default value is <tt>false</tt>.
 
 
 
-
 <a name="1CommandLineArangoKeepAliveTimeout"></a>
- <hr>
+<hr>
 
 <tt><b>--server.keep-alive-timeout</b></tt><hr>
 
@@ -221,9 +212,8 @@ The default value is <tt>false</tt>.
 
 
 
-
 <a name="1CommandLineArangoKeyFile"></a>
- <hr>
+<hr>
 
 <tt><b>--server.keyfile <em>filename</em></b></tt><hr>
 
@@ -270,9 +260,8 @@ Note: the --server.keyfile option must be set if the server is started with at l
 
 
 
-
 <a name="1CommandLineArangoCaFile"></a>
- <hr>
+<hr>
 
 <tt><b>--server.cafile <em>filename</em></b></tt><hr>
 
@@ -284,9 +273,8 @@ Note: this option is only relevant if at least one SSL endpoint is used.
 
 
 
-
 <a name="1CommandLineArangoSslProtocol"></a>
- <hr>
+<hr>
 
 <tt><b>--server.ssl-protocol <em>value</em></b></tt><hr>
 
@@ -299,9 +287,8 @@ Note: this option is only relevant if at least one SSL endpoint is used.
 
 
 
-
 <a name="1CommandLineArangoSslCacheMode"></a>
- <hr>
+<hr>
 
 <tt><b>--server.ssl-cache <em>value</em></b></tt><hr>
 
@@ -313,9 +300,8 @@ Note: this option is only relevant if at least one SSL endpoint is used, and onl
 
 
 
-
 <a name="1CommandLineArangoSslOptions"></a>
- <hr>
+<hr>
 
 <tt><b>--server.ssl-options <em>value</em></b></tt><hr>
 
@@ -340,9 +326,8 @@ Note: this option is only relevant if at least one SSL endpoint is used.
 
 
 
-
 <a name="1CommandLineArangoSslCipherList"></a>
- <hr>
+<hr>
 
 <tt><b>--server.ssl-cipher-list <em>cipher-list</em></b></tt><hr>
 
@@ -368,16 +353,15 @@ Note: this option is only relevant if at least one SSL endpoint is used.
 
 
 
-
 <a name="1CommandLineArangoDisableAdminInterface"></a>
- <hr>
+<hr>
 
 <tt><b>--disable-admin-interface <em>value</em></b></tt><hr>
 
  If this option is specified and <em>value</em> is <tt>true</tt>, then the HTML administration interface at URL <tt>[http://server:port/](http://server:port/)</tt> will be disabled and cannot used by any user at all.
 
 <a name="1CommandLineArangoDirectory"></a>
- <hr>
+<hr>
 
 <tt><b>--database.directory <em>directory</em></b></tt><hr>
 
@@ -401,9 +385,8 @@ Note: this option is only relevant if at least one SSL endpoint is used.
 
 
 
-
 <a name="1CommandLineArangoMaximalJournalSize"></a>
- <hr>
+<hr>
 
 <tt><b>--database.maximal-journal-size <em>size</em></b></tt><hr>
 
@@ -413,9 +396,8 @@ The default is <tt>32MB</tt>.
 
 
 
-
 <a name="1CommandLineArangoWaitForSync"></a>
- <hr>
+<hr>
 
 <tt><b>--database.wait-for-sync <em>boolean</em></b></tt><hr>
 
@@ -425,9 +407,8 @@ The default is <tt>false</tt>.
 
 
 
-
 <a name="1CommandLineArangoForceSyncShapes"></a>
- <hr>
+<hr>
 
 <tt><b>--database.force-sync-shapes <em>boolean</em></b></tt><hr>
 
@@ -437,9 +418,8 @@ The default is <tt>true</tt>.
 
 
 
-
 <a name="1CommandLineArangoRemoveOnDrop"></a>
- <hr>
+<hr>
 
 <tt><b>--database.remove-on-drop <em>flag</em></b></tt><hr>
 
@@ -449,9 +429,8 @@ The default is <tt>true</tt>.
 
 
 
-
 <a name="1CommandLineArangoJsGcFrequency"></a>
- <hr>
+<hr>
 
 <tt><b>--javascript.gc-frequency <em>frequency</em></b></tt><hr>
 
@@ -459,9 +438,8 @@ The default is <tt>true</tt>.
 
 
 
-
 <a name="1CommandLineArangoJsGcInterval"></a>
- <hr>
+<hr>
 
 <tt><b>--javascript.gc-interval <em>interval</em></b></tt><hr>
 
@@ -469,13 +447,29 @@ The default is <tt>true</tt>.
 
 
 
+<a name="1CommandLineArangoJsV8Options"></a>
+<hr>
+
+<tt><b>--javascript.v8-options <em>options</em></b></tt><hr>
+
+ Optional arguments to pass to the V8 Javascript engine. The V8 engine will run with default settings unless explicit options are specified using this option. The options passed will be forwarded to the V8 engine which will parse them on its own. Passing invalid options may result in an error being printed on stderr and the option being ignored.
+
+Options need to be passed in one string, with V8 option names being prefixed with double dashes. Multiple options need to be separated by whitespace. To get a list of all available V8 options, you can use the value <tt>"&ndash;help"</tt> as follows: <pre>--javascript.v8-options "--help"
+</pre>
+
+Another example of specific V8 options being set at startup: <pre>--javascript.v8-options "--harmony --log"
+</pre>
+
+Names and features or usable options depend on the version of V8 being used, and might change in the future if a different version of V8 is being used in ArangoDB. Not all options offered by V8 might be sensible to use in the context of ArangoDB. Use the specific options only if you are sure that they are not harmful for the regular database operation. 
+
+;
 
 <a name="1CommandLineScheduler"></a>
 
 ## Command-Line Options for Communication
 
 <a name="1CommandLineSchedulerThreads"></a>
- <hr>
+<hr>
 
 <tt><b>--scheduler.threads <em>arg</em></b></tt><hr>
 
@@ -483,9 +477,8 @@ The default is <tt>true</tt>.
 
 
 
-
 <a name="1CommandLineSchedulerBackend"></a>
- <hr>
+<hr>
 
 <tt><b>--scheduler.backend <em>arg</em></b></tt><hr>
 
@@ -493,9 +486,8 @@ The default is <tt>true</tt>.
 
 
 
-
 <a name="1CommandLineSchedulerShowIoBackends"></a>
- <hr>
+<hr>
 
 <tt><b>--show-io-backends</b></tt><hr>
 
@@ -512,7 +504,7 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 ### General Logging Options
 
 <a name="1CommandLineLoggingLogFile"></a>
- <hr>
+<hr>
 
 <tt><b>--log.file <em>filename</em></b></tt><hr>
 
@@ -522,9 +514,8 @@ Use <tt>+</tt> to log to standard error. Use <tt>-</tt> to log to standard outpu
 
 
 
-
 <a name="1CommandLineLoggingLogSeverity"></a>
- <hr>
+<hr>
 
 <tt><b>--log.severity <em>severity</em></b></tt><hr>
 
@@ -537,9 +528,8 @@ The default is all.
 
 
 
-
 <a name="1CommandLineLoggingLogSyslog"></a>
- <hr>
+<hr>
 
 <tt><b>--log.syslog <em>arg</em></b></tt><hr>
 
@@ -549,13 +539,12 @@ The value of <em>arg</em> depends on your syslog configuration. In general it wi
 
 
 
-
 <a name="1CommandLineLoggingHuman"></a>
 
 ### Human Readable Logging
 
 <a name="1CommandLineLoggingLogLevel"></a>
- <hr>
+<hr>
 
 <tt><b>--log.level <em>level</em></b></tt><hr>
 
@@ -617,9 +606,8 @@ Note that, setting the log level to trace will also result in all errors, warnin
 
 
 
-
 <a name="1CommandLineLoggingLogLineNumber"></a>
- <hr>
+<hr>
 
 <tt><b>--log.line-number</b></tt><hr>
 
@@ -627,9 +615,8 @@ Note that, setting the log level to trace will also result in all errors, warnin
 
 
 
-
 <a name="1CommandLineLoggingLogPrefix"></a>
- <hr>
+<hr>
 
 <tt><b>--log.prefix <em>prefix</em></b></tt><hr>
 
@@ -637,9 +624,8 @@ Note that, setting the log level to trace will also result in all errors, warnin
 
 
 
-
 <a name="1CommandLineLoggingLogThread"></a>
- <hr>
+<hr>
 
 <tt><b>--log.thread</b></tt><hr>
 
@@ -655,14 +641,12 @@ when this command line option is set.
 
 
 
-
 <a name="1CommandLineLoggingLogFilter"></a>
- <hr>
+<hr>
 
 <tt><b>--log.filter <em>arg</em></b></tt><hr>
 
  For debug and trace messages, only log those messages occurring in the file <em>arg</em>. 
-
 
 
 
@@ -671,7 +655,7 @@ when this command line option is set.
 ### Maschine Readable Logging
 
 <a name="1CommandLineLoggingLogApplication"></a>
- <hr>
+<hr>
 
 <tt><b>--log.application <em>name</em></b></tt><hr>
 
@@ -679,9 +663,8 @@ when this command line option is set.
 
 
 
-
 <a name="1CommandLineLoggingLogFacility"></a>
- <hr>
+<hr>
 
 <tt><b>--log.facility <em>name</em></b></tt><hr>
 
@@ -689,9 +672,8 @@ when this command line option is set.
 
 
 
-
 <a name="1CommandLineLoggingLogFormat"></a>
- <hr>
+<hr>
 
 <tt><b>--log.format <em>format</em></b></tt><hr>
 
@@ -704,19 +686,16 @@ The default format is
 
 <tt>%Z;1;%S;%C;%H;%p-%t;%F;%A;%f;%m;%K;%f:%l;%x;%P;%u;%V;%U;%E</tt> 
 
-
  
 
 
 
-
 <a name="1CommandLineLoggingLogHostName"></a>
- <hr>
+<hr>
 
 <tt><b>--log.hostname <em>name</em></b></tt><hr>
 
  Specifies the <em>name</em> of the operating environment (the "hostname") which should be logged if this item of information is to be logged. Note that there is no default hostname. 
-
 
 
 
@@ -725,7 +704,7 @@ The default format is
 ## Command-Line Options for Random Numbers
 
 <a name="1CommandLineRandomGenerator"></a>
- <hr>
+<hr>
 
 <tt><b>--random.generator <em>arg</em></b></tt><hr>
 
@@ -736,7 +715,6 @@ The default format is
 <tt><b>--random.no-seed</b></tt><hr>
 
  By default, the random generator is seeded. Setting this option causes the random number generator not to be seeded. (Seeding the random number generator only occurs if the generator is set to Mersenne, refer to random.generator for details.) 
-
 
  
 
