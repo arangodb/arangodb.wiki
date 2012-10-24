@@ -9,8 +9,7 @@ This is an introduction to ArangoDB's geo indexes.
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -29,7 +28,7 @@ A geo-spatial constraint makes the same assumptions, but documents not fulfillin
 ## Accessing Geo Indexes from the Shell
 
 <a name="1IndexGeoShellEnsureGeoIndex"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.ensureGeoIndex(<em>location</em>)</b></tt><hr>
 
@@ -115,13 +114,12 @@ Create an geo index for a hash array attribute:
      }]
  
 
-
  <hr>
 
 
 
 <a name="1IndexGeoShellEnsureGeoConstraint"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <em>ignore-null</em>)</b></tt><hr>
 
@@ -135,13 +133,12 @@ Create an geo index for a hash array attribute:
 
  Works like <tt>ensureGeoIndex</tt> but requires that the documents contain a valid geo definition. If <em>ignore-null</em> is true, then documents with a null in <em>location</em> or at least one null in <em>latitude</em> or <em>longitude</em> are ignored. 
 
-
  <hr>
 
 
 
 <a name="1IndexGeoShellGeo"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.geo(<em>location</em>)</b></tt><hr>
 
@@ -200,15 +197,14 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
       { _id : 48834092:70002220, _rev : 70002220, name : Name/-10/-170, home : [ -10, -170 ], work : [ 10, 170 ] }, 
       { _id : 48834092:74851884, _rev : 74851884, name : Name/10/-170, home : [ 10, -170 ], work : [ -10, 170 ] }, 
       { _id : 48834092:74720812, _rev : 74720812, name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] } ]
-  
-
+ 
 
  <hr>
 
 
 
 <a name="1IndexGeoShellNear"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
 
@@ -257,22 +253,21 @@ To get the nearst two locations:
     arango> db.geo.near(0,0).limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, name : Name/0/0, loc : [ 0, 0 ] }, 
       { _id : 131840:22348544, _rev : 22348544, name : Name/-10/0, loc : [ -10, 0 ] } ]
- 
+
 
 If you need the distance as well, then you can use the <tt>distance</tt> operator:
 
     arango> db.geo.near(0,0).distance().limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
       { _id : 131840:22348544, _rev : 22348544, distance : 1111949.3, name : Name/-10/0, loc : [ -10, 0 ] } ]
-  
-
+ 
 
  <hr>
 
 
 
 <a name="1IndexGeoShellWithin"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>)</b></tt><hr>
 
@@ -284,7 +279,7 @@ In order to use the <tt>within</tt> operator, a geo index must be defined for th
 
 <hr>
 
-<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance()</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>).distance()</b></tt><hr>
 
 
 
@@ -292,7 +287,7 @@ This will add an attribute <tt>_distance</tt> to all documents returned, which c
 
 <hr>
 
-<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance(<em>name</em>)</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)</b></tt><hr>
 
 
 
@@ -314,8 +309,7 @@ To find all documents within a radius of 2000 km use:
       { _id : 131840:27263744, _rev : 27263744, distance : 1568520.6, name : Name/10/10, loc : [ 10, 10 ] },
       { _id : 131840:22283008, _rev : 22283008, distance : 1568520.6, name : Name/-10/-10, loc : [ -10, -10 ] },
       { _id : 131840:27132672, _rev : 27132672, distance : 1568520.6, name : Name/10/-10, loc : [ 10, -10 ] } ]
-  
-
+ 
 
  
 

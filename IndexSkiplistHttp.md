@@ -8,17 +8,11 @@ If a suitable skip-list index exists, then <a href="HttpSimple#wiki-1HttpSimpleR
 </li></ul>
 
 
-
-<hr>
-
- <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
  <hr>
 
-<em>POST /_api/index</em> (creates a hash index)<hr>
-
-
-
-<b>POST /_api/index?collection=<em>collection-identifier</em></b>
+ <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
+    <hr><em>POST /_api/index</em> (creates a hash index)<hr><br>  
+ <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
 
 Creates a skip-list index for the collection <em>collection-identifier</em>, if it does not already exist. The call expects an object containing the index details.
 
@@ -65,9 +59,8 @@ Creating a skiplist:
 
 
 
-
 <a name="1IndexSkiplistHttpRange"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/range</em> (executes simple range query)<hr>
 
@@ -91,7 +84,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>right</tt>: The upper bound.</li></ul>
 
 
-<ul><li><tt>closed</tt>: If true, use intervall including <tt>left</tt> and <tt>right</tt>, otherwise exclude <tt>right</tt>, but include <tt>left</tt>.</li></ul>
+<ul><li><tt>closed</tt>: If true, use interval including <tt>left</tt> and <tt>right</tt>, otherwise exclude <tt>right</tt>, but include <tt>left</tt>.</li></ul>
 
 
 <ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
@@ -123,7 +116,6 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
       "error": false
     }
  
-
 
  
 

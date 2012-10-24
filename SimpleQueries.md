@@ -1,21 +1,24 @@
 # Simple Queries
 
-Simple queries can be used if the query condition is straight forward, i. e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one query criteria. In the following sections we describe the JavaScript shell interface for simple queries, which you can use within the ArangoDB shell and within actions and transactions. For other languages see the corresponding language API documentation.
+Simple queries can be used if the query condition is straight forward, i.e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one query criteria. In the following sections we describe the JavaScript shell interface for simple queries, which you can use within the ArangoDB shell and within actions and transactions. For other languages see the corresponding language API documentation.
 
 If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt> to iterate over the result set or <tt>toArray</tt> to convert it to an array.
+
+If the number of query results is expected to be big, it is possible to limit the amount of documents transferred between the server and the client to a specific value. This value is called <tt>batchSize</tt>. The <tt>batchSize</tt> can optionally be set before or when a simple query is executed. If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
+
+The initial <tt>batchSize</tt> value can be set using the <tt>setBatchSize</tt> method that is available for each type of simple query, or when the simple query is executed using its <tt>execute</tt> method. If no <tt>batchSize</tt> value is specified, the server will pick a reasonable default value.
 
 <hr>
 
 <ul><li><a href="SimpleQueries">Simple Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryRange">collection.range</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryNear">collection.near</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">collection.within</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">collection.geo</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesPagination">Pagination</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryLimit">query.limit</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySkip">query.skip</a> </li></ul>
-</li><li><a href="SimpleQueries#wiki-1SimpleQueriesCursor">Sequential Access and Cursors</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext">query.hasNext</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext">query.next</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryDispose">query.dispose</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount">query.count</a> </li></ul>
+</li><li><a href="SimpleQueries#wiki-1SimpleQueriesCursor">Sequential Access and Cursors</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryHasNext">query.hasNext</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryNext">query.next</a> </li><li><a href="SimpleQueries#wiki-1SimpleQuerySetBatchSize">query.setBatchSize</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGetBatchSize">query.getBatchSize</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryExecute">query.execute</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryDispose">query.dispose</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCount">query.count</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -24,7 +27,7 @@ If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt>
 ## Queries
 
 <a name="1SimpleQueryAll"></a>
- <hr>
+<hr>
 
 <tt><b>all()</b></tt><hr>
 
@@ -57,9 +60,8 @@ Use <tt>next</tt> to loop over all documents:
 
 
 
-
 <a name="1SimpleQueryByExample"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.byExample(<em>example</em>)</b></tt><hr>
 
@@ -119,7 +121,7 @@ Use <tt>toArray</tt> to get all documents at once:
     
     arango> db.users.byExample({ "name" : "Peter", "id" : 535 }).toArray();
     [ { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" } ]
- 
+
 
 Use <tt>next</tt> to loop over all documents:
 
@@ -127,13 +129,12 @@ Use <tt>next</tt> to loop over all documents:
     arango> while (a.hasNext()) print(a.next());
     { "id" : 323, "name" : "Peter", "_id" : "553063885:554702285" } 
     { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" }
-  
-
+ 
 
 
 
 <a name="1SimpleQueryFirstExample"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.firstExample(<em>example</em>)</b></tt><hr>
 
@@ -151,13 +152,12 @@ Use <tt>next</tt> to loop over all documents:
 
     arango> db.users.firstExample("name", 1237);
     { "_id" : "100225/83049373", "_rev" : 83049373, "name" : 1237 }
-  
-
+ 
 
 
 
 <a name="1SimpleQueryRange"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.range(<em>attribute</em>, <em>left</em>, <em>right</em>)</b></tt><hr>
 
@@ -179,13 +179,12 @@ Use <tt>toArray</tt> to get all documents at once:
       { "_id" : "2097590/4325814", "_rev" : 4325814, "age" : 11 }, 
       { "_id" : "2097590/4391350", "_rev" : 4391350, "age" : 12 }
     ]
-  
-
+ 
 
 
 
 <a name="1SimpleQueryCollectionCount"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.count()</b></tt><hr>
 
@@ -201,9 +200,8 @@ Use <tt>toArray</tt> to get all documents at once:
 
 
 
-
 <a name="1SimpleQueryToArray"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.toArray()</b></tt><hr>
 
@@ -211,19 +209,18 @@ Use <tt>toArray</tt> to get all documents at once:
 
 
 
-
 <a name="1SimpleQueriesGeoQueries"></a>
 
 ## Geo Queries
 
-The ArangoDB allows to selects documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbors that is a magnitude faster than a simple R* index.
+The ArangoDB allows to select documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbors that is a magnitude faster than a simple R* index.
 
 In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like <tt>[-10, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10, lat: +30}</tt>. In order to find all documents within a given radius around a coordinate use the <tt>within</tt> operator. In order to find all documents near a given document use the <tt>near</tt> operator.
 
 It is possible to define more than one geo-spatial index per collection. In this case you must give a hint using the <tt>geo</tt> operator which of indexes should be used in a query.
 
 <a name="1SimpleQueryNear"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
 
@@ -272,20 +269,19 @@ To get the nearst two locations:
     arango> db.geo.near(0,0).limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, name : Name/0/0, loc : [ 0, 0 ] }, 
       { _id : 131840:22348544, _rev : 22348544, name : Name/-10/0, loc : [ -10, 0 ] } ]
- 
+
 
 If you need the distance as well, then you can use the <tt>distance</tt> operator:
 
     arango> db.geo.near(0,0).distance().limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
       { _id : 131840:22348544, _rev : 22348544, distance : 1111949.3, name : Name/-10/0, loc : [ -10, 0 ] } ]
-  
-
+ 
 
 
 
 <a name="1SimpleQueryWithin"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>)</b></tt><hr>
 
@@ -297,7 +293,7 @@ In order to use the <tt>within</tt> operator, a geo index must be defined for th
 
 <hr>
 
-<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance()</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>).distance()</b></tt><hr>
 
 
 
@@ -305,7 +301,7 @@ This will add an attribute <tt>_distance</tt> to all documents returned, which c
 
 <hr>
 
-<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>) .distance(<em>name</em>)</b></tt><hr>
+<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)</b></tt><hr>
 
 
 
@@ -327,13 +323,12 @@ To find all documents within a radius of 2000 km use:
       { _id : 131840:27263744, _rev : 27263744, distance : 1568520.6, name : Name/10/10, loc : [ 10, 10 ] },
       { _id : 131840:22283008, _rev : 22283008, distance : 1568520.6, name : Name/-10/-10, loc : [ -10, -10 ] },
       { _id : 131840:27132672, _rev : 27132672, distance : 1568520.6, name : Name/10/-10, loc : [ 10, -10 ] } ]
-  
-
+ 
 
 
 
 <a name="1SimpleQueryGeo"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.geo(<em>location</em>)</b></tt><hr>
 
@@ -392,8 +387,7 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
       { _id : 48834092:70002220, _rev : 70002220, name : Name/-10/-170, home : [ -10, -170 ], work : [ 10, 170 ] }, 
       { _id : 48834092:74851884, _rev : 74851884, name : Name/10/-170, home : [ 10, -170 ], work : [ -10, 170 ] }, 
       { _id : 48834092:74720812, _rev : 74720812, name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] } ]
-  
-
+ 
 
 
 
@@ -406,7 +400,7 @@ If, for example, you display the result of a user search, then you are in genera
 <tt>skip</tt> used together with <tt>limit</tt> can be used to implement pagination. The <tt>skip</tt> operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use <tt>skip(n * 10).limit(10)</tt> to access the 10 documents on the n.th page. This result should be sorted, so that the pagination works in a predicable way.
 
 <a name="1SimpleQueryLimit"></a>
- <hr>
+<hr>
 
 <tt><b><em>query</em>.limit(<em>number</em>)</b></tt><hr>
 
@@ -436,9 +430,8 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 
-
 <a name="1SimpleQuerySkip"></a>
- <hr>
+<hr>
 
 <tt><b><em>query</em>.skip(<em>number</em>)</b></tt><hr>
 
@@ -464,13 +457,12 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 
-
 <a name="1SimpleQueriesCursor"></a>
 
 ## Sequential Access and Cursors
 
 <a name="1SimpleQueryHasNext"></a>
- <hr>
+<hr>
 
 <tt><b><em>cursor</em>.hasNext()</b></tt><hr>
 
@@ -491,9 +483,8 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 
-
 <a name="1SimpleQueryNext"></a>
- <hr>
+<hr>
 
 <tt><b><em>cursor</em>.next()</b></tt><hr>
 
@@ -509,9 +500,43 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 
+<a name="1SimpleQuerySetBatchSize"></a>
+<hr>
+
+<tt><b><em>cursor</em>.setBatchSize(<em>number</em>)</b></tt><hr>
+
+ Sets the batch size for queries. The batch size determines how many results are at most transferred from the server to the client in one chunk. 
+
+
+
+<a name="1SimpleQueryGetBatchSize"></a>
+<hr>
+
+<tt><b><em>cursor</em>.getBatchSize()</b></tt><hr>
+
+ Returns the batch size for queries. If the returned value is undefined, the server will determine a sensible batch size for any following requests. 
+
+
+
+<a name="1SimpleQueryExecute"></a>
+<hr>
+
+<tt><b><em>query</em>.execute(<em>batchSize</em>)</b></tt><hr>
+
+ Executes a simple query. If the optional <em>batchSize</em> value is specified, the server will return at most <tt>batchSize</tt> values in one roundtrip. The <em>batchSize</em> cannot be adjusted after the query is first executed.
+
+Note that there is no need to explicitly call the execute method if another means of fetching the query results is chosen. The following two approaches lead to the same result: <pre>result = db.users.all().toArray();
+q = db.users.all(); q.execute(); result = [ ]; while (q.hasNext()) { result.push(q.next()); }
+</pre>
+
+The following two alternatives both use a <em>batchSize</em> and return the same result: <pre>q = db.users.all(); q.setBatchSize(20); q.execute(); while (q.hasNext()) { print(q.next()); }
+q = db.users.all(); q.execute(20); while (q.hasNext()) { print(q.next()); }
+</pre> 
+
+
 
 <a name="1SimpleQueryDispose"></a>
- <hr>
+<hr>
 
 <tt><b><em>cursor</em>.dispose()</b></tt><hr>
 
@@ -519,9 +544,8 @@ In general the input to <tt>limit</tt> should be sorted. Otherwise it will be un
 
 
 
-
 <a name="1SimpleQueryCount"></a>
- <hr>
+<hr>
 
 <tt><b><em>cursor</em>.count()</b></tt><hr>
 
@@ -554,7 +578,6 @@ Counting any limit or skip:
     arango> db.five.all().limit(2).count(true);
     2
  
-
 
  
 

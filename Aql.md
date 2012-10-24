@@ -2,15 +2,14 @@
 
 <hr>
 
-<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlComments">Comments</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
+<ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlHowToUse">How to invoke AQL</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlComments">Comments</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlOperations">High-level operations</a> <ul><li><a href="Aql#wiki-1AqlOperationFor">FOR</a> </li><li><a href="Aql#wiki-1AqlOperationReturn">RETURN</a> </li><li><a href="Aql#wiki-1AqlOperationFilter">FILTER</a> </li><li><a href="Aql#wiki-1AqlOperationSort">SORT</a> </li><li><a href="Aql#wiki-1AqlOperationLimit">LIMIT</a> </li><li><a href="Aql#wiki-1AqlOperationLet">LET</a> </li><li><a href="Aql#wiki-1AqlOperationCollect">COLLECT</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlAdvanced">Advanced features</a> <ul><li><a href="Aql#wiki-1AqlSubqueries">Subqueries</a> </li><li><a href="Aql#wiki-1AqlExpansion">Variable expansion</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -28,6 +27,40 @@ In its purpose, AQL is similar to the Structured Query Language (SQL), but the t
 AQL currently supports reading data only. That means you can use the language to issue read-requests on your database, but modifying data via AQL is currently not supported.
 
 For some example queries, please refer to the page <a href="AqlExamples">ArangoDB Query Language (AQL) Examples</a>.
+
+<a name="1AqlHowToUse"></a>
+
+## How to invoke AQL
+
+You can run AQL queries from your application via the HTTP REST API. The full API description is available at <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a>.
+
+You can also run AQL queries from arangosh. To do so, first create an ArangoStatement object as follows: <pre>arangosh> stmt = db._createStatement( { "query": "FOR i IN [ 1, 2 ] RETURN i * 2" } );
+[object ArangoStatement]
+</pre>
+
+To execute the query, use the <tt>execute</tt> method: <pre>arangosh> c = stmt.execute();
+[object ArangoQueryCursor]
+</pre> This has executed the query. The query results are available in a cursor now. The cursor can return all its results at once using the <tt>elements</tt> method: <pre>arangosh> c.elements();
+[2, 4]
+</pre>
+
+To execute a query using bind parameters, you need to create a statement first and then bind the parameters to it before execution: <pre>arangosh> stmt = db._createStatement( { "query": "FOR i IN [ @one, @two ] RETURN i * 2" } );
+[object ArangoStatement]
+arangosh> stmt.bind("one", 1);
+arangosh> stmt.bind("two", 2);
+arangosh> c = stmt.execute();
+[object ArangoQueryCursor]
+</pre> The cursor results can then be dumped or traversed: <pre>arangosh> while (c.hasNext()) { print(c.next()); }
+2
+4
+</pre> Please note that each cursor can be used exactly once as they are forward-only. Once all cursor results have been dumped or iterated, the cursor is empty. To iterate through the results again, the query needs to be re-executed.
+
+Please also note that when using bind parameters, you must not re-declare an existing bind parameter because this will be considered an error: <pre>arangosh> stmt = db._createStatement( { "query": "FOR i IN [ @one, @two ] RETURN i * 2" } );
+[object ArangoStatement]
+arangosh> stmt.bind("one", 1);
+arangosh> stmt.bind("one", 1);
+JavaScript exception in file 'client/client.js' at 771,9: redeclaration of bind parameter
+</pre>
 
 <a name="1AqlQueryResults"></a>
 
@@ -47,7 +80,7 @@ For example, when returning data from a collection with inhomogenuous documents 
     [ { "id" : 1, "name" : "John", "active" : false }, 
       { "age" : 32, "id" : 2, "name" : "Vanessa" }, 
       { "friends" : [ "John", "Vanessa" ], "id" : 3, "name" : "Amy" } ]
- 
+
 
 However, if a fixed set of attributes from the collection is queried, then the query result values will have a homogenuous structure. Each result value is still a document:
 
@@ -57,7 +90,7 @@ However, if a fixed set of attributes from the collection is queried, then the q
     [ { "id" : 1, "name" : "John" }, 
       { "id" : 2, "name" : "Vanessa" }, 
       { "id" : 3, "name" : "Amy" } ]
- 
+
 
 It is also possible to query just scalar values. In this case, the result set is a list of scalars, and each result value is a scalar value:
 
@@ -65,12 +98,12 @@ It is also possible to query just scalar values. In this case, the result set is
       RETURN u.id
     
     [ 1, 2, 3 ]
- 
+
 
 If a query does not produce any results because no matching data can be found, it will produce an empty result list:
 
     [ ]
- 
+
 
 <a name="1AqlQueryResultsErrors"></a>
 
@@ -104,7 +137,7 @@ Comments can be embedded at any position in a query. The text contained in the c
     /* this is a comment */ RETURN 1
     
     /* these */ RETURN /* are */ 1 /* multiple */ + /* comments */ 1
- 
+
 
 <a name="1AqlKeywords"></a>
 
@@ -120,7 +153,7 @@ An example AQL query might look like this:
     FOR u IN users
       FILTER u.type == "newbie" && u.active == true
       RETURN u.name
- 
+
 
 In this example query, the terms <tt>FOR</tt>, <tt>FILTER</tt>, and <tt>RETURN</tt> initiate the higher-level operation according to their name. These terms are also keywords, meaning that they have a special meaning in the language.
 
@@ -149,7 +182,7 @@ Keywords must not be used as names. If a reserved keyword should be used as a na
 
     FOR f IN `filter` 
       RETURN f.`sort`
- 
+
 
 Due to the backticks, <tt>filter</tt> and <tt>sort</tt> are interpreted as names and not as keywords here.
 
@@ -159,19 +192,21 @@ Due to the backticks, <tt>filter</tt> and <tt>sort</tt> are interpreted as names
 
 Collection names can be used in queries as they are. If a collection happens to have the same name as a keyword, the name must be enclosed in backticks.
 
-Allowed characters in collection names are the letters <tt>a</tt> to <tt>z</tt> (both in lower and upper case) and the numbers <tt>0</tt> to <tt>9</tt> and the the underscore (<tt>_</tt>) symbol. A collection name must start with either a letter or a number, but not with an underscore.
+Please refer to the <a href="NamingConventions">Naming Conventions in ArangoDB</a> about collection name naming conventions.
 
 <a name="1AqlAttributeNames"></a>
 
 #### Attribute names
 
-When referring to attributes of documents from a collection, the fully qualified attribute name must be used. This is because multiple collections with ambigious attribute names might be used in a query. To avoid any ambiguity, it is not allowed to refer to an unqualified attribute name.
+When referring to attributes of documents from a collection, the fully qualified attribute name must be used. This is because multiple collections with ambiguous attribute names might be used in a query. To avoid any ambiguity, it is not allowed to refer to an unqualified attribute name.
+
+Please refer to the <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information about the attribute naming conventions.
 
     FOR u IN users
       FOR f IN friends
         FILTER u.active == true && f.active == true && u.id == f.userId
         RETURN u.name
- 
+
 
 In the above example, the attribute names <tt>active</tt>, <tt>name</tt>, <tt>id</tt>, and <tt>userId</tt> are qualified using the collection names they belong to (<tt>u</tt> and <tt>f</tt> respectively).
 
@@ -184,7 +219,7 @@ AQL offers the user to assign values to additional variables in a query. All var
     FOR u IN users
       LET friends = u.friends
       RETURN { "name" : u.name, "friends" : friends }
- 
+
 
 In the above query, <tt>users</tt> is a collection name, and both <tt>u</tt> and <tt>friends</tt> are variable names. This is because the <tt>FOR</tt> and <tt>LET</tt> operations need target variables to store their intermediate results.
 
@@ -310,7 +345,7 @@ The syntax for bind parameters is <tt>@name</tt> where <tt>name</tt> is the actu
     FOR u IN users
       FILTER u.id == @id && u.name == @name
       RETURN u
- 
+
 
 Bind parameter names must start with any of the letters <tt>a</tt> to <tt>z</tt> (both in lower and upper case) or a digit (<tt>0</tt> to <tt>9</tt>), and can be followed by any letter, digit, or the underscore symbol.
 
@@ -319,7 +354,7 @@ A special type of bind parameter exists for injecting collection names. This typ
     FOR u IN @@collection
       FILTER u.active == true
         RETURN u
- 
+
 
 <a name="1AqlTypeOrder"></a>
 
@@ -404,7 +439,7 @@ If a list element is itself a compound value (a list or a document), then the co
 
 Two documents operands are compared by checking attribute names and value. The attribute names are compared first. Before attribute names are compared, a combined list of all attribute names from both operands is created and sorted lexicographically. This means that the order in which attributes are declared in a document is not relevant when comparing two documents.
 
-The combined and sorted list of attribute names is then traversed, and the respective attributes from the two compared operands are then looked up. If one of the documents does not have an attribute with the sought name, its attribute value is considered to be <tt>null</tt>. Finally, the attribute value of both documents is compared using the beforementioned data type and value comparison. The comparisons are performed for all document attributes until there is an unambigious comparison result. If an unambigious comparison result is found, the comparison is finished. If there is no unambigious comparison result, the two compared documents are considered equal.
+The combined and sorted list of attribute names is then traversed, and the respective attributes from the two compared operands are then looked up. If one of the documents does not have an attribute with the sought name, its attribute value is considered to be <tt>null</tt>. Finally, the attribute value of both documents is compared using the beforementioned data type and value comparison. The comparisons are performed for all document attributes until there is an unambiguous comparison result. If an unambiguous comparison result is found, the comparison is finished. If there is no unambiguous comparison result, the two compared documents are considered equal.
 
     [ ] < [ 0 ]
     [ 1 ] < [ 2 ]
@@ -429,7 +464,7 @@ For example, the following query will return all documents from the collection <
     FOR u IN users
       FILTER u.name == null
       RETURN u
- 
+
 
 Furthermore, <tt>null</tt> is less than any other value (excluding <tt>null</tt> itself). That means documents with non-existing attributes might be included in the result when comparing attribute values with the less than or less equal operators.
 
@@ -438,7 +473,7 @@ For example, the following query with return all documents from the collection <
     FOR u IN users
       FILTER u.age < 39
       RETURN u
- 
+
 
 This behavior should always be taken into account when writing queries.
 
@@ -572,9 +607,10 @@ As mentioned before, some of the operators expect their operands to have a certa
 
 In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. AQL offers several type cast functions for this task. Each of the these functions takes an operand of any data type and returns a result value of type corresponding to the function name (e.g. <tt>TO_NUMBER()</tt> will return a number value):
 
-<ul><li><tt>TO_BOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to false.</li><li>Numbers are converted to true if they are unequal to 0, and to false otherwise.</li><li>Strings are converted to true if they are non-empty, and to false otherwise.</li><li>Lists are converted to true if they are non-empty, and to false otherwise.</li><li>Documents are converted to true if they are non-empty, and to false otherwise.</li></ul>
-</li><li><tt>TO_NUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, false, lists, and documents are converted to the value <tt>0</tt>.</li><li>true is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
-</li><li><tt>TO_STRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li>false is converted to the string <tt>"false"</tt>, true to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
+<ul><li><tt>TO_BOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to <tt>false</tt>.</li><li>Numbers are converted to <tt>true</tt> if they are unequal to 0, and to <tt>false</tt> otherwise.</li><li>Strings are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Lists are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Documents are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li></ul>
+</li><li><tt>TO_NUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, <tt>false</tt>, lists, and documents are converted to the value <tt>0</tt>.</li><li><tt>true</tt> is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
+</li><li><tt>TO_STRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li><tt>false</tt> is converted to the string <tt>"false"</tt>, <tt>true</tt> to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
+</li><li><tt>TO_LIST(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a list value as follows:<ul><li><tt>null</tt> is converted to an empty list</li><li>Boolean values, numbers, and strings are converted to a list containing the original value as its single element</li><li>Documents are converted to a list containing their attribute values as list elements</li></ul>
 </li></ul>
 
 
@@ -624,7 +660,29 @@ Apart from these functions, AQL also offers several language constructs (e.g. <t
 
 AQL supports the following functions to operate on document values:
 
-<ul><li><tt>MERGE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambigious, the merged result will contain the values of the documents contained later in the argument list.</li><li><tt>HAS(<em>document</em>, <em>attributename</em>)</tt>: returns true if <em>document</em> has an attribute named <em>attributename</em>, and false otherwise.</li></ul>
+<ul><li><tt>MERGE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one: <pre>RETURN MERGE(
+  { "user1" : { "name" : "J" } }, 
+  { "user2" : { "name" : "T" } }
+)
+[ { "user1" : { "name" : "J" }, 
+    "user2" : { "name" : "T" } } ]
+</pre> When merging documents with identical attribute names, the attribute values of the latter documents will be used in the end result: <pre>return MERGE(
+  { "users" : { "name" : "J" } }, 
+  { "users" : { "name" : "T" } }
+)
+[ { "users" : { "name" : "T" } } ]
+</pre> Please note that merging will only be done for top-level attributes. If you wish to merge sub-attributes, you should consider using <tt>MERGE_RECURSIVE</tt> instead.</li></ul>
+
+
+<ul><li><tt>MERGE_RECURSIVE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: recursively merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one: <pre>RETURN MERGE_RECURSIVE(
+  { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA" } } }, 
+  { "user-1" : { "age" : 42, "livesIn" : { "state" : "CA" } } }
+)
+[ { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA", "state" : "CA" }, "age" : 42 } } ]
+</pre></li></ul>
+
+
+<ul><li><tt>HAS(<em>document</em>, <em>attributename</em>)</tt>: returns <tt>true</tt> if <em>document</em> has an attribute named <em>attributename</em>, and <tt>false</tt> otherwise.</li></ul>
 
 
 <a name="1AqlFunctionsGeo"></a>
@@ -645,10 +703,8 @@ Note: these functions require the collection <em>collection</em> to have at leas
 AQL has the following functions to traverse graphs:
 
 <ul><li><tt>PATHS(<em>vertexcollection</em>, <em>edgecollection</em>, <em>direction</em>, <em>followcycles</em>)</tt>: returns a list of paths through the graph defined by the nodes in the collection <em>vertexcollection</em> and edges in the collection <em>edgecollection</em>. For each vertex in <em>vertexcollection</em>, it will determine the paths through the graph depending on the value of <em>direction</em>:<ul><li><tt>"outbound"</tt>: follow all paths that start at the current vertex and lead to another vertex</li><li><tt>"inbound"</tt>: follow all paths that lead from another vertex to the current vertex</li><li><tt>"any"</tt>: combination of <tt>"outbound"</tt> and <tt>"inbound"</tt>. The default value for <em>direction</em> is <tt>"outbound"</tt>. If <em>followcycles</em> is true, cyclic paths will be followed as well. This is turned off by default.</li></ul>
-</li></ul>
-
-
 The result of the function is a list of paths. Paths of length 0 will also be returned. Each path is a document consisting of the following attributes:<ul><li><em>vertices</em>: list of vertices visited along the path</li><li><em>edges</em>: list of edges visited along the path (might be empty)</li><li><em>source</em>: start vertex of path</li><li><em>destination</em>: destination vertex of path</li></ul>
+</li></ul>
 
 
 Example calls:
@@ -666,7 +722,7 @@ Example calls:
 
 AQL offers the following functions to let the user control the flow of operations:
 
-<ul><li><tt>NOT_NULL(<em>condition</em>, <em>alternative</em>)</tt>: returns <em>condition</em> if it is not <tt>null</tt>, and <em>alternative</em> otherwise.</li></ul>
+<ul><li><tt>NOT_NULL(<em>check</em>, <em>alternative</em>)</tt>: returns <em>check</em> if it is not <tt>null</tt>, and <em>alternative</em> otherwise.</li><li><tt>NOT_LIST(<em>check</em>, <em>alternative</em>)</tt>: returns <em>check</em> if it is a list, and <em>alternative</em> otherwise.</li></ul>
 
 
 <a name="1AqlFunctionsMisc"></a>
@@ -695,7 +751,7 @@ Each list element returned by <tt>expression</tt> is visited exactly once. It is
 
     FOR u IN users
       RETURN u
- 
+
 
 This will iterate over all elements from the list <tt>users</tt> (note: this list consists of all documents from the collection named "users" in this case) and make the current list element available in variable <tt>u</tt>. <tt>u</tt> is not modified in this example but simply pushed into the result using the <tt>RETURN</tt> keyword.
 
@@ -707,14 +763,14 @@ Another example that uses a statically declared list of values to iterate over:
 
     FOR year IN [ 2011, 2012, 2013 ]
       RETURN { "year" : year, "isLeapYear" : year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) }
- 
+
 
 Nesting of multiple <tt>FOR</tt> statements is allowed, too. When <tt>FOR</tt> statements are nested, a cross product of the list elements returned by the individual <tt>FOR</tt> statements will be created.
 
     FOR u IN users
       FOR l IN locations
         RETURN { "user" : u, "location" : l }
- 
+
 
 In this example, there are two list iterations: an outer iteration over the list <tt>users</tt> plus an inner iteration over the list <tt>locations</tt>. The inner list is traversed as many times as there are elements in the outer list. For each iteration, the current values of <tt>users</tt> and <tt>locations</tt> are made available for further processing in the variable <tt>u</tt> and <tt>l</tt>.
 
@@ -753,7 +809,7 @@ The <tt>FILTER</tt> statement can be used to restrict the results to elements th
     FOR u IN users
       FILTER u.active == true && u.age < 39
       RETURN u
- 
+
 
 In the above example, all list elements from <tt>users</tt> will be included that have an attribute <tt>active</tt> with value <tt>true</tt> and that have an attribute <tt>age</tt> with a value less than <tt>39</tt>. All other elements from <tt>users</tt> will be skipped and not be included the result produced by <tt>RETURN</tt>.
 
@@ -763,7 +819,7 @@ It is allowed to specifiy multiple <tt>FILTER</tt> statements in a query, and ev
       FILTER u.active == true
       FILTER u.age < 39
       RETURN u
- 
+
 
 <a name="1AqlOperationSort"></a>
 
@@ -781,7 +837,7 @@ Note: when iterating over collection-based lists, the order of documents is alwa
     FOR u IN users
       SORT u.lastName, u.firstName, u.id DESC
       RETURN u
- 
+
 
 <a name="1AqlOperationLimit"></a>
 
@@ -801,7 +857,7 @@ The <tt>offset</tt> value specifies how many elements from the result shall be d
       SORT u.firstName, u.lastName, u.id DESC
       LIMIT 0, 5
       RETURN u
- 
+
 
 <a name="1AqlOperationLet"></a>
 
@@ -817,7 +873,7 @@ The <tt>LET</tt> statement can be used to assign an arbitrary value to a variabl
     FOR u IN users
       LET numRecommendations = LENGTH(u.recommendations)
       RETURN { "user" : u, "numRecommendations" : numRecommendations, "isPowerUser" : numRecommendations >= 10 } 
- 
+
 
 In the above example, the computation of the number of recommendations is factored out using a <tt>LET</tt> statement, thus avoiding computing the value twice in the <tt>RETURN</tt> statement.
 
@@ -835,7 +891,7 @@ Another use case for <tt>LET</tt> is to declare a complex computation in a subqu
           RETURN m
       )
       RETURN { "user" : u, "friends" : friends, "numFriends" : LENGTH(friends), "memberShips" : memberships }
- 
+
 
 <a name="1AqlOperationCollect"></a>
 
@@ -855,7 +911,7 @@ The second form does the same as the first form, but additionally introduces a v
       COLLECT city = u.city INTO g
       RETURN { "city" : city, "users" : g }
     
- 
+
 
 In the above example, the list of <tt>users</tt> will be grouped by the attribute <tt>city</tt>. The result is a new list of documents, with one element per distinct <tt>city</tt> value. The elements from the original list (here: <tt>users</tt>) per city are made available in the variable <tt>g</tt>. This is due to the <tt>INTO</tt> clause.
 
@@ -908,9 +964,9 @@ Subqueries might also include other subqueries themselves.
 
 ### Variable expansion
 
-In order to access a named attribute from all elements in a list easily, AQL offers the shortcut operator <tt>[\*]</tt> for variable expansion.
+In order to access a named attribute from all elements in a list easily, AQL offers the shortcut operator <tt>[*]</tt> for variable expansion.
 
-Using the <tt>[\*]</tt> operator with a variable will iterate over all elements in the variable thus allowing to access a particular attribute of each element. It is required that the expanded variable is a list. The result of the <tt>[\*]</tt> operator is again a list.
+Using the <tt>[*]</tt> operator with a variable will iterate over all elements in the variable thus allowing to access a particular attribute of each element. It is required that the expanded variable is a list. The result of the <tt>[*]</tt> operator is again a list.
 
     FOR u IN users
       RETURN { "user" : u, "friendNames" : u.friends[*].name }

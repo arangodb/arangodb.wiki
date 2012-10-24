@@ -11,13 +11,11 @@ The most import call is the call to create a new collection, see <a href="ShellC
 </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -29,14 +27,11 @@ The most import call is the call to create a new collection, see <a href="ShellC
 
 
 
-
 <b>Collection Identifier</b>: A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
 
 
 
-
-<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). However, the first character must be a letter. 
-
+<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
 
 
 
@@ -79,7 +74,7 @@ This call will either return the collection named <em>collection-name</em> or cr
 ### Collection Methods
 
 <a name="1ShellCollectionDrop"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.drop()</b></tt><hr>
 
@@ -100,9 +95,8 @@ Drops a collection:
 
 
 
-
 <a name="1ShellCollectionTruncate"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.truncate()</b></tt><hr>
 
@@ -127,9 +121,8 @@ Truncates a collection:
 
 
 
-
 <a name="1ShellCollectionProperties"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.properties()</b></tt><hr>
 
@@ -173,9 +166,8 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionFigures"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.figures()</b></tt><hr>
 
@@ -194,9 +186,8 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionLoad"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.load()</b></tt><hr>
 
@@ -215,13 +206,12 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionUnload"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.unload()</b></tt><hr>
 
- Starts unloading a collection into memory. Note that unloading is deferred until all query have finished.
+ Starts unloading a collection from memory. Note that unloading is deferred until all query have finished.
 
 <b>Examples</b>
 
@@ -236,13 +226,14 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionRename"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.rename(<em>new-name</em>)</b></tt><hr>
 
- Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. If it is an error is thrown.
+ Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. <em>new-name</em> must also be a valid collection name. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
+
+If renaming fails for any reason, an error is thrown.
 
 <b>Examples</b>
 
@@ -257,13 +248,12 @@ Change a property
 
 
 
-
 <a name="1ShellCollectionDatabaseMethods"></a>
 
 ### Database Methods
 
 <a name="1ShellCollectionRead"></a>
- <hr>
+<hr>
 
 <tt><b>db._collection(<em>collection-identifier</em>)</b></tt><hr>
 
@@ -299,13 +289,15 @@ Unknown collection:
 
 
 
-
 <a name="1ShellCollectionCreate"></a>
- <hr>
+<hr>
 
 <tt><b>db._create(<em>collection-name</em>)</b></tt><hr>
 
- Creates a new collection named <em>collection-name</em>. If the collection name already exists, then an error is thrown. The default value for <tt>waitForSync</tt> is <tt>false</tt>.
+ Creates a new collection named <em>collection-name</em>. If the collection name already exists or if the name format is invalid, an error is thrown. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
+
+The type of the collection is automatically determined by the object that <em>_create</em> is invoked with:<ul><li>if invoked on <tt>db</tt>, a document collection will be created</li><li>if invoked on <tt>edges</tt>, an edge collection will be created</li></ul>
+
 
 <hr>
 
@@ -317,6 +309,9 @@ Unknown collection:
 
 
 <ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
+
+
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
 
 
 <b>Examples</b>
@@ -341,9 +336,8 @@ With properties:
 
 
 
-
 <a name="1ShellCollectionReadAll"></a>
- <hr>
+<hr>
 
 <tt><b>db._collections()</b></tt><hr>
 
@@ -361,9 +355,8 @@ With properties:
 
 
 
-
 <a name="1ShellCollectionReadShortCut"></a>
- <hr>
+<hr>
 
 <tt><b>db.<em>collection-name</em></b></tt><hr>
 
@@ -379,9 +372,8 @@ With properties:
 
 
 
-
 <a name="1ShellCollectionDropDb"></a>
- <hr>
+<hr>
 
 <tt><b>db._drop(<em>collection</em>)</b></tt><hr>
 
@@ -423,9 +415,8 @@ Drops a collection identified by name:
 
 
 
-
 <a name="1ShellCollectionTruncateDb"></a>
- <hr>
+<hr>
 
 <tt><b>db._truncate(<em>collection</em>)</b></tt><hr>
 
@@ -472,7 +463,6 @@ Truncates a collection identified by name:
     arango> col.count();
     0
  
-
 
  
 

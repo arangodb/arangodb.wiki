@@ -6,17 +6,11 @@
 </li></ul>
 
 
-
-<hr>
-
- <a name="1IndexGeoHttpEnsureGeo"></a>
  <hr>
 
-<em>GET /_api/index</em> (creates a geo-spatial index)<hr>
-
-
-
-<b>POST /_api/index?collection=<em>collection-identifier</em></b>
+ <a name="1IndexGeoHttpEnsureGeo"></a>
+    <hr><em>GET /_api/index</em> (creates a geo-spatial index)<hr><br>  
+ <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
 
 Creates a geo-spatial index in the collection <em>collection-identifier</em>, if it does not already exist. Expects an object containing the index details.
 
@@ -101,9 +95,8 @@ Creating a geo index with latitude and longitude attributes:
 
 
 
-
 <a name="1IndexGeoHttpNear"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/near</em> (executes simple query "near")<hr>
 
@@ -129,7 +122,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>distance</tt>: If given, the attribute key used to store the distance. (optional)</li></ul>
 
 
-<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
+<ul><li><tt>skip</tt>: The number of documents to skip in the query. (optional)</li></ul>
 
 
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. The <tt>skip</tt> is applied before the <tt>limit</tt> restriction. The default is 100. (optional)</li></ul>
@@ -204,9 +197,8 @@ With distance:
 
 
 
-
 <a name="1IndexGeoHttpWithin"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/within</em> (executes simple query "within")<hr>
 
@@ -229,10 +221,10 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>longitude</tt>: The longitude of the coordinate.</li></ul>
 
 
-<ul><li><tt>radius</tt>: The maximal radius.</li></ul>
+<ul><li><tt>radius</tt>: The maximal radius (in meters).</li></ul>
 
 
-<ul><li><tt>distance</tt>: If given, the attribute key used to store the distance. (optional)</li></ul>
+<ul><li><tt>distance</tt>: If given, the result attribute key used to store the distance values (optional). If specified, distances are returned in meters.</li></ul>
 
 
 <ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
@@ -335,7 +327,6 @@ With distance:
       "error": false
     }
  
-
 
  
 

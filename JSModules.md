@@ -7,13 +7,12 @@ The ArangoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules) compatible
  <ol><li><a href="JSModules#wiki-1JSModulesRequire">require</a> </li></ol>
 
 
-
  <hr>
 
 
 
 <a name="1JSModulesRequire"></a>
- <hr>
+<hr>
 
 <tt><b>require(<em>path</em>)</b></tt><hr>
 
@@ -43,7 +42,6 @@ Then you can use <tt>require</tt> to load the file and access the exports.
 
 
 <tt>require</tt> follows the specification [Modules/1.1.1](http://wiki.commonjs.org/wiki/Modules/1.1.1). 
-
 
  
 

@@ -9,8 +9,7 @@ This is an introduction to ArangoDB's size restrictions aka cap for collections.
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -25,7 +24,7 @@ It is possible to restrict the size of collection. If you add a document and the
 ## Accessing Cap Constraints from the Shell
 
 <a name="1IndexCapShellEnsureCapConstraint"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.ensureCapConstraint(<em>size</em>)</b></tt><hr>
 
@@ -51,7 +50,6 @@ Restrict the number of document to at most 10 documents:
     arango> db.examples.count();
     10
  
-
 
  
 

@@ -7,13 +7,11 @@ This is an introduction to ArangoDB's Http interface for simple queries.
 <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleRange">POST /_api/simple/range</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -21,14 +19,18 @@ This is an introduction to ArangoDB's Http interface for simple queries.
 
 ## Simple Queries
 
-Simple queries can be used if the query condition is straight forward simple, i. e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one condition. The result can then be sorted and result can be split into pages.
+Simple queries can be used if the query condition is straight forward simple, i.e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one condition. The result can then be sorted and can be split into pages.
 
 <a name="1HttpSimpleHttp"></a>
 
 ## Working with Simples Queries using HTTP
 
+To limit the amount of results to be transferred in one batch, simple queries support a <tt>batchSize</tt> parameter that can optionally be used to tell the server to limit the number of results to be transferred in one batch to a certain value. If the query has more results than were transferred in one go, more results are waiting on the server so they can be fetched subsequently. If no value for the <tt>batchSize</tt> parameter is specified, the server will use a reasonable default value.
+
+If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
+
 <a name="1HttpSimpleAll"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/all</em> (executes simple query "all")<hr>
 
@@ -36,12 +38,12 @@ Simple queries can be used if the query condition is straight forward simple, i.
 
 <b>PUT /_api/simple/all</b>
 
-Returns all documents of a collections. The call expects an JSON object as body with the following attributes:
+Returns all documents of a collections. The call expects a JSON object as body with the following attributes:
 
 <ul><li><tt>collection</tt>: The identifier or name of the collection to query.</li></ul>
 
 
-<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
+<ul><li><tt>skip</tt>: The number of documents to skip in the query (optional).</li></ul>
 
 
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. The <tt>skip</tt> is applied before the <tt>limit</tt> restriction. (optional)</li></ul>
@@ -53,7 +55,7 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 
 
-Limit the amount of documents using
+Limit the amount of documents using <tt>limit</tt>
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/all
     { "collection" : "4421689145", "skip" : 2900, "limit" : 2 }
@@ -79,13 +81,41 @@ Limit the amount of documents using
       "count": 2,
       "error": false
     }
+
+
+Using a <tt>batchSize</tt> value
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/all
+    { "collection" : "4421689145", "batchSize" : 2 }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "code": 201,
+      "hasMore": true,
+      "result": [
+        {
+          "n": 1679,
+          "_rev": 4533165881,
+          "_id": "4421689145/4533165881"
+        },
+        {
+          "n": 679,
+          "_rev": 4467629881,
+          "_id": "4421689145/4467629881"
+        }
+      ],
+      "id":142116766,
+      "count": 3000,
+      "error": false
+    }
  
 
 
 
-
 <a name="1HttpSimpleByExample"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/by-example</em> (executes simple query "by-example")<hr>
 
@@ -178,9 +208,8 @@ Matching an attribute within a sub-document:
 
 
 
-
 <a name="1HttpSimpleFirstExample"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/first-example</em> (executes simple query "first-example")<hr>
 
@@ -237,9 +266,8 @@ If no document was found:
 
 
 
-
 <a name="1HttpSimpleRange"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/range</em> (executes simple range query)<hr>
 
@@ -263,7 +291,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>right</tt>: The upper bound.</li></ul>
 
 
-<ul><li><tt>closed</tt>: If true, use intervall including <tt>left</tt> and <tt>right</tt>, otherwise exclude <tt>right</tt>, but include <tt>left</tt>.</li></ul>
+<ul><li><tt>closed</tt>: If true, use interval including <tt>left</tt> and <tt>right</tt>, otherwise exclude <tt>right</tt>, but include <tt>left</tt>.</li></ul>
 
 
 <ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
@@ -298,9 +326,8 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 
 
-
 <a name="1HttpSimpleNear"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/near</em> (executes simple query "near")<hr>
 
@@ -326,7 +353,7 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>distance</tt>: If given, the attribute key used to store the distance. (optional)</li></ul>
 
 
-<ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
+<ul><li><tt>skip</tt>: The number of documents to skip in the query. (optional)</li></ul>
 
 
 <ul><li><tt>limit</tt>: The maximal amount of documents to return. The <tt>skip</tt> is applied before the <tt>limit</tt> restriction. The default is 100. (optional)</li></ul>
@@ -401,9 +428,8 @@ With distance:
 
 
 
-
 <a name="1HttpSimpleWithin"></a>
- <hr>
+<hr>
 
 <em>PUT /_api/simple/within</em> (executes simple query "within")<hr>
 
@@ -426,10 +452,10 @@ The call expects a JSON hash array as body with the following attributes:
 <ul><li><tt>longitude</tt>: The longitude of the coordinate.</li></ul>
 
 
-<ul><li><tt>radius</tt>: The maximal radius.</li></ul>
+<ul><li><tt>radius</tt>: The maximal radius (in meters).</li></ul>
 
 
-<ul><li><tt>distance</tt>: If given, the attribute key used to store the distance. (optional)</li></ul>
+<ul><li><tt>distance</tt>: If given, the result attribute key used to store the distance values (optional). If specified, distances are returned in meters.</li></ul>
 
 
 <ul><li><tt>skip</tt>: The documents to skip in the query. (optional)</li></ul>
@@ -532,7 +558,6 @@ With distance:
       "error": false
     }
  
-
 
  
 

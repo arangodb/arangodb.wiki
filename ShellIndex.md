@@ -9,13 +9,11 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 </li></ul>
 
 
-
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -27,9 +25,7 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 
 
 
-
 <b>Index Handle</b>: An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
-
 
 
 
@@ -37,14 +33,11 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 
 
 
-
 <b>Hash Index</b>: A hash index is used to find documents based on examples. 
 
 
 
-
 <b>Skiplist Index</b>: A skiplist is used to find ranges of documents. 
-
 
 
 
@@ -73,7 +66,7 @@ Because the index handle is unique within the database, you can leave out the <e
 ### Collection Methods
 
 <a name="1ShellIndexRead"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.index(<em>index-handle</em>)</b></tt><hr>
 
@@ -89,13 +82,12 @@ Because the index handle is unique within the database, you can leave out the <e
     { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
  
 
-
  <hr>
 
 
 
 <a name="1ShellIndexReadAll"></a>
- <hr>
+<hr>
 
 <tt><b>getIndexes()</b></tt><hr>
 
@@ -132,17 +124,16 @@ Because the index handle is unique within the database, you can leave out the <e
     ]
  
 
-
  <hr>
 
 
 
 <a name="1ShellIndexDelete"></a>
- <hr>
+<hr>
 
 <tt><b><em>collection</em>.dropIndex(<em>index</em>)</b></tt><hr>
 
- Drops the index. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
+ Drops the index. If the index does not exist, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
 <hr>
 
@@ -171,7 +162,6 @@ Because the index handle is unique within the database, you can leave out the <e
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] }]
  
 
-
  <hr>
 
 
@@ -181,7 +171,7 @@ Because the index handle is unique within the database, you can leave out the <e
 ### Database Methods
 
 <a name="1ShellIndexDbRead"></a>
- <hr>
+<hr>
 
 <tt><b>db._index(<em>index-handle</em>)</b></tt><hr>
 
@@ -197,13 +187,12 @@ Because the index handle is unique within the database, you can leave out the <e
     { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
  
 
-
  <hr>
 
 
 
 <a name="1ShellIndexDbDelete"></a>
- <hr>
+<hr>
 
 <tt><b>db._dropIndex(<em>index</em>)</b></tt><hr>
 
@@ -235,7 +224,6 @@ Because the index handle is unique within the database, you can leave out the <e
     arango> i = db.example.getIndexes();
     [{ "id" : "73650/0", "type" : "primary", "fields" : ["_id"] }]
  
-
 
  
 

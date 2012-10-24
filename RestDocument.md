@@ -4,16 +4,14 @@ This is an introduction to ArangoDB's REST interface for documents.
 
 <hr>
 
-<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /_api/document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PUT /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /_api/document?collection=collection-identifier</a> </li></ul>
-
+<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /_api/document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentReplace">PUT /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PATCH /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /_api/document?collection=collection-identifier</a> </li></ul>
 
 
   </li></ul>
 </li></ul>
 
 
-
-<hr>
+ <hr>
 
  
 
@@ -21,8 +19,7 @@ This is an introduction to ArangoDB's REST interface for documents.
 
 ## Documents, Identifiers, Handles
 
-<b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is unique identified by its document handle. 
-
+<b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is uniquely identified by its document handle. 
 
 
 
@@ -47,25 +44,21 @@ For example:
 
 All documents contain two special fields, the document handle in <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
 
-Some examples in the manual assume that you have created some example collections, see <a href="ExamplesSetup">Preparing the Examples</a>.
-
 <b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
 
 
 
-
-<b>Document Identifier</b>: A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. 
-
+<b>Document Identifier</b>: A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. Currently, ArangoDB uses 64bit unsigned integers for document identifiers but this is an implementation detail that clients should not rely on. Additionally, as this datatype is not portable to all client languages, clients should rather use strings to store document identifiers locally. 
 
 
 
-<b>Document Revision</b>: As AvocaodDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revision of a document have smaller numbers. In order to find a particular revision of a document, you need the document handle and the document revision. 
+<b>Document Revision</b>: As ArangoDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revisions of a document have smaller numbers. Document revisions can be used to conditionally update, replace or delete documents in the database. In order to find a particular revision of a document, you need the document handle and the document revision.
+
+ArangoDB currently uses 64bit unsigned integer values for document revisions. As this datatype is not portable to all client languages, clients should rather use strings to store document revision ids locally. 
 
 
 
-
-<b>Document Etag</b>: The document revision enclosed in double quotes. 
-
+<b>Document Etag</b>: The document revision enclosed in double quotes. The revision is returned by several HTTP API methods in the <tt>Etag</tt> HTTP header. 
 
 
 
@@ -94,7 +87,7 @@ If you want to update or delete a document, then you can use the "If-Match" head
 ## Working with Documents using REST
 
 <a name="1RestDocumentRead"></a>
- <hr>
+<hr>
 
 <em>GET /_api/document</em> (reads a document)<hr>
 
@@ -157,9 +150,8 @@ Unknown document handle:
 
 
 
-
 <a name="1RestDocumentCreate"></a>
- <hr>
+<hr>
 
 <em>POST /_api/document</em> (creates a document)<hr>
 
@@ -175,11 +167,13 @@ The body of the response contains a JSON object with the same information. The a
 
 If the collection parameter <tt>waitForSync</tt> is <tt>false</tt>, then a <tt>HTTP 202</tt> is returned in order to indicate that the document has been accepted but not yet stored.
 
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
 If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
-If the body does not contain a valid JSON representation of an document, then a <tt>HTTP 400</tt> is returned and the body of the response contains an error document.
+If the body does not contain a valid JSON representation of a document, then a <tt>HTTP 400</tt> is returned and the body of the response contains an error document.
 
-<b>POST /_api/document?collection=<em>collection-name</em> &createCollection=<em>create-flag</em></b>
+<b>POST /_api/document?collection=<em>collection-name</em>&createCollection=<em>create-flag</em></b>
 
 Instead of a <em>collection-identifier</em>, a <em>collection-name</em> can be used. If <em>create-flag</em> has a value of <tt>true</tt> or <tt>yes</tt>, then the collection is created if it does not yet exist. Other values for <em>create-flag</em> will be ignored so the collection must be present for the operation to succeed.
 
@@ -202,9 +196,9 @@ Create a document given a collection identifier <tt>161039</tt> for the collecti
       "_id": "73482/26445614",
       "error": false
     }
- 
 
-Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
+
+Create a document in a collection with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>.
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=2957066
     { "Hallo" : "World" }
@@ -219,7 +213,24 @@ Create a document in a collection where <tt>waitForSync</tt> is <tt>false</tt>.
       "_id": "2957066/26576686",
       "error": false
     }
- 
+
+
+Create a document in a collection with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>, but with using <em>waitForSync</em> URL parameter.
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=2957066&waitForSync=true
+    { "Hello" : "World" }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json; charset=utf-8
+    location: /_api/document/2957066/26449614
+    etag: "26449614"
+    
+    {
+      "_rev": 26449614,
+      "_id": "2957066/26449614",
+      "error": false
+    }
+
 
 Create a document in a known, named collection
 
@@ -289,33 +300,41 @@ Illegal document:
 
 
 
+<a name="1RestDocumentReplace"></a>
+<hr>
 
-<a name="1RestDocumentUpdate"></a>
- <hr>
-
-<em>PUT /_api/document</em> (updates a document)<hr>
+<em>PUT /_api/document</em> (replaces a document)<hr>
 
 
 
 <b>PUT /_api/document/<em>document-handle</em></b>
 
-Updates the document identified by <em>document-handle</em>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
+Completely updates (i.e. replaces) the document identified by <em>document-handle</em>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
 
-Note the updated document passed in the body of the request normally also contains the <em>document-handle</em> in the attribute <tt>_id</tt> and the revision in <tt>_rev</tt>. These attributes, however, are ignored. Only the URI and the "ETag" header are relevant in order to avoid confusion when using proxies.
+If the new document passed in the body of the request contains the <em>document-handle</em> in the attribute <tt>_id</tt> and the revision in <tt>_rev</tt>, these attributes will be ignored. Only the URI and the "ETag" header are relevant in order to avoid confusion when using proxies.
+
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the new document revision.
 
-If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
-If an etag is supplied in the "If-Match" header field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 409</tt> conflict is returned and no update is performed.
+There are two ways for specifying the targeted document revision id for conditional replacements (i.e. replacements that will only be executed if the revision id found in the database matches the document revision id specified in the request):<ul><li>specifying the target revision in the <tt>rev</tt> URL parameter</li><li>specifying the target revision in the <tt>if-match</tt> HTTP header</li></ul>
+
+
+Specifying a target revision is optional, however, if done, only one of the described mechanisms must be used (either the <tt>rev</tt> URL parameter or the <tt>if-match</tt> HTTP header). Regardless which mechanism is used, the parameter needs to contain the target document revision id as returned in the <tt>_rev</tt> attribute of a document or by an HTTP <tt>etag</tt> header.
+
+For example, to conditionally replace a document based on a specific revision id, you the following request: <tt><b>PUT /_api/document/<em>collection-identifier</em>/<em>document-identifier</em>?rev=<em>etag</em></b></tt>
+
+If a target revision id is provided in the request (e.g. via the <em>etag</em> value in the <tt>rev</tt> URL parameter above), ArangoDB will check that the revision id of the document found in the database is equal to the target revision id provided in the request. If there is a mismatch between the revision id, then by default a <tt>HTTP 409</tt> conflict is returned and no replacement is performed. ArangoDB will return an HTTP <tt>412 precondition failed</tt> response then.
+
+The conditional update behavior can be overriden with the <em>policy</em> URL parameter:
 
 <b>PUT /_api/document/<em>document-handle</em>?policy=<em>policy</em></b>
 
-As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last</tt>, then the last write will win.
+If <em>policy</em> is set to <tt>error</tt>, then the behavior is as before: replacements will fail if the revision id found in the database does not match the target revision id specified in the request.
 
-<b>PUT /_api/document/<em>collection-identifier</em>/<em>document-identifier</em>?rev=<em>etag</em></b>
-
-You can also supply the etag using the parameter <tt>rev</tt> instead of an "ETag" header. You must never supply both the "ETag" header and the <tt>rev</tt> parameter.
+If <em>policy</em> is set to <tt>last</tt>, then the replacement will succeed, even if the revision id found in the database does not match the target revision id specified in the request. You can use the <tt>last</tt> <em>policy</em> to force replacements.
 
 <b>Examples</b>
 
@@ -399,9 +418,104 @@ Alternative to header field:
 
 
 
+<a name="1RestDocumentUpdate"></a>
+<hr>
+
+<em>PATCH /_api/document</em> (patches a document)<hr>
+
+
+
+<b>PATCH /_api/document/<em>document-handle</em></b>
+
+Partially updates the document identified by <em>document-handle</em>. The body of the request must contain a JSON document with the attributes to patch (the patch document). All attributes from the patch document will be added to the existing document if they do not yet exist, and overwritten in the existing document if they do exist there.
+
+Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>.
+
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the new document revision.
+
+If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+
+You can conditionally update a document based on a target revision id by using either the <em>rev</em> URL parameter or the <tt>if-match</tt> HTTP header. To control the update behavior in case there is a revision mismatch, you can use the <em>policy</em> parameter. This is the same as when replacing documents (see replacing documents for details).
+
+<b>Examples</b>
+
+
+
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681
+    { "hello": "world" }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "_rev": 11916057,
+      "_id": "73482/7229681",
+      "error": false
+    }
+    
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681
+    { "numbers": { "one": 1, "two": 2, "three": 3, "empty": null } }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "_rev": 12309273,
+      "_id": "73482/7229681",
+      "error": false
+    }
+    
+    > curl -X GET --dump - http://localhost:8529/_api/document/73482/7229681
+    { "numbers": { "one": 1, "two": 2, "three": 3, "empty": null } }
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "hello": "world",
+      "numbers": {
+        "empty": null,
+        "one": 1,
+        "two": 2,
+        "three": 3
+      },
+      "_rev": 12309273,
+      "_id": "73482/7229681"
+    }
+    
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681?keepNull=false
+    { "hello": null, "numbers": { "four": 4 } }
+    
+    {
+      "_rev": 12571417,
+      "_id": "73482/7229681",
+      "error": false
+    }
+    
+    > curl -X GET --dump - http://localhost:8529/_api/document/73482/7229681
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "numbers": {
+        "empty": null,
+        "one": 1,
+        "two": 2,
+        "three": 3,
+        "four": 4,
+      },
+      "_rev": 12571417,
+      "_id": "73482/7229681"
+    }
+ 
+
+
 
 <a name="1RestDocumentDelete"></a>
- <hr>
+<hr>
 
 <em>DELETE /_api/document</em> (deletes a document)<hr>
 
@@ -413,17 +527,11 @@ Deletes the document identified by <em>document-handle</em>. If the document exi
 
 The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <em>document-handle</em> of the updated document, the attribute <tt>_rev</tt> contains the known document revision.
 
-If the document does not exists, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
-If an etag is supplied in the "If-Match" field, then the ArangoDB checks that the revision of the document is equal to the etag. If there is a mismatch, then a <tt>HTTP 412</tt> conflict is returned and no delete is performed.
+You can conditionally delete a document based on a target revision id by using either the <em>rev</em> URL parameter or the <tt>if-match</tt> HTTP header. To control the update behavior in case there is a revision mismatch, you can use the <em>policy</em> parameter. This is the same as when replacing documents (see replacing documents for more details).
 
-<b>DELETE /_api/document/<em>document-handle</em>?policy=<em>policy</em></b>
-
-As before, if <em>policy</em> is <tt>error</tt>. If <em>policy</em> is <tt>last</tt>, then the last write will win.
-
-<b>DELETE /_api/document/<em>document-handle</em>?rev=<em>etag</em></b>
-
-You can also supply the etag using the parameter <tt>rev</tt> instead of an "If-Match" header. You must never supply both the "If-Match" header and the <tt>rev</tt> parameter.
+Optionally, the URL parameter <em>waitForSync</em> can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 <b>Examples</b>
 
@@ -474,9 +582,8 @@ Revision conflict:
 
 
 
-
 <a name="1RestDocumentHead"></a>
- <hr>
+<hr>
 
 <em>HEAD /_api/document</em> (reads a document header)<hr>
 
@@ -499,9 +606,8 @@ Like <tt>GET</tt>, but only returns the header fields and not the body. You can 
 
 
 
-
 <a name="1RestDocumentReadAll"></a>
- <hr>
+<hr>
 
 <em>GET /_api/document</em> (reads all document)<hr>
 
@@ -530,7 +636,6 @@ Instead of a <em>collection-identifier</em>, a collection name can be given.
       ]
     }
  
-
 
  
 
