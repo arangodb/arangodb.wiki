@@ -1,4 +1,4 @@
-# ArangoDB Reference Manual (1.1.beta1)
+# ArangoDB Reference Manual (1.1.beta2)
 
 <ul><li><a href="JSModules">JavaScript Modules</a> <ul><li>User Modules <ul><li><a href="JSModuleGraph">Module "graph"</a> </li></ul>
 </li><li>System Modules <ul><li><a href="JSModuleActions">Module "actions"</a> </li><li><a href="JSModuleConsole">Module "console"</a> </li><li><a href="JSModuleFs">Module "fs"</a> </li><li><a href="JSModuleInternal">Module "internal"</a> </li></ul>

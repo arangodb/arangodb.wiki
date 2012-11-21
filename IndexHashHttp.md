@@ -2,19 +2,16 @@
 
 If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExample">/_api/simple/by-example</a> will use this index to execute a query-by-example.
 
-<hr>
-
 <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureHash">POST /_api/index</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpByExample">POST /_api/simple/by-example</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpFirstExample">POST /_api/simple/first-example</a> </li></ul>
 </li></ul>
 
 
- <hr>
+  <a name="1IndexHashHttpEnsureHash"></a>
+ XMLMISSING POST /_api/index XMLMISSING creates a hash index XMLMISSING 
 
- <a name="1IndexHashHttpEnsureHash"></a>
-    <hr><em>POST /_api/index</em> (creates a hash index)<hr><br>  
- <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
+ XMLMISSING POST /_api/index?collection= XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
 
-Creates a hash index for the collection <em>collection-identifier</em>, if it does not already exist. The call expects an object containing the index details.
+Creates a hash index for the collection  XMLMISSING collection-identifier XMLMISSING , if it does not already exist. The call expects an object containing the index details.
 
 <ul><li><tt>type</tt>: must be equal to <tt>"hash"</tt>.</li></ul>
 
@@ -27,11 +24,9 @@ Creates a hash index for the collection <em>collection-identifier</em>, if it do
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
 
 If the collection already contains documents and you try to create a unique hash index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
-
-<b>Examples</b>
 
 
 
@@ -82,13 +77,9 @@ Creating a hash index:
 
 
 <a name="1IndexHashHttpByExample"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/by-example XMLMISSING executes simple query "by-example" XMLMISSING 
 
-<em>PUT /_api/simple/by-example</em> (executes simple query "by-example")<hr>
-
-
-
-<b>PUT /_api/simple/by-example</b>
+ XMLMISSING PUT /_api/simple/by-example XMLMISSING 
 
 This will find all documents matching a given example.
 
@@ -107,8 +98,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 
 Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
-
-<b>Examples</b>
 
 
 
@@ -176,13 +165,9 @@ Matching an attribute within a sub-document:
 
 
 <a name="1IndexHashHttpFirstExample"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/first-example XMLMISSING executes simple query "first-example" XMLMISSING 
 
-<em>PUT /_api/simple/first-example</em> (executes simple query "first-example")<hr>
-
-
-
-<b>PUT /_api/simple/first-example</b>
+ XMLMISSING PUT /_api/simple/first-example XMLMISSING 
 
 This will return the first document matching a given example.
 
@@ -195,8 +180,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 
 Returns a result containing the document or <tt>HTTP 404</tt> if no document matched the example.
-
-<b>Examples</b>
 
 
 

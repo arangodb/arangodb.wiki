@@ -2,16 +2,12 @@
 
 This is an introduction to ArangoDB's geo indexes.
 
-<hr>
-
 <ul><li><a href="IndexGeo">Geo Indexes</a> <ul><li><a href="IndexGeo#wiki-1IndexGeoIntro">Geo Indexes</a>  </li><li><a href="IndexGeo#wiki-1IndexGeoShell">Accessing Geo Indexes from the Shell</a> <ul><li><a href="IndexGeo#wiki-1IndexGeoShellEnsureGeoIndex">collection.ensureGeoIndex</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellEnsureGeoConstraint">collection.ensureGeoConstraint</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellGeo">collection.geo</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellNear">collection.near</a> </li><li><a href="IndexGeo#wiki-1IndexGeoShellWithin">collection.within</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1IndexGeoIntro"></a>
 
@@ -28,31 +24,23 @@ A geo-spatial constraint makes the same assumptions, but documents not fulfillin
 ## Accessing Geo Indexes from the Shell
 
 <a name="1IndexGeoShellEnsureGeoIndex"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .ensureGeoIndex( XMLMISSING location XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.ensureGeoIndex(<em>location</em>)</b></tt><hr>
-
- Creates a geo-spatial index on all documents using <em>location</em> as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
+Creates a geo-spatial index on all documents using  XMLMISSING location XMLMISSING  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
 In case that the index was successfully created, the index identifier is returned.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .ensureGeoIndex( XMLMISSING location XMLMISSING , <tt>true</tt>) XMLMISSING 
 
-<tt><b><em>collection</em>.ensureGeoIndex(<em>location</em>, <tt>true</tt>)</b></tt><hr>
-
- As above which the exception, that the order within the list is longitude followed by latitude. This corresponds to the format described in
+As above which the exception, that the order within the list is longitude followed by latitude. This corresponds to the format described in
 
 [http://geojson.org/geojson-spec.html#positions](http://geojson.org/geojson-spec.html#positions)
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .ensureGeoIndex( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.ensureGeoIndex(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
-
- Creates a geo-spatial index on all documents using <em>latitude</em> and <em>longitude</em> as paths the latitude and the longitude. The value of the attribute <em>latitude</em> and of the attribute <em>longitude</em> must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
+Creates a geo-spatial index on all documents using  XMLMISSING latitude XMLMISSING  and  XMLMISSING longitude XMLMISSING  as paths the latitude and the longitude. The value of the attribute  XMLMISSING latitude XMLMISSING  and of the attribute  XMLMISSING longitude XMLMISSING  must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
 
 In case that the index was successfully created, the index identifier is returned.
-
-<b>Examples</b>
 
 
 
@@ -119,54 +107,34 @@ Create an geo index for a hash array attribute:
 
 
 <a name="1IndexGeoShellEnsureGeoConstraint"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .ensureGeoConstraint( XMLMISSING location XMLMISSING ,  XMLMISSING ignore-null XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <em>ignore-null</em>)</b></tt><hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .ensureGeoConstraint( XMLMISSING location XMLMISSING , <tt>true</tt>,  XMLMISSING ignore-null XMLMISSING ) XMLMISSING 
 
- <hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .ensureGeoConstraint( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING ignore-null XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.ensureGeoConstraint(<em>location</em>, <tt>true</tt>, <em>ignore-null</em>)</b></tt><hr>
-
- <hr>
-
-<tt><b><em>collection</em>.ensureGeoConstraint(<em>latitude</em>, <em>longitude</em>, <em>ignore-null</em>)</b></tt><hr>
-
- Works like <tt>ensureGeoIndex</tt> but requires that the documents contain a valid geo definition. If <em>ignore-null</em> is true, then documents with a null in <em>location</em> or at least one null in <em>latitude</em> or <em>longitude</em> are ignored. 
+Works like  XMLMISSING ensureGeoIndex XMLMISSING  but requires that the documents contain a valid geo definition. If  XMLMISSING ignore-null XMLMISSING  is true, then documents with a null in  XMLMISSING location XMLMISSING  or at least one null in  XMLMISSING latitude XMLMISSING  or  XMLMISSING longitude XMLMISSING  are ignored. 
 
  <hr>
 
 
 
 <a name="1IndexGeoShellGeo"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .geo( XMLMISSING location XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.geo(<em>location</em>)</b></tt><hr>
+The next  XMLMISSING near XMLMISSING  or  XMLMISSING within XMLMISSING  operator will use the specific geo-spatial index.
 
+ XMLMISSING  XMLMISSING collection XMLMISSING .geo( XMLMISSING location XMLMISSING , <tt>true</tt>) XMLMISSING 
 
+The next  XMLMISSING near XMLMISSING  or  XMLMISSING within XMLMISSING  operator will use the specific geo-spatial index.
 
-The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
+ XMLMISSING  XMLMISSING collection XMLMISSING .geo( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b><em>collection</em>.geo(<em>location</em>, <tt>true</tt>)</b></tt><hr>
-
-
-
-The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
-
-<hr>
-
-<tt><b><em>collection</em>.geo(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
+The next  XMLMISSING near XMLMISSING  or  XMLMISSING within XMLMISSING  operator will use the specific geo-spatial index.
 
 
 
-The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
-
-<b>Examples</b>
-
-
-
-Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the <tt>geo</tt> operator to select, which coordinates to use in a near query.
+Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the  XMLMISSING geo XMLMISSING  operator to select, which coordinates to use in a near query.
 
     arango> for (i = -90;  i <= 90;  i += 10) {
     .......>   for (j = -180;  j <= 180;  j += 10) {
@@ -204,47 +172,29 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
 
 
 <a name="1IndexGeoShellNear"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>)</b></tt><hr>
+The default will find at most 100 documents near the coordinate ( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the  XMLMISSING limit XMLMISSING  operator.
 
+In order to use the  XMLMISSING near XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  XMLMISSING geo XMLMISSING  operator to select a particular index.
 
-
-The default will find at most 100 documents near the coordinate (<em>latitude</em>, <em>longitude</em>). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the <em>limit</em> operator.
-
-In order to use the <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
-
-<tt>near</tt> does not support negative skips. However, you can still use <tt>limit</tt> followed to <tt>skip</tt>.
+ XMLMISSING near XMLMISSING  does not support negative skips. However, you can still use  XMLMISSING limit XMLMISSING  followed to  XMLMISSING skip XMLMISSING .
 
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ).limit( XMLMISSING limit XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).limit(<em>limit</em>)</b></tt><hr>
+Limits the result to  XMLMISSING limit XMLMISSING  documents instead of the default 100.
 
-
-
-Limits the result to <em>limit</em> documents instead of the default 100.
-
-Unlike with multiple explicit limits, <em>limit</em> will raise the implicit default limit imposed by <tt>within</tt>.
+Unlike with multiple explicit limits,  XMLMISSING limit XMLMISSING  will raise the implicit default limit imposed by  XMLMISSING within XMLMISSING .
 
 
-<hr>
-
-<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance()</b></tt><hr>
-
-
+ XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ).distance() XMLMISSING 
 
 This will add an attribute <tt>distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ).distance( XMLMISSING name XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.near(<em>latitude</em>, <em>longitude</em>).distance(<em>name</em>)</b></tt><hr>
-
-
-
-This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
-
-<b>Examples</b>
+This will add an attribute  XMLMISSING name XMLMISSING  to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -255,7 +205,7 @@ To get the nearst two locations:
       { _id : 131840:22348544, _rev : 22348544, name : Name/-10/0, loc : [ -10, 0 ] } ]
 
 
-If you need the distance as well, then you can use the <tt>distance</tt> operator:
+If you need the distance as well, then you can use the  XMLMISSING distance XMLMISSING  operator:
 
     arango> db.geo.near(0,0).distance().limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
@@ -267,33 +217,19 @@ If you need the distance as well, then you can use the <tt>distance</tt> operato
 
 
 <a name="1IndexGeoShellWithin"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .within( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING radius XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>)</b></tt><hr>
+This will find all documents with in a given radius around the coordinate ( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ). The returned list is sorted by distance.
 
+In order to use the  XMLMISSING within XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  XMLMISSING geo XMLMISSING  operator to select a particular index.
 
-
-This will find all documents with in a given radius around the coordinate (<em>latitude</em>, <em>longitude</em>). The returned list is sorted by distance.
-
-In order to use the <tt>within</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
-
-<hr>
-
-<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>).distance()</b></tt><hr>
-
-
+ XMLMISSING  XMLMISSING collection XMLMISSING .within( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING radius XMLMISSING ).distance() XMLMISSING 
 
 This will add an attribute <tt>_distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .within( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING radius XMLMISSING ).distance( XMLMISSING name XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.within(<em>latitude</em>, <em>longitude</em>, <em>radius</em>).distance(<em>name</em>)</b></tt><hr>
-
-
-
-This will add an attribute <em>name</em> to all documents returned, which contains the distance between the given point and the document in meter.
-
-<b>Examples</b>
+This will add an attribute  XMLMISSING name XMLMISSING  to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 

@@ -1,17 +1,12 @@
 # First Steps with ArangoDB
 
-(<a href="UserManualBasics">prev</a> | <a href="UserManual">home</a> | <a href="UserManualArangosh">next</a>)
-
-<hr>
-
-<ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBIntro">What is ArangoDB? </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBServerStart">Getting Familiar with ArangoDB </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBFirstSteps">Exploring Collections and Documents </a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBConnecting">Starting the JavaScript shell </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBQuerying">Querying For Documents </a> </li></ul>
+ <ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBIntro">What is ArangoDB? </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBServerStart">Getting Familiar with ArangoDB </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBFirstSteps">Exploring Collections and Documents </a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBConnecting">Starting the JavaScript shell </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBQuerying">Querying For Documents </a></li></ul>
+</li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStop">Details about Starting the ArangoDB Server </a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStopOptions">Frequently Used Options </a> </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1FirstStepsArangoDBIntro"></a>
 
@@ -28,7 +23,7 @@ Key features include:
 
 For more in-depth information
 
-<ul><li>read more on the [design goals of ArangoDB](http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives)</li><li>[watch the video](http://vimeo.com/36411892) - Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li><li>or give it a  [try](http://www.arangodb.org/try) </li></ul>
+<ul><li>read more on the [design goals](http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives) of ArangoDB</li><li>[watch the video](http://vimeo.com/36411892) - Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li><li>or give it a [try](http://www.arangodb.org/try).</li></ul>
 
 
 <a name="1FirstStepsArangoDBServerStart"></a>
@@ -37,26 +32,22 @@ For more in-depth information
 
 First of all download and install the corresponding RPM or Debian package or use homebrew on the MacOS X. See the [installation manual](InstallManual.html) for more details. In case you just want to experiment with ArangoDB you can use the [on-line](http://www.arangodb.org/try) demo without installing ArangoDB locally.
 
+The ArangoDB database package comes with the following programs:
+
+<ul><li><tt>arangod</tt>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See UserManualServerStartStop.</li><li><tt>arango-update</tt>: Used to initialize or update the database.</li><li><tt>arangosh</tt>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a>.</li><li><tt>arangoimp</tt>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB Importer Manual (1.1.beta2)</a></li></ul>
+
+
 For Linux:
 
-<ul><li>visit the official ArangoDB download page at [http://www.arangodb.org/download](http://www.arangodb.org/download) and download the correct package for you Linux distribution</li></ul>
-
-
-<ul><li>install the package using you favorite package manager</li></ul>
-
-
-<ul><li>start up the database server, normally this is down by executing <tt>/etc/init.d/arangod start</tt>. The exact command depends on your Linux distribution</li></ul>
+<ul><li>visit the official ArangoDB download page at [http://www.arangodb.org/download](http://www.arangodb.org/download) and download the correct package for you Linux distribution</li><li>install the package using you favorite package manager</li><li>start up the database server, normally this is down by executing <tt>/etc/init.d/arangod start</tt>. The exact command depends on your Linux distribution</li></ul>
 
 
 For MacOS X:
 
-<ul><li>execute <tt>brew install arangodb</tt></li></ul>
+<ul><li>execute <tt>brew install arangodb</tt></li><li>initialise (or upgrade) the database <tt>/usr/local/bin/arango-upgrade</tt></li><li>and start the server using <tt>/usr/local/sbin/arangod &</tt></li></ul>
 
 
-<ul><li>and start the server using <tt>/usr/local/sbin/arangod &</tt></li></ul>
-
-
-After these steps there should be a running instance of <tt>arangod</tt> - the ArangoDB database server.     > ps auxw | fgrep arangod
+After these steps there should be a running instance of <tt>arangod</tt> - the ArangoDB database server.     unix> ps auxw | fgrep arangod
     arangodb 14536 0.1 0.6 5307264 23464 s002 S 1:21pm 0:00.18 /usr/local/sbin/arangod
 
 
@@ -68,19 +59,7 @@ If there is no such process, check the log file <tt>/var/log/arangodb/arangod.lo
 
 ArangoDB is a database that serves documents to clients.
 
-<ul><li>A <em>document</em> contains zero or more attributes, each of these attribute has a value. A value can either be a atomic type, i. e., integer, strings, boolean or a list or an embedded document. Documents are normally represented as JSON objects.</li></ul>
-
-
-<ul><li>Documents are grouped into <em>collections</em>. A collection can contains zero or more documents.</li></ul>
-
-
-<ul><li><em>Queries</em> are used to extract documents based on filtere criterias; queries can be as simple as a query by-example or as complex as a joins using many collections or graph structures.</li></ul>
-
-
-<ul><li><em>Cursors</em> are used to iterate over the result of a query.</li></ul>
-
-
-<ul><li><em>Indexes</em> are used to speed up of searches; there are various different types of indexes like hash indexes, geo-indexes, bit-indexes.</li></ul>
+<ul><li>A <em>document</em> contains zero or more attributes, each of these attribute has a value. A value can either be a atomic type, i. e., integer, strings, boolean or a list or an embedded document. Documents are normally represented as JSON objects.</li><li>Documents are grouped into <em>collections</em>. A collection can contains zero or more documents.</li><li><em>Queries</em> are used to extract documents based on filtere criterias; queries can be as simple as a query by-example or as complex as a joins using many collections or graph structures.</li><li><em>Cursors</em> are used to iterate over the result of a query.</li><li><em>Indexes</em> are used to speed up of searches; there are various different types of indexes like hash indexes, geo-indexes, bit-indexes.</li></ul>
 
 
 If you are familiar with RDBMS then it is safe to compare collections to tables and documents to rows. However, bringing structure to the "rows" has many advantages - as you will see later.
@@ -89,7 +68,7 @@ If you are familiar with RDBMS then it is safe to compare collections to tables 
 
 ### Starting the JavaScript shell 
 
-The easiest way to connect to the database is the JavaScript shell <tt>arangosh</tt>. You can either start it from the command-line or as an embedded version in the browser. Using the command-line tool has the advantage that you can use auto-completion.     > arangosh --server.password ""
+The easiest way to connect to the database is the JavaScript shell <tt>arangosh</tt>. You can either start it from the command-line or as an embedded version in the browser. Using the command-line tool has the advantage that you can use auto-completion.     unix> arangosh --server.password ""
                                            _     
       __ _ _ __ __ _ _ __   __ _  ___  ___| |__  
      / _` | '__/ _` | '_ \ / _` |/ _ \/ __| '_ \ 
@@ -121,7 +100,7 @@ The easiest way to connect to the database is the JavaScript shell <tt>arangosh<
 
 This gives you a prompt, where you can issue JavaScript commands.
 
-The standard setup does not require a password. Depending on you setup, you might need to specify the endpoint, username and password in order to run the shell on your system. You can use the options <tt>--server.endpoint</tt>, <tt>--server.username</tt> and <tt>--server.password</tt> for this. If you do not specify a password, arangosh will prompt for one.     > ./arangosh --server.endpoint tcp://127.0.0.1:8529 --server.username root
+The standard setup does not require a password. Depending on you setup, you might need to specify the endpoint, username and password in order to run the shell on your system. You can use the options <tt>--server.endpoint</tt>, <tt>--server.username</tt> and <tt>--server.password</tt> for this. If you do not specify a password, arangosh will prompt for one.     unix> arangosh --server.endpoint tcp://127.0.0.1:8529 --server.username root
 
 
 <a name="1FirstStepsArangoDBQuerying"></a>
@@ -196,7 +175,7 @@ The last document was a mistake, so let's delete it     arangosh> db.example.rem
     ]
 
 
-Now we want to look for a person with a given name, we can use <tt>by-example</tt> for this. The methods returns a list of documents matching a given example.     arangosh> db.example.byExample({ name: "Musterfrau" }).toArray()
+Now we want to look for a person with a given name, we can use <tt>byExample</tt> for this. The methods returns a list of documents matching a given example.     arangosh> db.example.byExample({ name: "Musterfrau" }).toArray()
     [
       { 
         _id : "4538791/6308263", 
@@ -229,6 +208,97 @@ Search for all persons over 30.     arangosh> db._query('FOR user IN example FIL
     ]
 
 
-You can learn all about the query language <a href="Aql">here</a>. Note that <tt>_query</tt> is a short-cut for <tt>_createStatement</tt> and <tt>execute</tt>. We will come back to these functions when we talk about cursors. 
+You can learn all about the query language <a href="Aql">here</a>. Note that <tt>_query</tt> is a short-cut for <tt>_createStatement</tt> and <tt>execute</tt>. We will come back to these functions when we talk about cursors.
+
+<a name="1FirstStepsServerStartStop"></a>
+
+## Details about Starting the ArangoDB Server 
+
+The ArangoDB database server has two modes of operation: as server, where it will answer to client requests, and an emergency console, in which you can access the database directly. The latter - as the name suggests - should only be used in case of an emergency, for example, a corrupted collection. Using the emergency console allows you to issue all commands normally available in actions and transactions. When starting the server in emergency console mode, the server cannot handle any client requests.
+
+You should never start more than one server using the same database directory, independent from the mode of operation. Normally ArangoDB will prevent you from doing this by placing a lockfile in the database directory and not allowing a second ArangoDB instance to use the same database directory if a lockfile is already present.
+
+The following command starts the ArangoDB database in server mode. You will be able to access the server using HTTP requests on port 8529. See <a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStopOptions">below</a> for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.     unix> /usr/local/sbin/arangod /tmp/vocbase
+    20ZZ-XX-YYT12:37:08Z [8145] INFO using built-in JavaScript startup files
+    20ZZ-XX-YYT12:37:08Z [8145] INFO ArangoDB (version 1.x.y) is ready for business
+    20ZZ-XX-YYT12:37:08Z [8145] INFO Have Fun!
+
+
+After starting the server, point your favorite browser to:     http://localhost:8529/
+
+
+to access the administration front-end.
+
+To start the server at system boot time, you should use one of the pre-rolled packages that will install the necessary start / stop scripts for ArangoDB. To start and stop the server manually, you can use the start / stop script like this (provided the start / stop script is located in /etc/init.d/arangod, the command actual name and invocation are platform-dependent):     /etc/init.d/arangod start
+
+
+To stop the server, you can use the command     /etc/init.d/arangod stop
+
+
+You may require root privileges to execute these commands.
+
+If you compiled ArangoDB from source and did not use any installation package, or you are using non-default locations and/or multiple ArangoDB instances on the same host, you may want to start the server process manually. You can do so by invoking the arangod binary from the command line as shown before. To stop the database server gracefully, you can either pressCTRL-C or by send the SIGINT signal to the server process. On many systems, this can be achieved with the following command:     kill -2 `pidof arangod`
+
+
+<a name="1FirstStepsServerStartStopOptions"></a>
+
+### Frequently Used Options 
+
+The following command-line options are frequently used. For a full list of options see <a href="CommandLine">here</a>.
+
+ XMLMISSING  XMLMISSING database-directory XMLMISSING  XMLMISSING 
+
+Uses the  XMLMISSING database-directory XMLMISSING  as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLine#wiki-1CommandLineArango">here</a>.
+
+ XMLMISSING --help XMLMISSING 
+
+ XMLMISSING -h XMLMISSING 
+
+Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
+
+
+
+ XMLMISSING --log  XMLMISSING level XMLMISSING  XMLMISSING 
+
+Allows the user to choose the level of information which is logged by the server. The  XMLMISSING level XMLMISSING  is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
+
+ XMLMISSING --server.endpoint  XMLMISSING endpoint XMLMISSING  XMLMISSING 
+
+Specifies an  XMLMISSING endpoint XMLMISSING  for HTTP requests by clients. Endpoints have the following pattern:<ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li><li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li><li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li><li>ssl://[ipv6-address]:port - TCP/IP endpoint, using IPv6, SSL encryption</li><li>unix:///path/to/socket - Unix domain socket endpoint</li></ul>
+
+
+If a TCP/IP endpoint is specified without a port number, then the default port (8529) will be used. If multiple endpoints need to be used, the option can be repeated multiple times.
+
+
+
+    > ./arangod --server.endpoint tcp://127.0.0.1:8529 --server.endpoint ssl://127.0.0.1:8530 -server.keyfile server.pem /tmp/vocbase
+    2012-07-26T07:07:47Z [8161] INFO using SSL protocol version 'TLSv1'
+    2012-07-26T07:07:48Z [8161] INFO using endpoint 'ssl://127.0.0.1:8530' for http ssl requests
+    2012-07-26T07:07:48Z [8161] INFO using endpoint 'tcp://127.0.0.1:8529' for http tcp requests
+    2012-07-26T07:07:49Z [8161] INFO ArangoDB (version 1.1.alpha) is ready for business
+    2012-07-26T07:07:49Z [8161] INFO Have Fun!
+
+
+Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile option. 
+
+
+
+ XMLMISSING --server.disable-authentication  XMLMISSING value XMLMISSING  XMLMISSING 
+
+Setting  XMLMISSING value XMLMISSING  to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+
+The default value is <tt>false</tt>. 
+
+
+
+ XMLMISSING --server.keep-alive-timeout XMLMISSING 
+
+Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
+
+
+
+ XMLMISSING --daemon XMLMISSING 
+
+Runs the server as a daemon (as a background process). 
 
 

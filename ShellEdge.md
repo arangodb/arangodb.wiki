@@ -2,8 +2,6 @@
 
 This is an introduction to ArangoDB's interface for edges and how handle edges from the JavaScript shell <tt>arangosh</tt>. For other languages see the corresponding language API.
 
-<hr>
-
 <ul><li><a href="ShellEdge">Handling Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeIntro">Edges, Identifiers, Handles</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeShell">Working with Edges</a> <ul><li><a href="ShellEdge#wiki-1ShellEdgeCreate">edge-collection.save</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeEdges">edge-collection.edges</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeInEdges">edge-collection.inEdges</a> </li><li><a href="ShellEdge#wiki-1ShellEdgeOutEdges">edge-collection.outEdges</a> </li></ul>
 
 
@@ -11,19 +9,17 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1ShellEdgeIntro"></a>
 
 ## Edges, Identifiers, Handles
 
-<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
+ XMLMISSING Edge XMLMISSING : Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
 
 
 
-<b>Edge Collection</b>: Edge collections are special collection where edge documents live. Instead of using <tt>db</tt>, one must use <tt>edges</tt> to access the edge collection. 
+ XMLMISSING Edge Collection XMLMISSING : Edge collections are special collection where edge documents live. Instead of using <tt>db</tt>, one must use <tt>edges</tt> to access the edge collection. 
 
 
 
@@ -32,19 +28,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 ## Working with Edges
 
 <a name="1ShellEdgeCreate"></a>
-<hr>
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .save( XMLMISSING from XMLMISSING ,  XMLMISSING to XMLMISSING ,  XMLMISSING document XMLMISSING ) XMLMISSING 
 
-<tt><b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>)</b></tt><hr>
+Saves a new edge and returns the document-handle.  XMLMISSING from XMLMISSING  and  XMLMISSING to XMLMISSING  must be documents or document references.
 
- Saves a new edge and returns the document-handle. <em>from</em> and <em>to</em> must be documents or document references.
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .save( XMLMISSING from XMLMISSING ,  XMLMISSING to XMLMISSING ,  XMLMISSING document XMLMISSING ,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b><em>edge-collection</em>.save(<em>from</em>, <em>to</em>, <em>document</em>, <em>waitForSync</em>)</b></tt><hr>
-
- The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
-
-<b>Examples</b>
+The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 
 
@@ -61,19 +51,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 <a name="1ShellEdgeEdges"></a>
-<hr>
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .edges( XMLMISSING vertex XMLMISSING ) XMLMISSING 
 
-<tt><b><em>edge-collection</em>.edges(<em>vertex</em>)</b></tt><hr>
+The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound) or ending in (inbound)  XMLMISSING vertex XMLMISSING .
 
- The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <em>vertex</em>.
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .edges( XMLMISSING vertices XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b><em>edge-collection</em>.edges(<em>vertices</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
-
-<b>Examples</b>
+The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound) or ending in (inbound) a document from  XMLMISSING vertices XMLMISSING , which must a list of documents or document handles.
 
 
 
@@ -92,19 +76,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 <a name="1ShellEdgeInEdges"></a>
-<hr>
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .inEdges( XMLMISSING vertex XMLMISSING ) XMLMISSING 
 
-<tt><b><em>edge-collection</em>.inEdges(<em>vertex</em>)</b></tt><hr>
+The  XMLMISSING edges XMLMISSING  operator finds all edges ending in (inbound)  XMLMISSING vertex XMLMISSING .
 
- The <tt>edges</tt> operator finds all edges ending in (inbound) <em>vertex</em>.
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .inEdges( XMLMISSING vertices XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b><em>edge-collection</em>.inEdges(<em>vertices</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges ending in (inbound) a document from <em>vertices</em>, which must a list of documents or document handles.
-
-<b>Examples</b>
+The  XMLMISSING edges XMLMISSING  operator finds all edges ending in (inbound) a document from  XMLMISSING vertices XMLMISSING , which must a list of documents or document handles.
 
 
 
@@ -126,19 +104,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 
 <a name="1ShellEdgeOutEdges"></a>
-<hr>
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .outEdges( XMLMISSING vertex XMLMISSING ) XMLMISSING 
 
-<tt><b><em>edge-collection</em>.outEdges(<em>vertex</em>)</b></tt><hr>
+The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound)  XMLMISSING vertices XMLMISSING .
 
- The <tt>edges</tt> operator finds all edges starting from (outbound) <em>vertices</em>.
+ XMLMISSING  XMLMISSING edge-collection XMLMISSING .outEdges( XMLMISSING vertices XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b><em>edge-collection</em>.outEdges(<em>vertices</em>)</b></tt><hr>
-
- The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <em>vertices</em>, which must a list of documents or document handles.
-
-<b>Examples</b>
+The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound) a document from  XMLMISSING vertices XMLMISSING , which must a list of documents or document handles.
 
 
 

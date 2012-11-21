@@ -2,48 +2,32 @@
 
 This is an overview of ArangoDB's HTTP interface for miscellaneous functions.
 
-<hr>
-
 <ul><li><a href="HttpMisc">HTTP Interface for Miscellaneous functions</a> <ul><li><a href="HttpMisc#wiki-1HttpMiscVersion">GET /_admin/version</a> </li><li><a href="HttpMisc#wiki-1HttpMiscTime">GET /_admin/time</a> </li><li><a href="HttpMisc#wiki-1HttpMiscEcho">GET /_admin/echo</a> </li></ul>
 </li></ul>
 
 
- <hr>
+  <a name="1HttpMiscVersion"></a>
+ XMLMISSING GET /_admin/version XMLMISSING returns the server version number XMLMISSING 
 
- <a name="1HttpMiscVersion"></a>
-<hr>
-
-<em>GET /_admin/version</em> (returns the server version number)<hr>
-
-
-
-<b>GET /_admin/version</b>
+ XMLMISSING GET /_admin/version XMLMISSING 
 
 Returns an object containing the current server version in the <tt>version</tt> attribute.
 
 
 
 <a name="1HttpMiscTime"></a>
-<hr>
+ XMLMISSING GET /_admin/time XMLMISSING returns the system time XMLMISSING 
 
-<em>GET /_admin/time</em> (returns the system time)<hr>
-
-
-
-<b>GET /_admin/time</b>
+ XMLMISSING GET /_admin/time XMLMISSING 
 
 The call returns an object with the attribute <tt>time</tt>. This contains the current system time as a Unix timestamp with microsecond precision. 
 
 
 
 <a name="1HttpMiscEcho"></a>
-<hr>
+ XMLMISSING GET /_admin/echo XMLMISSING returns the current request XMLMISSING 
 
-<em>GET /_admin/echo</em> (returns the current request)<hr>
-
-
-
-<b>GET /_admin/echo</b>
+ XMLMISSING GET /_admin/echo XMLMISSING 
 
 The call returns an object with the following attributes:
 

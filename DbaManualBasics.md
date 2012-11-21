@@ -1,15 +1,11 @@
 # Administrating ArangoDB
 
-<hr>
-
 <ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsDurability">Mostly Memory/Durability</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsMvcc">AppendOnly/MVCC</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfig">Configuration</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfigGlobal">Global Configuration</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfigCollection">Per Collection Configuration</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1DbaManualBasicsDurability"></a>
 
@@ -38,21 +34,17 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 
 There are certain default values, which you can store in the configuration file or supply on the command line.
 
-<hr>
+ XMLMISSING --database.maximal-journal-size  XMLMISSING size XMLMISSING  XMLMISSING 
 
-<tt><b>--database.maximal-journal-size <em>size</em></b></tt><hr>
-
- Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
+Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
 
 The default is <tt>32MB</tt>. 
 
 
 
-<hr>
+ XMLMISSING --database.force-sync-shapes  XMLMISSING boolean XMLMISSING  XMLMISSING 
 
-<tt><b>--database.force-sync-shapes <em>boolean</em></b></tt><hr>
-
- Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regards of the value of waitForSync.
+Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regards of the value of waitForSync.
 
 The default is <tt>true</tt>. 
 
@@ -64,11 +56,9 @@ The default is <tt>true</tt>.
 
 You can configure the durability behavior on a per collection basis. Use the ArangoDB shell to change these properties.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .properties() XMLMISSING 
 
-<tt><b><em>collection</em>.properties()</b></tt><hr>
-
- Returns an object containing all collection properties.
+Returns an object containing all collection properties.
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -76,11 +66,9 @@ You can configure the durability behavior on a per collection basis. Use the Ara
 <ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
 
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .properties( XMLMISSING properties XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
-
- Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
+Changes the collection properties.  XMLMISSING properties XMLMISSING  must be a object with one or more of the following attribute(s):
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -89,8 +77,6 @@ You can configure the durability behavior on a per collection basis. Use the Ara
 
 
 Note that it is not possible to change the journal size after the journal or datafile has been created. Changing this parameter will only effect newly created journals. Also note that you cannot lower the journal size to less then size of the largest document already stored in the collection.
-
-<b>Examples</b>
 
 
 

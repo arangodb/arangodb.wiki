@@ -2,16 +2,12 @@
 
 This is an introduction to ArangoDB's skip-lists.
 
-<hr>
-
 <ul><li><a href="IndexSkiplist">Skip-Lists</a> <ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistIntro">Skiplist Indexes</a>  </li><li><a href="IndexSkiplist#wiki-1IndexSkiplistShell">Accessing Skip-List Indexes from the Shell</a> <ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistShellEnsureUniqueSkiplist">collection.ensureUniqueSkiplist</a> </li><li><a href="IndexSkiplist#wiki-1IndexSkiplistShellEnsureSkiplist">collection.ensureSkiplist</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1IndexSkiplistIntro"></a>
 
@@ -24,83 +20,70 @@ It is possible to define a skip-list index on one or more attributes (or paths) 
 ## Accessing Skip-List Indexes from the Shell
 
 <a name="1IndexSkiplistShellEnsureUniqueSkiplist"></a>
-<hr>
+ XMLMISSING ensureUniqueSkiplist( XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ...,  XMLMISSING fieldn XMLMISSING ) XMLMISSING 
 
-<tt><b>ensureUniqueSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
-
- Creates a skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
+Creates a skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
 
 In case that the index was successfully created, the index identifier is returned.
 
-    arango> db.geo2.drop();
-    true
+    arangod> db.ids.ensureUniqueSkiplist("myId");
+    { "id" : "41236104/42612360", "unique" : true, "type" : "skiplist", "fields" : ["myId"], "isNewlyCreated" : true }
     
-    arango> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
-    23735273
+    arangod> db.ids.save({ "myId": 123 });
+    { "_id" : "41236104/42743432", "_rev" : 42743432 }
+    arangod> db.ids.save({ "myId": 456 });
+    { "_id" : "41236104/42808968", "_rev" : 42808968 }
+    arangod> db.ids.save({ "myId": 789 });
+    { "_id" : "41236104/42874504", "_rev" : 42874504 } 
     
-    arango> for (i = -90;  i <= 90;  i += 10) 
-    .......>   for (j = -180; j <= 180; j += 10)
-    .......>     db.geo2.save({ name : "Name" + i + "-" + j,
-    .......>                    location: { latitude : i,
-    .......>                                longitude : j } });
+    arangod> db.ids.save({ "myId": 123 });
+    JavaScript exception in file '(arango)' at 1,8: [ArangoError 1210: cannot save document: unique constraint violated]
+    !db.ids.save({ "myId": 123 });
+    !       ^
+    stacktrace: [ArangoError 1210: cannot save document: unique constraint violated]
+        at (arango):1:8
     
-    arango> db.geo2.near(0,0);
-    { "location" : { "latitude" : 0, "longitude" : 0 },
-      "name" : "Name0-0", 
-      "_id" : "48956356:73466820" }
-    { "location" : { "latitude" : 0, "longitude" : -10 },
-      "name" : "Name0--10",
-      "_id" : "48956356:73401284" }
-    .
-    .
-    { "location" : { "latitude" : 20, "longitude" : -10 },
-      "name" : "Name20--10",
-      "_id" : "48956356:75891652" }
-    { "location" : { "latitude" : 10, "longitude" : 20 },
-      "name" : "Name10-20",
-      "_id" : "48956356:74843076" }
-    ...more results...
+    
+    arangod> db.ids.ensureUniqueSkiplist("name.first", "name.last");
+    { "id" : "41236104/43362549", "unique" : true, "type" : "skiplist", "fields" : ["name.first", "name.last"], "isNewlyCreated" : true }
+    
+    arangod> db.ids.save({ "name" : { "first" : "hans", "last": "hansen" }});
+    { "_id" : "41236104/43755765", "_rev" : 43755765, "_key" : "43755765" }
+    arangod> db.ids.save({ "name" : { "first" : "jens", "last": "jensen" }});
+    { "_id" : "41236104/43821301", "_rev" : 43821301, "_key" : "43821301" }
+    arangod> db.ids.save({ "name" : { "first" : "hans", "last": "jensen" }});
+    { "_id" : "41236104/43886837", "_rev" : 43886837, "_key" : "43886837" }
+    
+    arangod> db.ids.save({ "name" : { "first" : "hans", "last": "hansen" }});
+    JavaScript exception in file '(arango)' at 1,8: [ArangoError 1210: cannot save document: unique constraint violated]
+    !db.ids.save({"name" : {"first" : "hans", "last": "hansen" }});
+    !       ^
+    stacktrace: [ArangoError 1210: cannot save document: unique constraint violated]
+        at (arango):1:8
  
 
 
 
 <a name="1IndexSkiplistShellEnsureSkiplist"></a>
-<hr>
+ XMLMISSING ensureSkiplist( XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ...,  XMLMISSING fieldn XMLMISSING ) XMLMISSING 
 
-<tt><b>ensureSkiplist(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
-
- Creates a multi skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
+Creates a multi skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
 
 In case that the index was successfully created, the index identifier is returned.
 
-    arango> db.geo2.drop();
-    true
+    arangod> db.names.ensureSkiplist("first");
+    { "id" : "41349252/42725508", "unique" : false, "type" : "skiplist", "fields" : ["first"], "isNewlyCreated" : true }
     
-    arango> db.geo2.ensureGeoIndex("location.latitude", "location.longitude");
-    23735273
-    
-    arango> for (i = -90;  i <= 90;  i += 10) 
-    .......>   for (j = -180; j <= 180; j += 10)
-    .......>     db.geo2.save({ name : "Name" + i + "-" + j,
-    .......>                    location: { latitude : i,
-    .......>                                longitude : j } });
-    
-    arango> db.geo2.near(0,0);
-    { "location" : { "latitude" : 0, "longitude" : 0 },
-      "name" : "Name0-0", 
-      "_id" : "48956356:73466820" }
-    { "location" : { "latitude" : 0, "longitude" : -10 },
-      "name" : "Name0--10",
-      "_id" : "48956356:73401284" }
-    .
-    .
-    { "location" : { "latitude" : 20, "longitude" : -10 },
-      "name" : "Name20--10",
-      "_id" : "48956356:75891652" }
-    { "location" : { "latitude" : 10, "longitude" : 20 },
-      "name" : "Name10-20",
-      "_id" : "48956356:74843076" }
-    ...more results...
+    arangod> db.names.save({ "first" : "Tim" });
+    { "_id" : "41349252/42856580", "_rev" : 42856580 }
+    arangod> db.names.save({ "first" : "Tom" });
+    { "_id" : "41349252/42922116", "_rev" : 42922116 }
+    arangod> db.names.save({ "first" : "John" });
+    { "_id" : "41349252/42987652", "_rev" : 42987652 }
+    arangod> db.names.save({ "first" : "Tim" });
+    { "_id" : "41349252/43053188", "_rev" : 43053188 }
+    arangod> db.names.save({ "first" : "Tom" });
+    { "_id" : "41349252/43118724", "_rev" : 43118724 }
  
 
  

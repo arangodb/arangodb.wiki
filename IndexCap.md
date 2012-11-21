@@ -2,16 +2,12 @@
 
 This is an introduction to ArangoDB's size restrictions aka cap for collections.
 
-<hr>
-
 <ul><li><a href="IndexCap">Cap Constraint</a> <ul><li><a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint</a>  </li><li><a href="IndexCap#wiki-1IndexCapShell">Accessing Cap Constraints from the Shell</a> <ul><li><a href="IndexCap#wiki-1IndexCapShellEnsureCapConstraint">collection.ensureCapConstraint</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1IndexCapIntro"></a>
 
@@ -24,19 +20,15 @@ It is possible to restrict the size of collection. If you add a document and the
 ## Accessing Cap Constraints from the Shell
 
 <a name="1IndexCapShellEnsureCapConstraint"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .ensureCapConstraint( XMLMISSING size XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.ensureCapConstraint(<em>size</em>)</b></tt><hr>
-
- Creates a size restriction aka cap for the collection of <em>size</em>. If the restriction is in place and the (<em>size</em> plus one) document is added to the collection, then the least recently created or updated document is removed.
+Creates a size restriction aka cap for the collection of  XMLMISSING size XMLMISSING . If the restriction is in place and the ( XMLMISSING size XMLMISSING  plus one) document is added to the collection, then the least recently created or updated document is removed.
 
 Note that at most one cap constraint is allowed per collection.
 
 Note that the collection should be empty. Otherwise the behavior is undefined, i. e., it is undefined which documents will be removed first.
 
 Note that this does not imply any restriction of the number of revisions of documents.
-
-<b>Examples</b>
 
 
 

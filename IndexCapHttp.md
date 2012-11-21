@@ -1,18 +1,15 @@
 # Accessing Cap Constraints via Http
 
-<hr>
-
 <ul><li><a href="IndexCapHttp">Accessing Cap Constraints via Http</a> <ul><li><a href="IndexCapHttp#wiki-1IndexCapHttpEnsureCapConstraint">POST /_api/index</a> </li></ul>
 </li></ul>
 
 
- <hr>
+  <a name="1IndexCapHttpEnsureCapConstraint"></a>
+ XMLMISSING POST /_api/index XMLMISSING creates a cap constraint XMLMISSING 
 
- <a name="1IndexCapHttpEnsureCapConstraint"></a>
-    <hr><em>POST /_api/index</em> (creates a cap constraint)<hr><br>  
- <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
+ XMLMISSING POST /_api/index?collection= XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
 
-Creates a cap constraint for the collection <em>collection-identifier</em>, if it does not already exist. Expects an object containing the index details.
+Creates a cap constraint for the collection  XMLMISSING collection-identifier XMLMISSING , if it does not already exist. Expects an object containing the index details.
 
 <ul><li><tt>type</tt>: must be equal to <tt>"cap"</tt>.</li></ul>
 
@@ -22,9 +19,7 @@ Creates a cap constraint for the collection <em>collection-identifier</em>, if i
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
-
-<b>Examples</b>
+If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
 
 
 

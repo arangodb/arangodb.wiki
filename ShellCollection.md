@@ -4,8 +4,6 @@ This is an introduction to ArangoDB's interface for collections and how handle c
 
 The most import call is the call to create a new collection, see <a href="ShellCollection#wiki-1ShellCollectionCreate">_create</a>.
 
-<hr>
-
 <ul><li><a href="ShellCollection">Handling Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionIntro">Collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionResource">Address of a Collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionShell">Working with Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionCollectionMethods">Collection Methods</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionDrop">collection.drop</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncate">collection.truncate</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionProperties">collection.properties</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionFigures">collection.figures</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionLoad">collection.load</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.unload</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.rename</a> </li></ul>
 </li><li><a href="ShellCollection#wiki-1ShellCollectionDatabaseMethods">Database Methods</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionRead">db._collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionCreate">db._create</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadAll">db._collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionReadShortCut">db.collection-name</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionDropDb">db._drop</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncateDb">db._truncate</a> </li></ul>
 </li></ul>
@@ -15,23 +13,21 @@ The most import call is the call to create a new collection, see <a href="ShellC
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1ShellCollectionIntro"></a>
 
 ## Collections
 
-<b>Collection</b>: A collection consists of documents. It is uniquely identified by it's collection identifier. It also has a unique name. 
+ XMLMISSING Collection XMLMISSING : A collection consists of documents. It is uniquely identified by it's collection identifier. It also has a unique name. 
 
 
 
-<b>Collection Identifier</b>: A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
+ XMLMISSING Collection Identifier XMLMISSING : A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
 
 
 
-<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
+ XMLMISSING Collection Name XMLMISSING : A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
 
 
 
@@ -41,13 +37,13 @@ The most import call is the call to create a new collection, see <a href="ShellC
 
 All collections in ArangoDB have an unique identifier. This collection identifier identifies a collection and is managed by ArangoDB. Each collection, in addition, has a unique name. This name is managed by the user. The interface allows you to access the collections as:
 
-<tt>db._collection(<em>collection-identifier</em>)</tt>
+<tt>db._collection( XMLMISSING collection-identifier XMLMISSING )</tt>
 
 or
 
-<tt>db._collection(<em>collection-name</em>)</tt>
+<tt>db._collection( XMLMISSING collection-name XMLMISSING )</tt>
 
-A collection is created by a <tt>db._create</tt> call, see <a href="ShellCollection#wiki-1ShellCollectionCreate">_create</a>.
+A collection is created by a  XMLMISSING db._create XMLMISSING  call, see <a href="ShellCollection#wiki-1ShellCollectionCreate">_create</a>.
 
 For example: Assume that the collection identifier is <tt>7254820</tt> and the name is <tt>demo</tt>, then the collection can be accessed as:
 
@@ -61,9 +57,9 @@ If no collection with such a name or identifier exists, then <tt>null</tt> is re
 
 There is a short-cut
 
-<tt>db.<em>collection-name</em></tt>
+<tt>db. XMLMISSING collection-name XMLMISSING </tt>
 
-This call will either return the collection named <em>collection-name</em> or create a new one with that name and a set of default properties.
+This call will either return the collection named  XMLMISSING collection-name XMLMISSING  or create a new one with that name and a set of default properties.
 
 <a name="1ShellCollectionShell"></a>
 
@@ -74,13 +70,9 @@ This call will either return the collection named <em>collection-name</em> or cr
 ### Collection Methods
 
 <a name="1ShellCollectionDrop"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .drop() XMLMISSING 
 
-<tt><b><em>collection</em>.drop()</b></tt><hr>
-
- Drops a <em>collection</em> and all its indexes.
-
-<b>Examples</b>
+Drops a  XMLMISSING collection XMLMISSING  and all its indexes.
 
 
 
@@ -96,13 +88,9 @@ Drops a collection:
 
 
 <a name="1ShellCollectionTruncate"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .truncate() XMLMISSING 
 
-<tt><b><em>collection</em>.truncate()</b></tt><hr>
-
- Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
-
-<b>Examples</b>
+Truncates a  XMLMISSING collection XMLMISSING , removing all documents but keeping all its indexes.
 
 
 
@@ -122,11 +110,9 @@ Truncates a collection:
 
 
 <a name="1ShellCollectionProperties"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .properties() XMLMISSING 
 
-<tt><b><em>collection</em>.properties()</b></tt><hr>
-
- Returns an object containing all collection properties.
+Returns an object containing all collection properties.
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -134,11 +120,9 @@ Truncates a collection:
 <ul><li><tt>journalSize</tt> : The size of the journal in bytes.</li></ul>
 
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .properties( XMLMISSING properties XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.properties(<em>properties</em>)</b></tt><hr>
-
- Changes the collection properties. <em>properties</em> must be a object with one or more of the following attribute(s):
+Changes the collection properties.  XMLMISSING properties XMLMISSING  must be a object with one or more of the following attribute(s):
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -147,8 +131,6 @@ Truncates a collection:
 
 
 Note that it is not possible to change the journal size after the journal or datafile has been created. Changing this parameter will only effect newly created journals. Also note that you cannot lower the journal size to less then size of the largest document already stored in the collection.
-
-<b>Examples</b>
 
 
 
@@ -167,16 +149,12 @@ Change a property
 
 
 <a name="1ShellCollectionFigures"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .figures() XMLMISSING 
 
-<tt><b><em>collection</em>.figures()</b></tt><hr>
-
- Returns an object containing all collection figures.
+Returns an object containing all collection figures.
 
 <ul><li><tt>alive.count</tt>: The number of living documents.</li><li><tt>alive.size</tt>: The total size in bytes used by all living documents.</li><li><tt>dead.count</tt>: The number of dead documents.</li><li><tt>dead.size</tt>: The total size in bytes used by all dead documents.</li><li><tt>dead.deletion</tt>: The total number of deletion markers.</li><li><tt>datafiles.count</tt>: The number of active datafiles.</li><li><tt>datafiles.fileSize</tt>: The total filesize of the active datafiles.</li><li><tt>journals.count</tt>: The number of journal files.</li><li><tt>journals.fileSize</tt>: The total filesize of the journal files.</li></ul>
 
-
-<b>Examples</b>
 
 
 
@@ -187,13 +165,9 @@ Change a property
 
 
 <a name="1ShellCollectionLoad"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .load() XMLMISSING 
 
-<tt><b><em>collection</em>.load()</b></tt><hr>
-
- Loads a collection into memory.
-
-<b>Examples</b>
+Loads a collection into memory.
 
 
 
@@ -207,13 +181,9 @@ Change a property
 
 
 <a name="1ShellCollectionUnload"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .unload() XMLMISSING 
 
-<tt><b><em>collection</em>.unload()</b></tt><hr>
-
- Starts unloading a collection from memory. Note that unloading is deferred until all query have finished.
-
-<b>Examples</b>
+Starts unloading a collection from memory. Note that unloading is deferred until all query have finished.
 
 
 
@@ -227,15 +197,11 @@ Change a property
 
 
 <a name="1ShellCollectionRename"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .rename( XMLMISSING new-name XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.rename(<em>new-name</em>)</b></tt><hr>
-
- Renames a collection using the <em>new-name</em>. The <em>new-name</em> must not already be used for a different collection. <em>new-name</em> must also be a valid collection name. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
+Renames a collection using the  XMLMISSING new-name XMLMISSING . The  XMLMISSING new-name XMLMISSING  must not already be used for a different collection.  XMLMISSING new-name XMLMISSING  must also be a valid collection name. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
 
 If renaming fails for any reason, an error is thrown.
-
-<b>Examples</b>
 
 
 
@@ -253,19 +219,13 @@ If renaming fails for any reason, an error is thrown.
 ### Database Methods
 
 <a name="1ShellCollectionRead"></a>
-<hr>
+ XMLMISSING db._collection( XMLMISSING collection-identifier XMLMISSING ) XMLMISSING 
 
-<tt><b>db._collection(<em>collection-identifier</em>)</b></tt><hr>
+Returns the collection with the given identifier or null if no such collection exists.
 
- Returns the collection with the given identifier or null if no such collection exists.
+ XMLMISSING db._collection( XMLMISSING collection-name XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b>db._collection(<em>collection-name</em>)</b></tt><hr>
-
- Returns the collection with the given name or null if no such collection exists.
-
-<b>Examples</b>
+Returns the collection with the given name or null if no such collection exists.
 
 
 
@@ -290,20 +250,16 @@ Unknown collection:
 
 
 <a name="1ShellCollectionCreate"></a>
-<hr>
+ XMLMISSING db._create( XMLMISSING collection-name XMLMISSING ) XMLMISSING 
 
-<tt><b>db._create(<em>collection-name</em>)</b></tt><hr>
+Creates a new collection named  XMLMISSING collection-name XMLMISSING . If the collection name already exists or if the name format is invalid, an error is thrown. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
 
- Creates a new collection named <em>collection-name</em>. If the collection name already exists or if the name format is invalid, an error is thrown. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
-
-The type of the collection is automatically determined by the object that <em>_create</em> is invoked with:<ul><li>if invoked on <tt>db</tt>, a document collection will be created</li><li>if invoked on <tt>edges</tt>, an edge collection will be created</li></ul>
+The type of the collection is automatically determined by the object that  XMLMISSING _create XMLMISSING  is invoked with:<ul><li>if invoked on <tt>db</tt>, a document collection will be created</li><li>if invoked on <tt>edges</tt>, an edge collection will be created</li></ul>
 
 
-<hr>
+ XMLMISSING db._create( XMLMISSING collection-name XMLMISSING ,  XMLMISSING properties XMLMISSING ) XMLMISSING 
 
-<tt><b>db._create(<em>collection-name</em>, <em>properties</em>)</b></tt><hr>
-
- <em>properties</em> must be an object, with the following attribues:
+ XMLMISSING properties XMLMISSING  must be an object, with the following attribues:
 
 <ul><li><tt>waitForSync</tt> (optional, default <tt>false</tt>): If <tt>true</tt> creating a document will only return after the data was synced to disk.</li></ul>
 
@@ -311,10 +267,8 @@ The type of the collection is automatically determined by the object that <em>_c
 <ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
-<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case  XMLMISSING collection-name XMLMISSING  should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
 
-
-<b>Examples</b>
 
 
 
@@ -337,13 +291,9 @@ With properties:
 
 
 <a name="1ShellCollectionReadAll"></a>
-<hr>
+ XMLMISSING db._collections() XMLMISSING 
 
-<tt><b>db._collections()</b></tt><hr>
-
- Returns all collections of the given database.
-
-<b>Examples</b>
+Returns all collections of the given database.
 
 
 
@@ -356,13 +306,9 @@ With properties:
 
 
 <a name="1ShellCollectionReadShortCut"></a>
-<hr>
+ XMLMISSING db. XMLMISSING collection-name XMLMISSING  XMLMISSING 
 
-<tt><b>db.<em>collection-name</em></b></tt><hr>
-
- Returns the collection with the given <em>collection-name</em>. If no such collection exists, create a collection named <em>collection-name</em> with the default properties.
-
-<b>Examples</b>
+Returns the collection with the given  XMLMISSING collection-name XMLMISSING . If no such collection exists, create a collection named  XMLMISSING collection-name XMLMISSING  with the default properties.
 
 
 
@@ -373,25 +319,17 @@ With properties:
 
 
 <a name="1ShellCollectionDropDb"></a>
-<hr>
+ XMLMISSING db._drop( XMLMISSING collection XMLMISSING ) XMLMISSING 
 
-<tt><b>db._drop(<em>collection</em>)</b></tt><hr>
+Drops a  XMLMISSING collection XMLMISSING  and all its indexes.
 
- Drops a <em>collection</em> and all its indexes.
+ XMLMISSING db._drop( XMLMISSING collection-identifier XMLMISSING ) XMLMISSING 
 
-<hr>
+Drops a collection identified by  XMLMISSING collection-identifier XMLMISSING  and all its indexes. No error is thrown if there is no such collection.
 
-<tt><b>db._drop(<em>collection-identifier</em>)</b></tt><hr>
+ XMLMISSING db._drop( XMLMISSING collection-name XMLMISSING ) XMLMISSING 
 
- Drops a collection identified by <em>collection-identifier</em> and all its indexes. No error is thrown if there is no such collection.
-
-<hr>
-
-<tt><b>db._drop(<em>collection-name</em>)</b></tt><hr>
-
- Drops a collection named <em>collection-name</em> and all its indexes. No error is thrown if there is no such collection.
-
-<b>Examples</b>
+Drops a collection named  XMLMISSING collection-name XMLMISSING  and all its indexes. No error is thrown if there is no such collection.
 
 
 
@@ -416,25 +354,17 @@ Drops a collection identified by name:
 
 
 <a name="1ShellCollectionTruncateDb"></a>
-<hr>
+ XMLMISSING db._truncate( XMLMISSING collection XMLMISSING ) XMLMISSING 
 
-<tt><b>db._truncate(<em>collection</em>)</b></tt><hr>
+Truncates a  XMLMISSING collection XMLMISSING , removing all documents but keeping all its indexes.
 
- Truncates a <em>collection</em>, removing all documents but keeping all its indexes.
+ XMLMISSING db._truncate( XMLMISSING collection-identifier XMLMISSING ) XMLMISSING 
 
-<hr>
+Truncates a collection identified by  XMLMISSING collection-identified XMLMISSING . No error is thrown if there is no such collection.
 
-<tt><b>db._truncate(<em>collection-identifier</em>)</b></tt><hr>
+ XMLMISSING db._truncate( XMLMISSING collection-name XMLMISSING ) XMLMISSING 
 
- Truncates a collection identified by <em>collection-identified</em>. No error is thrown if there is no such collection.
-
-<hr>
-
-<tt><b>db._truncate(<em>collection-name</em>)</b></tt><hr>
-
- Truncates a collection named <em>collection-name</em>. No error is thrown if there is no such collection.
-
-<b>Examples</b>
+Truncates a collection named  XMLMISSING collection-name XMLMISSING . No error is thrown if there is no such collection.
 
 
 

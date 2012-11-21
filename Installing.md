@@ -1,16 +1,12 @@
 # Installing ArangoDB
 
-<hr>
-
 <ul><li><a href="Installing">Installing ArangoDB</a> <ul><li><a href="Installing#wiki-1InstallingLinux">Linux</a>  </li><li><a href="Installing#wiki-1InstallingLinuxPackageManager">Using a Package Manager to install ArangoDB</a> <ul><li><a href="Installing#wiki-1InstallingCentOS">CentoOS</a> </li><li><a href="Installing#wiki-1InstallingDebian">Debian, Linux-Mint, and Ubuntu</a> </li><li><a href="Installing#wiki-1InstallingOpenSUSE">OpenSuSE</a> </li></ul>
 </li><li><a href="Installing#wiki-1InstallingMacOSX">Mac OS X</a> <ul><li><a href="Installing#wiki-1InstallingMacOSXHomebrew">Homebrew</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1InstallingLinux"></a>
 
@@ -95,7 +91,7 @@ In order to install arangodb:
 
 #### Gentoo
 
-Please use the  [portage](https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB)provided by @mgiken.
+Please use the [portage](https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB) provided by @mgiken.
 
 <a name="1InstallingOpenSUSE"></a>
 

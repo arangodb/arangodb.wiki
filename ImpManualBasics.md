@@ -2,15 +2,11 @@
 
 This manual describes the ArangoDB importer <tt>arangoimp</tt>, which can be used for bulk imports.
 
-<hr>
-
 <ul><li><a href="ImpManualBasics">ArangoDB Importer</a> <ul><li><a href="ImpManualBasics#wiki-1ImpManualBasicsJson">Importing JSON-encoded Data</a> </li><li><a href="ImpManualBasics#wiki-1ImpManualBasicsCsv">Importing TSV Data</a> </li></ul>
 </li></ul>
 
 
- <hr>
-
- The most convenient method to import a lot of data into ArangoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
+  The most convenient method to import a lot of data into ArangoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
 
 Let's assume you want to import user records into an existing collection named "users" on the server.
 
@@ -65,7 +61,7 @@ The command line to execute the import then is:
 
 <tt>arangoimp --file "data.csv" --type csv --collection "users"</tt>
 
-Note that the quote and separator characters can be adjusted via the <em>--quote</em> and <em>--separator</em> arguments when invoking arangoimp. It is also possible to change the end-of-line character from the default value of <tt>\\n</tt> to another value using the <em>--eol</em> argument.
+Note that the quote and separator characters can be adjusted via the  XMLMISSING --quote XMLMISSING  and  XMLMISSING --separator XMLMISSING  arguments when invoking arangoimp. It is also possible to change the end-of-line character from the default value of <tt>\\n</tt> to another value using the  XMLMISSING --eol XMLMISSING  argument.
 
 <a name="1ImpManualBasicsCsv"></a>
 
@@ -73,7 +69,7 @@ Note that the quote and separator characters can be adjusted via the <em>--quote
 
 You may also import tab-separated values (TSV) from a file. This format is very simple: every line in the file represents a data record. There is no quoting or escaping. That also means that the separator character (which defaults to the tabstop symbol) must not be used anywhere in the actual data. As with CSV, the first line in the TSV file must contain the attribute names, and all lines must have an identical number of values.
 
-If a different separator character or string should be used, it can be specified with the <em>--separator</em> argument. The end-of-line character can be adjusted using the <em>--eol</em> argument.
+If a different separator character or string should be used, it can be specified with the  XMLMISSING --separator XMLMISSING  argument. The end-of-line character can be adjusted using the  XMLMISSING --eol XMLMISSING  argument.
 
 An example command line to execute the TSV import is:
 

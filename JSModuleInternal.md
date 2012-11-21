@@ -12,35 +12,29 @@ The following functions are used internally.
 
 
 <a name="1JSModuleInternalExecute"></a>
-<hr>
+ XMLMISSING internal.execute( XMLMISSING script XMLMISSING ,  XMLMISSING sandbox XMLMISSING ,  XMLMISSING filename XMLMISSING ) XMLMISSING 
 
-<tt><b>internal.execute(<em>script</em>, <em>sandbox</em>, <em>filename</em>)</b></tt><hr>
+Executes the  XMLMISSING script XMLMISSING  with the  XMLMISSING sandbox XMLMISSING  as context. Global variables assigned inside the  XMLMISSING script XMLMISSING , will be visible in the  XMLMISSING sandbox XMLMISSING  object after execution. The  XMLMISSING filename XMLMISSING  is used for displaying error messages.
 
- Executes the <em>script</em> with the <em>sandbox</em> as context. Global variables assigned inside the <em>script</em>, will be visible in the <em>sandbox</em> object after execution. The <em>filename</em> is used for displaying error messages.
-
-If <em>sandbox</em> is undefined, then <tt>execute</tt> uses the current context. 
+If  XMLMISSING sandbox XMLMISSING  is undefined, then  XMLMISSING execute XMLMISSING  uses the current context. 
 
  <hr>
 
 
 
 <a name="1JSModuleInternalLoad"></a>
-<hr>
+ XMLMISSING internal.load( XMLMISSING filename XMLMISSING ) XMLMISSING 
 
-<tt><b>internal.load(<em>filename</em>)</b></tt><hr>
-
- Reads in a files and executes the contents in the current context. 
+Reads in a files and executes the contents in the current context. 
 
  <hr>
 
 
 
 <a name="1JSModuleInternalLog"></a>
-<hr>
+ XMLMISSING internal.log( XMLMISSING level XMLMISSING ,  XMLMISSING message XMLMISSING ) XMLMISSING 
 
-<tt><b>internal.log(<em>level</em>, <em>message</em>)</b></tt><hr>
-
- Logs the <em>message</em> at the given log <em>level</em>.
+Logs the  XMLMISSING message XMLMISSING  at the given log  XMLMISSING level XMLMISSING .
 
 Valid log-level are:
 
@@ -52,21 +46,17 @@ Valid log-level are:
 
 
 <a name="1JSModuleInternalLogLevel"></a>
-<hr>
+ XMLMISSING internal.logLevel() XMLMISSING 
 
-<tt><b>internal.logLevel()</b></tt><hr>
-
- Returns the current log-level as string.
+Returns the current log-level as string.
 
     arango> logLevel();
     "info"
 
 
-<hr>
+ XMLMISSING internal.logLevel( XMLMISSING level XMLMISSING ) XMLMISSING 
 
-<tt><b>internal.logLevel(<em>level</em>)</b></tt><hr>
-
- Changes the current log-level. Valid log-level are:
+Changes the current log-level. Valid log-level are:
 
 <ul><li>fatal</li><li>error</li><li>warning</li><li>info</li><li>debug</li><li>trace</li></ul>
 
@@ -80,11 +70,9 @@ Valid log-level are:
 
 
 <a name="1JSModuleInternalOutput"></a>
-<hr>
+ XMLMISSING internal.output( XMLMISSING string1 XMLMISSING ,  XMLMISSING string2 XMLMISSING ,  XMLMISSING string3 XMLMISSING , ...) XMLMISSING 
 
-<tt><b>internal.output(<em>string1</em>, <em>string2</em>, <em>string3</em>, ...)</b></tt><hr>
-
- Outputs the arguments to standard output.
+Outputs the arguments to standard output.
 
     arango> output("Hallo", " ", "World", "\\n");
     Hallo World
@@ -95,11 +83,9 @@ Valid log-level are:
 
 
 <a name="1JSModuleInternalProcessStat"></a>
-<hr>
+ XMLMISSING internal.processStat() XMLMISSING 
 
-<tt><b>internal.processStat()</b></tt><hr>
-
- Returns information about the current process:
+Returns information about the current process:
 
 <ul><li>minorPageFaults: The number of minor faults the process has made which have not required loading a memory page from disk.</li></ul>
 
@@ -137,33 +123,27 @@ Valid log-level are:
 
 
 <a name="1JSModuleInternalRead"></a>
-<hr>
+ XMLMISSING internal.read( XMLMISSING filename XMLMISSING ) XMLMISSING 
 
-<tt><b>internal.read(<em>filename</em>)</b></tt><hr>
-
- Reads in a file and returns the content as string. 
+Reads in a file and returns the content as string. 
 
  <hr>
 
 
 
 <a name="1JSModuleInternalSPrintF"></a>
-<hr>
+ XMLMISSING internal.sprintf( XMLMISSING format XMLMISSING ,  XMLMISSING argument1 XMLMISSING , ...) XMLMISSING 
 
-<tt><b>internal.sprintf(<em>format</em>, <em>argument1</em>, ...)</b></tt><hr>
-
- Formats the arguments according to the format string <em>format</em>. 
+Formats the arguments according to the format string  XMLMISSING format XMLMISSING . 
 
  <hr>
 
 
 
 <a name="1JSModuleInternalTime"></a>
-<hr>
+ XMLMISSING internal.time() XMLMISSING 
 
-<tt><b>internal.time()</b></tt><hr>
-
- Returns the current time in seconds.
+Returns the current time in seconds.
 
     arango> time();
     1320574890.733971

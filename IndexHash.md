@@ -2,16 +2,12 @@
 
 This is an introduction to ArangoDB's hash indexes.
 
-<hr>
-
 <ul><li><a href="IndexHash">Hash Indexes</a> <ul><li><a href="IndexHash#wiki-1IndexHashIntro">Hash Indexes</a>  </li><li><a href="IndexHash#wiki-1IndexHashShell">Accessing Hash Indexes from the Shell</a> <ul><li><a href="IndexHash#wiki-1IndexHashShellEnsureUniqueConstraint">collection.ensureUniqueConstraint</a> </li><li><a href="IndexHash#wiki-1IndexHashShellEnsureHashIndex">collection.ensureHashIndex</a> </li></ul>
 </li></ul>
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1IndexHashIntro"></a>
 
@@ -24,19 +20,15 @@ It is possible to define a hash index on one or more attributes (or paths) of a 
 ## Accessing Hash Indexes from the Shell
 
 <a name="1IndexHashShellEnsureUniqueConstraint"></a>
-<hr>
+ XMLMISSING ensureUniqueConstraint( XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ...,  XMLMISSING fieldn XMLMISSING ) XMLMISSING 
 
-<tt><b>ensureUniqueConstraint(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
-
- Creates a unique hash index on all documents using <em>field1</em>, <em>field2</em>, ... as attribute paths. At least one attribute path must be given.
+Creates a unique hash index on all documents using  XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ... as attribute paths. At least one attribute path must be given.
 
 When a unique constraint is in effect for a collection, then all documents which contain the given attributes must differ in the attribute values. Creating a new document or updating a document will fail, if the uniqueness is violated. If any attribute value is null for a document, this document is ignored by the index.
 
 Note that non-existing attribute paths in a document are treat as if the value were <tt>null</tt>.
 
 In case that the index was successfully created, the index identifier is returned.
-
-<b>Examples</b>
 
 
 
@@ -63,17 +55,13 @@ In case that the index was successfully created, the index identifier is returne
 
 
 <a name="1IndexHashShellEnsureHashIndex"></a>
-<hr>
+ XMLMISSING ensureHashIndex( XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ...,  XMLMISSING fieldn XMLMISSING ) XMLMISSING 
 
-<tt><b>ensureHashIndex(<em>field1</em>, <em>field2</em>, ..., <em>fieldn</em>)</b></tt><hr>
-
- Creates a unique hash index on all documents using <em>field1</em>, <em>field2</em>, ... as attribute paths. At least one attribute path must be given.
+Creates a unique hash index on all documents using  XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ... as attribute paths. At least one attribute path must be given.
 
 Note that non-existing attribute paths in a document are treat as if the value were <tt>null</tt>.
 
 In case that the index was successfully created, the index identifier is returned.
-
-<b>Examples</b>
 
 
 

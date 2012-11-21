@@ -2,19 +2,16 @@
 
 If a suitable skip-list index exists, then <a href="HttpSimple#wiki-1HttpSimpleRange">/_api/simple/range</a> will use this index to execute a range query.
 
-<hr>
-
 <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a> </li><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">POST /_api/simple/range</a> </li></ul>
 </li></ul>
 
 
- <hr>
+  <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
+ XMLMISSING POST /_api/index XMLMISSING creates a hash index XMLMISSING 
 
- <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
-    <hr><em>POST /_api/index</em> (creates a hash index)<hr><br>  
- <tt><b>POST /_api/index?collection=<em>collection-identifier</em></b></tt>
+ XMLMISSING POST /_api/index?collection= XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
 
-Creates a skip-list index for the collection <em>collection-identifier</em>, if it does not already exist. The call expects an object containing the index details.
+Creates a skip-list index for the collection  XMLMISSING collection-identifier XMLMISSING , if it does not already exist. The call expects an object containing the index details.
 
 <ul><li><tt>type</tt>: must be equal to <tt>"skiplist"</tt>.</li></ul>
 
@@ -27,11 +24,9 @@ Creates a skip-list index for the collection <em>collection-identifier</em>, if 
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
 
 If the collection already contains documents and you try to create a unique skip-list index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
-
-<b>Examples</b>
 
 
 
@@ -60,13 +55,9 @@ Creating a skiplist:
 
 
 <a name="1IndexSkiplistHttpRange"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/range XMLMISSING executes simple range query XMLMISSING 
 
-<em>PUT /_api/simple/range</em> (executes simple range query)<hr>
-
-
-
-<b>PUT /_api/simple/range</b>
+ XMLMISSING PUT /_api/simple/range XMLMISSING 
 
 This will find all documents within a given range. You must declare a skip-list index on the attribute in order to be able to use a range query.
 
@@ -94,8 +85,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 
 Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
-
-<b>Examples</b>
 
 
 

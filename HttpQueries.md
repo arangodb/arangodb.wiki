@@ -5,13 +5,9 @@ ArangoDB has an Http interface to syntactically validate AQL queries. Furthermor
 Both functionalities do not actually execute the supplied AQL query, but only inspect it and return meta information about it.
 
 <a name="1HttpExplainPost"></a>
-<hr>
+ XMLMISSING POST /_api/explain XMLMISSING explains a query XMLMISSING 
 
-<em>POST /_api/explain</em> (explains a query)<hr>
-
-
-
-<b>POST /_api/explain</b>
+ XMLMISSING POST /_api/explain XMLMISSING 
 
 To explain how an AQL query would be executed on the server, the query string can be sent to the server via an HTTP POST request. The server will then validate the query and create an execution plan for it, but will not execute it.
 
@@ -22,8 +18,6 @@ The query string needs to be passed in the attribute <tt>query</tt> of a JSON ob
 If the query is valid, the server will respond with <tt>HTTP 200</tt> and return a list of the individual query execution steps in the <tt>"plan"</tt> attribute of the response.
 
 The server will respond with <tt>HTTP 400</tt> in case of a malformed request, or if the query contains a parse error. The body of the response will contain the error details embedded in a JSON object. Omitting bind variables if the query references any will result also result in an <tt>HTTP 400</tt> error.
-
-<b>Examples</b>
 
 
 
@@ -138,13 +132,9 @@ Please note that the structure of the explain result data might change in future
 
 
 <a name="1HttpQueryPost"></a>
-<hr>
+ XMLMISSING POST /_api/query XMLMISSING parses a query XMLMISSING 
 
-<em>POST /_api/query</em> (parses a query)<hr>
-
-
-
-<b>POST /_api/query</b>
+ XMLMISSING POST /_api/query XMLMISSING 
 
 To validate a query string without executing it, the query string can be passed to the server via an HTTP POST request.
 
@@ -153,8 +143,6 @@ These query string needs to be passed in the attribute <tt>query</tt> of a JSON 
 If the query is valid, the server will respond with <tt>HTTP 200</tt> and return the names of the bind parameters it found in the query (if any) in the <tt>"bindVars"</tt> attribute of the response.
 
 The server will respond with <tt>HTTP 400</tt> in case of a malformed request, or if the query contains a parse error. The body of the response will contain the error details embedded in a JSON object.
-
-<b>Examples</b>
 
 
 

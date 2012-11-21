@@ -2,8 +2,6 @@
 
 This is an introduction to ArangoDB's Http interface for collections.
 
-<hr>
-
 <ul><li><a href="HttpCollection">HTTP Interface for Collections</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionHttp">Working with Collections using HTTP</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionConstructor">Creating and Deleting Collections</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionCreate">POST /_api/collection</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionDelete">DELETE /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionTruncate">PUT /_api/collection/collection-identifier/truncate</a> </li></ul>
 </li><li><a href="HttpCollection#wiki-1HttpCollectionReading">Getting Information about a Collection</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/count</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier/figures</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-identifier</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a> </li></ul>
 </li><li><a href="HttpCollection#wiki-1HttpCollectionChanging">Modifying a Collection</a> <ul><li><a href="HttpCollection#wiki-1HttpCollectionLoad">PUT /_api/collection/collection-identifier/load</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionUnload">PUT /_api/collection/collection-identifier/unload</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionProperties">PUT /_api/collection/collection-identifier/properties</a> </li><li><a href="HttpCollection#wiki-1HttpCollectionRename">PUT /_api/collection/collection-identifier/rename</a> </li></ul>
@@ -14,23 +12,21 @@ This is an introduction to ArangoDB's Http interface for collections.
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1HttpCollectionIntro"></a>
 
 ## Collections
 
-<b>Collection</b>: A collection consists of documents. It is uniquely identified by it's collection identifier. It also has a unique name. 
+ XMLMISSING Collection XMLMISSING : A collection consists of documents. It is uniquely identified by it's collection identifier. It also has a unique name. 
 
 
 
-<b>Collection Identifier</b>: A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
+ XMLMISSING Collection Identifier XMLMISSING : A collection identifier identifies a collection in a database. It is an integer and is unique within the database. 
 
 
 
-<b>Collection Name</b>: A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
+ XMLMISSING Collection Name XMLMISSING : A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
 
 
 
@@ -42,7 +38,7 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 All collections in ArangoDB have an unique identifier. This collection identifier identifies a collection and is managed by ArangoDB. All collections are found under the URI
 
-<tt>[http://](http://)<em>server</em>:<em>port</em>/_api/collection/<em>collection-identifier</em></tt>
+<tt>[http://server:port/_api/collection/collection-identifier](http://server:port/_api/collection/collection-identifier)</tt>
 
 For example: Assume that the collection identifier is <tt>7254820</tt>, then the URL of that collection is:
 
@@ -57,13 +53,9 @@ For example: Assume that the collection identifier is <tt>7254820</tt>, then the
 ### Creating and Deleting Collections
 
 <a name="1HttpCollectionCreate"></a>
-<hr>
+ XMLMISSING POST /_api/collection XMLMISSING creates a collection XMLMISSING 
 
-<em>POST /_api/collection</em> (creates a collection)<hr>
-
-
-
-<b>POST /_api/collection</b>
+ XMLMISSING POST /_api/collection XMLMISSING 
 
 Creates an new collection with a given name. The request must contain an object with the following attributes.
 
@@ -76,14 +68,12 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>journalSize</tt> (optional, default is a <a href="CommandLine#wiki-1CommandLineArango">configuration parameter</a>): The maximal size of a journal or datafile. Note that this also limits the maximal size of a single object. Must be at least 1MB.</li></ul>
 
 
-<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case <em>collection-name</em> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case  XMLMISSING collection-name XMLMISSING  should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
 
 
-<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for <em>type</em> are valid:<ul><li><tt>2</tt>: document collections</li><li><tt>3</tt>: edge collection</li></ul>
+<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for  XMLMISSING type XMLMISSING  are valid:<ul><li><tt>2</tt>: document collections</li><li><tt>3</tt>: edge collection</li></ul>
 </li></ul>
 
-
-<b>Examples</b>
 
 
 
@@ -125,10 +115,11 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 <a name="1HttpCollectionDelete"></a>
-    <hr><em>DELETE /_api/collection</em> (deletes a collection)<hr><br>  
- <tt><b>DELETE /_api/collection/<em>collection-identifier</em></b></tt>
+ XMLMISSING DELETE /_api/collection XMLMISSING deletes a collection XMLMISSING 
 
-Deletes a collection identified by <em>collection-identified</em>.
+ XMLMISSING DELETE /_api/collection/ XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
+
+Deletes a collection identified by  XMLMISSING collection-identified XMLMISSING .
 
 If the collection was successfully deleted then, an object is returned with the following attributes:
 
@@ -138,11 +129,9 @@ If the collection was successfully deleted then, an object is returned with the 
 <ul><li><tt>id</tt>: The identifier of the deleted collection.</li></ul>
 
 
-If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  XMLMISSING collection-identifier XMLMISSING  is missing, then a <tt>HTTP 400</tt> is returned. If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
 
 It is possible to specify a name instead of an identifier.
-
-<b>Examples</b>
 
 
 
@@ -177,17 +166,11 @@ Using a name:
 
 
 <a name="1HttpCollectionTruncate"></a>
-<hr>
+ XMLMISSING PUT /_api/collection/.../truncate XMLMISSING truncates a collection XMLMISSING 
 
-<em>PUT /_api/collection/.../truncate</em> (truncates a collection)<hr>
-
-
-
-<b>PUT /_api/collection/<em>collection-identifier</em>/truncate</b>
+ XMLMISSING PUT /_api/collection/ XMLMISSING collection-identifier XMLMISSING /truncate XMLMISSING 
 
 Removes all documents from the collection, but leaves the indexes intact.
-
-<b>Examples</b>
 
 
 
@@ -212,13 +195,9 @@ Removes all documents from the collection, but leaves the indexes intact.
 ### Getting Information about a Collection
 
 <a name="1HttpCollectionRead"></a>
-<hr>
+ XMLMISSING GET /_api/collection XMLMISSING reads a collection XMLMISSING 
 
-<em>GET /_api/collection</em> (reads a collection)<hr>
-
-
-
-<b>GET /_api/collection/<em>collection-identifier</em></b>
+ XMLMISSING GET /_api/collection/ XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
 
 The result is an objects describing the collection with the following attributes:
 
@@ -238,11 +217,11 @@ Every other status indicates a corrupted collection.
 </li></ul>
 
 
-If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
 
 It is possible to specify a name instead of an identifier. In this case the response will contain a field "Location" which contains the correct location.
 
-<b>GET /_api/collection/<em>collection-identifier</em>/properties</b>
+ XMLMISSING GET /_api/collection/ XMLMISSING collection-identifier XMLMISSING /properties XMLMISSING 
 
 In addition to the above, the result will always contain the <tt>waitForSync</tt> and the <tt>journalSize</tt> properties. This is achieved by forcing a load of the underlying collection.
 
@@ -252,14 +231,14 @@ In addition to the above, the result will always contain the <tt>waitForSync</tt
 <ul><li><tt>journalSize</tt>: The maximal size of a journal / datafile.</li></ul>
 
 
-<b>GET /_api/collection/<em>collection-identifier</em>/count</b>
+ XMLMISSING GET /_api/collection/ XMLMISSING collection-identifier XMLMISSING /count XMLMISSING 
 
 In addition to the above, the result also contains the number of documents. Note that this will always load the collection into memory.
 
 <ul><li><tt>count</tt>: The number of documents inside the collection.</li></ul>
 
 
-<b>GET /_api/collection/<em>collection-identifier</em>/figures</b>
+ XMLMISSING GET /_api/collection/ XMLMISSING collection-identifier XMLMISSING /figures XMLMISSING 
 
 In addition to the above, the result also contains the number of documents and additional statistical information about the collection. Note that this will always load the collection into memory.
 
@@ -291,8 +270,6 @@ In addition to the above, the result also contains the number of documents and a
 
 
 Note: the filesizes of shapes and compactor files are not reported.
-
-<b>Examples</b>
 
 
 
@@ -392,17 +369,11 @@ Using an identifier and requesting the figures of the collection:
 
 
 <a name="1HttpCollectionReadAll"></a>
-<hr>
+ XMLMISSING GET /_api/collection XMLMISSING reads all collections XMLMISSING 
 
-<em>GET /_api/collection</em> (reads all collections)<hr>
-
-
-
-<b>GET /_api/collection</b>
+ XMLMISSING GET /_api/collection XMLMISSING 
 
 Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
-
-<b>Examples</b>
 
 
 
@@ -454,8 +425,9 @@ Return information about all collections:
 ### Modifying a Collection
 
 <a name="1HttpCollectionLoad"></a>
-    <hr><em>PUT /_api/collection/.../load</em> (loads a collection)<hr><br>  
- <tt><b>PUT /_api/collection/<em>collection-identifier</em>/load</b></tt>
+ XMLMISSING PUT /_api/collection/.../load XMLMISSING loads a collection XMLMISSING 
+
+ XMLMISSING PUT /_api/collection/ XMLMISSING collection-identifier XMLMISSING /load XMLMISSING 
 
 Loads a collection into memory. On success an object with the following
 
@@ -471,11 +443,9 @@ Loads a collection into memory. On success an object with the following
 <ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
 
 
-If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  XMLMISSING collection-identifier XMLMISSING  is missing, then a <tt>HTTP 400</tt> is returned. If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
 
 It is possible to specify a name instead of an identifier.
-
-<b>Examples</b>
 
 
 
@@ -497,8 +467,9 @@ It is possible to specify a name instead of an identifier.
 
 
 <a name="1HttpCollectionUnload"></a>
-    <hr><em>PUT /_api/collection/.../unload</em> (unloads a collection)<hr><br>  
- <tt><b>PUT /_api/collection/<em>collection-identifier</em>/unload</b></tt>
+ XMLMISSING PUT /_api/collection/.../unload XMLMISSING unloads a collection XMLMISSING 
+
+ XMLMISSING PUT /_api/collection/ XMLMISSING collection-identifier XMLMISSING /unload XMLMISSING 
 
 Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following
 
@@ -511,9 +482,7 @@ Removes a collection from memory. This call does not delete any documents. You c
 <ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
 
 
-If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is returned. If the <em>collection-identifier</em> is unknown, then a <tt>HTTP 404</tt> is returned.
-
-<b>Examples</b>
+If the  XMLMISSING collection-identifier XMLMISSING  is missing, then a <tt>HTTP 400</tt> is returned. If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -534,13 +503,9 @@ If the <em>collection-identifier</em> is missing, then a <tt>HTTP 400</tt> is re
 
 
 <a name="1HttpCollectionProperties"></a>
-<hr>
+ XMLMISSING PUT /_api/collection/.../properties XMLMISSING changes the properties of a collection XMLMISSING 
 
-<em>PUT /_api/collection/.../properties</em> (changes the properties of a collection)<hr>
-
-
-
-<b>PUT /_api/collection/<em>collection-identifier</em>/properties</b>
+ XMLMISSING PUT /_api/collection/ XMLMISSING collection-identifier XMLMISSING /properties XMLMISSING 
 
 Changes the properties of a collection. Expects an object with the attribute(s)
 
@@ -557,8 +522,6 @@ If returns an object with the attributes
 
 <ul><li><tt>waitForSync</tt>: The new value.</li></ul>
 
-
-<b>Examples</b>
 
 
 
@@ -582,13 +545,9 @@ If returns an object with the attributes
 
 
 <a name="1HttpCollectionRename"></a>
-<hr>
+ XMLMISSING PUT /_api/collection/.../rename XMLMISSING renames a collection XMLMISSING 
 
-<em>PUT /_api/collection/.../rename</em> (renames a collection)<hr>
-
-
-
-<b>PUT /_api/collection/<em>collection-identifier</em>/rename</b>
+ XMLMISSING PUT /_api/collection/ XMLMISSING collection-identifier XMLMISSING /rename XMLMISSING 
 
 Renames a collection. Expects an object with the attribute(s)
 
@@ -602,8 +561,6 @@ If returns an object with the attributes
 
 <ul><li><tt>name</tt>: The new name of the collection.</li></ul>
 
-
-<b>Examples</b>
 
 
 

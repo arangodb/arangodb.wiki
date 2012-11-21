@@ -14,8 +14,6 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 <tt>_from</tt> is the document handle of the linked vertex (incoming relation), <tt>_to</tt> is the document handle of the linked vertex (outgoing relation).
 
-<hr>
-
 <ul><li><a href="RestEdge">REST Interface for Edges</a> <ul><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge</a> </li><li><a href="RestEdge#wiki-1RestEdgeHttp">Working with Edges using REST</a> <ul><li><a href="RestEdge#wiki-1RestEdgeRead">GET /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeCreate">POST /_api/edge?collection=collection-identifier&from=from-handle&to=to-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /_api/edge/document-handle</a> </li><li><a href="RestEdge#wiki-1RestEdgeEdges">GET /_api/edges/collection-identifier?vertex=vertex-handle&directory=direction</a> </li></ul>
 
 
@@ -23,15 +21,13 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1RestEdgeIntro"></a>
 
 ## Documents, Identifiers, Handles
 
-<b>Edge</b>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
+ XMLMISSING Edge XMLMISSING : Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
 
 
 
@@ -41,11 +37,11 @@ Example:<ul><li>the edge collection stores the information that a company's rece
 
 All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. All documents are found under the URI
 
-<tt>[http://](http://)<em>server</em>:<em>port</em>/_api/document/<em>document-handle</em></tt>
+<tt>[http://server:port/_api/document/document-handle](http://server:port/_api/document/document-handle)</tt>
 
 For edges you can use the special address
 
-<tt>[http://](http://)<em>server</em>:<em>port</em>/_api/edge/<em>document-handle</em></tt>
+<tt>[http://server:port/_api/edge/document-handle](http://server:port/_api/edge/document-handle)</tt>
 
 For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the edge, is <tt>7254820/362549736</tt>, then the URL of that edge is:
 
@@ -56,32 +52,22 @@ For example: Assume that the document handle, which is stored in the <tt>_id</tt
 ## Working with Edges using REST
 
 <a name="1RestEdgeRead"></a>
- <hr>
+  XMLMISSING GET /_api/edge XMLMISSING reads an edge XMLMISSING 
 
-<em>GET /_api/edge</em> (reads an edge)<hr>
-
-
-
-<b>GET /_api/edge/<em>document-handle</em></b>
+ XMLMISSING GET /_api/edge/ XMLMISSING document-handle XMLMISSING  XMLMISSING 
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeCreate"></a>
- <hr>
+  XMLMISSING POST /_api/edge XMLMISSING creates an edge XMLMISSING 
 
-<em>POST /_api/edge</em> (creates an edge)<hr>
+ XMLMISSING POST /_api/edge?collection= XMLMISSING collection-identifier XMLMISSING &from= XMLMISSING from-handle XMLMISSING &to= XMLMISSING to-handle XMLMISSING  XMLMISSING 
 
-
-
-<b>POST /_api/edge?collection=<em>collection-identifier</em>&from=<em>from-handle</em>&to=<em>to-handle</em></b>
-
-Creates a new edge in the collection identified by the <em>collection-identifier</em>. A JSON representation of the document must be passed as the body of the POST request. The object handle of the start point must be passed in <em>from-handle</em>. The object handle of the end point must be passed in <em>to-handle</em>.
+Creates a new edge in the collection identified by the  XMLMISSING collection-identifier XMLMISSING . A JSON representation of the document must be passed as the body of the POST request. The object handle of the start point must be passed in  XMLMISSING from-handle XMLMISSING . The object handle of the end point must be passed in  XMLMISSING to-handle XMLMISSING .
 
 In all other respects the method works like <tt>POST /document</tt>, see <a href="RestDocument">REST Interface for Documents</a> for details.
 
 If you request such an edge, the returned document will also contain the attributes <tt>_from</tt> and <tt>_to</tt>.
-
-<b>Examples</b>
 
 
 
@@ -122,58 +108,40 @@ Read an edge:
 
 
 <a name="1RestEdgeUpdate"></a>
- <hr>
+  XMLMISSING PUT /_api/edge XMLMISSING updates an edge XMLMISSING 
 
-<em>PUT /_api/edge</em> (updates an edge)<hr>
-
-
-
-<b>PUT /_api/edge/<em>document-handle</em></b>
+ XMLMISSING PUT /_api/edge/ XMLMISSING document-handle XMLMISSING  XMLMISSING 
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeDelete"></a>
- <hr>
+  XMLMISSING DELETE /_api/edge XMLMISSING deletes an edge XMLMISSING 
 
-<em>DELETE /_api/edge</em> (deletes an edge)<hr>
-
-
-
-<b>DELETE /_api/edge/<em>document-handle</em></b>
+ XMLMISSING DELETE /_api/edge/ XMLMISSING document-handle XMLMISSING  XMLMISSING 
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeHead"></a>
- <hr>
+  XMLMISSING GET /_api/edge XMLMISSING reads an edge header XMLMISSING 
 
-<em>GET /_api/edge</em> (reads an edge header)<hr>
-
-
-
-<b>HEAD /_api/edge/<em>document-handle</em></b>
+ XMLMISSING HEAD /_api/edge/ XMLMISSING document-handle XMLMISSING  XMLMISSING 
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeEdges"></a>
- <hr>
+  XMLMISSING GET /_api/edges XMLMISSING reads in- or outbound edges XMLMISSING 
 
-<em>GET /_api/edges</em> (reads in- or outbound edges)<hr>
+ XMLMISSING GET /_api/edges/ XMLMISSING collection-identifier XMLMISSING ?vertex= XMLMISSING vertex-handle XMLMISSING &direction=any XMLMISSING 
 
+Returns the list of edges starting or ending in the vertex identified by  XMLMISSING vertex-handle XMLMISSING .
 
+ XMLMISSING GET /_api/edges/ XMLMISSING collection-identifier XMLMISSING ?vertex= XMLMISSING vertex-handle XMLMISSING &direction=in XMLMISSING 
 
-<b>GET /_api/edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=any</b>
+Returns the list of edges ending in the vertex identified by  XMLMISSING vertex-handle XMLMISSING .
 
-Returns the list of edges starting or ending in the vertex identified by <em>vertex-handle</em>.
+ XMLMISSING GET /_api/edges/ XMLMISSING collection-identifier XMLMISSING ?vertex= XMLMISSING vertex-handle XMLMISSING &direction=out XMLMISSING 
 
-<b>GET /_api/edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=in</b>
-
-Returns the list of edges ending in the vertex identified by <em>vertex-handle</em>.
-
-<b>GET /_api/edges/<em>collection-identifier</em>?vertex=<em>vertex-handle</em>&direction=out</b>
-
-Returns the list of edges starting in the vertex identified by <em>vertex-handle</em>.
-
-<b>Examples</b>
+Returns the list of edges starting in the vertex identified by  XMLMISSING vertex-handle XMLMISSING .
 
 
 

@@ -1,7 +1,5 @@
 # Command-Line Options
 
-<hr>
-
 <ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoEndpoint">server.endpoint</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAuthentication">server.disable-authentication</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeepAliveTimeout">server.keep-alive-timeout</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeyFile">server.keyfile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoCaFile">server.cafile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslProtocol">server.ssl-protocol</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCacheMode">server.ssl-cache</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslOptions">server.ssl-options</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCipherList">server.ssl-cipher-list</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoForceSyncShapes">database.force-sync-shapes</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-compacted</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcFrequency">javascript.gc-frequency</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcInterval">javascript.gc-interval</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsV8Options">javascript.v8-options</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLogging">Command-Line Options for Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingGeneral">General Logging Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogFile">log.file</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSeverity">log.severity</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSyslog">log.syslog</a> </li></ul>
@@ -14,52 +12,38 @@
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1CommandLineGeneralOptions"></a>
 
 ## General Options
 
 <a name="1CommandLineHelp"></a>
-<hr>
+ XMLMISSING --help XMLMISSING 
 
-<tt><b>--help</b></tt><hr>
+ XMLMISSING -h XMLMISSING 
 
- <hr>
-
-<tt><b>-h</b></tt><hr>
-
- Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
+Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
 
 
 
 <a name="1CommandLineVersion"></a>
-<hr>
+ XMLMISSING --version XMLMISSING 
 
-<tt><b>--version</b></tt><hr>
+ XMLMISSING -v XMLMISSING 
 
- <hr>
-
-<tt><b>-v</b></tt><hr>
-
- Prints the version of the server and exits. 
+Prints the version of the server and exits. 
 
 
 
 <a name="1CommandLineConfiguration"></a>
-<hr>
+ XMLMISSING --configuration  XMLMISSING filename XMLMISSING  XMLMISSING 
 
-<tt><b>--configuration <em>filename</em></b></tt><hr>
+ XMLMISSING -c  XMLMISSING filename XMLMISSING  XMLMISSING 
 
- <hr>
+Specifies the name of the configuration file to use.
 
-<tt><b>-c <em>filename</em></b></tt><hr>
-
- Specifies the name of the configuration file to use.
-
-If this command is not passed to the server, then by default, the server will attempt to first locate a file named <tt>~/SERVER/SERVER.conf</tt> in the user's home directory, where <em>SERVER</em> is the name of the corresponding server.
+If this command is not passed to the server, then by default, the server will attempt to first locate a file named <tt>~/SERVER/SERVER.conf</tt> in the user's home directory, where  XMLMISSING SERVER XMLMISSING  is the name of the corresponding server.
 
 If no such file is found, the server will proceed to look for a file <tt>/etc/SERVER.conf</tt> in the system configuration directory. The default installation specifies the system configuration directory as /etc. Therefore, in case that no configuration file is found in the user's home directory, the server will proceed to look for a file named <tt>/etc/SERVER.conf</tt>.
 
@@ -98,18 +82,14 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
 
 
 <a name="1CommandLineDaemon"></a>
-<hr>
+ XMLMISSING --daemon XMLMISSING 
 
-<tt><b>--daemon</b></tt><hr>
-
- Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
+Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineSupervisor"></a>
-<hr>
+ XMLMISSING --supervisor XMLMISSING 
 
-<tt><b>--supervisor</b></tt><hr>
-
- Executes the server in supervisor mode. In the event that the server unexpectedly terminates due to an internal error, the supervisor will automatically restart the server. Setting this flag automatically implies that the server will run as a daemon. Note that, as with the daemon flag, this flag requires that the pid-file parameter will set.
+Executes the server in supervisor mode. In the event that the server unexpectedly terminates due to an internal error, the supervisor will automatically restart the server. Setting this flag automatically implies that the server will run as a daemon. Note that, as with the daemon flag, this flag requires that the pid-file parameter will set.
 
     > ./arangod --supervisor --pid-file /var/run/arangodb.pid /tmp/vocbase/
     2012-06-27T15:58:28Z [10133] INFO starting up in supervisor mode
@@ -132,33 +112,27 @@ When the database process terminates unexpectedly, the supervisor process will s
 
 
 <a name="1CommandLineUid"></a>
-<hr>
+ XMLMISSING --uid  XMLMISSING uid XMLMISSING  XMLMISSING 
 
-<tt><b>--uid <em>uid</em></b></tt><hr>
-
- The name (identity) of the user the server will run as. If this parameter is not specified, the server will not attempt to change its UID, so that the UID used by the server will be the same as the UID of the user who started the server. If this parameter is specified, then the server will change its UID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files). This is useful when the server must be started with raised privileges (in certain environments) but security considerations require that these privileges be dropped once the server has started work.
+The name (identity) of the user the server will run as. If this parameter is not specified, the server will not attempt to change its UID, so that the UID used by the server will be the same as the UID of the user who started the server. If this parameter is specified, then the server will change its UID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files). This is useful when the server must be started with raised privileges (in certain environments) but security considerations require that these privileges be dropped once the server has started work.
 
 Observe that this parameter cannot be used to bypass operating system security. In general, this parameter (and its corresponding relative gid) can lower privileges but not raise them. 
 
 
 
 <a name="1CommandLineGid"></a>
-<hr>
+ XMLMISSING --gid  XMLMISSING gid XMLMISSING  XMLMISSING 
 
-<tt><b>--gid <em>gid</em></b></tt><hr>
-
- The name (identity) of the group the server will run as. If this parameter is not specified, then the server will not attempt to change its GID, so that the GID the server runs as will be the primary group of the user who started the server. If this parameter is specified, then the server will change its GID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files).
+The name (identity) of the group the server will run as. If this parameter is not specified, then the server will not attempt to change its GID, so that the GID the server runs as will be the primary group of the user who started the server. If this parameter is specified, then the server will change its GID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files).
 
 This parameter is related to the parameter uid. 
 
 
 
 <a name="1CommandLinePidFile"></a>
-<hr>
+ XMLMISSING --pid-file  XMLMISSING filename XMLMISSING  XMLMISSING 
 
-<tt><b>--pid-file <em>filename</em></b></tt><hr>
-
- The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
+The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
 
 
 
@@ -167,16 +141,12 @@ This parameter is related to the parameter uid.
 ## Command-Line Options for the ArangoDB
 
 <a name="1CommandLineArangoEndpoint"></a>
-<hr>
+ XMLMISSING --server.endpoint  XMLMISSING endpoint XMLMISSING  XMLMISSING 
 
-<tt><b>--server.endpoint <em>endpoint</em></b></tt><hr>
-
- Specifies an <em>endpoint</em> for HTTP requests by clients. Endpoints have the following pattern:<ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li><li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li><li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li><li>ssl://[ipv6-address]:port - TCP/IP endpoint, using IPv6, SSL encryption</li><li>unix:///path/to/socket - Unix domain socket endpoint</li></ul>
+Specifies an  XMLMISSING endpoint XMLMISSING  for HTTP requests by clients. Endpoints have the following pattern:<ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li><li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li><li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li><li>ssl://[ipv6-address]:port - TCP/IP endpoint, using IPv6, SSL encryption</li><li>unix:///path/to/socket - Unix domain socket endpoint</li></ul>
 
 
 If a TCP/IP endpoint is specified without a port number, then the default port (8529) will be used. If multiple endpoints need to be used, the option can be repeated multiple times.
-
-<b>Examples</b>
 
 
 
@@ -193,33 +163,27 @@ Note that if you are using SSL-encrypted endpoints, you must also supply the pat
 
 
 <a name="1CommandLineArangoDisableAuthentication"></a>
-<hr>
+ XMLMISSING --server.disable-authentication  XMLMISSING value XMLMISSING  XMLMISSING 
 
-<tt><b>--server.disable-authentication <em>value</em></b></tt><hr>
-
- Setting <em>value</em> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+Setting  XMLMISSING value XMLMISSING  to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
 The default value is <tt>false</tt>. 
 
 
 
 <a name="1CommandLineArangoKeepAliveTimeout"></a>
-<hr>
+ XMLMISSING --server.keep-alive-timeout XMLMISSING 
 
-<tt><b>--server.keep-alive-timeout</b></tt><hr>
-
- Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
+Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
 
 
 
 <a name="1CommandLineArangoKeyFile"></a>
-<hr>
+ XMLMISSING --server.keyfile  XMLMISSING filename XMLMISSING  XMLMISSING 
 
-<tt><b>--server.keyfile <em>filename</em></b></tt><hr>
+If SSL encryption is used, this option must be used to specify the filename of the server private key. The file must be PEM formatted and contain both the certificate and the server's private key.
 
- If SSL encryption is used, this option must be used to specify the filename of the server private key. The file must be PEM formatted and contain both the certificate and the server's private key.
-
-The file specified by <em>filename</em> should have the following structure:
+The file specified by  XMLMISSING filename XMLMISSING  should have the following structure:
 
     -----BEGIN CERTIFICATE-----
     
@@ -261,51 +225,43 @@ Note: the --server.keyfile option must be set if the server is started with at l
 
 
 <a name="1CommandLineArangoCaFile"></a>
-<hr>
+ XMLMISSING --server.cafile  XMLMISSING filename XMLMISSING  XMLMISSING 
 
-<tt><b>--server.cafile <em>filename</em></b></tt><hr>
+This option can be used to specify a file with CA certificates that are sent to the client whenever the server requests a client certificate. If the file is specified, The server will only accept client requests with certificates issued by these CAs. Do not specify this option if you want clients to be able to connect without specific certificates.
 
- This option can be used to specify a file with CA certificates that are sent to the client whenever the server requests a client certificate. If the file is specified, The server will only accept client requests with certificates issued by these CAs. Do not specify this option if you want clients to be able to connect without specific certificates.
-
-The certificates in <em>filename</em> must be PEM formatted.
+The certificates in  XMLMISSING filename XMLMISSING  must be PEM formatted.
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
 
 
 <a name="1CommandLineArangoSslProtocol"></a>
-<hr>
+ XMLMISSING --server.ssl-protocol  XMLMISSING value XMLMISSING  XMLMISSING 
 
-<tt><b>--server.ssl-protocol <em>value</em></b></tt><hr>
-
- Use this option to specify the default encryption protocol to be used. The following variants are available:<ul><li>1: SSLv2</li><li>2: SSLv23</li><li>3: SSLv3</li><li>4: TLSv1</li></ul>
+Use this option to specify the default encryption protocol to be used. The following variants are available:<ul><li>1: SSLv2</li><li>2: SSLv23</li><li>3: SSLv3</li><li>4: TLSv1</li></ul>
 
 
-The default <em>value</em> is 4 (i.e. TLSv1).
+The default  XMLMISSING value XMLMISSING  is 4 (i.e. TLSv1).
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
 
 
 <a name="1CommandLineArangoSslCacheMode"></a>
-<hr>
+ XMLMISSING --server.ssl-cache  XMLMISSING value XMLMISSING  XMLMISSING 
 
-<tt><b>--server.ssl-cache <em>value</em></b></tt><hr>
+Set to true if SSL session caching should be used.
 
- Set to true if SSL session caching should be used.
-
-<em>value</em> has a default value of <tt>false</tt> (i.e. no caching).
+ XMLMISSING value XMLMISSING  has a default value of <tt>false</tt> (i.e. no caching).
 
 Note: this option is only relevant if at least one SSL endpoint is used, and only if the client supports sending the session id. 
 
 
 
 <a name="1CommandLineArangoSslOptions"></a>
-<hr>
+ XMLMISSING --server.ssl-options  XMLMISSING value XMLMISSING  XMLMISSING 
 
-<tt><b>--server.ssl-options <em>value</em></b></tt><hr>
-
- This option can be used to set various SSL-related options. Individual option values must be combined using bitwise OR.
+This option can be used to set various SSL-related options. Individual option values must be combined using bitwise OR.
 
 Which options are available on your platform is determined by the OpenSSL version you use. The list of options available on your platform might be retrieved by the following shell command:
 
@@ -327,13 +283,11 @@ Note: this option is only relevant if at least one SSL endpoint is used.
 
 
 <a name="1CommandLineArangoSslCipherList"></a>
-<hr>
+ XMLMISSING --server.ssl-cipher-list  XMLMISSING cipher-list XMLMISSING  XMLMISSING 
 
-<tt><b>--server.ssl-cipher-list <em>cipher-list</em></b></tt><hr>
+This option can be used to restrict the server to certain SSL ciphers only, and to define the relative usage preference of SSL ciphers.
 
- This option can be used to restrict the server to certain SSL ciphers only, and to define the relative usage preference of SSL ciphers.
-
-The format of <em>cipher-list</em> is documented in the OpenSSL documentation.
+The format of  XMLMISSING cipher-list XMLMISSING  is documented in the OpenSSL documentation.
 
 To check which ciphers are available on your platform, you may use the following shell command:
 
@@ -347,112 +301,87 @@ To check which ciphers are available on your platform, you may use the following
     ...
 
 
-The default value for <em>cipher-list</em> is "ALL".
+The default value for  XMLMISSING cipher-list XMLMISSING  is "ALL".
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
 
 
 <a name="1CommandLineArangoDisableAdminInterface"></a>
-<hr>
+ XMLMISSING --disable-admin-interface  XMLMISSING value XMLMISSING  XMLMISSING 
 
-<tt><b>--disable-admin-interface <em>value</em></b></tt><hr>
-
- If this option is specified and <em>value</em> is <tt>true</tt>, then the HTML administration interface at URL <tt>[http://server:port/](http://server:port/)</tt> will be disabled and cannot used by any user at all.
+If this option is specified and  XMLMISSING value XMLMISSING  is <tt>true</tt>, then the HTML administration interface at URL <tt>[http://server:port/](http://server:port/)</tt> will be disabled and cannot used by any user at all.
 
 <a name="1CommandLineArangoDirectory"></a>
-<hr>
+ XMLMISSING --database.directory  XMLMISSING directory XMLMISSING  XMLMISSING 
 
-<tt><b>--database.directory <em>directory</em></b></tt><hr>
+The directory containing the collections and data-files. Defaults to <tt>/var/lib/arango</tt>.
 
- The directory containing the collections and data-files. Defaults to <tt>/var/lib/arango</tt>.
+ XMLMISSING  XMLMISSING directory XMLMISSING  XMLMISSING 
 
-<hr>
-
-<tt><b><em>directory</em></b></tt><hr>
-
- When using the command line version, you can simply supply the database directory as argument.
-
-<b>Examples</b>
+When using the command line version, you can simply supply the database directory as argument.
 
 
 
-    > ./arangod /tmp/vocbase
-    2012-05-13T12:37:08Z [8145] INFO using built-in JavaScript startup files
-    2012-05-13T12:37:08Z [8145] INFO ArangoDB (version 1.x.y) is ready for business
-    2012-05-13T12:37:08Z [8145] INFO Have Fun!
+    > ./arangod --server.endpoint tcp://127.0.0.1:8529 --database.directory /tmp/vocbase
  
 
 
 
 <a name="1CommandLineArangoMaximalJournalSize"></a>
-<hr>
+ XMLMISSING --database.maximal-journal-size  XMLMISSING size XMLMISSING  XMLMISSING 
 
-<tt><b>--database.maximal-journal-size <em>size</em></b></tt><hr>
-
- Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
+Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
 
 The default is <tt>32MB</tt>. 
 
 
 
 <a name="1CommandLineArangoWaitForSync"></a>
-<hr>
+ XMLMISSING --database.wait-for-sync  XMLMISSING boolean XMLMISSING  XMLMISSING 
 
-<tt><b>--database.wait-for-sync <em>boolean</em></b></tt><hr>
-
- Default wait-for-sync value. Can be overwritten when creating a new collection.
+Default wait-for-sync value. Can be overwritten when creating a new collection.
 
 The default is <tt>false</tt>. 
 
 
 
 <a name="1CommandLineArangoForceSyncShapes"></a>
-<hr>
+ XMLMISSING --database.force-sync-shapes  XMLMISSING boolean XMLMISSING  XMLMISSING 
 
-<tt><b>--database.force-sync-shapes <em>boolean</em></b></tt><hr>
-
- Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regards of the value of waitForSync.
+Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regards of the value of waitForSync.
 
 The default is <tt>true</tt>. 
 
 
 
 <a name="1CommandLineArangoRemoveOnDrop"></a>
-<hr>
+ XMLMISSING --database.remove-on-drop  XMLMISSING flag XMLMISSING  XMLMISSING 
 
-<tt><b>--database.remove-on-drop <em>flag</em></b></tt><hr>
-
- If <tt>true</tt> and you drop a collection, then they directory and all associated datafiles will be removed from disk. If <tt>false</tt>, then they collection directory will be renamed to <tt>deleted-...</tt>, but remains on hard disk. To restore such a dropped collection, you can rename the directory back to <tt>collection-...</tt>, but you must also edit the file <tt>parameter.json</tt> inside the directory.
+If <tt>true</tt> and you drop a collection, then they directory and all associated datafiles will be removed from disk. If <tt>false</tt>, then they collection directory will be renamed to <tt>deleted-...</tt>, but remains on hard disk. To restore such a dropped collection, you can rename the directory back to <tt>collection-...</tt>, but you must also edit the file <tt>parameter.json</tt> inside the directory.
 
 The default is <tt>true</tt>. 
 
 
 
 <a name="1CommandLineArangoJsGcFrequency"></a>
-<hr>
+ XMLMISSING --javascript.gc-frequency  XMLMISSING frequency XMLMISSING  XMLMISSING 
 
-<tt><b>--javascript.gc-frequency <em>frequency</em></b></tt><hr>
-
- Specifies the frequency (in seconds) for the automatic garbage collection of JavaScript objects. This setting is useful to have the garbage collection still work in periods with no or little numbers of requests. 
+Specifies the frequency (in seconds) for the automatic garbage collection of JavaScript objects. This setting is useful to have the garbage collection still work in periods with no or little numbers of requests. 
 
 
 
 <a name="1CommandLineArangoJsGcInterval"></a>
-<hr>
+ XMLMISSING --javascript.gc-interval  XMLMISSING interval XMLMISSING  XMLMISSING 
 
-<tt><b>--javascript.gc-interval <em>interval</em></b></tt><hr>
-
- Specifies the interval (approximately in number of requests) that the garbage collection for JavaScript objects will be run in each thread. 
+Specifies the interval (approximately in number of requests) that the garbage collection for JavaScript objects will be run in each thread. 
 
 
 
 <a name="1CommandLineArangoJsV8Options"></a>
-<hr>
+ XMLMISSING --javascript.v8-options  XMLMISSING options XMLMISSING  XMLMISSING 
 
-<tt><b>--javascript.v8-options <em>options</em></b></tt><hr>
-
- Optional arguments to pass to the V8 Javascript engine. The V8 engine will run with default settings unless explicit options are specified using this option. The options passed will be forwarded to the V8 engine which will parse them on its own. Passing invalid options may result in an error being printed on stderr and the option being ignored.
+Optional arguments to pass to the V8 Javascript engine. The V8 engine will run with default settings unless explicit options are specified using this option. The options passed will be forwarded to the V8 engine which will parse them on its own. Passing invalid options may result in an error being printed on stderr and the option being ignored.
 
 Options need to be passed in one string, with V8 option names being prefixed with double dashes. Multiple options need to be separated by whitespace. To get a list of all available V8 options, you can use the value <tt>"&ndash;help"</tt> as follows: <pre>--javascript.v8-options "--help"
 </pre>
@@ -469,29 +398,23 @@ Names and features or usable options depend on the version of V8 being used, and
 ## Command-Line Options for Communication
 
 <a name="1CommandLineSchedulerThreads"></a>
-<hr>
+ XMLMISSING --scheduler.threads  XMLMISSING arg XMLMISSING  XMLMISSING 
 
-<tt><b>--scheduler.threads <em>arg</em></b></tt><hr>
-
- An integer argument which sets the number of threads to use in the IO scheduler. The default is 1. 
+An integer argument which sets the number of threads to use in the IO scheduler. The default is 1. 
 
 
 
 <a name="1CommandLineSchedulerBackend"></a>
-<hr>
+ XMLMISSING --scheduler.backend  XMLMISSING arg XMLMISSING  XMLMISSING 
 
-<tt><b>--scheduler.backend <em>arg</em></b></tt><hr>
-
- The I/O method used by the event handler. The default (if this option is not specified) is to try all recommended backends. This is platform specific. See libev for further details and the meaning of select, poll and epoll. 
+The I/O method used by the event handler. The default (if this option is not specified) is to try all recommended backends. This is platform specific. See libev for further details and the meaning of select, poll and epoll. 
 
 
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
-<hr>
+ XMLMISSING --show-io-backends XMLMISSING 
 
-<tt><b>--show-io-backends</b></tt><hr>
-
- If this option is specified, then the server will list available backends and exit. This option is useful only when used in conjunction with the option scheduler.backend. An integer is returned (which is platform dependent) which indicates available backends on your platform. See libev for further details and for the meaning of the integer returned. This describes the allowed integers for <tt>scheduler.backend</tt>, see <a href="CommandLine#wiki-1CommandLineScheduler">here</a> for details.
+If this option is specified, then the server will list available backends and exit. This option is useful only when used in conjunction with the option scheduler.backend. An integer is returned (which is platform dependent) which indicates available backends on your platform. See libev for further details and for the meaning of the integer returned. This describes the allowed integers for <tt>scheduler.backend</tt>, see <a href="CommandLine#wiki-1CommandLineScheduler">here</a> for details.
 
 <a name="1CommandLineLogging"></a>
 
@@ -504,22 +427,18 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 ### General Logging Options
 
 <a name="1CommandLineLoggingLogFile"></a>
-<hr>
+ XMLMISSING --log.file  XMLMISSING filename XMLMISSING  XMLMISSING 
 
-<tt><b>--log.file <em>filename</em></b></tt><hr>
-
- This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that if the file named by <em>filename</em> does not exist, it will be created. If the file cannot be created (e.g. due to missing file privileges), the server will refuse to start. If the specified file already exists, output is appended to that file.
+This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that if the file named by  XMLMISSING filename XMLMISSING  does not exist, it will be created. If the file cannot be created (e.g. due to missing file privileges), the server will refuse to start. If the specified file already exists, output is appended to that file.
 
 Use <tt>+</tt> to log to standard error. Use <tt>-</tt> to log to standard output. Use <tt>""</tt> to disable logging to file. 
 
 
 
 <a name="1CommandLineLoggingLogSeverity"></a>
-<hr>
+ XMLMISSING --log.severity  XMLMISSING severity XMLMISSING  XMLMISSING 
 
-<tt><b>--log.severity <em>severity</em></b></tt><hr>
-
- This parameter provides a set of standard log severities which can be used. The currently accepted <em>severities</em> are:
+This parameter provides a set of standard log severities which can be used. The currently accepted  XMLMISSING severities XMLMISSING  are:
 
 <ul><li>exception</li><li>technical</li><li>functional</li><li>development</li><li>human</li><li>all (human and non-human)</li><li>non-human (exception, technical, functional, and development)</li></ul>
 
@@ -529,13 +448,11 @@ The default is all.
 
 
 <a name="1CommandLineLoggingLogSyslog"></a>
-<hr>
+ XMLMISSING --log.syslog  XMLMISSING arg XMLMISSING  XMLMISSING 
 
-<tt><b>--log.syslog <em>arg</em></b></tt><hr>
+If this option is set, then in addition to output being directed to the standard output (or to a specified file, in the case that the command line log.file option was set), log output is also sent to the system logging facility. The  XMLMISSING arg XMLMISSING  is the system log facility to use. See syslog for further details.
 
- If this option is set, then in addition to output being directed to the standard output (or to a specified file, in the case that the command line log.file option was set), log output is also sent to the system logging facility. The <em>arg</em> is the system log facility to use. See syslog for further details.
-
-The value of <em>arg</em> depends on your syslog configuration. In general it will be <tt>user</tt>. Fatal messages are mapped to <tt>crit</tt>, so if <em>arg</em> is <tt>user</tt>, these messages will be logged as <tt>user.crit</tt>. Error messages are mapped to <tt>err</tt>. Warnings are mapped to <tt>warn</tt>. Info messages are mapped to <tt>notice</tt>. Debug messages are mapped to <tt>info</tt>. Trace messages are mapped to <tt>debug</tt>. 
+The value of  XMLMISSING arg XMLMISSING  depends on your syslog configuration. In general it will be <tt>user</tt>. Fatal messages are mapped to <tt>crit</tt>, so if  XMLMISSING arg XMLMISSING  is <tt>user</tt>, these messages will be logged as <tt>user.crit</tt>. Error messages are mapped to <tt>err</tt>. Warnings are mapped to <tt>warn</tt>. Info messages are mapped to <tt>notice</tt>. Debug messages are mapped to <tt>info</tt>. Trace messages are mapped to <tt>debug</tt>. 
 
 
 
@@ -544,15 +461,11 @@ The value of <em>arg</em> depends on your syslog configuration. In general it wi
 ### Human Readable Logging
 
 <a name="1CommandLineLoggingLogLevel"></a>
-<hr>
+ XMLMISSING --log.level  XMLMISSING level XMLMISSING  XMLMISSING 
 
-<tt><b>--log.level <em>level</em></b></tt><hr>
+ XMLMISSING --log  XMLMISSING level XMLMISSING  XMLMISSING 
 
- <hr>
-
-<tt><b>--log <em>level</em></b></tt><hr>
-
- Allows the user to choose the level of information which is logged by the server. The argument <em>level</em> is specified as a string and can be one of the values listed below. Note that, fatal errors, that is, errors which cause the server to terminate, are always logged irrespective of the log level assigned by the user. The variant <tt>log.level</tt> can be used in configuration files, the variant <tt>log</tt> for command line options.
+Allows the user to choose the level of information which is logged by the server. The argument  XMLMISSING level XMLMISSING  is specified as a string and can be one of the values listed below. Note that, fatal errors, that is, errors which cause the server to terminate, are always logged irrespective of the log level assigned by the user. The variant <tt>log.level</tt> can be used in configuration files, the variant <tt>log</tt> for command line options.
 
 <ul><li>fatal: Logs errors which cause the server to terminate.</li></ul>
 
@@ -607,29 +520,23 @@ Note that, setting the log level to trace will also result in all errors, warnin
 
 
 <a name="1CommandLineLoggingLogLineNumber"></a>
-<hr>
+ XMLMISSING --log.line-number XMLMISSING 
 
-<tt><b>--log.line-number</b></tt><hr>
-
- Normally, if an human readable fatal, error, warning or info message is logged, no information about the file and line number is provided. The file and line number is only logged for debug and trace message. This option can be use to always log these pieces of information. 
+Normally, if an human readable fatal, error, warning or info message is logged, no information about the file and line number is provided. The file and line number is only logged for debug and trace message. This option can be use to always log these pieces of information. 
 
 
 
 <a name="1CommandLineLoggingLogPrefix"></a>
-<hr>
+ XMLMISSING --log.prefix  XMLMISSING prefix XMLMISSING  XMLMISSING 
 
-<tt><b>--log.prefix <em>prefix</em></b></tt><hr>
-
- This option is used specify an prefix to logged text. 
+This option is used specify an prefix to logged text. 
 
 
 
 <a name="1CommandLineLoggingLogThread"></a>
-<hr>
+ XMLMISSING --log.thread XMLMISSING 
 
-<tt><b>--log.thread</b></tt><hr>
-
- Whenever log output is generated, the process ID is written as part of the log information. Setting this option appends the thread id of the calling thread to the process id. For example,
+Whenever log output is generated, the process ID is written as part of the log information. Setting this option appends the thread id of the calling thread to the process id. For example,
 
 <tt>2010-09-20T13:04:01Z [19355] INFO ready for business</tt>
 
@@ -642,11 +549,9 @@ when this command line option is set.
 
 
 <a name="1CommandLineLoggingLogFilter"></a>
-<hr>
+ XMLMISSING --log.filter  XMLMISSING arg XMLMISSING  XMLMISSING 
 
-<tt><b>--log.filter <em>arg</em></b></tt><hr>
-
- For debug and trace messages, only log those messages occurring in the file <em>arg</em>. 
+For debug and trace messages, only log those messages occurring in the file  XMLMISSING arg XMLMISSING . 
 
 
 
@@ -655,29 +560,23 @@ when this command line option is set.
 ### Maschine Readable Logging
 
 <a name="1CommandLineLoggingLogApplication"></a>
-<hr>
+ XMLMISSING --log.application  XMLMISSING name XMLMISSING  XMLMISSING 
 
-<tt><b>--log.application <em>name</em></b></tt><hr>
-
- Specifies the <em>name</em> of the application which should be logged if this item of information is to be logged. 
+Specifies the  XMLMISSING name XMLMISSING  of the application which should be logged if this item of information is to be logged. 
 
 
 
 <a name="1CommandLineLoggingLogFacility"></a>
-<hr>
+ XMLMISSING --log.facility  XMLMISSING name XMLMISSING  XMLMISSING 
 
-<tt><b>--log.facility <em>name</em></b></tt><hr>
-
- Specifies the name of the server instance which should be logged if this item of information is to be logged. 
+Specifies the name of the server instance which should be logged if this item of information is to be logged. 
 
 
 
 <a name="1CommandLineLoggingLogFormat"></a>
-<hr>
+ XMLMISSING --log.format  XMLMISSING format XMLMISSING  XMLMISSING 
 
-<tt><b>--log.format <em>format</em></b></tt><hr>
-
- If the log output is machine (or machine readable), then this parameter allows you to configure the format of the output. The following placeholders are available:
+If the log output is machine (or machine readable), then this parameter allows you to configure the format of the output. The following placeholders are available:
 
 <ul><li><tt>%A</tt> the application name</li><li><tt>%C</tt> the category which caused the output (e.g. FATAL, ERROR, WARNING etc.)</li><li><tt>%E</tt> extras</li><li><tt>%F</tt> facility</li><li><tt>%H</tt> the host name to log</li><li><tt>%K</tt> task</li><li><tt>%M</tt> message identifier</li><li><tt>%P</tt> peg</li><li><tt>%S</tt> severity</li><li><tt>%T</tt> date/time stamp</li><li><tt>%U</tt> measure unit</li><li><tt>%V</tt> measure value</li><li><tt>%Z</tt> date/time stamp in GMT (zulu)</li><li><tt>%f</tt> source code module</li><li><tt>%l</tt> source code line</li><li><tt>%m</tt> source code method</li><li><tt>%p</tt> pid</li><li><tt>%s</tt> pthread identifier</li><li><tt>%t</tt> tid</li><li><tt>%u</tt> user identifier</li><li><tt>%x</tt> the actual text</li></ul>
 
@@ -691,11 +590,9 @@ The default format is
 
 
 <a name="1CommandLineLoggingLogHostName"></a>
-<hr>
+ XMLMISSING --log.hostname  XMLMISSING name XMLMISSING  XMLMISSING 
 
-<tt><b>--log.hostname <em>name</em></b></tt><hr>
-
- Specifies the <em>name</em> of the operating environment (the "hostname") which should be logged if this item of information is to be logged. Note that there is no default hostname. 
+Specifies the  XMLMISSING name XMLMISSING  of the operating environment (the "hostname") which should be logged if this item of information is to be logged. Note that there is no default hostname. 
 
 
 
@@ -704,17 +601,13 @@ The default format is
 ## Command-Line Options for Random Numbers
 
 <a name="1CommandLineRandomGenerator"></a>
-<hr>
+ XMLMISSING --random.generator  XMLMISSING arg XMLMISSING  XMLMISSING 
 
-<tt><b>--random.generator <em>arg</em></b></tt><hr>
+The argument is an integer (1,2,3 or 4) which sets the manner in which random numbers are generated. The default method (3) is to use the a non-blocking random (or pseudorandom) number generator supplied by the operating system. Specifying an argument of 2, uses a blocking random (or pseudorandom) number generator. Specifying an argument 1 sets a pseudorandom number generator using an implication of the Mersenne Twister MT19937 algorithm. Algorithm 4 is a combination of the blocking random number generator and the Mersenne Twister.
 
- The argument is an integer (1,2,3 or 4) which sets the manner in which random numbers are generated. The default method (3) is to use the a non-blocking random (or pseudorandom) number generator supplied by the operating system. Specifying an argument of 2, uses a blocking random (or pseudorandom) number generator. Specifying an argument 1 sets a pseudorandom number generator using an implication of the Mersenne Twister MT19937 algorithm. Algorithm 4 is a combination of the blocking random number generator and the Mersenne Twister.
+ XMLMISSING --random.no-seed XMLMISSING 
 
-<hr>
-
-<tt><b>--random.no-seed</b></tt><hr>
-
- By default, the random generator is seeded. Setting this option causes the random number generator not to be seeded. (Seeding the random number generator only occurs if the generator is set to Mersenne, refer to random.generator for details.) 
+By default, the random generator is seeded. Setting this option causes the random number generator not to be seeded. (Seeding the random number generator only occurs if the generator is set to Mersenne, refer to random.generator for details.) 
 
  
 

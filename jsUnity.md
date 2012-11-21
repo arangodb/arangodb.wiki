@@ -20,7 +20,7 @@ Assume that you have a test file containing
     return jsunity.done();
 
 
-Then you can run the test suite using <tt>jsunity.runTest</tt>
+Then you can run the test suite using  XMLMISSING jsunity.runTest XMLMISSING 
 
     arango> ju.runTest("test.js");
     2012-01-28T19:10:23Z [10671] INFO Running aqlTestSuite
@@ -41,6 +41,6 @@ Assume that your file live in a directory called <tt>lib</tt>. Use
 
 <tt>node-jscoverage lib lib-cov</tt>
 
-to create a copy of the JavaScript files with coverage information. Start the ArangoDB with these files and use <tt>jsunity.runCoverage</tt> instead of <tt>jsunity.runTest</tt>. 
+to create a copy of the JavaScript files with coverage information. Start the ArangoDB with these files and use  XMLMISSING jsunity.runCoverage XMLMISSING  instead of  XMLMISSING jsunity.runTest XMLMISSING . 
 
 

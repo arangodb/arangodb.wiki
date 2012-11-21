@@ -19,21 +19,19 @@ The action module provides the infrastructure for defining HTTP actions.
 ## Basics
 
 <a name="1JSModuleActionsDefineHttp"></a>
-<hr>
+ XMLMISSING actions.defineHttp( XMLMISSING options XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.defineHttp(<em>options</em>)</b></tt><hr>
+Defines a new action. The  XMLMISSING options XMLMISSING  are as follows:
 
- Defines a new action. The <em>options</em> are as follows:
+ XMLMISSING options.url XMLMISSING 
 
-<em>options.url</em>
+The URL, which can be used to access the action. This path might contain slashes. Note that this action will also be called, if a url is given such that  XMLMISSING options.url XMLMISSING  is a prefix of the given url and no longer definition matches.
 
-The URL, which can be used to access the action. This path might contain slashes. Note that this action will also be called, if a url is given such that <em>options.url</em> is a prefix of the given url and no longer definition matches.
-
-<em>options.prefix</em>
+ XMLMISSING options.prefix XMLMISSING 
 
 If <tt>false</tt>, then only use the action for exact matches. The default is <tt>true</tt>.
 
-<em>options.context</em>
+ XMLMISSING options.context XMLMISSING 
 
 The context to which this actions belongs. Possible values are "admin", "monitoring", "api", and "user". All contexts apart from "user" are reserved for system actions and are database independent. All actions except "user" and "api" are executed in a different worker queue than the normal queue for clients. The "api" actions are used by the client api to communicate with the ArangoDB server. Both the "api" and "user" actions are using the same worker queue.
 
@@ -41,20 +39,20 @@ It is possible to specify a list of contexts, in case an actions belongs to more
 
 Note that the url for "user" actions is automatically prefixed with <tt>_action</tt>. This applies to all specified contexts. For example, if the context contains "admin" and "user" and the url is <tt>hallo</tt>, then the action is accessible under <tt>/_action/hallo</tt> - even for the admin context.
 
-<em>options.callback</em>(<em>request</em>, <em>response</em>)
+ XMLMISSING options.callback XMLMISSING ( XMLMISSING request XMLMISSING ,  XMLMISSING response XMLMISSING )
 
 The request argument contains a description of the request. A request parameter <tt>foo</tt> is accessible as <tt>request.parametrs.foo</tt>. A request header <tt>bar</tt> is accessible as <tt>request.headers.bar</tt>. Assume that the action is defined for the url <tt>/foo/bar</tt> and the request url is <tt>/foo/bar/hugo/egon</tt>. Then the suffix parts <tt>[ "hugon", "egon" ]</tt> are availible in <tt>request.suffix</tt>.
 
-The callback must define fill the <em>response</em>.
+The callback must define fill the  XMLMISSING response XMLMISSING .
 
-<ul><li><tt>&lt;em>response</em>.responseCode</tt>: the response code</li><li><tt>&lt;em>response</em>.contentType</tt>: the content type of the response</li><li><tt>&lt;em>response</em>.body</tt>: the body of the response</li></ul>
+<ul><li><tt> XMLMISSING response XMLMISSING .responseCode</tt>: the response code</li><li><tt> XMLMISSING response XMLMISSING .contentType</tt>: the content type of the response</li><li><tt> XMLMISSING response XMLMISSING .body</tt>: the body of the response</li></ul>
 
 
-You can use the functions <tt>ResultOk</tt> and <tt>ResultError</tt> to easily generate a response.
+You can use the functions  XMLMISSING ResultOk XMLMISSING  and  XMLMISSING ResultError XMLMISSING  to easily generate a response.
 
-<em>options.parameters</em>
+ XMLMISSING options.parameters XMLMISSING 
 
-Normally the parameters are passed to the callback as strings. You can use the <em>options</em>, to force a converstion of the parameter to
+Normally the parameters are passed to the callback as strings. You can use the  XMLMISSING options XMLMISSING , to force a converstion of the parameter to
 
 <ul><li><tt>"collection"</tt> </li><li><tt>"collection-identifier"</tt> </li><li><tt>"collection-name"</tt> </li><li><tt>"number"</tt> </li><li><tt>"string"</tt> </li></ul>
 
@@ -64,22 +62,18 @@ Normally the parameters are passed to the callback as strings. You can use the <
 
 
 <a name="1JSModuleActionsResultError"></a>
-<hr>
+ XMLMISSING actions.resultError( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING code XMLMISSING ,  XMLMISSING errorNum XMLMISSING ,  XMLMISSING errorMessage XMLMISSING ,  XMLMISSING headers XMLMISSING ,  XMLMISSING keyvals XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.resultError(<em>req</em>, <em>res</em>, <em>code</em>, <em>errorNum</em>, <em>errorMessage</em>, <em>headers</em>, <em>keyvals</em>)</b></tt><hr>
-
- The functions generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message <em>errorMessage</em>, <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing <em>code</em>, <tt>errorNum</tt> containing <em>errorNum</em>, and <tt>errorMessage</tt> containing the error message <em>errorMessage</em>. <em>keyvals</em> are mixed into the result. 
+The functions generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message  XMLMISSING errorMessage XMLMISSING , <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing  XMLMISSING code XMLMISSING , <tt>errorNum</tt> containing  XMLMISSING errorNum XMLMISSING , and <tt>errorMessage</tt> containing the error message  XMLMISSING errorMessage XMLMISSING .  XMLMISSING keyvals XMLMISSING  are mixed into the result. 
 
  <hr>
 
 
 
 <a name="1JSModuleActionsGetErrorMessage"></a>
-<hr>
+ XMLMISSING actions.getErrorMessage( XMLMISSING code XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.getErrorMessage(<em>code</em>)</b></tt><hr>
-
- Returns the error message for an error code. 
+Returns the error message for an error code. 
 
  <hr>
 
@@ -90,46 +84,36 @@ Normally the parameters are passed to the callback as strings. You can use the <
 ## Standard HTTP Result Generators
 
 <a name="1JSModuleActionsResultOk"></a>
-<hr>
+ XMLMISSING actions.resultOk( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING code XMLMISSING ,  XMLMISSING result XMLMISSING ,  XMLMISSING headers XMLMISSING  XMLMISSING )}
 
-<tt><b>actions.resultOk(<em>req</em>, <em>res</em>, <em>code</em>, <em>result</em>, <em>headers</em></b></tt><hr>
-
-)}
-
-The functions defines a response. <em>code</em> is the status code to return. <em>result</em> is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value <em>code</em> to the <em>result</em>. 
+The functions defines a response.  XMLMISSING code XMLMISSING  is the status code to return.  XMLMISSING result XMLMISSING  is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value  XMLMISSING code XMLMISSING  to the  XMLMISSING result XMLMISSING . 
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultBad"></a>
-<hr>
+ XMLMISSING actions.resultBad( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING error-code XMLMISSING ,  XMLMISSING msg XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.resultBad(<em>req</em>, <em>res</em>, <em>error-code</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
-
- The functions generates an error response. 
+The functions generates an error response. 
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultNotFound"></a>
-<hr>
+ XMLMISSING actions.resultNotFound( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING msg XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.resultNotFound(<em>req</em>, <em>res</em>, <em>msg</em>, <em>headers</em>)</b></tt><hr>
-
- The functions generates an error response. 
+The functions generates an error response. 
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultUnsupported"></a>
-<hr>
+ XMLMISSING actions.resultUnsupported( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.resultUnsupported(<em>req</em>, <em>res</em>, <em>headers</em>)</b></tt><hr>
-
- The functions generates an error response. 
+The functions generates an error response. 
 
  <hr>
 
@@ -140,33 +124,27 @@ The functions defines a response. <em>code</em> is the status code to return. <e
 ## ArangoDB Result Generators
 
 <a name="1JSModuleActionsCollectionNotFound"></a>
-<hr>
+ XMLMISSING actions.collectionNotFound( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING collection XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>headers</em>)</b></tt><hr>
-
- The functions generates an error response. 
+The functions generates an error response. 
 
  <hr>
 
 
 
 <a name="1JSModuleActionsIndexNotFound"></a>
-<hr>
+ XMLMISSING actions.collectionNotFound( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING collection XMLMISSING ,  XMLMISSING index XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.collectionNotFound(<em>req</em>, <em>res</em>, <em>collection</em>, <em>index</em>, <em>headers</em>)</b></tt><hr>
-
- The functions generates an error response. 
+The functions generates an error response. 
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultException"></a>
-<hr>
+ XMLMISSING actions.resultException( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING err XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-<tt><b>actions.resultException(<em>req</em>, <em>res</em>, <em>err</em>, <em>headers</em>)</b></tt><hr>
-
- The functions generates an error response. 
+The functions generates an error response. 
 
  
 

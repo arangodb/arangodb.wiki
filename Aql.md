@@ -1,7 +1,5 @@
 # ArangoDB Query Language (AQL)
 
-<hr>
-
 <ul><li><a href="Aql">ArangoDB Query Language (AQL)</a> <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction</a>  </li><li><a href="Aql#wiki-1AqlHowToUse">How to invoke AQL</a>  </li><li><a href="Aql#wiki-1AqlQueryResults">Query results</a>  </li><li><a href="Aql#wiki-1AqlBasics">Language basics</a> <ul><li><a href="Aql#wiki-1AqlWhitespace">Whitespace</a> </li><li><a href="Aql#wiki-1AqlComments">Comments</a> </li><li><a href="Aql#wiki-1AqlKeywords">Keywords</a> </li><li><a href="Aql#wiki-1AqlNames">Names</a> </li><li><a href="Aql#wiki-1AqlTypes">Data types</a> </li><li><a href="Aql#wiki-1AqlParameter">Bind parameters</a> </li><li><a href="Aql#wiki-1AqlTypeOrder">Type and value order</a> </li><li><a href="Aql#wiki-1AqlData">Accessing data from collections</a> </li><li><a href="Aql#wiki-1AqlOperators">Operators</a> </li><li><a href="Aql#wiki-1AqlFunctions">Functions</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlOperations">High-level operations</a> <ul><li><a href="Aql#wiki-1AqlOperationFor">FOR</a> </li><li><a href="Aql#wiki-1AqlOperationReturn">RETURN</a> </li><li><a href="Aql#wiki-1AqlOperationFilter">FILTER</a> </li><li><a href="Aql#wiki-1AqlOperationSort">SORT</a> </li><li><a href="Aql#wiki-1AqlOperationLimit">LIMIT</a> </li><li><a href="Aql#wiki-1AqlOperationLet">LET</a> </li><li><a href="Aql#wiki-1AqlOperationCollect">COLLECT</a> </li></ul>
 </li><li><a href="Aql#wiki-1AqlAdvanced">Advanced features</a> <ul><li><a href="Aql#wiki-1AqlSubqueries">Subqueries</a> </li><li><a href="Aql#wiki-1AqlExpansion">Variable expansion</a> </li></ul>
@@ -9,9 +7,7 @@
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1AqlPurpose"></a>
 
@@ -607,10 +603,10 @@ As mentioned before, some of the operators expect their operands to have a certa
 
 In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. AQL offers several type cast functions for this task. Each of the these functions takes an operand of any data type and returns a result value of type corresponding to the function name (e.g. <tt>TO_NUMBER()</tt> will return a number value):
 
-<ul><li><tt>TO_BOOL(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to <tt>false</tt>.</li><li>Numbers are converted to <tt>true</tt> if they are unequal to 0, and to <tt>false</tt> otherwise.</li><li>Strings are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Lists are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Documents are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li></ul>
-</li><li><tt>TO_NUMBER(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, <tt>false</tt>, lists, and documents are converted to the value <tt>0</tt>.</li><li><tt>true</tt> is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
-</li><li><tt>TO_STRING(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li><tt>false</tt> is converted to the string <tt>"false"</tt>, <tt>true</tt> to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
-</li><li><tt>TO_LIST(<em>value</em>)</tt>: takes an input <em>value</em> of any type and converts it into a list value as follows:<ul><li><tt>null</tt> is converted to an empty list</li><li>Boolean values, numbers, and strings are converted to a list containing the original value as its single element</li><li>Documents are converted to a list containing their attribute values as list elements</li></ul>
+<ul><li> XMLMISSING TO_BOOL( XMLMISSING value XMLMISSING ) XMLMISSING : takes an input  XMLMISSING value XMLMISSING  of any type and converts it into the appropriate boolean value as follows:<ul><li><tt>null</tt> is converted to <tt>false</tt>.</li><li>Numbers are converted to <tt>true</tt> if they are unequal to 0, and to <tt>false</tt> otherwise.</li><li>Strings are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Lists are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li><li>Documents are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li></ul>
+</li><li> XMLMISSING TO_NUMBER( XMLMISSING value XMLMISSING ) XMLMISSING : takes an input  XMLMISSING value XMLMISSING  of any type and converts it into a numeric value as follows:<ul><li><tt>null</tt>, <tt>false</tt>, lists, and documents are converted to the value <tt>0</tt>.</li><li><tt>true</tt> is converted to <tt>1</tt>.</li><li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li></ul>
+</li><li> XMLMISSING TO_STRING( XMLMISSING value XMLMISSING ) XMLMISSING : takes an input  XMLMISSING value XMLMISSING  of any type and converts it into a string value as follows:<ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li><li><tt>false</tt> is converted to the string <tt>"false"</tt>, <tt>true</tt> to the string <tt>"true"</tt></li><li>numbers, lists, and documents are converted to their string equivalents.</li></ul>
+</li><li> XMLMISSING TO_LIST( XMLMISSING value XMLMISSING ) XMLMISSING : takes an input  XMLMISSING value XMLMISSING  of any type and converts it into a list value as follows:<ul><li><tt>null</tt> is converted to an empty list</li><li>Boolean values, numbers, and strings are converted to a list containing the original value as its single element</li><li>Documents are converted to a list containing their attribute values as list elements</li></ul>
 </li></ul>
 
 
@@ -622,7 +618,7 @@ AQL also offers functions to check the data type of a value at runtime. The foll
 
 The following type check functions are available:
 
-<ul><li><tt>IS_NULL(<em>value</em>)</tt>: checks whether <em>value</em> is a <tt>null</tt> value</li><li><tt>IS_BOOL(<em>value</em>)</tt>: checks whether <em>value</em> is a boolean value</li><li><tt>IS_NUMBER(<em>value</em>)</tt>: checks whether <em>value</em> is a numeric value</li><li><tt>IS_STRING(<em>value</em>)</tt>: checks whether <em>value</em> is a string value</li><li><tt>IS_LIST(<em>value</em>)</tt>: checks whether <em>value</em> is a list value</li><li><tt>IS_DOCUMENT(<em>value</em>)</tt>: checks whether <em>value</em> is a document value</li></ul>
+<ul><li> XMLMISSING IS_NULL( XMLMISSING value XMLMISSING ) XMLMISSING : checks whether  XMLMISSING value XMLMISSING  is a <tt>null</tt> value</li><li> XMLMISSING IS_BOOL( XMLMISSING value XMLMISSING ) XMLMISSING : checks whether  XMLMISSING value XMLMISSING  is a boolean value</li><li> XMLMISSING IS_NUMBER( XMLMISSING value XMLMISSING ) XMLMISSING : checks whether  XMLMISSING value XMLMISSING  is a numeric value</li><li> XMLMISSING IS_STRING( XMLMISSING value XMLMISSING ) XMLMISSING : checks whether  XMLMISSING value XMLMISSING  is a string value</li><li> XMLMISSING IS_LIST( XMLMISSING value XMLMISSING ) XMLMISSING : checks whether  XMLMISSING value XMLMISSING  is a list value</li><li> XMLMISSING IS_DOCUMENT( XMLMISSING value XMLMISSING ) XMLMISSING : checks whether  XMLMISSING value XMLMISSING  is a document value</li></ul>
 
 
 <a name="1AqlFunctionsString"></a>
@@ -631,7 +627,7 @@ The following type check functions are available:
 
 For string processing, AQL offers the following functions:
 
-<ul><li><tt>CONCAT(<em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as in <em>value1</em> to <em>valuen</em>. <tt>null</tt> values are ignored.</li><li><tt>CONCAT_SEPARATOR(<em>separator</em>, <em>value1</em>, <em>value2</em>, ... <em>valuen</em>)</tt>: concatenate the strings passed as arguments <em>value1</em> to <em>valuen</em> using the <em>separator</em> string. <tt>null</tt> values are ignored.</li><li><tt>CHAR_LENGTH(<em>value</em>)</tt>: return the number of characters in <em>value</em></li><li><tt>LOWER(<em>value</em>)</tt>: lower-case <em>value</em></li><li><tt>UPPER(<em>value</em>)</tt>: upper-case <em>value</em></li><li><tt>SUBSTRING(<em>value</em>, <em>offset</em>, <em>length</em>)</tt>: return a substring of <em>value</em>, starting at <em>offset</em> and with a maximum length of <em>length</em> characters. Offsets start at position 0.</li></ul>
+<ul><li> XMLMISSING CONCAT( XMLMISSING value1 XMLMISSING ,  XMLMISSING value2 XMLMISSING , ...  XMLMISSING valuen XMLMISSING ) XMLMISSING : concatenate the strings passed as in  XMLMISSING value1 XMLMISSING  to  XMLMISSING valuen XMLMISSING . <tt>null</tt> values are ignored.</li><li> XMLMISSING CONCAT_SEPARATOR( XMLMISSING separator XMLMISSING ,  XMLMISSING value1 XMLMISSING ,  XMLMISSING value2 XMLMISSING , ...  XMLMISSING valuen XMLMISSING ) XMLMISSING : concatenate the strings passed as arguments  XMLMISSING value1 XMLMISSING  to  XMLMISSING valuen XMLMISSING  using the  XMLMISSING separator XMLMISSING  string. <tt>null</tt> values are ignored.</li><li> XMLMISSING CHAR_LENGTH( XMLMISSING value XMLMISSING ) XMLMISSING : return the number of characters in  XMLMISSING value XMLMISSING </li><li> XMLMISSING LOWER( XMLMISSING value XMLMISSING ) XMLMISSING : lower-case  XMLMISSING value XMLMISSING </li><li> XMLMISSING UPPER( XMLMISSING value XMLMISSING ) XMLMISSING : upper-case  XMLMISSING value XMLMISSING </li><li> XMLMISSING SUBSTRING( XMLMISSING value XMLMISSING ,  XMLMISSING offset XMLMISSING ,  XMLMISSING length XMLMISSING ) XMLMISSING : return a substring of  XMLMISSING value XMLMISSING , starting at  XMLMISSING offset XMLMISSING  and with a maximum length of  XMLMISSING length XMLMISSING  characters. Offsets start at position 0.</li></ul>
 
 
 <a name="1AqlFunctionsNumeric"></a>
@@ -640,7 +636,7 @@ For string processing, AQL offers the following functions:
 
 AQL offers some numeric functions for calculations. The following functions are supported:
 
-<ul><li><tt>FLOOR(<em>value</em>)</tt>: returns the integer closest but not greater to <em>value</em></li><li><tt>CEIL(<em>value</em>)</tt>: returns the integer closest but not less than <em>value</em></li><li><tt>ROUND(<em>value</em>)</tt>: returns the integer closest to <em>value</em></li><li><tt>ABS(<em>value</em>)</tt>: returns the absolute part of <em>value</em></li><li><tt>RAND()</tt>: returns a pseudo-random number between 0 and 1</li></ul>
+<ul><li> XMLMISSING FLOOR( XMLMISSING value XMLMISSING ) XMLMISSING : returns the integer closest but not greater to  XMLMISSING value XMLMISSING </li><li> XMLMISSING CEIL( XMLMISSING value XMLMISSING ) XMLMISSING : returns the integer closest but not less than  XMLMISSING value XMLMISSING </li><li> XMLMISSING ROUND( XMLMISSING value XMLMISSING ) XMLMISSING : returns the integer closest to  XMLMISSING value XMLMISSING </li><li> XMLMISSING ABS( XMLMISSING value XMLMISSING ) XMLMISSING : returns the absolute part of  XMLMISSING value XMLMISSING </li><li> XMLMISSING RAND() XMLMISSING : returns a pseudo-random number between 0 and 1</li></ul>
 
 
 <a name="1AqlFunctionsList"></a>
@@ -649,7 +645,7 @@ AQL offers some numeric functions for calculations. The following functions are 
 
 AQL supports the following functions to operate on list values:
 
-<ul><li><tt>LENGTH(<em>list</em>)</tt>: returns the length (number of elements) of <em>list</em></li><li><tt>MIN(<em>list</em>)</tt>: returns the smallest element of <em>list</em>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li><tt>MAX(<em>list</em>)</tt>: returns the greatest element of <em>list</em>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li><tt>SUM(<em>list</em>)</tt>: returns the sum of values of the elements in <em>list</em>. This requires the elements in <em>list</em> to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li><tt>REVERSE(<em>list</em>)</tt>: returns the elements in <em>list</em> in reversed order.</li><li><tt>FIRST(<em>list</em>)</tt>: returns the first element in <em>list</em> or <tt>null</tt> if the list is empty.</li><li><tt>LAST(<em>list</em>)</tt>: returns the last element in <em>list</em> or <tt>null</tt> if the list is empty.</li><li><tt>UNIQUE(<em>list</em>)</tt>: returns all unique elements in <em>list</em>. To determine uniqueness, the function will use the comparison order defined in <a href="Aql#wiki-1AqlTypeOrder">Type and value order</a>. Calling this function might return the unique elements in any order.</li></ul>
+<ul><li> XMLMISSING LENGTH( XMLMISSING list XMLMISSING ) XMLMISSING : returns the length (number of list elements) of  XMLMISSING list XMLMISSING . If  XMLMISSING list XMLMISSING  is a document, returns the number of attribute keys of the document, regardless of their values.</li><li> XMLMISSING MIN( XMLMISSING list XMLMISSING ) XMLMISSING : returns the smallest element of  XMLMISSING list XMLMISSING . <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li> XMLMISSING MAX( XMLMISSING list XMLMISSING ) XMLMISSING : returns the greatest element of  XMLMISSING list XMLMISSING . <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li> XMLMISSING SUM( XMLMISSING list XMLMISSING ) XMLMISSING : returns the sum of values of the elements in  XMLMISSING list XMLMISSING . This requires the elements in  XMLMISSING list XMLMISSING  to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li><li> XMLMISSING REVERSE( XMLMISSING list XMLMISSING ) XMLMISSING : returns the elements in  XMLMISSING list XMLMISSING  in reversed order.</li><li> XMLMISSING FIRST( XMLMISSING list XMLMISSING ) XMLMISSING : returns the first element in  XMLMISSING list XMLMISSING  or <tt>null</tt> if the list is empty.</li><li> XMLMISSING LAST( XMLMISSING list XMLMISSING ) XMLMISSING : returns the last element in  XMLMISSING list XMLMISSING  or <tt>null</tt> if the list is empty.</li><li> XMLMISSING UNIQUE( XMLMISSING list XMLMISSING ) XMLMISSING : returns all unique elements in  XMLMISSING list XMLMISSING . To determine uniqueness, the function will use the comparison order defined in <a href="Aql#wiki-1AqlTypeOrder">Type and value order</a>. Calling this function might return the unique elements in any order.</li></ul>
 
 
 Apart from these functions, AQL also offers several language constructs (e.g. <tt>FOR</tt>, <tt>SORT</tt>, <tt>LIMIT</tt>, <tt>COLLECT</tt>) to operate on lists.
@@ -660,7 +656,7 @@ Apart from these functions, AQL also offers several language constructs (e.g. <t
 
 AQL supports the following functions to operate on document values:
 
-<ul><li><tt>MERGE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one: <pre>RETURN MERGE(
+<ul><li> XMLMISSING MERGE( XMLMISSING document1 XMLMISSING ,  XMLMISSING document2 XMLMISSING , ...  XMLMISSING documentn XMLMISSING ) XMLMISSING : merges the documents in  XMLMISSING document1 XMLMISSING  to  XMLMISSING documentn XMLMISSING  into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one: <pre>RETURN MERGE(
   { "user1" : { "name" : "J" } }, 
   { "user2" : { "name" : "T" } }
 )
@@ -674,7 +670,7 @@ AQL supports the following functions to operate on document values:
 </pre> Please note that merging will only be done for top-level attributes. If you wish to merge sub-attributes, you should consider using <tt>MERGE_RECURSIVE</tt> instead.</li></ul>
 
 
-<ul><li><tt>MERGE_RECURSIVE(<em>document1</em>, <em>document2</em>, ... <em>documentn</em>)</tt>: recursively merges the documents in <em>document1</em> to <em>documentn</em> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one: <pre>RETURN MERGE_RECURSIVE(
+<ul><li> XMLMISSING MERGE_RECURSIVE( XMLMISSING document1 XMLMISSING ,  XMLMISSING document2 XMLMISSING , ...  XMLMISSING documentn XMLMISSING ) XMLMISSING : recursively merges the documents in  XMLMISSING document1 XMLMISSING  to  XMLMISSING documentn XMLMISSING  into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one: <pre>RETURN MERGE_RECURSIVE(
   { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA" } } }, 
   { "user-1" : { "age" : 42, "livesIn" : { "state" : "CA" } } }
 )
@@ -682,7 +678,7 @@ AQL supports the following functions to operate on document values:
 </pre></li></ul>
 
 
-<ul><li><tt>HAS(<em>document</em>, <em>attributename</em>)</tt>: returns <tt>true</tt> if <em>document</em> has an attribute named <em>attributename</em>, and <tt>false</tt> otherwise.</li></ul>
+<ul><li> XMLMISSING HAS( XMLMISSING document XMLMISSING ,  XMLMISSING attributename XMLMISSING ) XMLMISSING : returns <tt>true</tt> if  XMLMISSING document XMLMISSING  has an attribute named  XMLMISSING attributename XMLMISSING , and <tt>false</tt> otherwise.</li></ul>
 
 
 <a name="1AqlFunctionsGeo"></a>
@@ -691,10 +687,10 @@ AQL supports the following functions to operate on document values:
 
 AQL offers the following functions to filter data based on geo indexes:
 
-<ul><li><tt>NEAR(<em>collection</em>, <em>latitude</em>, <em>longitude</em>, <em>limit</em>, <em>distancename</em>)</tt>: returns at most <em>limit</em> documents from collection <em>collection</em> that are near <em>latitude</em> and <em>longitude</em>. The result contains at <em>limit</em> documents, returned in any order. If more than <em>limit</em> documents qualify, it is undefined which of the qualifying documents are returned. Optionally, the distances between the specified coordinate (<em>latitude</em> and <em>longitude</em>) and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the <em>distancename</em> argument. The result documents will contain the distance value in an attribute of that name.</li><li><tt>WITHIN(<em>collection</em>, <em>latitude</em>, <em>longitude</em>, <em>radius</em>, <em>distancename</em>)</tt>: returns all documents from collection <em>collection</em> that are within a radius of <em>radius</em> around that specified coordinate (<em>latitude</em> and <em>longitude</em>). The order in which the result documents are returned is undefined. Optionally, the distance between the coordinate and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the <em>distancename</em> argument. The result documents will contain the distance value in an attribute of that name.</li></ul>
+<ul><li> XMLMISSING NEAR( XMLMISSING collection XMLMISSING ,  XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING limit XMLMISSING ,  XMLMISSING distancename XMLMISSING ) XMLMISSING : returns at most  XMLMISSING limit XMLMISSING  documents from collection  XMLMISSING collection XMLMISSING  that are near  XMLMISSING latitude XMLMISSING  and  XMLMISSING longitude XMLMISSING . The result contains at  XMLMISSING limit XMLMISSING  documents, returned in any order. If more than  XMLMISSING limit XMLMISSING  documents qualify, it is undefined which of the qualifying documents are returned. Optionally, the distances between the specified coordinate ( XMLMISSING latitude XMLMISSING  and  XMLMISSING longitude XMLMISSING ) and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the  XMLMISSING distancename XMLMISSING  argument. The result documents will contain the distance value in an attribute of that name.</li><li> XMLMISSING WITHIN( XMLMISSING collection XMLMISSING ,  XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING radius XMLMISSING ,  XMLMISSING distancename XMLMISSING ) XMLMISSING : returns all documents from collection  XMLMISSING collection XMLMISSING  that are within a radius of  XMLMISSING radius XMLMISSING  around that specified coordinate ( XMLMISSING latitude XMLMISSING  and  XMLMISSING longitude XMLMISSING ). The order in which the result documents are returned is undefined. Optionally, the distance between the coordinate and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the  XMLMISSING distancename XMLMISSING  argument. The result documents will contain the distance value in an attribute of that name.</li></ul>
 
 
-Note: these functions require the collection <em>collection</em> to have at least one geo index. If no geo index can be found, calling this function will fail with an error.
+Note: these functions require the collection  XMLMISSING collection XMLMISSING  to have at least one geo index. If no geo index can be found, calling this function will fail with an error.
 
 <a name="1AqlFunctionsGraph"></a>
 
@@ -702,8 +698,8 @@ Note: these functions require the collection <em>collection</em> to have at leas
 
 AQL has the following functions to traverse graphs:
 
-<ul><li><tt>PATHS(<em>vertexcollection</em>, <em>edgecollection</em>, <em>direction</em>, <em>followcycles</em>)</tt>: returns a list of paths through the graph defined by the nodes in the collection <em>vertexcollection</em> and edges in the collection <em>edgecollection</em>. For each vertex in <em>vertexcollection</em>, it will determine the paths through the graph depending on the value of <em>direction</em>:<ul><li><tt>"outbound"</tt>: follow all paths that start at the current vertex and lead to another vertex</li><li><tt>"inbound"</tt>: follow all paths that lead from another vertex to the current vertex</li><li><tt>"any"</tt>: combination of <tt>"outbound"</tt> and <tt>"inbound"</tt>. The default value for <em>direction</em> is <tt>"outbound"</tt>. If <em>followcycles</em> is true, cyclic paths will be followed as well. This is turned off by default.</li></ul>
-The result of the function is a list of paths. Paths of length 0 will also be returned. Each path is a document consisting of the following attributes:<ul><li><em>vertices</em>: list of vertices visited along the path</li><li><em>edges</em>: list of edges visited along the path (might be empty)</li><li><em>source</em>: start vertex of path</li><li><em>destination</em>: destination vertex of path</li></ul>
+<ul><li> XMLMISSING PATHS( XMLMISSING vertexcollection XMLMISSING ,  XMLMISSING edgecollection XMLMISSING ,  XMLMISSING direction XMLMISSING ,  XMLMISSING followcycles XMLMISSING ) XMLMISSING : returns a list of paths through the graph defined by the nodes in the collection  XMLMISSING vertexcollection XMLMISSING  and edges in the collection  XMLMISSING edgecollection XMLMISSING . For each vertex in  XMLMISSING vertexcollection XMLMISSING , it will determine the paths through the graph depending on the value of  XMLMISSING direction XMLMISSING :<ul><li><tt>"outbound"</tt>: follow all paths that start at the current vertex and lead to another vertex</li><li><tt>"inbound"</tt>: follow all paths that lead from another vertex to the current vertex</li><li><tt>"any"</tt>: combination of <tt>"outbound"</tt> and <tt>"inbound"</tt>. The default value for  XMLMISSING direction XMLMISSING  is <tt>"outbound"</tt>. If  XMLMISSING followcycles XMLMISSING  is true, cyclic paths will be followed as well. This is turned off by default.</li></ul>
+The result of the function is a list of paths. Paths of length 0 will also be returned. Each path is a document consisting of the following attributes:<ul><li> XMLMISSING vertices XMLMISSING : list of vertices visited along the path</li><li> XMLMISSING edges XMLMISSING : list of edges visited along the path (might be empty)</li><li> XMLMISSING source XMLMISSING : start vertex of path</li><li> XMLMISSING destination XMLMISSING : destination vertex of path</li></ul>
 </li></ul>
 
 
@@ -722,7 +718,7 @@ Example calls:
 
 AQL offers the following functions to let the user control the flow of operations:
 
-<ul><li><tt>NOT_NULL(<em>check</em>, <em>alternative</em>)</tt>: returns <em>check</em> if it is not <tt>null</tt>, and <em>alternative</em> otherwise.</li><li><tt>NOT_LIST(<em>check</em>, <em>alternative</em>)</tt>: returns <em>check</em> if it is a list, and <em>alternative</em> otherwise.</li></ul>
+<ul><li> XMLMISSING NOT_NULL( XMLMISSING alternative XMLMISSING , ...) XMLMISSING : returns the first alternative that is not <tt>null</tt>, and <tt>null</tt> if all alternatives are <tt>null</tt> themselves.</li><li> XMLMISSING FIRST_LIST( XMLMISSING alternative XMLMISSING , ...) XMLMISSING : returns the first alternative that is a list, and <tt>null</tt> if none of the alternatives is a list.</li><li> XMLMISSING FIRST_DOCUMENT( XMLMISSING alternative XMLMISSING , ...) XMLMISSING : returns the first alternative that is a document, and <tt>null</tt> if none of the alternatives is a document.</li></ul>
 
 
 <a name="1AqlFunctionsMisc"></a>
@@ -731,7 +727,7 @@ AQL offers the following functions to let the user control the flow of operation
 
 Finally, AQL supports the following functions that do not belong to any of the other function categories:
 
-<ul><li><tt>COLLECTIONS()</tt>: returns a list of collections. Each collection is returned as a document with attributes <tt>name</tt> and <tt>_id</tt>.</li></ul>
+<ul><li> XMLMISSING COLLECTIONS() XMLMISSING : returns a list of collections. Each collection is returned as a document with attributes <tt>name</tt> and <tt>_id</tt>.</li></ul>
 
 
 <a name="1AqlOperations"></a>

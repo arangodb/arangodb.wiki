@@ -2,8 +2,6 @@
 
 This is an introduction to ArangoDB's Http interface for simple queries.
 
-<hr>
-
 <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleRange">POST /_api/simple/range</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
 
 
@@ -11,9 +9,7 @@ This is an introduction to ArangoDB's Http interface for simple queries.
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1HttpSimpleIntro"></a>
 
@@ -30,13 +26,9 @@ To limit the amount of results to be transferred in one batch, simple queries su
 If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
 
 <a name="1HttpSimpleAll"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/all XMLMISSING executes simple query "all" XMLMISSING 
 
-<em>PUT /_api/simple/all</em> (executes simple query "all")<hr>
-
-
-
-<b>PUT /_api/simple/all</b>
+ XMLMISSING PUT /_api/simple/all XMLMISSING 
 
 Returns all documents of a collections. The call expects a JSON object as body with the following attributes:
 
@@ -50,8 +42,6 @@ Returns all documents of a collections. The call expects a JSON object as body w
 
 
 Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
-
-<b>Examples</b>
 
 
 
@@ -115,13 +105,9 @@ Using a <tt>batchSize</tt> value
 
 
 <a name="1HttpSimpleByExample"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/by-example XMLMISSING executes simple query "by-example" XMLMISSING 
 
-<em>PUT /_api/simple/by-example</em> (executes simple query "by-example")<hr>
-
-
-
-<b>PUT /_api/simple/by-example</b>
+ XMLMISSING PUT /_api/simple/by-example XMLMISSING 
 
 This will find all documents matching a given example.
 
@@ -140,8 +126,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 
 Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
-
-<b>Examples</b>
 
 
 
@@ -209,13 +193,9 @@ Matching an attribute within a sub-document:
 
 
 <a name="1HttpSimpleFirstExample"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/first-example XMLMISSING executes simple query "first-example" XMLMISSING 
 
-<em>PUT /_api/simple/first-example</em> (executes simple query "first-example")<hr>
-
-
-
-<b>PUT /_api/simple/first-example</b>
+ XMLMISSING PUT /_api/simple/first-example XMLMISSING 
 
 This will return the first document matching a given example.
 
@@ -228,8 +208,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 
 Returns a result containing the document or <tt>HTTP 404</tt> if no document matched the example.
-
-<b>Examples</b>
 
 
 
@@ -267,13 +245,9 @@ If no document was found:
 
 
 <a name="1HttpSimpleRange"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/range XMLMISSING executes simple range query XMLMISSING 
 
-<em>PUT /_api/simple/range</em> (executes simple range query)<hr>
-
-
-
-<b>PUT /_api/simple/range</b>
+ XMLMISSING PUT /_api/simple/range XMLMISSING 
 
 This will find all documents within a given range. You must declare a skip-list index on the attribute in order to be able to use a range query.
 
@@ -302,8 +276,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
 
-<b>Examples</b>
-
 
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/range
@@ -327,17 +299,13 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 
 <a name="1HttpSimpleNear"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/near XMLMISSING executes simple query "near" XMLMISSING 
 
-<em>PUT /_api/simple/near</em> (executes simple query "near")<hr>
-
-
-
-<b>PUT /_api/simple/near</b>
+ XMLMISSING PUT /_api/simple/near XMLMISSING 
 
 The default will find at most 100 documents near a given coordinate. The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached.
 
-In order to use the <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the  XMLMISSING near XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -363,8 +331,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 
 Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
-
-<b>Examples</b>
 
 
 
@@ -429,17 +395,13 @@ With distance:
 
 
 <a name="1HttpSimpleWithin"></a>
-<hr>
+ XMLMISSING PUT /_api/simple/within XMLMISSING executes simple query "within" XMLMISSING 
 
-<em>PUT /_api/simple/within</em> (executes simple query "within")<hr>
+ XMLMISSING PUT /_api/simple/within XMLMISSING 
 
+This will find all documents with in a given radius around the coordinate ( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ). The returned list is sorted by distance.
 
-
-<b>PUT /_api/simple/within</b>
-
-This will find all documents with in a given radius around the coordinate (<em>latitude</em>, <em>longitude</em>). The returned list is sorted by distance.
-
-In order to use the <tt>within</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the  XMLMISSING within XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -468,8 +430,6 @@ The call expects a JSON hash array as body with the following attributes:
 
 
 Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> for details.
-
-<b>Examples</b>
 
 
 

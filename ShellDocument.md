@@ -2,8 +2,6 @@
 
 This is an introduction to ArangoDB's interface for documents and how handle documents from the JavaScript shell <tt>arangosh</tt>. For other languages see the corresponding language API.
 
-<hr>
-
 <ul><li><a href="ShellDocument">Handling Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentReplace">collection.replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.update</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove</a> </li></ul>
 </li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbReplace">db._replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._update</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDbDelete">db._remove</a> </li></ul>
 </li></ul>
@@ -13,15 +11,13 @@ This is an introduction to ArangoDB's interface for documents and how handle doc
 </li></ul>
 
 
- <hr>
-
- 
+  
 
 <a name="1ShellDocumentIntro"></a>
 
 ## Documents, Identifiers, Handles
 
-<b>Document</b>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is uniquely identified by its document handle. 
+ XMLMISSING Document XMLMISSING : Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is uniquely identified by its document handle. 
 
 
 
@@ -46,21 +42,21 @@ For example:
 
 All documents contain two special fields, the document handle in <tt>_id</tt> and the etag aka document revision in <tt>_rev</tt>.
 
-<b>Document Handle</b>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
+ XMLMISSING Document Handle XMLMISSING : A document handle uniquely identifies a document in the database. It is a string and consists of a collection identifier and a document identifier separated by <tt>/</tt>. 
 
 
 
-<b>Document Identifier</b>: A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. Currently, ArangoDB uses 64bit unsigned integers for document identifiers but this is an implementation detail that clients should not rely on. Additionally, as this datatype is not portable to all client languages, clients should rather use strings to store document identifiers locally. 
+ XMLMISSING Document Identifier XMLMISSING : A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. Currently, ArangoDB uses 64bit unsigned integers for document identifiers but this is an implementation detail that clients should not rely on. Additionally, as this datatype is not portable to all client languages, clients should rather use strings to store document identifiers locally. 
 
 
 
-<b>Document Revision</b>: As ArangoDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revisions of a document have smaller numbers. Document revisions can be used to conditionally update, replace or delete documents in the database. In order to find a particular revision of a document, you need the document handle and the document revision.
+ XMLMISSING Document Revision XMLMISSING : As ArangoDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is an integer and unique within the list of document revision for a single document. Earlier revisions of a document have smaller numbers. Document revisions can be used to conditionally update, replace or delete documents in the database. In order to find a particular revision of a document, you need the document handle and the document revision.
 
 ArangoDB currently uses 64bit unsigned integer values for document revisions. As this datatype is not portable to all client languages, clients should rather use strings to store document revision ids locally. 
 
 
 
-<b>Document Etag</b>: The document revision enclosed in double quotes. The revision is returned by several HTTP API methods in the <tt>Etag</tt> HTTP header. 
+ XMLMISSING Document Etag XMLMISSING : The document revision enclosed in double quotes. The revision is returned by several HTTP API methods in the <tt>Etag</tt> HTTP header. 
 
 
 
@@ -70,13 +66,13 @@ ArangoDB currently uses 64bit unsigned integer values for document revisions. As
 
 All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. The interface allows you to access the documents of a collection as:
 
-<tt>db.<em>collection</em>.documet(<em>document-handle</em>)</tt>
+<tt>db. XMLMISSING collection XMLMISSING .documet( XMLMISSING document-handle XMLMISSING )</tt>
 
-For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>7254820/362549736</tt> and the document lives in a collection named <em>demo</em>, then that document can be accessed as:
+For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>7254820/362549736</tt> and the document lives in a collection named  XMLMISSING demo XMLMISSING , then that document can be accessed as:
 
 <tt>db.demo.document("7254820/362549736")</tt>
 
-Because the document handle is unique within the database, you can leave out the <em>collection</em> and use the shortcut:
+Because the document handle is unique within the database, you can leave out the  XMLMISSING collection XMLMISSING  and use the shortcut:
 
 <tt>db._document("7254820/362549736")</tt>
 
@@ -91,25 +87,19 @@ Each document also has a document revision or etag with is returned in the <tt>_
 ### Collection Methods
 
 <a name="1ShellDocumentRead"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .document( XMLMISSING document XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.document(<em>document</em>)</b></tt><hr>
-
- The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document-handle and <tt>_rev</tt> the revision of the document.
+The  XMLMISSING document XMLMISSING  method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document-handle and <tt>_rev</tt> the revision of the document.
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
 An error is thrown if the document does not exist.
 
-The document must be part of the <em>collection</em>; otherwise, an error is thrown.
+The document must be part of the  XMLMISSING collection XMLMISSING ; otherwise, an error is thrown.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .document( XMLMISSING document-handle XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.document(<em>document-handle</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 
@@ -145,35 +135,25 @@ This function makes the distinction between document and edge collections and di
 
 
 <a name="1ShellDocumentReplace"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .replace( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.replace(<em>document</em>, <em>data</em>)</b></tt><hr>
-
- Replaces an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then replaced with the <em>data</em> given as second argument.
+Replaces an existing  XMLMISSING document XMLMISSING . The  XMLMISSING document XMLMISSING  must be a document in the current collection. This document is then replaced with the  XMLMISSING data XMLMISSING  given as second argument.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .replace( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING , true) XMLMISSING 
 
-<tt><b><em>collection</em>.replace(<em>document</em>, <em>data</em>, true)</b></tt><hr>
+As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+ XMLMISSING  XMLMISSING collection XMLMISSING .replace( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING , true,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
 
-<hr>
+The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
-<tt><b><em>collection</em>.replace(<em>document</em>, <em>data</em>, true, <em>waitForSync</em>)</b></tt><hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .replace( XMLMISSING document-handle XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
- The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
-
-<hr>
-
-<tt><b><em>collection</em>.replace(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 
@@ -200,31 +180,23 @@ Use a document handle:
 
 
 <a name="1ShellDocumentUpdate"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .update( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING ,  XMLMISSING overwrite XMLMISSING ,  XMLMISSING keepNull XMLMISSING ,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.update(<em>document</em>, <em>data</em>, <em>overwrite</em>, <em>keepNull</em>, <em>waitForSync</em>)</b></tt><hr>
+Updates an existing  XMLMISSING document XMLMISSING . The  XMLMISSING document XMLMISSING  must be a document in the current collection. This document is then patched with the  XMLMISSING data XMLMISSING  given as second argument. The optional  XMLMISSING overwrite XMLMISSING  parameter can be used to control the behavior in case of version conflicts (see below). The optional  XMLMISSING keepNull XMLMISSING  parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the  XMLMISSING keepNull XMLMISSING  parameter to <tt>false</tt>, this behavior can be changed so that all attributes in  XMLMISSING data XMLMISSING  with <tt>null</tt> values will be removed from the target document.
 
- Updates an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then patched with the <em>data</em> given as second argument. The optional <em>overwrite</em> parameter can be used to control the behavior in case of version conflicts (see below). The optional <em>keepNull</em> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <em>keepNull</em> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <em>data</em> with <tt>null</tt> values will be removed from the target document.
-
-The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .update( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING , true) XMLMISSING 
 
-<tt><b><em>collection</em>.update(<em>document</em>, <em>data</em>, true)</b></tt><hr>
+As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+ XMLMISSING  XMLMISSING collection XMLMISSING .update( XMLMISSING document-handle XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b><em>collection</em>.update(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 
@@ -292,31 +264,21 @@ Patching array values:
 
 
 <a name="1ShellDocumentDelete"></a>
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .remove( XMLMISSING document XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.remove(<em>document</em>)</b></tt><hr>
+Deletes a document. If there is revision mismatch, then an error is thrown.
 
- Deletes a document. If there is revision mismatch, then an error is thrown.
+ XMLMISSING  XMLMISSING collection XMLMISSING .remove( XMLMISSING document XMLMISSING , true) XMLMISSING 
 
-<hr>
+Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
 
-<tt><b><em>collection</em>.remove(<em>document</em>, true)</b></tt><hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .remove( XMLMISSING document XMLMISSING , true,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
 
- Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
-<hr>
+ XMLMISSING  XMLMISSING collection XMLMISSING .remove( XMLMISSING document-handle XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
-<tt><b><em>collection</em>.remove(<em>document</em>, true, <em>waitForSync</em>)</b></tt><hr>
-
- The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
-
-<hr>
-
-<tt><b><em>collection</em>.remove(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 
@@ -359,21 +321,15 @@ Delete a document with a conflict:
 ### Database Methods
 
 <a name="1ShellDocumentDbRead"></a>
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._document( XMLMISSING document XMLMISSING ) XMLMISSING 
 
-<tt><b><em>db</em>._document(<em>document</em>)</b></tt><hr>
-
- The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document handle and <tt>_rev</tt> the revision of the document.
+The  XMLMISSING document XMLMISSING  method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document handle and <tt>_rev</tt> the revision of the document.
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._document( XMLMISSING document-handle XMLMISSING ) XMLMISSING 
 
-<tt><b><em>db</em>._document(<em>document-handle</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 
@@ -386,33 +342,23 @@ Returns the document:
 
 
 <a name="1ShellDocumentDbReplace"></a>
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._replace( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
-<tt><b><em>db</em>._replace(<em>document</em>, <em>data</em>)</b></tt><hr>
-
- The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
+The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._replace( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING , true) XMLMISSING 
 
-<tt><b><em>db</em>._replace(<em>document</em>, <em>data</em>, true)</b></tt><hr>
+As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+ XMLMISSING  XMLMISSING db XMLMISSING ._replace( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING , true,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
 
-<hr>
+The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
-<tt><b><em>db</em>._replace(<em>document</em>, <em>data</em>, true, <em>waitForSync</em>)</b></tt><hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._replace( XMLMISSING document-handle XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
- The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
-
-<hr>
-
-<tt><b><em>db</em>._replace(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 
@@ -433,31 +379,23 @@ Create and replace a document:
 
 
 <a name="1ShellDocumentDbUpdate"></a>
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._update( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING ,  XMLMISSING overwrite XMLMISSING ,  XMLMISSING keepNull XMLMISSING ,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
 
-<tt><b><em>db</em>._update(<em>document</em>, <em>data</em>, <em>overwrite</em>, <em>keepNull</em>, <em>waitForSync</em>)</b></tt><hr>
+Updates an existing  XMLMISSING document XMLMISSING . The  XMLMISSING document XMLMISSING  must be a document in the current collection. This document is then patched with the  XMLMISSING data XMLMISSING  given as second argument. The optional  XMLMISSING overwrite XMLMISSING  parameter can be used to control the behavior in case of version conflicts (see below). The optional  XMLMISSING keepNull XMLMISSING  parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the  XMLMISSING keepNull XMLMISSING  parameter to <tt>false</tt>, this behavior can be changed so that all attributes in  XMLMISSING data XMLMISSING  with <tt>null</tt> values will be removed from the target document.
 
- Updates an existing <em>document</em>. The <em>document</em> must be a document in the current collection. This document is then patched with the <em>data</em> given as second argument. The optional <em>overwrite</em> parameter can be used to control the behavior in case of version conflicts (see below). The optional <em>keepNull</em> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <em>keepNull</em> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <em>data</em> with <tt>null</tt> values will be removed from the target document.
-
-The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._update( XMLMISSING document XMLMISSING ,  XMLMISSING data XMLMISSING , true) XMLMISSING 
 
-<tt><b><em>db</em>._update(<em>document</em>, <em>data</em>, true)</b></tt><hr>
+As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
+ XMLMISSING  XMLMISSING db XMLMISSING ._update( XMLMISSING document-handle XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
-<hr>
-
-<tt><b><em>db</em>._update(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 
@@ -478,31 +416,21 @@ Create and update a document:
 
 
 <a name="1ShellDocumentDbDelete"></a>
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._remove( XMLMISSING document XMLMISSING ) XMLMISSING 
 
-<tt><b><em>db</em>._remove(<em>document</em>)</b></tt><hr>
+Deletes a document. If there is revision mismatch, then an error is thrown.
 
- Deletes a document. If there is revision mismatch, then an error is thrown.
+ XMLMISSING  XMLMISSING db XMLMISSING ._remove( XMLMISSING document XMLMISSING , true) XMLMISSING 
 
-<hr>
+Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
 
-<tt><b><em>db</em>._remove(<em>document</em>, true)</b></tt><hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._remove( XMLMISSING document XMLMISSING , true,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
 
- Deletes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
+The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
-<hr>
+ XMLMISSING  XMLMISSING db XMLMISSING ._remove( XMLMISSING document-handle XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
 
-<tt><b><em>db</em>._remove(<em>document</em>, true, <em>waitForSync</em>)</b></tt><hr>
-
- The optional <em>waitForSync</em> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <em>waitForSync</em> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <em>waitForSync</em> parameter to <tt>true</tt>. If the <em>waitForSync</em> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <em>waitForSync</em> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
-
-<hr>
-
-<tt><b><em>db</em>._remove(<em>document-handle</em>, <em>data</em>)</b></tt><hr>
-
- As before. Instead of document a <em>document-handle</em> can be passed as first argument.
-
-<b>Examples</b>
+As before. Instead of document a  XMLMISSING document-handle XMLMISSING  can be passed as first argument.
 
 
 

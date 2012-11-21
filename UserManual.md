@@ -1,12 +1,13 @@
-# ArangoDB's User Manual (1.1.beta1)
+# ArangoDB's User Manual (1.1.beta2)
 
-<ul><li><a href="UserManualBasics">About ArangoDB</a> <ul><li><a href="UserManualBasics#wiki-1UserManualServerStartStop">Starting the ArangoDB Server</a> <ul><li><a href="UserManualBasics#wiki-1UserManualServerStartStopOptions">Frequently Used Options</a> </li></ul>
+<ul><li><a href="UserManualBasics">About ArangoDB</a> <ul><li>UserManualServerStartStop <ul><li>UserManualServerStartStopOptions </li></ul>
 </li><li><a href="UserManualBasics#wiki-1UserManualServerFE">ArangoDB's Front-End</a> </li><li><a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a> <ul><li><a href="UserManualBasics#wiki-1UserManualShellStartStopOptions">Command-Line Options</a> </li></ul>
 </li><li><a href="UserManualBasics#wiki-1UserManualServerStartStopDebug">Starting the ArangoDB Emergency Console</a>  </li></ul>
 </li></ul>
 
 
- <ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBIntro">What is ArangoDB? </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBServerStart">Getting Familiar with ArangoDB </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBFirstSteps">Exploring Collections and Documents </a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBConnecting">Starting the JavaScript shell </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBQuerying">Querying For Documents </a> </li></ul>
+ <ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBIntro">What is ArangoDB? </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBServerStart">Getting Familiar with ArangoDB </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBFirstSteps">Exploring Collections and Documents </a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBConnecting">Starting the JavaScript shell </a></li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBQuerying">Querying For Documents </a></li></ul>
+</li><li><a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStop">Details about Starting the ArangoDB Server </a><ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStopOptions">Frequently Used Options </a> </li></ul>
 </li></ul>
 </li></ul>
 
