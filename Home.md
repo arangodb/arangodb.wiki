@@ -11,6 +11,10 @@ The HTML and PDF versions of the manual can be found
 
 Please contact [us](http://www.arangodb.org/connect) if you have any questions.
 
+<a name="1NewFeatures11"></a>
+
+## New Features in ArangoDB 1.1
+
 <a name="1ArangoDBUpgrading"></a>
 
 ## Upgrading to ArangoDB 1.1 
