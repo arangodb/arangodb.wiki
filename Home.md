@@ -15,6 +15,9 @@ Please contact [us](http://www.arangodb.org/connect) if you have any questions.
 
 ## New Features in ArangoDB 1.1
 
+<ul><li><a href="wiki/Home">New Features in ArangoDB 1.1</a></li></ul>
+
+
 <a name="1ArangoDBUpgrading"></a>
 
 ## Upgrading to ArangoDB 1.1 
