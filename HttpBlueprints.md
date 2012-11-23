@@ -279,7 +279,7 @@ Deletes vertex and all in and out edges of the vertex
 
  XMLMISSING POST /_api/blueprints/vertices?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
 
-Returns a a cursor.
+Returns a cursor.
 
 The call expects a JSON hash array as body to filter the edges:
 
@@ -465,19 +465,7 @@ Creates an edge in a graph.
 
 The call expects a JSON hash array as body with the edge properties:
 
-<ul><li><tt>$id</tt>: The identifier or name of the edge.</li></ul>
-
-
-<ul><li><tt>_from</tt>: The identifier or name of the from vertex.</li></ul>
-
-
-<ul><li><tt>_to</tt>: The identifier or name of the to vertex.</li></ul>
-
-
-<ul><li><tt>$label</tt>: A label for the edge (optional).</li></ul>
-
-
-<ul><li>further optional attributes.</li></ul>
+<ul><li><tt>$id</tt>: The identifier or name of the edge.</li><li><tt>_from</tt>: The identifier or name of the from vertex.</li><li><tt>_to</tt>: The identifier or name of the to vertex.</li><li><tt>$label</tt>: A label for the edge (optional).</li><li>further optional attributes.</li></ul>
 
 
 Returns an object with an attribute <tt>edge</tt> containing the list of all edge properties.
@@ -608,7 +596,7 @@ Deletes an edges of the graph
 
  XMLMISSING POST /_api/blueprints/edges?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
 
-Returns a a cursor.
+Returns a cursor.
 
 The call expects a JSON hash array as body to filter the edges:
 

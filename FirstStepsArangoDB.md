@@ -32,14 +32,9 @@ For more in-depth information
 
 First of all download and install the corresponding RPM or Debian package or use homebrew on the MacOS X. See the [installation manual](InstallManual.html) for more details. In case you just want to experiment with ArangoDB you can use the [on-line](http://www.arangodb.org/try) demo without installing ArangoDB locally.
 
-The ArangoDB database package comes with the following programs:
-
-<ul><li><tt>arangod</tt>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See UserManualServerStartStop.</li><li><tt>arango-update</tt>: Used to initialize or update the database.</li><li><tt>arangosh</tt>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a>.</li><li><tt>arangoimp</tt>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB Importer Manual (1.1.beta2)</a></li></ul>
-
-
 For Linux:
 
-<ul><li>visit the official ArangoDB download page at [http://www.arangodb.org/download](http://www.arangodb.org/download) and download the correct package for you Linux distribution</li><li>install the package using you favorite package manager</li><li>start up the database server, normally this is down by executing <tt>/etc/init.d/arangod start</tt>. The exact command depends on your Linux distribution</li></ul>
+<ul><li>visit the official ArangoDB download page at [http://www.arangodb.org/download](http://www.arangodb.org/download) and download the correct package for you Linux distribution</li><li>install the package using you favorite package manager</li><li>initialise (or upgrade) the database <tt>/usr/local/bin/arango-upgrade</tt></li><li>start up the database server, normally this is done by executing <tt>/etc/init.d/arangod start</tt>. The exact command depends on your Linux distribution</li></ul>
 
 
 For MacOS X:
@@ -52,6 +47,15 @@ After these steps there should be a running instance of <tt>arangod</tt> - the A
 
 
 If there is no such process, check the log file <tt>/var/log/arangodb/arangod.log</tt> for errors.
+
+<a name="1FirstStepsArangoDBBinaries"></a>
+
+## ArangoDB programs 
+
+The ArangoDB database package comes with the following programs:
+
+<ul><li><tt>arangod</tt>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See UserManualServerStartStop.</li><li><tt>arango-update</tt>: Used to initialize or update the database.</li><li><tt>arangosh</tt>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="UserManualBasics#wiki-1UserManualShellStartStop">Starting the ArangoDB Shell</a>.</li><li><tt>arangoimp</tt>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB Importer Manual (1.1.beta2)</a></li></ul>
+
 
 <a name="1FirstStepsArangoDBFirstSteps"></a>
 
