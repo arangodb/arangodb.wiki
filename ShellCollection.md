@@ -1,5 +1,7 @@
 # Handling Collections
 
+
+
 This is an introduction to ArangoDB's interface for collections and how handle collections from the JavaScript shell <tt>arangosh</tt>. For other languages see the corresponding language API.
 
 The most import call is the call to create a new collection, see <a href="ShellCollection#wiki-1ShellCollectionCreate">_create</a>.

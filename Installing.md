@@ -134,7 +134,11 @@ If you are using [homebrew](http://mxcl.github.com/homebrew/), then you can inst
 <pre>brew install arangodb
 </pre>
 
-This will install the current stable version of ArangoDB within your Homebrew tree.
+This will install the current stable version of ArangoDB and all dependencies within your Homebrew tree. Note that the server will be installed as     /usr/local/sbin/arangod
+
+
+The ArangoDB shell will be install as     /usr/local/bin/arangosh
+
 
 If you want to install the latest version use:
 

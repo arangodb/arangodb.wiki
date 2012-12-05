@@ -1,5 +1,7 @@
 # Simple Queries
 
+
+
 Simple queries can be used if the query condition is straight forward, i.e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one query criteria. In the following sections we describe the JavaScript shell interface for simple queries, which you can use within the ArangoDB shell and within actions and transactions. For other languages see the corresponding language API documentation.
 
 If a query returns a cursor, then you can use  XMLMISSING hasNext XMLMISSING  and  XMLMISSING next XMLMISSING  to iterate over the result set or  XMLMISSING toArray XMLMISSING  to convert it to an array.
@@ -144,6 +146,8 @@ Selects all documents of a collection such that the  XMLMISSING attribute XMLMIS
 You can use  XMLMISSING toArray XMLMISSING ,  XMLMISSING next XMLMISSING , or  XMLMISSING hasNext XMLMISSING  to access the result. The result can be limited using the  XMLMISSING skip XMLMISSING  and  XMLMISSING limit XMLMISSING  operator.
 
 An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
+
+For range queries it is required that a skiplist index is present for the queried attribute. If no skiplist index is present on the attribute, an error will be thrown.
 
 
 

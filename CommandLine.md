@@ -1,6 +1,6 @@
 # Command-Line Options
 
-<ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
+ <ul><li><a href="CommandLine">Command-Line Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a> </li><li><a href="CommandLine#wiki-1CommandLineVersion">version</a> </li><li><a href="CommandLine#wiki-1CommandLineUpgrade">upgrade</a> </li><li><a href="CommandLine#wiki-1CommandLineConfiguration">configuration</a> </li><li><a href="CommandLine#wiki-1CommandLineDaemon">daemon</a> </li><li><a href="CommandLine#wiki-1CommandLineDefaultLanguage">default-language</a> </li><li><a href="CommandLine#wiki-1CommandLineSupervisor">supervisor</a> </li><li><a href="CommandLine#wiki-1CommandLineUid">uid</a> </li><li><a href="CommandLine#wiki-1CommandLineGid">gid</a> </li><li><a href="CommandLine#wiki-1CommandLinePidFile">pid-file</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineArango">Command-Line Options for the ArangoDB</a> <ul><li><a href="CommandLine#wiki-1CommandLineArangoEndpoint">server.endpoint</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDisableAuthentication">server.disable-authentication</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeepAliveTimeout">server.keep-alive-timeout</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoKeyFile">server.keyfile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoCaFile">server.cafile</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslProtocol">server.ssl-protocol</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCacheMode">server.ssl-cache</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslOptions">server.ssl-options</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoSslCipherList">server.ssl-cipher-list</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoForceSyncShapes">database.force-sync-shapes</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-compacted</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcFrequency">javascript.gc-frequency</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsGcInterval">javascript.gc-interval</a> </li><li><a href="CommandLine#wiki-1CommandLineArangoJsV8Options">javascript.v8-options</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLogging">Command-Line Options for Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingGeneral">General Logging Options</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogFile">log.file</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSeverity">log.severity</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogSyslog">log.syslog</a> </li></ul>
 </li><li><a href="CommandLine#wiki-1CommandLineLoggingHuman">Human Readable Logging</a> <ul><li><a href="CommandLine#wiki-1CommandLineLoggingLogLevel">log.level</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogLineNumber">log.line-number</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogPrefix">log.prefix</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogThread">log.thread</a> </li><li><a href="CommandLine#wiki-1CommandLineLoggingLogFilter">log.filter</a> </li></ul>
@@ -33,6 +33,21 @@ Prints a list of the most common options available and then exits. In order to s
  XMLMISSING -v XMLMISSING 
 
 Prints the version of the server and exits. 
+
+
+
+<a name="1CommandLineUpgrade"></a>
+ XMLMISSING --upgrade XMLMISSING 
+
+Specifying this option will make the server perform a database upgrade at start. A database upgrade will first compare the version number stored in the file VERSION in the database directory with the current server version.
+
+If the two version numbers match, the server will start normally.
+
+If the version number found in the database directory is higher than the version number the server is running, the server expects this is an unintentional downgrade and will warn about this. It will however start normally. Using the server in these conditions is however not recommended nor supported.
+
+If the version number found in the database directory is lower than the version number the server is running, the server will check whether there are any upgrade tasks to perform. It will then execute all required upgrade tasks and print their statuses. If one of the upgrade tasks fails, the server will exit and refuse to start. Re-starting the server with the upgrade option will then again trigger the upgrade check and execution until the problem is fixed. If all tasks are finished, the server will start normally.
+
+Whether or not this option is specified, the server will always perform a version check on startup. Running the server with a non-matching version number in the VERSION file will make the server refuse to start. 
 
 
 
@@ -85,6 +100,15 @@ when starting up the server. Note that, the word <tt>none</tt> is case-insensiti
  XMLMISSING --daemon XMLMISSING 
 
 Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
+
+<a name="1CommandLineDefaultLanguage"></a>
+ XMLMISSING --default-language  XMLMISSING default-language XMLMISSING  XMLMISSING 
+
+The default language ist used for sorting and comparing strings. The language value is a two-letter language code (ISO-639) or it is composed by a two-letter language code with and a two letter country code (ISO-3166). Valid languages are "de", "en", "en_US" or "en_UK".
+
+The default default-language is set to be the system locale on that platform. 
+
+
 
 <a name="1CommandLineSupervisor"></a>
  XMLMISSING --supervisor XMLMISSING 

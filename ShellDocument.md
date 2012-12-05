@@ -1,5 +1,7 @@
 # Handling Documents
 
+
+
 This is an introduction to ArangoDB's interface for documents and how handle documents from the JavaScript shell <tt>arangosh</tt>. For other languages see the corresponding language API.
 
 <ul><li><a href="ShellDocument">Handling Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods</a> <ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentReplace">collection.replace</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.update</a> </li><li><a href="ShellDocument#wiki-1ShellDocumentDelete">collection.remove</a> </li></ul>
@@ -46,7 +48,7 @@ All documents contain two special fields, the document handle in <tt>_id</tt> an
 
 
 
- XMLMISSING Document Identifier XMLMISSING : A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. Currently, ArangoDB uses 64bit unsigned integers for document identifiers but this is an implementation detail that clients should not rely on. Additionally, as this datatype is not portable to all client languages, clients should rather use strings to store document identifiers locally. 
+ XMLMISSING Document Identifier XMLMISSING : A document identifier identifies a document in a given collection. It unique within the collection of the document. 
 
 
 

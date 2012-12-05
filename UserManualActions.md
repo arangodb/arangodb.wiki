@@ -1,5 +1,7 @@
 # Arango Actions
 
+
+
 Please note, that user Actions in ArangoDB are still preliminary and details are subject to change.
 
 <ul><li><a href="UserManualActions">Arango Actions</a> <ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatches">Matching an URL</a> <ul><li><a href="UserManualActions#wiki-1UserManualActionsMatchesExact">Exact Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesPrefix">Prefix Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesParameterized">Parameterized Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesConstraint">Constraint Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesOptional">Optional Match</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesMethod">Method Restriction</a> </li><li><a href="UserManualActions#wiki-1UserManualActionsMatching">More on Matching</a> </li></ul>
@@ -37,7 +39,7 @@ Note that unlike node.js, ArangoDB is multi-threaded and there is no easy way to
 
 ## A Hello World Example
 
-The client API or browser sends a HTTP request to the ArangoDB server and the server returns a HTTP response to the client. A HTTP requests consists of a method, normally <tt>GET</tt> or <tt>POST</tt> when using a browser, and a request path like <tt>/hello/world</tt>. For a real Web server there are a zillion of other thing to consider, we will ignore this for the moment. The HTTP response contains a content type, describing how to interpret the returned data, and the data itself.
+The client API or browser sends a HTTP request to the ArangoDB server and the server returns a HTTP response to the client. A HTTP request consists of a method, normally <tt>GET</tt> or <tt>POST</tt> when using a browser, and a request path like <tt>/hello/world</tt>. For a real Web server there are a zillion of other thing to consider, we will ignore this for the moment. The HTTP response contains a content type, describing how to interpret the returned data, and the data itself.
 
 In the following example, we want to define an action in ArangoDB, so that the server returns the HTML document
 
@@ -442,7 +444,7 @@ You should now see the options in the result.
         ...
     },
     "options": {
-        "Hallo": "world"
+        "Hallo": "World"
     }
 }
 </pre>
@@ -530,7 +532,7 @@ Use the following for a permanent redirect:
 <pre>arangosh> db._routing.save({ 
 ........>   url: "/",
 ........>   action: {
-........>     controller: "org/arangodb/actions", 
+........>     controller: "org/arangodb/actions",
 ........>     do: "redirectRequest", 
 ........>     options: { 
 ........>       permanently: true,

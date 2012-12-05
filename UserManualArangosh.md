@@ -1,6 +1,6 @@
 # The Arango Shell
 
-<ul><li><a href="UserManualArangosh">The Arango Shell</a>  </li></ul>
+ <ul><li><a href="UserManualArangosh">The Arango Shell</a>  </li></ul>
 
 
   

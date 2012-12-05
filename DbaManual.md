@@ -1,4 +1,6 @@
-# ArangoDB's DBA Manual (1.1.beta2)
+# ArangoDB's DBA Manual (1.1.0)
+
+
 
 <ul><li><a href="DbaManualBasics">Administrating ArangoDB</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsDurability">Mostly Memory/Durability</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsMvcc">AppendOnly/MVCC</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfig">Configuration</a> <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfigGlobal">Global Configuration</a> </li><li><a href="DbaManualBasics#wiki-1DbaManualBasicsConfigCollection">Per Collection Configuration</a> </li></ul>
 </li></ul>
@@ -10,6 +12,9 @@
 
 
  <ul><li><a href="DbaManualDatafileDebugger">Datafile Debugger</a>  </li></ul>
+
+
+ <ul><li><a href="DbaManualEmergencyConsole">Emergency Console</a>  </li></ul>
 
 
  <ul><li><a href="ShellCollection">Handling Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionIntro">Collections</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionResource">Address of a Collection</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionShell">Working with Collections</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionCollectionMethods">Collection Methods</a> <ul><li><a href="ShellCollection#wiki-1ShellCollectionDrop">collection.drop</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionTruncate">collection.truncate</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionProperties">collection.properties</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionFigures">collection.figures</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionLoad">collection.load</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.unload</a> </li><li><a href="ShellCollection#wiki-1ShellCollectionUnload">collection.rename</a> </li></ul>
@@ -46,6 +51,11 @@
 
 
  <ul><li><a href="IndexSkiplist">Skip-Lists</a> <ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistIntro">Skiplist Indexes</a>  </li><li><a href="IndexSkiplist#wiki-1IndexSkiplistShell">Accessing Skip-List Indexes from the Shell</a> <ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistShellEnsureUniqueSkiplist">collection.ensureUniqueSkiplist</a> </li><li><a href="IndexSkiplist#wiki-1IndexSkiplistShellEnsureSkiplist">collection.ensureSkiplist</a> </li></ul>
+</li></ul>
+</li></ul>
+
+
+ <ul><li><a href="IndexBitArray">BitArray Indexes</a><ul><li><a href="IndexBitArray#wiki-1IndexBitArrayIntro">Introduction to Bit-Array Indexes </a></li><li><a href="IndexBitArray#wiki-1IndexBitArrayShell">Accessing BitArray Indexes from the Shell </a><ul><li><a href="IndexBitArray#wiki-1IndexBitArrayShellEnsureBitarray">collection.ensureBitarray</a> </li></ul>
 </li></ul>
 </li></ul>
 

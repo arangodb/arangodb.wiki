@@ -44,7 +44,7 @@ All documents contain two special fields, the document handle in <tt>_id</tt> an
 
 
 
- XMLMISSING Document Identifier XMLMISSING : A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. Currently, ArangoDB uses 64bit unsigned integers for document identifiers but this is an implementation detail that clients should not rely on. Additionally, as this datatype is not portable to all client languages, clients should rather use strings to store document identifiers locally. 
+ XMLMISSING Document Identifier XMLMISSING : A document identifier identifies a document in a given collection. It unique within the collection of the document. 
 
 
 

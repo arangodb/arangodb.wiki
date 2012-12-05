@@ -1,3 +1,7 @@
+# Glossary
+
+
+
  XMLMISSING Collection XMLMISSING : A collection consists of documents. It is uniquely identified by it's collection identifier. It also has a unique name. 
 
 
@@ -22,7 +26,7 @@
 
 
 
- XMLMISSING Document Identifier XMLMISSING : A document identifier identifies a document in a given collection. It is an integer and is unique within the collection of the document. Currently, ArangoDB uses 64bit unsigned integers for document identifiers but this is an implementation detail that clients should not rely on. Additionally, as this datatype is not portable to all client languages, clients should rather use strings to store document identifiers locally. 
+ XMLMISSING Document Identifier XMLMISSING : A document identifier identifies a document in a given collection. It unique within the collection of the document. 
 
 
 
@@ -36,7 +40,7 @@ ArangoDB currently uses 64bit unsigned integer values for document revisions. As
 
 
 
- XMLMISSING Edge Collection XMLMISSING : Edge collections are special collection where edge documents live. Instead of using <tt>db</tt>, one must use <tt>edges</tt> to access the edge collection. 
+ XMLMISSING Edge Collection XMLMISSING : Edge collections are special collection where edge documents live. 
 
 
 
