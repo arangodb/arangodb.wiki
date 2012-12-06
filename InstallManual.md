@@ -2,8 +2,8 @@
 
 
 
-<ul><li><a href="Installing">Installing ArangoDB</a> <ul><li><a href="Installing#wiki-1InstallingLinux">Linux</a>  </li><li><a href="Installing#wiki-1InstallingLinuxPackageManager">Using a Package Manager to install ArangoDB</a> <ul><li><a href="Installing#wiki-1InstallingCentOS">CentoOS</a> </li><li><a href="Installing#wiki-1InstallingDebian">Debian, Linux-Mint, and Ubuntu</a> </li><li><a href="Installing#wiki-1InstallingOpenSUSE">OpenSuSE</a> </li></ul>
-</li><li><a href="Installing#wiki-1InstallingMacOSX">Mac OS X</a> <ul><li><a href="Installing#wiki-1InstallingMacOSXHomebrew">Homebrew</a> </li></ul>
+<ul><li><a href="Installing">Installing ArangoDB</a><ul><li><a href="Installing#wiki-1InstallingLinux">Linux </a></li><li><a href="Installing#wiki-1InstallingLinuxPackageManager">Using a Package Manager to install ArangoDB </a><ul><li><a href="Installing#wiki-1InstallingDebian">Linux-Mint</a></li></ul>
+</li><li><a href="Installing#wiki-1InstallingMacOSX">Mac OS X </a><ul><li><a href="Installing#wiki-1InstallingMacOSXHomebrew">Homebrew </a></li><li><a href="Installing#wiki-1InstallingMacOSXAppStore">Apples App Store </a> </li></ul>
 </li></ul>
 </li></ul>
 

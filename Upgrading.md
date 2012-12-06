@@ -1,7 +1,7 @@
 # Upgrading to ArangoDB 1.1
 
  <ul><li><a href="Upgrading#wiki-1UpgradingIntroduction">Upgrading </a><ul><li><a href="Upgrading#wiki-1UpgradingNewDependencies">New Dependencies </a></li><li><a href="Upgrading#wiki-1UpgradingVersionCheck">Database Directory Version Check and Upgrade </a></li><li><a href="Upgrading#wiki-1UpgradingServerOptions">Server Startup Options Changes </a></li><li><a href="Upgrading#wiki-1UpgradingStartScripts">Start / Stop Scripts </a></li><li><a href="Upgrading#wiki-1UpgradingCollectionTypes">Collection Types </a></li><li><a href="Upgrading#wiki-1UpgradingShellImport">arangoimp / arangosh </a></li><li><a href="Upgrading#wiki-1UpgradingSyslog">Change of Syslog Usage </a></li></ul>
-</li><li><a href="Upgrading#wiki-1UpgradingRemovedFeatures">Removed Features </a><ul><li><a href="Upgrading#wiki-1UpgradingRemovedDependencies">Removed Dependencies </a> </li></ul>
+</li><li><a href="Upgrading#wiki-1UpgradingTroubleshooting">Troubleshooting </a></li><li><a href="Upgrading#wiki-1UpgradingRemovedFeatures">Removed Features </a><ul><li><a href="Upgrading#wiki-1UpgradingRemovedDependencies">Removed Dependencies </a> </li></ul>
 </li></ul>
 
 
@@ -17,7 +17,7 @@ This is unavoidable as new features get introduced and others become superfluous
 
 The following list contains changes in ArangoDB 1.1 that are not 100% downwards-compatible to ArangoDB 1.0.
 
-Existing users of ArangoDB 1.0 should read the list carefully and make sure they have undertaken all necessary steps and precautions before upgrading from ArangoDB 1.0 to ArangoDB 1.1.
+Existing users of ArangoDB 1.0 should read the list carefully and make sure they have undertaken all necessary steps and precautions before upgrading from ArangoDB 1.0 to ArangoDB 1.1. Also check <a href="Upgrading#wiki-1UpgradingTroubleshooting">Troubleshooting </a>.
 
 <a name="1UpgradingNewDependencies"></a>
 
@@ -170,6 +170,53 @@ These options can be used to specify the username and password when connecting v
 ### Change of Syslog Usage 
 
 In 1.0, arangod always logged its output to the syslog, regardless of any other logging that was configured. In 1.1, this has changed. Log messages will be sent to the syslog only if the server is started with the <tt>--log.syslog</tt> option and a non-empty string (the log facility) is given to it. This is in accordance with the 1.0 documentation.
+
+<a name="1UpgradingTroubleshooting"></a>
+
+## Troubleshooting 
+
+If you cannot find a solution here, please ask the Google-Group at [http://groups.google.com/group/arangodb](http://groups.google.com/group/arangodb)
+
+## Problem: ArangoDB does not start after upgrade
+
+
+
+
+<ul><li>Check the logfile <tt>/var/log/arangodb/arangod.log</tt></li></ul>
+
+
+<ul><li>Check the permissions of these directories:<ul><li><tt>/var/lib/arangodb/</tt></li><li><tt>/var/run/arangodb/</tt></li><li><tt>/var/log/arangodb/</tt></li></ul>
+These directories and all files have to be readable and writable for the user "arangodb" and group "arangodb" (not for MacOSX). Double check that the user is "arangodb" not "arango".Change the permissions using:     unix> chown -R arangodb:arangodb /var/lib/arangodb/ /var/run/arangodb/ /var/log/arangodb/
+</li></ul>
+
+
+<ul><li>Check the configuration file in:     /etc/arangodb/arangod.conf
+</li></ul>
+
+
+## Problem: Packet manager finds no upgrade
+
+
+
+
+<ul><li>Check the name of the repository here:[http://www.arangodb.org/download](http://www.arangodb.org/download)</li></ul>
+
+
+## Problem: Database is empty
+
+
+
+
+Check that the database file     /var/lib/arangodb
+
+
+contains your collections. If it is empty, check the old location of the database at     /var/arangodb
+
+
+If necessary, stop the server, copy the files using     cp /var/arangodb/* /var/lib/arangodb
+
+
+and start the server agaib.
 
 <a name="1UpgradingRemovedFeatures"></a>
 
