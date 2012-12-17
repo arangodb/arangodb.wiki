@@ -24,6 +24,13 @@ You can find binary packages for various Linux distributions here:     <a href=h
 
 Follow the instructions on the download page to use your favorite package manager for the major distributions. After setting up the ArangoDB repository you can then easily install ArangoDB using yum, aptitude, urpmi, or zypper.
 
+### Gentoo
+
+
+
+
+Please use the [portage](https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB) provided by @mgiken.
+
 <a name="1InstallingDebian"></a>
 
 #### Linux-Mint
@@ -44,12 +51,13 @@ Now you should be able to search for arangodb:     aptitude search arangodb
 In order to install arangodb:     aptitude install arangodb
 
 
-### Gentoo
+## Using Vagrant and Chef
 
 
 
 
-Please use the [portage](https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB) provided by @mgiken.
+A Chef recipe is available from jbianquetti at     https://github.com/jbianquetti/chef-arangodb
+
 
 <a name="1InstallingMacOSX"></a>
 
