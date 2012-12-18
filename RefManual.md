@@ -1,4 +1,4 @@
-# ArangoDB's Reference Manual (1.1.0)
+# ArangoDB's Reference Manual (1.1.1)
 
 
 

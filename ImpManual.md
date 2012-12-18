@@ -1,4 +1,4 @@
-# ArangoDB's Importer Manual (1.1.0)
+# ArangoDB's Importer Manual (1.1.1)
 
 
 

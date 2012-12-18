@@ -1,4 +1,4 @@
-# ArangoDB for API Implementors (1.1.0)
+# ArangoDB for API Implementors (1.1.1)
 
 
 

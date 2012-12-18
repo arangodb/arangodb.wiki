@@ -1,4 +1,4 @@
-# ArangoDB (1.1.0)
+# ArangoDB (1.1.1)
 
 ArangoDB is a universal open-source database with a flexible data model for documents, graphs, and key-values. You can easily build high performance applications using a convenient sql-like query language or JavaScript/Ruby extensions. It focuses on durability of the data taking advantage of new technologies like SSD, support for graph and geo algorithms needed in social networks, ease of use for the developer and minimal effort to operate for the administrator. The design goals are described [here](http://www.arangodb.org/).
 
@@ -22,21 +22,21 @@ Please contact [us](http://www.arangodb.org/connect) if you have any questions.
 
 ## ArangoDB's User Manuals 
 
-<ul><li><a href="wiki/UserManual">ArangoDB's User Manual (1.1.0)</a></li><li><a href="wiki/DbaManual">ArangoDB's DBA Manual (1.1.0)</a></li><li><a href="wiki/ImpManual">ArangoDB's Importer Manual (1.1.0)</a></li><li><a href="wiki/Glossary">Glossary</a></li></ul>
+<ul><li><a href="wiki/UserManual">ArangoDB's User Manual (1.1.1)</a></li><li><a href="wiki/DbaManual">ArangoDB's DBA Manual (1.1.1)</a></li><li><a href="wiki/ImpManual">ArangoDB's Importer Manual (1.1.1)</a></li><li><a href="wiki/Glossary">Glossary</a></li></ul>
 
 
 <a name="1ArangoDBAdminManual"></a>
 
 ## ArangoDB's Administrator Manuals 
 
-<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual (1.1.0)</a> </li></ul>
+<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual (1.1.1)</a> </li></ul>
 
 
 <a name="1ArangoDBAPIManual"></a>
 
 ## ArangoDB's Developer Manuals 
 
-<ul><li><a href="wiki/ImplementorManual">ArangoDB for API Implementors (1.1.0)</a></li><li><a href="wiki/RefManual">ArangoDB's Reference Manual (1.1.0)</a> </li></ul>
+<ul><li><a href="wiki/ImplementorManual">ArangoDB for API Implementors (1.1.1)</a></li><li><a href="wiki/RefManual">ArangoDB's Reference Manual (1.1.1)</a> </li></ul>
 
 
 <a name="1HomeApi"></a>
