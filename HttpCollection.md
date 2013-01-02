@@ -71,7 +71,7 @@ Creates an new collection with a given name. The request must contain an object 
 <ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If true, create a system collection. In this case  XMLMISSING collection-name XMLMISSING  should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li></ul>
 
 
-<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for  XMLMISSING type XMLMISSING  are valid:<ul><li><tt>2</tt>: document collections</li><li><tt>3</tt>: edge collection</li></ul>
+<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for  XMLMISSING type XMLMISSING  are valid:<ul><li><tt>2</tt>: document collection</li><li><tt>3</tt>: edges collection</li></ul>
 </li></ul>
 
 
@@ -184,6 +184,7 @@ Removes all documents from the collection, but leaves the indexes intact.
       "code": 200,
       "id": 56478340,
       "status": 3,
+      "type": 2,
       "error": false
     }
  
@@ -284,9 +285,9 @@ Using an identifier:
     {
       "name": "UnitTestsCollectionBasics",
       "code": 200,
-      "waitForSync": true,
       "id": 73482,
       "status": 3,
+      "type": 2,
       "error": false
     }
 
@@ -302,9 +303,9 @@ Using a name:
     {
       "name": "UnitTestsCollectionBasics",
       "code": 200,
-      "waitForSync": true,
       "id": 73482,
       "status": 3,
+      "type": 2,
       "error": false
     }
 
@@ -322,8 +323,10 @@ Using an identifier and requesting the number of documents:
       "code": 200,
       "waitForSync": true,
       "id": 73482,
+      "journalSize": 33554432,
       "count": 0,
       "status": 3,
+      "type": 2,
       "error": false
     }
 
@@ -362,6 +365,7 @@ Using an identifier and requesting the figures of the collection:
       "journalSize": 134217728,
       "count": 0,
       "status": 3,
+      "type": 2,
       "error": false
     }
  
@@ -388,30 +392,30 @@ Return information about all collections:
       "collections": [
         {
           "name": "employees",
-          "waitForSync": true,
           "id": 64091684,
-          "status": 3
+          "status": 3,
+          "type": 2
         },
         {
           "name": "units",
-          "waitForSync": true,
           "id": 63043108,
-          "status": 3
+          "status": 3,
+          "type": 2
         }
       ],
       "code": 200,
       "names": {
         "units": {
           "name": "units",
-          "waitForSync": true,
           "id": 63043108,
-          "status": 3
+          "status": 3,
+          "type": 2
         },
         "employees": {
           "name": "employees",
-          "waitForSync": true,
           "id": 64091684,
-          "status": 3
+          "status": 3,
+          "type": 2
         }
       },
       "error": false
@@ -429,7 +433,7 @@ Return information about all collections:
 
  XMLMISSING PUT /_api/collection/ XMLMISSING collection-identifier XMLMISSING /load XMLMISSING 
 
-Loads a collection into memory. On success an object with the following
+Loads a collection into memory. On success an object with the following attributes is returned:
 
 <ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
@@ -441,6 +445,10 @@ Loads a collection into memory. On success an object with the following
 
 
 <ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
+
+
+<ul><li><tt>type</tt>: The collection type. Valid types are:<ul><li>2: document collection</li><li>3: edges collection</li></ul>
+</li></ul>
 
 
 If the  XMLMISSING collection-identifier XMLMISSING  is missing, then a <tt>HTTP 400</tt> is returned. If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
@@ -460,6 +468,7 @@ It is possible to specify a name instead of an identifier.
       "id": 55144253,
       "count": 0,
       "status": 3,
+      "type": 2,
       "error": false
     }
  
@@ -471,7 +480,7 @@ It is possible to specify a name instead of an identifier.
 
  XMLMISSING PUT /_api/collection/ XMLMISSING collection-identifier XMLMISSING /unload XMLMISSING 
 
-Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following
+Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following attributes is returned:
 
 <ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
 
@@ -480,6 +489,10 @@ Removes a collection from memory. This call does not delete any documents. You c
 
 
 <ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
+
+
+<ul><li><tt>type</tt>: The collection type. Valid types are:<ul><li>2: document collection</li><li>3: edges collection</li></ul>
+</li></ul>
 
 
 If the  XMLMISSING collection-identifier XMLMISSING  is missing, then a <tt>HTTP 400</tt> is returned. If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
@@ -496,6 +509,7 @@ If the  XMLMISSING collection-identifier XMLMISSING  is missing, then a <tt>HTTP
       "code": 200,
       "id": 57765693,
       "status": 4,
+      "type": 2,
       "error": false
     }
  
@@ -523,6 +537,13 @@ If returns an object with the attributes
 <ul><li><tt>waitForSync</tt>: The new value.</li></ul>
 
 
+<ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
+
+
+<ul><li><tt>type</tt>: The collection type. Valid types are:<ul><li>2: document collection</li><li>3: edges collection</li></ul>
+</li></ul>
+
+
 
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/70109828/properties
@@ -538,6 +559,7 @@ If returns an object with the attributes
       "id": 70109828,
       "journalSize": 134217728,
       "status": 3,
+      "type": 2,
       "error": false
     }
  
@@ -562,6 +584,13 @@ If returns an object with the attributes
 <ul><li><tt>name</tt>: The new name of the collection.</li></ul>
 
 
+<ul><li><tt>status</tt>: The status of the collection as number.</li></ul>
+
+
+<ul><li><tt>type</tt>: The collection type. Valid types are:<ul><li>2: document collection</li><li>3: edges collection</li></ul>
+</li></ul>
+
+
 
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_api/collection/59230852/rename
@@ -575,6 +604,7 @@ If returns an object with the attributes
       "code": 200,
       "id": 59230852,
       "status": 3,
+      "type": 2,
       "error": false
     }
  

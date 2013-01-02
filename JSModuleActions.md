@@ -64,7 +64,7 @@ Normally the parameters are passed to the callback as strings. You can use the  
 <a name="1JSModuleActionsResultError"></a>
  XMLMISSING actions.resultError( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING code XMLMISSING ,  XMLMISSING errorNum XMLMISSING ,  XMLMISSING errorMessage XMLMISSING ,  XMLMISSING headers XMLMISSING ,  XMLMISSING keyvals XMLMISSING ) XMLMISSING 
 
-The functions generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message  XMLMISSING errorMessage XMLMISSING , <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing  XMLMISSING code XMLMISSING , <tt>errorNum</tt> containing  XMLMISSING errorNum XMLMISSING , and <tt>errorMessage</tt> containing the error message  XMLMISSING errorMessage XMLMISSING .  XMLMISSING keyvals XMLMISSING  are mixed into the result. 
+The function generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message  XMLMISSING errorMessage XMLMISSING , <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing  XMLMISSING code XMLMISSING , <tt>errorNum</tt> containing  XMLMISSING errorNum XMLMISSING , and <tt>errorMessage</tt> containing the error message  XMLMISSING errorMessage XMLMISSING .  XMLMISSING keyvals XMLMISSING  are mixed into the result. 
 
  <hr>
 
@@ -86,7 +86,7 @@ Returns the error message for an error code.
 <a name="1JSModuleActionsResultOk"></a>
  XMLMISSING actions.resultOk( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING code XMLMISSING ,  XMLMISSING result XMLMISSING ,  XMLMISSING headers XMLMISSING  XMLMISSING )}
 
-The functions defines a response.  XMLMISSING code XMLMISSING  is the status code to return.  XMLMISSING result XMLMISSING  is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value  XMLMISSING code XMLMISSING  to the  XMLMISSING result XMLMISSING . 
+The function defines a response.  XMLMISSING code XMLMISSING  is the status code to return.  XMLMISSING result XMLMISSING  is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value  XMLMISSING code XMLMISSING  to the  XMLMISSING result XMLMISSING . 
 
  <hr>
 
@@ -95,16 +95,16 @@ The functions defines a response.  XMLMISSING code XMLMISSING  is the status cod
 <a name="1JSModuleActionsResultBad"></a>
  XMLMISSING actions.resultBad( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING error-code XMLMISSING ,  XMLMISSING msg XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-The functions generates an error response. 
+The function generates an error response. 
 
  <hr>
 
 
 
 <a name="1JSModuleActionsResultNotFound"></a>
- XMLMISSING actions.resultNotFound( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING msg XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
+ XMLMISSING actions.resultNotFound( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING code XMLMISSING ,  XMLMISSING msg XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-The functions generates an error response. 
+The function generates an error response. 
 
  <hr>
 
@@ -113,7 +113,7 @@ The functions generates an error response.
 <a name="1JSModuleActionsResultUnsupported"></a>
  XMLMISSING actions.resultUnsupported( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-The functions generates an error response. 
+The function generates an error response. 
 
  <hr>
 
@@ -126,7 +126,7 @@ The functions generates an error response.
 <a name="1JSModuleActionsCollectionNotFound"></a>
  XMLMISSING actions.collectionNotFound( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING collection XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-The functions generates an error response. 
+The function generates an error response. 
 
  <hr>
 
@@ -135,7 +135,7 @@ The functions generates an error response.
 <a name="1JSModuleActionsIndexNotFound"></a>
  XMLMISSING actions.collectionNotFound( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING collection XMLMISSING ,  XMLMISSING index XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-The functions generates an error response. 
+The function generates an error response. 
 
  <hr>
 
@@ -144,7 +144,7 @@ The functions generates an error response.
 <a name="1JSModuleActionsResultException"></a>
  XMLMISSING actions.resultException( XMLMISSING req XMLMISSING ,  XMLMISSING res XMLMISSING ,  XMLMISSING err XMLMISSING ,  XMLMISSING headers XMLMISSING ) XMLMISSING 
 
-The functions generates an error response. 
+The function generates an error response. 
 
  
 

@@ -12,8 +12,9 @@
 
 ## Linux 
 
-You can find binary packages for various Linux distributions here:     <a href=http://www.arangodb.org/download/>http://www.arangodb.org/download/</a>
- We provide packages for
+You can find binary packages for various Linux distributions [here](http://www.arangodb.org/download/).
+
+We provide packages for
 
 <ul><li>Centos</li><li>Debian</li><li>Fedora</li><li>Mandriva</li><li>OpenSUSE</li><li>RedHat RHEL</li><li>SUSE SLE</li><li>Ubuntu</li></ul>
 
