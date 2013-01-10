@@ -12,7 +12,7 @@ Actions are user defined functions and are stored in JavaScript files in a direc
 
 
 <a name="1DefineActionDefineAction"></a>
- XMLMISSING internal.defineAction( XMLMISSING name XMLMISSING ,  XMLMISSING callback XMLMISSING ,  XMLMISSING parameter XMLMISSING ) XMLMISSING  
+  internal.defineAction(  name  ,   callback  ,   parameter  )   
 
 
 

@@ -20,9 +20,9 @@ It is possible to define a hash index on one or more attributes (or paths) of a 
 ## Accessing Hash Indexes from the Shell
 
 <a name="1IndexHashShellEnsureUniqueConstraint"></a>
- XMLMISSING ensureUniqueConstraint( XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ...,  XMLMISSING fieldn XMLMISSING ) XMLMISSING 
+  ensureUniqueConstraint(  field1  ,   field2  , ...,   fieldn  )  
 
-Creates a unique hash index on all documents using  XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ... as attribute paths. At least one attribute path must be given.
+Creates a unique hash index on all documents using   field1  ,   field2  , ... as attribute paths. At least one attribute path must be given.
 
 When a unique constraint is in effect for a collection, then all documents which contain the given attributes must differ in the attribute values. Creating a new document or updating a document will fail, if the uniqueness is violated. If any attribute value is null for a document, this document is ignored by the index.
 
@@ -55,9 +55,9 @@ In case that the index was successfully created, the index identifier is returne
 
 
 <a name="1IndexHashShellEnsureHashIndex"></a>
- XMLMISSING ensureHashIndex( XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ...,  XMLMISSING fieldn XMLMISSING ) XMLMISSING 
+  ensureHashIndex(  field1  ,   field2  , ...,   fieldn  )  
 
-Creates a unique hash index on all documents using  XMLMISSING field1 XMLMISSING ,  XMLMISSING field2 XMLMISSING , ... as attribute paths. At least one attribute path must be given.
+Creates a unique hash index on all documents using   field1  ,   field2  , ... as attribute paths. At least one attribute path must be given.
 
 Note that non-existing attribute paths in a document are treat as if the value were <tt>null</tt>.
 

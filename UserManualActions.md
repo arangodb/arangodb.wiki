@@ -2,7 +2,8 @@
 
  <ul><li><a href="UserManualActions">Arango Actions</a><ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions </a></li><li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example </a></li><li><a href="UserManualActions#wiki-1UserManualActionsMatches">Matching an URL </a><ul><li><a href="UserManualActions#wiki-1UserManualActionsMatchesExact">Exact Match </a></li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesPrefix">Prefix Match </a></li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesParameterized">Parameterized Match </a></li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesConstraint">Constraint Match </a></li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesOptional">Optional Match </a></li><li><a href="UserManualActions#wiki-1UserManualActionsMatchesMethod">Method Restriction </a></li><li><a href="UserManualActions#wiki-1UserManualActionsMatching">More on Matching </a></li></ul>
 </li><li><a href="UserManualActions#wiki-1UserManualActionsHelloJson">A Hello World Example for JSON </a></li><li><a href="UserManualActions#wiki-1UserManualActionsContent">Delivering Content </a><ul><li><a href="UserManualActions#wiki-1UserManualActionsContentStatic">Static Content </a></li><li><a href="UserManualActions#wiki-1UserManualActionsContentAction">A Simple Action </a></li><li><a href="UserManualActions#wiki-1UserManualActionsContentController">Action Controller </a></li><li><a href="UserManualActions#wiki-1UserManualActionsContentPrefix">Prefix Action Controller </a></li></ul>
-</li><li><a href="UserManualActions#wiki-1UserManualActionsReqRes">Requests and Responses </a></li><li><a href="UserManualActions#wiki-1UserManualActionsModify">Modifying Request and Response </a></li><li><a href="UserManualActions#wiki-1UserManualActionsHandlers">Writing dynamic action handlers </a></li><li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages </a><ul><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedRedirects">Redirects </a></li><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">Routing Bundles </a></li><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedMiddleware">Writing Middleware </a> </li></ul>
+</li><li><a href="UserManualActions#wiki-1UserManualActionsReqRes">Requests and Responses </a></li><li><a href="UserManualActions#wiki-1UserManualActionsModify">Modifying Request and Response </a></li><li><a href="UserManualActions#wiki-1UserManualActionsHandlers">Writing dynamic action handlers </a></li><li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages </a><ul><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedRedirects">Redirects </a></li><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">Routing Bundles </a></li><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedMiddleware">Writing Middleware </a></li></ul>
+</li><li><a href="UserManualActions#wiki-1UserManualActionsApplicationDeployment">Application Deployment </a><ul><li><a href="UserManualActions#wiki-1UserManualActionsDeployingStaticPages">Deploying Static Pages </a></li><li><a href="UserManualActions#wiki-1UserManualActionsDeployingModules">Deploying Modules </a> </li></ul>
 </li></ul>
 </li></ul>
 
@@ -227,7 +228,7 @@ If the content type is <tt>text/plain</tt> then you can use the short-cut     { 
 
 ## A Simple Action 
 
-The simplest dynamic action is:     { action: { controller: "org/arangodb/actions", do: "echoRequest" } }
+The simplest dynamic action is:     { action: { do: "org/arangodb/actions/echoRequest" } }
 
 
 It is not possible to store functions directly in the routing table, but you can call functions defined in modules. In the above example the function can be accessed from JavaScript as:     require("org/arangodb/actions").echoRequest
@@ -240,7 +241,7 @@ The signature of such a function must be     function (req, res, options, next)
 
 For example     arangosh> db._routing.save({ 
     ........>   url: "/hello/echo",
-    ........>   action: { controller: "org/arangodb/actions", do: "echoRequest" } });
+    ........>   action: { do: "org/arangodb/actions/echoRequest" } });
 
 
 Reload the routing and check     http://127.0.0.1:8529/hello/echo
@@ -492,6 +493,92 @@ This function is available as <tt>org/arangodb/actions/logRequest</tt>. You need
     ........>   middleware: [
     ........>     { url: { match: "/*" }, action: { controller: "org/arangodb/actions", do: "logRequest" } }
     ........>   ]
-    ........> });__~3__ 
+    ........> });
+
+
+<a name="1UserManualActionsApplicationDeployment"></a>
+
+## Application Deployment 
+
+Using single routes or <a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">bundles</a> can be become a bit messy in large applications. Therefore a deployment tool exists inside <em>arangosh</em> to simplify the task. This tool was inspired by the ArangoDB deployment tool <tt>[https://github.com/kaerus/arangodep](https://github.com/kaerus/arangodep)</tt> written in node.js by kaerus.
+
+An application is a bunch of routes, static pages stored in collections, and small scriptlets stored modules.
+
+In order to create an application, chose a suitable name, e. g. reverse domain name plus the application name and call <tt>createApp</tt>:     arangosh> var deploy = require("org/arangodb/deploy");
+    arangosh> var app = deploy.createApp("org.example.simple");
+
+
+Normally content will either be stored in collections or dynamically calculated. But sometimes it is convenient to store the content directly in the routing table, e. g. to deliver a version number.     arangosh> app.mountStaticContent("/version", { 
+    ........>   version: "1.2.3", major: 1, minor: 2, patch: 3 });
+    [ArangoApp "org.example.simple" at ""]
+
+
+Save the application     arangosh> app.save();
+    [ArangoApp "org.example.simple" at ""]
+
+
+and use the browser to check the result     http://localhost:8529/version
+
+
+You can also specify the content-type     arangosh> app.mountStaticContent("/author", 
+    ........>                        "Frank Celler",
+    ........>                        "text/plain").save();
+    [ArangoApp "org.example.simple" at ""]
+
+
+and check at     http://localhost:8529/author
+
+
+If you have more than one application, putting version under <tt>/</tt> might lead to conflicts. It is therefore possible to use a common prefix for the application.     arangosh> app.setPrefix("/example").save();
+    [ArangoApp "org.example.simple" at "/example"]
+
+
+Now check     http://localhost:8529/example/version
+    http://localhost:8529/example/author
+
+
+<a name="1UserManualActionsDeployingStaticPages"></a>
+
+### Deploying Static Pages 
+
+Most of the time, static html pages and JavaScript content will be delivered by your web-server. But sometimes it is convenient to deliver these directly from within ArangoDB. For example, to provide a small admin interface for you application.
+
+Assume that all data is stored underneath a directory "/tmp/example" and we want to store the content in a collection "org_example_simple_content".
+
+First connect the url path to the collection.     arangosh> app.mountStaticPages("/static", "org_example_simple_content").save();
+    [ArangoApp "org.example.simple" at "/example"]
+
+
+Next create a file <tt>index.html</tt> at `/tmp/example/index.html".     <html>
+      <body>
+        Hallo World!
+      </body>
+    </html>
+
+
+Create the collection and upload this into the collection     arangosh> require("org/arangodb").db._createDocumentCollection("org_example_simple_content");
+    [ArangoCollection 224910918055, "org_example_simple_content" (type document, status loaded)]
+    
+    arangosh> app.uploadStaticPages("/static", "/tmp/example");
+    imported '/index.html' of type 'text/html; charset=utf-8'
+    [ArangoApp "org.example.simple" at "/example"]
+
+
+Check the index file     http://localhost:8529/example/static/index.html
+
+
+<a name="1UserManualActionsDeployingModules"></a>
+
+### Deploying Modules 
+
+In general deploying static pages is nice for demos and administrative front-ends; but most of the time you will deploy JavaScript functions which will compute JSON objects implementing a RESTful interface or something similar.
+
+In order to deploy modules <em>not</em> belonging to a particular application use     arangosh> var deploy = require("org/arangodb/deploy");
+    
+    arangosh> deploy.uploadModules("org/example", "/tmp/example/modules");
+    imported '/org/example/simple'
+
+
+This will upload all JavaScript files - which must end in <tt>.js</tt> - into the database. The first argument to <tt>uploadModules</tt> is a prefix used for the module path. 
 
 

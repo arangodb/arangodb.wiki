@@ -12,18 +12,18 @@ The following functions are used internally.
 
 
 <a name="1JSModuleInternalExecute"></a>
- XMLMISSING internal.execute( XMLMISSING script XMLMISSING ,  XMLMISSING sandbox XMLMISSING ,  XMLMISSING filename XMLMISSING ) XMLMISSING 
+  internal.execute(  script  ,   sandbox  ,   filename  )  
 
-Executes the  XMLMISSING script XMLMISSING  with the  XMLMISSING sandbox XMLMISSING  as context. Global variables assigned inside the  XMLMISSING script XMLMISSING , will be visible in the  XMLMISSING sandbox XMLMISSING  object after execution. The  XMLMISSING filename XMLMISSING  is used for displaying error messages.
+Executes the   script   with the   sandbox   as context. Global variables assigned inside the   script  , will be visible in the   sandbox   object after execution. The   filename   is used for displaying error messages.
 
-If  XMLMISSING sandbox XMLMISSING  is undefined, then  XMLMISSING execute XMLMISSING  uses the current context. 
+If   sandbox   is undefined, then   execute   uses the current context. 
 
  <hr>
 
 
 
 <a name="1JSModuleInternalLoad"></a>
- XMLMISSING internal.load( XMLMISSING filename XMLMISSING ) XMLMISSING 
+  internal.load(  filename  )  
 
 Reads in a files and executes the contents in the current context. 
 
@@ -32,9 +32,9 @@ Reads in a files and executes the contents in the current context.
 
 
 <a name="1JSModuleInternalLog"></a>
- XMLMISSING internal.log( XMLMISSING level XMLMISSING ,  XMLMISSING message XMLMISSING ) XMLMISSING 
+  internal.log(  level  ,   message  )  
 
-Logs the  XMLMISSING message XMLMISSING  at the given log  XMLMISSING level XMLMISSING .
+Logs the   message   at the given log   level  .
 
 Valid log-level are:
 
@@ -46,7 +46,7 @@ Valid log-level are:
 
 
 <a name="1JSModuleInternalLogLevel"></a>
- XMLMISSING internal.logLevel() XMLMISSING 
+  internal.logLevel()  
 
 Returns the current log-level as string.
 
@@ -54,7 +54,7 @@ Returns the current log-level as string.
     "info"
 
 
- XMLMISSING internal.logLevel( XMLMISSING level XMLMISSING ) XMLMISSING 
+  internal.logLevel(  level  )  
 
 Changes the current log-level. Valid log-level are:
 
@@ -70,7 +70,7 @@ Changes the current log-level. Valid log-level are:
 
 
 <a name="1JSModuleInternalOutput"></a>
- XMLMISSING internal.output( XMLMISSING string1 XMLMISSING ,  XMLMISSING string2 XMLMISSING ,  XMLMISSING string3 XMLMISSING , ...) XMLMISSING 
+  internal.output(  string1  ,   string2  ,   string3  , ...)  
 
 Outputs the arguments to standard output.
 
@@ -83,7 +83,7 @@ Outputs the arguments to standard output.
 
 
 <a name="1JSModuleInternalProcessStat"></a>
- XMLMISSING internal.processStat() XMLMISSING 
+  internal.processStat()  
 
 Returns information about the current process:
 
@@ -123,7 +123,7 @@ Returns information about the current process:
 
 
 <a name="1JSModuleInternalRead"></a>
- XMLMISSING internal.read( XMLMISSING filename XMLMISSING ) XMLMISSING 
+  internal.read(  filename  )  
 
 Reads in a file and returns the content as string. 
 
@@ -132,16 +132,16 @@ Reads in a file and returns the content as string.
 
 
 <a name="1JSModuleInternalSPrintF"></a>
- XMLMISSING internal.sprintf( XMLMISSING format XMLMISSING ,  XMLMISSING argument1 XMLMISSING , ...) XMLMISSING 
+  internal.sprintf(  format  ,   argument1  , ...)  
 
-Formats the arguments according to the format string  XMLMISSING format XMLMISSING . 
+Formats the arguments according to the format string   format  . 
 
  <hr>
 
 
 
 <a name="1JSModuleInternalTime"></a>
- XMLMISSING internal.time() XMLMISSING 
+  internal.time()  
 
 Returns the current time in seconds.
 

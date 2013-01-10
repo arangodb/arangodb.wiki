@@ -1,8 +1,8 @@
 # First Steps with Graphs
 
-A Graph consists of vertices and edges. The vertex collection contains the documents forming the vertices. The edge collection contains the documents forming the edges. Together both collections form a graph. Assume that the vertex collection is called <tt>vertices</tt> and the edges collection <tt>edges</tt>, then you can build a graph using the  XMLMISSING Graph XMLMISSING  constructor.
+A Graph consists of vertices and edges. The vertex collection contains the documents forming the vertices. The edge collection contains the documents forming the edges. Together both collections form a graph. Assume that the vertex collection is called <tt>vertices</tt> and the edges collection <tt>edges</tt>, then you can build a graph using the   Graph   constructor.
 
-    arango> var Graph = require("graph").Graph;
+    arango> var Graph = require("org/arangodb/graph").Graph;
     
     arango> g1 = new Graph("graph", "vertices", "edges");
     Graph("vertices", "edges")
@@ -10,7 +10,7 @@ A Graph consists of vertices and edges. The vertex collection contains the docum
 
 It is possible to use different edges with the same vertices. For instance, to build a new graph with a different edge collection use
 
-    arango> var Graph = require("graph").Graph;
+    arango> var Graph = require("org/arangodb/graph").Graph;
     
     arango> g2 = new Graph("graph", "vertices", "alternativeEdges");
     Graph("vertices", "alternativeEdges")

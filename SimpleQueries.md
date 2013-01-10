@@ -4,11 +4,11 @@
 
 Simple queries can be used if the query condition is straight forward, i.e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one query criteria. In the following sections we describe the JavaScript shell interface for simple queries, which you can use within the ArangoDB shell and within actions and transactions. For other languages see the corresponding language API documentation.
 
-If a query returns a cursor, then you can use  XMLMISSING hasNext XMLMISSING  and  XMLMISSING next XMLMISSING  to iterate over the result set or  XMLMISSING toArray XMLMISSING  to convert it to an array.
+If a query returns a cursor, then you can use   hasNext   and   next   to iterate over the result set or   toArray   to convert it to an array.
 
 If the number of query results is expected to be big, it is possible to limit the amount of documents transferred between the server and the client to a specific value. This value is called <tt>batchSize</tt>. The <tt>batchSize</tt> can optionally be set before or when a simple query is executed. If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
 
-The initial <tt>batchSize</tt> value can be set using the  XMLMISSING setBatchSize XMLMISSING  method that is available for each type of simple query, or when the simple query is executed using its  XMLMISSING execute XMLMISSING  method. If no <tt>batchSize</tt> value is specified, the server will pick a reasonable default value.
+The initial <tt>batchSize</tt> value can be set using the   setBatchSize   method that is available for each type of simple query, or when the simple query is executed using its   execute   method. If no <tt>batchSize</tt> value is specified, the server will pick a reasonable default value.
 
 <ul><li><a href="SimpleQueries">Simple Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryByExample">collection.byExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryFirstExample">collection.firstExample</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryRange">collection.range</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryCollectionCount">collection.count</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryToArray">collection.toArray</a> </li></ul>
 </li><li><a href="SimpleQueries#wiki-1SimpleQueriesGeoQueries">Geo Queries</a> <ul><li><a href="SimpleQueries#wiki-1SimpleQueryNear">collection.near</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryWithin">collection.within</a> </li><li><a href="SimpleQueries#wiki-1SimpleQueryGeo">collection.geo</a> </li></ul>
@@ -25,13 +25,13 @@ The initial <tt>batchSize</tt> value can be set using the  XMLMISSING setBatchSi
 ## Queries
 
 <a name="1SimpleQueryAll"></a>
- XMLMISSING all() XMLMISSING 
+  all()  
 
-Selects all documents of a collection and returns a cursor. You can use  XMLMISSING toArray XMLMISSING ,  XMLMISSING next XMLMISSING , or  XMLMISSING hasNext XMLMISSING  to access the result. The result can be limited using the  XMLMISSING skip XMLMISSING  and  XMLMISSING limit XMLMISSING  operator.
+Selects all documents of a collection and returns a cursor. You can use   toArray  ,   next  , or   hasNext   to access the result. The result can be limited using the   skip   and   limit   operator.
 
 
 
-Use  XMLMISSING toArray XMLMISSING  to get all documents at once:
+Use   toArray   to get all documents at once:
 
     arango> db.five.all().toArray();
     [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
@@ -41,7 +41,7 @@ Use  XMLMISSING toArray XMLMISSING  to get all documents at once:
       { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
 
 
-Use  XMLMISSING next XMLMISSING  to loop over all documents:
+Use   next   to loop over all documents:
 
     arango> var a = db.five.all();
     arango> while (a.hasNext()) print(a.next());
@@ -55,11 +55,11 @@ Use  XMLMISSING next XMLMISSING  to loop over all documents:
 
 
 <a name="1SimpleQueryByExample"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .byExample( XMLMISSING example XMLMISSING ) XMLMISSING 
+    collection  .byExample(  example  )  
 
 Selects all documents of a collection that match the specified example and returns a cursor.
 
-You can use  XMLMISSING toArray XMLMISSING ,  XMLMISSING next XMLMISSING , or  XMLMISSING hasNext XMLMISSING  to access the result. The result can be limited using the  XMLMISSING skip XMLMISSING  and  XMLMISSING limit XMLMISSING  operator.
+You can use   toArray  ,   next  , or   hasNext   to access the result. The result can be limited using the   skip   and   limit   operator.
 
 An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute. If you use
 
@@ -87,13 +87,13 @@ then you will find all documents, which contain a sub-document in <tt>a</tt> tha
 
 will match.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .byExample( XMLMISSING path1 XMLMISSING ,  XMLMISSING value1 XMLMISSING , ...) XMLMISSING 
+    collection  .byExample(  path1  ,   value1  , ...)  
 
 As alternative you can supply a list of paths and values.
 
 
 
-Use  XMLMISSING toArray XMLMISSING  to get all documents at once:
+Use   toArray   to get all documents at once:
 
     arango> db.users.all().toArray();
     [ { "_id" : "553063885:554702285", "_rev" : 554702285, "id" : 323, "name" : "Peter" }, 
@@ -111,7 +111,7 @@ Use  XMLMISSING toArray XMLMISSING  to get all documents at once:
     [ { "id" : 535, "name" : "Peter", "_id" : "553063885:554636749" } ]
 
 
-Use  XMLMISSING next XMLMISSING  to loop over all documents:
+Use   next   to loop over all documents:
 
     arango> var a = db.users.select( {"name" : "Peter" } );
     arango> while (a.hasNext()) print(a.next());
@@ -122,11 +122,11 @@ Use  XMLMISSING next XMLMISSING  to loop over all documents:
 
 
 <a name="1SimpleQueryFirstExample"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .firstExample( XMLMISSING example XMLMISSING ) XMLMISSING 
+    collection  .firstExample(  example  )  
 
-Returns the a document of a collection that match the specified example or <tt>null</tt>. The example must be specified as paths and values. See  XMLMISSING byExample XMLMISSING  for details.
+Returns the a document of a collection that match the specified example or <tt>null</tt>. The example must be specified as paths and values. See   byExample   for details.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .firstExample( XMLMISSING path1 XMLMISSING ,  XMLMISSING value1 XMLMISSING , ...) XMLMISSING 
+    collection  .firstExample(  path1  ,   value1  , ...)  
 
 As alternative you can supply a list of paths and values.
 
@@ -139,11 +139,11 @@ As alternative you can supply a list of paths and values.
 
 
 <a name="1SimpleQueryRange"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .range( XMLMISSING attribute XMLMISSING ,  XMLMISSING left XMLMISSING ,  XMLMISSING right XMLMISSING ) XMLMISSING 
+    collection  .range(  attribute  ,   left  ,   right  )  
 
-Selects all documents of a collection such that the  XMLMISSING attribute XMLMISSING  is greater or equal than  XMLMISSING left XMLMISSING  and strictly less than  XMLMISSING right XMLMISSING .
+Selects all documents of a collection such that the   attribute   is greater or equal than   left   and strictly less than   right  .
 
-You can use  XMLMISSING toArray XMLMISSING ,  XMLMISSING next XMLMISSING , or  XMLMISSING hasNext XMLMISSING  to access the result. The result can be limited using the  XMLMISSING skip XMLMISSING  and  XMLMISSING limit XMLMISSING  operator.
+You can use   toArray  ,   next  , or   hasNext   to access the result. The result can be limited using the   skip   and   limit   operator.
 
 An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
 
@@ -151,7 +151,7 @@ For range queries it is required that a skiplist index is present for the querie
 
 
 
-Use  XMLMISSING toArray XMLMISSING  to get all documents at once:
+Use   toArray   to get all documents at once:
 
     arangod> l = db.skip.range("age", 10, 13).toArray();
     [
@@ -164,7 +164,7 @@ Use  XMLMISSING toArray XMLMISSING  to get all documents at once:
 
 
 <a name="1SimpleQueryCollectionCount"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .count() XMLMISSING 
+    collection  .count()  
 
 Returns the number of living documents in the collection.
 
@@ -177,7 +177,7 @@ Returns the number of living documents in the collection.
 
 
 <a name="1SimpleQueryToArray"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .toArray() XMLMISSING 
+    collection  .toArray()  
 
 Converts the collection into an array of documents. Never use this call in a production environment. 
 
@@ -189,34 +189,34 @@ Converts the collection into an array of documents. Never use this call in a pro
 
 The ArangoDB allows to select documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbors that is a magnitude faster than a simple R* index.
 
-In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like <tt>[-10, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10, lat: +30}</tt>. In order to find all documents within a given radius around a coordinate use the  XMLMISSING within XMLMISSING  operator. In order to find all documents near a given document use the  XMLMISSING near XMLMISSING  operator.
+In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like <tt>[-10, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10, lat: +30}</tt>. In order to find all documents within a given radius around a coordinate use the   within   operator. In order to find all documents near a given document use the   near   operator.
 
-It is possible to define more than one geo-spatial index per collection. In this case you must give a hint using the  XMLMISSING geo XMLMISSING  operator which of indexes should be used in a query.
+It is possible to define more than one geo-spatial index per collection. In this case you must give a hint using the   geo   operator which of indexes should be used in a query.
 
 <a name="1SimpleQueryNear"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ) XMLMISSING 
+    collection  .near(  latitude  ,   longitude  )  
 
-The default will find at most 100 documents near the coordinate ( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the  XMLMISSING limit XMLMISSING  operator.
+The default will find at most 100 documents near the coordinate (  latitude  ,   longitude  ). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the   limit   operator.
 
-In order to use the  XMLMISSING near XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  XMLMISSING geo XMLMISSING  operator to select a particular index.
+In order to use the   near   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the   geo   operator to select a particular index.
 
- XMLMISSING near XMLMISSING  does not support negative skips. However, you can still use  XMLMISSING limit XMLMISSING  followed to  XMLMISSING skip XMLMISSING .
-
-
- XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ).limit( XMLMISSING limit XMLMISSING ) XMLMISSING 
-
-Limits the result to  XMLMISSING limit XMLMISSING  documents instead of the default 100.
-
-Unlike with multiple explicit limits,  XMLMISSING limit XMLMISSING  will raise the implicit default limit imposed by  XMLMISSING within XMLMISSING .
+  near   does not support negative skips. However, you can still use   limit   followed to   skip  .
 
 
- XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ).distance() XMLMISSING 
+    collection  .near(  latitude  ,   longitude  ).limit(  limit  )  
+
+Limits the result to   limit   documents instead of the default 100.
+
+Unlike with multiple explicit limits,   limit   will raise the implicit default limit imposed by   within  .
+
+
+    collection  .near(  latitude  ,   longitude  ).distance()  
 
 This will add an attribute <tt>distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .near( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ).distance( XMLMISSING name XMLMISSING ) XMLMISSING 
+    collection  .near(  latitude  ,   longitude  ).distance(  name  )  
 
-This will add an attribute  XMLMISSING name XMLMISSING  to all documents returned, which contains the distance between the given point and the document in meter.
+This will add an attribute   name   to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -227,7 +227,7 @@ To get the nearst two locations:
       { _id : 131840:22348544, _rev : 22348544, name : Name/-10/0, loc : [ -10, 0 ] } ]
 
 
-If you need the distance as well, then you can use the  XMLMISSING distance XMLMISSING  operator:
+If you need the distance as well, then you can use the   distance   operator:
 
     arango> db.geo.near(0,0).distance().limit(2).toArray();
     [ { _id : 131840:24773376, _rev : 24773376, distance : 0, name : Name/0/0, loc : [ 0, 0 ] },
@@ -237,19 +237,19 @@ If you need the distance as well, then you can use the  XMLMISSING distance XMLM
 
 
 <a name="1SimpleQueryWithin"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .within( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING radius XMLMISSING ) XMLMISSING 
+    collection  .within(  latitude  ,   longitude  ,   radius  )  
 
-This will find all documents with in a given radius around the coordinate ( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ). The returned list is sorted by distance.
+This will find all documents with in a given radius around the coordinate (  latitude  ,   longitude  ). The returned list is sorted by distance.
 
-In order to use the  XMLMISSING within XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  XMLMISSING geo XMLMISSING  operator to select a particular index.
+In order to use the   within   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the   geo   operator to select a particular index.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .within( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING radius XMLMISSING ).distance() XMLMISSING 
+    collection  .within(  latitude  ,   longitude  ,   radius  ).distance()  
 
 This will add an attribute <tt>_distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .within( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ,  XMLMISSING radius XMLMISSING ).distance( XMLMISSING name XMLMISSING ) XMLMISSING 
+    collection  .within(  latitude  ,   longitude  ,   radius  ).distance(  name  )  
 
-This will add an attribute  XMLMISSING name XMLMISSING  to all documents returned, which contains the distance between the given point and the document in meter.
+This will add an attribute   name   to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -270,21 +270,21 @@ To find all documents within a radius of 2000 km use:
 
 
 <a name="1SimpleQueryGeo"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .geo( XMLMISSING location XMLMISSING ) XMLMISSING 
+    collection  .geo(  location  )  
 
-The next  XMLMISSING near XMLMISSING  or  XMLMISSING within XMLMISSING  operator will use the specific geo-spatial index.
+The next   near   or   within   operator will use the specific geo-spatial index.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .geo( XMLMISSING location XMLMISSING , <tt>true</tt>) XMLMISSING 
+    collection  .geo(  location  , <tt>true</tt>)  
 
-The next  XMLMISSING near XMLMISSING  or  XMLMISSING within XMLMISSING  operator will use the specific geo-spatial index.
+The next   near   or   within   operator will use the specific geo-spatial index.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .geo( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ) XMLMISSING 
+    collection  .geo(  latitude  ,   longitude  )  
 
-The next  XMLMISSING near XMLMISSING  or  XMLMISSING within XMLMISSING  operator will use the specific geo-spatial index.
+The next   near   or   within   operator will use the specific geo-spatial index.
 
 
 
-Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the  XMLMISSING geo XMLMISSING  operator to select, which coordinates to use in a near query.
+Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the   geo   operator to select, which coordinates to use in a near query.
 
     arango> for (i = -90;  i <= 90;  i += 10) {
     .......>   for (j = -180;  j <= 180;  j += 10) {
@@ -323,16 +323,16 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
 
 ## Pagination
 
-If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 or so documents. Or maybe the next 10 documents for the second page. In this case, you can the  XMLMISSING skip XMLMISSING  and  XMLMISSING limit XMLMISSING  operators. These operators work like LIMIT in MySQL.
+If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 or so documents. Or maybe the next 10 documents for the second page. In this case, you can the   skip   and   limit   operators. These operators work like LIMIT in MySQL.
 
- XMLMISSING skip XMLMISSING  used together with  XMLMISSING limit XMLMISSING  can be used to implement pagination. The  XMLMISSING skip XMLMISSING  operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use <tt>skip(n * 10).limit(10)</tt> to access the 10 documents on the n.th page. This result should be sorted, so that the pagination works in a predicable way.
+  skip   used together with   limit   can be used to implement pagination. The   skip   operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use <tt>skip(n * 10).limit(10)</tt> to access the 10 documents on the n.th page. This result should be sorted, so that the pagination works in a predicable way.
 
 <a name="1SimpleQueryLimit"></a>
- XMLMISSING  XMLMISSING query XMLMISSING .limit( XMLMISSING number XMLMISSING ) XMLMISSING 
+    query  .limit(  number  )  
 
-Limits a result to the first  XMLMISSING number XMLMISSING  documents. Specifying a limit of <tt>0</tt> returns no documents at all. If you do not need a limit, just do not add the limit operator. The limit must be non-negative.
+Limits a result to the first   number   documents. Specifying a limit of <tt>0</tt> returns no documents at all. If you do not need a limit, just do not add the limit operator. The limit must be non-negative.
 
-In general the input to  XMLMISSING limit XMLMISSING  should be sorted. Otherwise it will be unclear which documents are used in the result set.
+In general the input to   limit   should be sorted. Otherwise it will be unclear which documents are used in the result set.
 
 
 
@@ -355,11 +355,11 @@ In general the input to  XMLMISSING limit XMLMISSING  should be sorted. Otherwis
 
 
 <a name="1SimpleQuerySkip"></a>
- XMLMISSING  XMLMISSING query XMLMISSING .skip( XMLMISSING number XMLMISSING ) XMLMISSING 
+    query  .skip(  number  )  
 
-Skips the first  XMLMISSING number XMLMISSING  documents. If  XMLMISSING number XMLMISSING  is positive, then skip the number of documents. If  XMLMISSING number XMLMISSING  is negative, then the total amount N of documents must be known and the results starts at position (N +  XMLMISSING number XMLMISSING ).
+Skips the first   number   documents. If   number   is positive, then skip the number of documents. If   number   is negative, then the total amount N of documents must be known and the results starts at position (N +   number  ).
 
-In general the input to  XMLMISSING limit XMLMISSING  should be sorted. Otherwise it will be unclear which documents are used in the result set.
+In general the input to   limit   should be sorted. Otherwise it will be unclear which documents are used in the result set.
 
 
 
@@ -382,9 +382,9 @@ In general the input to  XMLMISSING limit XMLMISSING  should be sorted. Otherwis
 ## Sequential Access and Cursors
 
 <a name="1SimpleQueryHasNext"></a>
- XMLMISSING  XMLMISSING cursor XMLMISSING .hasNext() XMLMISSING 
+    cursor  .hasNext()  
 
-The  XMLMISSING hasNext XMLMISSING  operator returns <tt>true</tt>, then the cursor still has documents. In this case the next document can be accessed using the  XMLMISSING next XMLMISSING  operator, which will advance the cursor.
+The   hasNext   operator returns <tt>true</tt>, then the cursor still has documents. In this case the next document can be accessed using the   next   operator, which will advance the cursor.
 
 
 
@@ -400,9 +400,9 @@ The  XMLMISSING hasNext XMLMISSING  operator returns <tt>true</tt>, then the cur
 
 
 <a name="1SimpleQueryNext"></a>
- XMLMISSING  XMLMISSING cursor XMLMISSING .next() XMLMISSING 
+    cursor  .next()  
 
-If the  XMLMISSING hasNext XMLMISSING  operator returns <tt>true</tt>, then the underlying cursor of the simple query still has documents. In this case the next document can be accessed using the  XMLMISSING next XMLMISSING  operator, which will advance the underlying cursor. If you use  XMLMISSING next XMLMISSING  on an exhausted cursor, then <tt>undefined</tt> is returned.
+If the   hasNext   operator returns <tt>true</tt>, then the underlying cursor of the simple query still has documents. In this case the next document can be accessed using the   next   operator, which will advance the underlying cursor. If you use   next   on an exhausted cursor, then <tt>undefined</tt> is returned.
 
 
 
@@ -413,52 +413,52 @@ If the  XMLMISSING hasNext XMLMISSING  operator returns <tt>true</tt>, then the 
 
 
 <a name="1SimpleQuerySetBatchSize"></a>
- XMLMISSING  XMLMISSING cursor XMLMISSING .setBatchSize( XMLMISSING number XMLMISSING ) XMLMISSING 
+    cursor  .setBatchSize(  number  )  
 
 Sets the batch size for queries. The batch size determines how many results are at most transferred from the server to the client in one chunk. 
 
 
 
 <a name="1SimpleQueryGetBatchSize"></a>
- XMLMISSING  XMLMISSING cursor XMLMISSING .getBatchSize() XMLMISSING 
+    cursor  .getBatchSize()  
 
 Returns the batch size for queries. If the returned value is undefined, the server will determine a sensible batch size for any following requests. 
 
 
 
 <a name="1SimpleQueryExecute"></a>
- XMLMISSING  XMLMISSING query XMLMISSING .execute( XMLMISSING batchSize XMLMISSING ) XMLMISSING 
+    query  .execute(  batchSize  )  
 
-Executes a simple query. If the optional  XMLMISSING batchSize XMLMISSING  value is specified, the server will return at most  XMLMISSING batchSize XMLMISSING  values in one roundtrip. The  XMLMISSING batchSize XMLMISSING  cannot be adjusted after the query is first executed.
+Executes a simple query. If the optional   batchSize   value is specified, the server will return at most   batchSize   values in one roundtrip. The   batchSize   cannot be adjusted after the query is first executed.
 
 Note that there is no need to explicitly call the execute method if another means of fetching the query results is chosen. The following two approaches lead to the same result: <pre>result = db.users.all().toArray();
 q = db.users.all(); q.execute(); result = [ ]; while (q.hasNext()) { result.push(q.next()); }
 </pre>
 
-The following two alternatives both use a  XMLMISSING batchSize XMLMISSING  and return the same result: <pre>q = db.users.all(); q.setBatchSize(20); q.execute(); while (q.hasNext()) { print(q.next()); }
+The following two alternatives both use a   batchSize   and return the same result: <pre>q = db.users.all(); q.setBatchSize(20); q.execute(); while (q.hasNext()) { print(q.next()); }
 q = db.users.all(); q.execute(20); while (q.hasNext()) { print(q.next()); }
 </pre> 
 
 
 
 <a name="1SimpleQueryDispose"></a>
- XMLMISSING  XMLMISSING cursor XMLMISSING .dispose() XMLMISSING 
+    cursor  .dispose()  
 
-If you are no longer interested in any further results, you should call  XMLMISSING dispose XMLMISSING  in order to free any resources associated with the cursor. After calling  XMLMISSING dispose XMLMISSING  you can no longer access the cursor. 
+If you are no longer interested in any further results, you should call   dispose   in order to free any resources associated with the cursor. After calling   dispose   you can no longer access the cursor. 
 
 
 
 <a name="1SimpleQueryCount"></a>
- XMLMISSING  XMLMISSING cursor XMLMISSING .count() XMLMISSING 
+    cursor  .count()  
 
-The  XMLMISSING count XMLMISSING  operator counts the number of document in the result set and returns that number. The  XMLMISSING count XMLMISSING  operator ignores any limits and returns the total number of documents found.
+The   count   operator counts the number of document in the result set and returns that number. The   count   operator ignores any limits and returns the total number of documents found.
 
 Not all simple queries support counting. In this case <tt>null</tt> is returned.
 
 
- XMLMISSING  XMLMISSING cursor XMLMISSING .count(<tt>true</tt>) XMLMISSING 
+    cursor  .count(<tt>true</tt>)  
 
-If the result set was limited by the  XMLMISSING limit XMLMISSING  operator or documents were skiped using the  XMLMISSING skip XMLMISSING  operator, the  XMLMISSING count XMLMISSING  operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying  XMLMISSING limit XMLMISSING  and  XMLMISSING skip XMLMISSING .
+If the result set was limited by the   limit   operator or documents were skiped using the   skip   operator, the   count   operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying   limit   and   skip  .
 
 Not all simple queries support counting. In this case <tt>null</tt> is returned.
 

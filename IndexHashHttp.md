@@ -7,11 +7,11 @@ If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExam
 
 
   <a name="1IndexHashHttpEnsureHash"></a>
- XMLMISSING POST /_api/index XMLMISSING creates a hash index XMLMISSING 
+  POST /_api/index  creates a hash index  
 
- XMLMISSING POST /_api/index?collection= XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
+  POST /_api/index?collection=  collection-identifier    
 
-Creates a hash index for the collection  XMLMISSING collection-identifier XMLMISSING , if it does not already exist. The call expects an object containing the index details.
+Creates a hash index for the collection   collection-identifier  , if it does not already exist. The call expects an object containing the index details.
 
 <ul><li><tt>type</tt>: must be equal to <tt>"hash"</tt>.</li></ul>
 
@@ -24,7 +24,7 @@ Creates a hash index for the collection  XMLMISSING collection-identifier XMLMIS
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+If the   collection-identifier   is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
 
 If the collection already contains documents and you try to create a unique hash index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
 
@@ -77,9 +77,9 @@ Creating a hash index:
 
 
 <a name="1IndexHashHttpByExample"></a>
- XMLMISSING PUT /_api/simple/by-example XMLMISSING executes simple query "by-example" XMLMISSING 
+  PUT /_api/simple/by-example  executes simple query "by-example"  
 
- XMLMISSING PUT /_api/simple/by-example XMLMISSING 
+  PUT /_api/simple/by-example  
 
 This will find all documents matching a given example.
 
@@ -165,9 +165,9 @@ Matching an attribute within a sub-document:
 
 
 <a name="1IndexHashHttpFirstExample"></a>
- XMLMISSING PUT /_api/simple/first-example XMLMISSING executes simple query "first-example" XMLMISSING 
+  PUT /_api/simple/first-example  executes simple query "first-example"  
 
- XMLMISSING PUT /_api/simple/first-example XMLMISSING 
+  PUT /_api/simple/first-example  
 
 This will return the first document matching a given example.
 

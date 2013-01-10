@@ -5,11 +5,11 @@
 
 
   <a name="1IndexGeoHttpEnsureGeo"></a>
- XMLMISSING GET /_api/index XMLMISSING creates a geo-spatial index XMLMISSING 
+  GET /_api/index  creates a geo-spatial index  
 
- XMLMISSING POST /_api/index?collection= XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
+  POST /_api/index?collection=  collection-identifier    
 
-Creates a geo-spatial index in the collection  XMLMISSING collection-identifier XMLMISSING , if it does not already exist. Expects an object containing the index details.
+Creates a geo-spatial index in the collection   collection-identifier  , if it does not already exist. Expects an object containing the index details.
 
 <ul><li><tt>type</tt>: must be equal to <tt>"geo"</tt>.</li></ul>
 
@@ -18,14 +18,14 @@ Creates a geo-spatial index in the collection  XMLMISSING collection-identifier 
 
  
 
- If it is a list with one attribute path  XMLMISSING location XMLMISSING , then a geo-spatial index on all documents is created using  XMLMISSING location XMLMISSING  as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
+ If it is a list with one attribute path   location  , then a geo-spatial index on all documents is created using   location   as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
  
 
- If it is a list with two attribute paths  XMLMISSING latitude XMLMISSING  and  XMLMISSING longitude XMLMISSING , then a geo-spatial index on all documents is created using  XMLMISSING latitude XMLMISSING  and  XMLMISSING longitude XMLMISSING  as paths the latitude and the longitude. The value of the attribute  XMLMISSING latitude XMLMISSING  and of the attribute  XMLMISSING longitude XMLMISSING  must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.</li></ul>
+ If it is a list with two attribute paths   latitude   and   longitude  , then a geo-spatial index on all documents is created using   latitude   and   longitude   as paths the latitude and the longitude. The value of the attribute   latitude   and of the attribute   longitude   must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.</li></ul>
 
 
-<ul><li><tt>geoJson</tt>: If a geo-spatial index on a  XMLMISSING location XMLMISSING  is constructed and <tt>geoJson</tt> is <tt>true</tt>, then the order within the list is longitude followed by latitude. This corresponds to the format described in 
+<ul><li><tt>geoJson</tt>: If a geo-spatial index on a   location   is constructed and <tt>geoJson</tt> is <tt>true</tt>, then the order within the list is longitude followed by latitude. This corresponds to the format described in 
 
  
 
@@ -35,12 +35,12 @@ Creates a geo-spatial index in the collection  XMLMISSING collection-identifier 
 <ul><li><tt>constraint</tt>: If <tt>constraint</tt> is <tt>true</tt>, then a geo-spatial constraint instead of an index is created.</li></ul>
 
 
-<ul><li><tt>ignoreNull</tt>: If a geo-spatial constraint is created and  XMLMISSING ignoreNull XMLMISSING  is true, then documents with a null in  XMLMISSING location XMLMISSING  or at least one null in  XMLMISSING latitude XMLMISSING  or  XMLMISSING longitude XMLMISSING  are ignored.</li></ul>
+<ul><li><tt>ignoreNull</tt>: If a geo-spatial constraint is created and   ignoreNull   is true, then documents with a null in   location   or at least one null in   latitude   or   longitude   are ignored.</li></ul>
 
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+If the   collection-identifier   is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
 
 
 
@@ -91,13 +91,13 @@ Creating a geo index with latitude and longitude attributes:
 
 
 <a name="1IndexGeoHttpNear"></a>
- XMLMISSING PUT /_api/simple/near XMLMISSING executes simple query "near" XMLMISSING 
+  PUT /_api/simple/near  executes simple query "near"  
 
- XMLMISSING PUT /_api/simple/near XMLMISSING 
+  PUT /_api/simple/near  
 
 The default will find at most 100 documents near a given coordinate. The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached.
 
-In order to use the  XMLMISSING near XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the   near   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -187,13 +187,13 @@ With distance:
 
 
 <a name="1IndexGeoHttpWithin"></a>
- XMLMISSING PUT /_api/simple/within XMLMISSING executes simple query "within" XMLMISSING 
+  PUT /_api/simple/within  executes simple query "within"  
 
- XMLMISSING PUT /_api/simple/within XMLMISSING 
+  PUT /_api/simple/within  
 
-This will find all documents with in a given radius around the coordinate ( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ). The returned list is sorted by distance.
+This will find all documents with in a given radius around the coordinate (  latitude  ,   longitude  ). The returned list is sorted by distance.
 
-In order to use the  XMLMISSING within XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the   within   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 

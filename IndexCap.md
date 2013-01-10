@@ -20,9 +20,9 @@ It is possible to restrict the size of collection. If you add a document and the
 ## Accessing Cap Constraints from the Shell
 
 <a name="1IndexCapShellEnsureCapConstraint"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .ensureCapConstraint( XMLMISSING size XMLMISSING ) XMLMISSING 
+    collection  .ensureCapConstraint(  size  )  
 
-Creates a size restriction aka cap for the collection of  XMLMISSING size XMLMISSING . If the restriction is in place and the ( XMLMISSING size XMLMISSING  plus one) document is added to the collection, then the least recently created or updated document is removed.
+Creates a size restriction aka cap for the collection of   size  . If the restriction is in place and the (  size   plus one) document is added to the collection, then the least recently created or updated document is removed.
 
 Note that at most one cap constraint is allowed per collection.
 

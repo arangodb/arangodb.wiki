@@ -7,16 +7,16 @@
 Creates a new key-value pair with the given key, the data passed in content and optional attributes passed in the header. If a key-value pair with the same key exists in the data store, the request returns an error.
 
 <a name="1Key-ValuePost"></a>
- XMLMISSING POST /_api/key/ XMLMISSING collection-name XMLMISSING / XMLMISSING key XMLMISSING  XMLMISSING 
+  POST /_api/key/  collection-name  /  key    
 
 Optional Attributes:<ul><li><tt>x-voc-expires</tt> Expiry-date for this key-value pair.</li><li><tt>x-voc-extended</tt> A JSON-object of one or more attributes to be attached to the key-value pair.</li><li>TODO <tt>binary data</tt></li></ul>
 
 
 If the document was created successfully, then a <tt>HTTP 201</tt> is returned.
 
-If the  XMLMISSING collection-name XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
+If the   collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
 
-If the  XMLMISSING key XMLMISSING  is used, then a <tt>HTTP 404</tt> is returned.
+If the   key   is used, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -60,16 +60,16 @@ Response (Failure)
 Sets the value associated with key to the new data passed in content.
 
 <a name="1Key-ValuePut"></a>
- XMLMISSING PUT /_api/key/ XMLMISSING collection-name XMLMISSING / XMLMISSING key XMLMISSING  XMLMISSING 
+  PUT /_api/key/  collection-name  /  key    
 
 Optional parameter:<ul><li><tt>?create=1</tt> When set to 1 database will create keys if they do not exist. When set to 0 (default) it will return an error if a key does not exist.</li></ul>
 
 
 If the document was updated successfully, then a <tt>HTTP 202</tt> is returned.
 
-If the  XMLMISSING collection-name XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
+If the   collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
 
-If the  XMLMISSING key XMLMISSING  is not found and <tt>?create=0</tt>, then a <tt>HTTP 404</tt> is returned.
+If the   key   is not found and <tt>?create=0</tt>, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -110,13 +110,13 @@ Response (Failure)
 Returns the value associated with the key in content. The Attributes of the key-value pair are returned in the header.
 
 <a name="1Key-ValueGet"></a>
- XMLMISSING GET /_api/key/ XMLMISSING collection-name XMLMISSING / XMLMISSING key XMLMISSING  XMLMISSING 
+  GET /_api/key/  collection-name  /  key    
 
 If the document was found, then a <tt>HTTP 200</tt> is returned.
 
-If the  XMLMISSING collection-name XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
+If the   collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
 
-If the  XMLMISSING key XMLMISSING  is not found, then a <tt>HTTP 404</tt> is returned.
+If the   key   is not found, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -152,15 +152,15 @@ Response (Failure)
 Deletes the key-value pair with key from the store. Deletions cannot be undone!
 
 <a name="1Key-ValueDelete"></a>
- XMLMISSING DELETE /_api/key/ XMLMISSING collection-name XMLMISSING / XMLMISSING key XMLMISSING  XMLMISSING 
+  DELETE /_api/key/  collection-name  /  key    
 
 This function does not support any header parameters.
 
 If the document was found and deleted, then a <tt>HTTP 200</tt> is returned.
 
-If the  XMLMISSING collection-name XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
+If the   collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
 
-If the  XMLMISSING key XMLMISSING  is not found, then a <tt>HTTP 404</tt> is returned.
+If the   key   is not found, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -193,14 +193,14 @@ Response (Failure)
 Retrieves all values that begin with key and returns them as a JSON-array in content.
 
 <a name="1Key-ValueSearch"></a>
- XMLMISSING GET /_api/keys/ XMLMISSING collection-name XMLMISSING / XMLMISSING prefix XMLMISSING  XMLMISSING 
+  GET /_api/keys/  collection-name  /  prefix    
 
- XMLMISSING prefix XMLMISSING  (=beginning of word) to search for. Note that any /-characters contained in key are considered part of the key and have no special meaning.
+  prefix   (=beginning of word) to search for. Note that any /-characters contained in key are considered part of the key and have no special meaning.
 
 TODO Optional parameter:<ul><li><tt>?filter=Filter Expression</tt> Return only those keys that match the given filter expression (have certain attributes). Please note that the filter expression has to be URL-encoded</li></ul>
 
 
-If the  XMLMISSING collection-name XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned.
+If the   collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 

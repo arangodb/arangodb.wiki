@@ -7,9 +7,9 @@ This is an introduction to ArangoDB's Http interface for administration and moni
 
 
   <a name="1HttpSystemLog"></a>
- XMLMISSING GET /_admin/log XMLMISSING reads the log information XMLMISSING 
+  GET /_admin/log  reads the log information  
 
- XMLMISSING GET /_admin/log XMLMISSING 
+  GET /_admin/log  
 
 Returns all fatal, error, warning or info log messages.
 
@@ -30,39 +30,39 @@ The returned object contains the attributes:
 <ul><li><tt>totalAmount</tt>: the total amount of log entries before pagination.</li></ul>
 
 
- XMLMISSING GET /_admin/log?upto= XMLMISSING log-level XMLMISSING  XMLMISSING 
+  GET /_admin/log?upto=  log-level    
 
-Returns all log entries upto  XMLMISSING log-level XMLMISSING . Note that  XMLMISSING log-level XMLMISSING  must be:
+Returns all log entries upto   log-level  . Note that   log-level   must be:
 
 <ul><li><tt>fatal</tt> / <tt>0</tt></li><li><tt>error</tt> / <tt>1</tt></li><li><tt>warning</tt> / <tt>2</tt></li><li><tt>info</tt> / <tt>3</tt></li><li><tt>debug</tt> / <tt>4</tt></li></ul>
 
 
- XMLMISSING GET /_admin/log?level= XMLMISSING log-level XMLMISSING  XMLMISSING 
+  GET /_admin/log?level=  log-level    
 
-Returns all log entries of  XMLMISSING log-level XMLMISSING . Note that <tt>level=</tt> and <tt>upto=</tt> are mutably exclusive.
+Returns all log entries of   log-level  . Note that <tt>level=</tt> and <tt>upto=</tt> are mutably exclusive.
 
- XMLMISSING GET /_admin/log?size= XMLMISSING size XMLMISSING &offset= XMLMISSING offset XMLMISSING  XMLMISSING 
+  GET /_admin/log?size=  size  &offset=  offset    
 
-Paginates the result. Skip the first  XMLMISSING offset XMLMISSING  entries and limit the number of returned log-entries to  XMLMISSING size XMLMISSING .
+Paginates the result. Skip the first   offset   entries and limit the number of returned log-entries to   size  .
 
- XMLMISSING GET /_admin/log?start= XMLMISSING lid XMLMISSING  XMLMISSING 
+  GET /_admin/log?start=  lid    
 
 Returns all log entries such that their log-entry identifier is greater or equal to <tt>lid</tt>.
 
- XMLMISSING GET /_admin/log?sort= XMLMISSING direction XMLMISSING  XMLMISSING 
+  GET /_admin/log?sort=  direction    
 
-Sort the log-entries either ascending if  XMLMISSING direction XMLMISSING  is <tt>asc</tt>, or descending if it is <tt>desc</tt> according to their <tt>lid</tt>. Note that the <tt>lid</tt> imposes a chronological order.
+Sort the log-entries either ascending if   direction   is <tt>asc</tt>, or descending if it is <tt>desc</tt> according to their <tt>lid</tt>. Note that the <tt>lid</tt> imposes a chronological order.
 
- XMLMISSING GET /_admin/log?search= XMLMISSING text XMLMISSING  XMLMISSING 
+  GET /_admin/log?search=  text    
 
-Only return the log-entries containing the  XMLMISSING text XMLMISSING  string. 
+Only return the log-entries containing the   text   string. 
 
 
 
 <a name="1HttpSystemStatus"></a>
- XMLMISSING GET /_admin/status XMLMISSING reads the system status XMLMISSING 
+  GET /_admin/status  reads the system status  
 
- XMLMISSING GET /_admin/status XMLMISSING 
+  GET /_admin/status  
 
 The call returns an object with the following attributes:
 
@@ -90,19 +90,19 @@ The call returns an object with the following attributes:
 
 
 <a name="1HttpSystemConnectionStatistics"></a>
- XMLMISSING GET /_admin/connection-statistics XMLMISSING reads the connection statistics XMLMISSING 
+  GET /_admin/connection-statistics  reads the connection statistics  
 
- XMLMISSING GET /_admin/connection-statistics?granularity= XMLMISSING granularity XMLMISSING &figures= XMLMISSING figures XMLMISSING &length= XMLMISSING length XMLMISSING  XMLMISSING 
+  GET /_admin/connection-statistics?granularity=  granularity  &figures=  figures  &length=  length    
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
-<ul><li> XMLMISSING granularity XMLMISSING : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li></ul>
+<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li></ul>
 
 
-<ul><li> XMLMISSING figures XMLMISSING : a list of figures, comma-separated. Possible figures are <tt>httpConnections</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>httpConnections</tt>.</li></ul>
+<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>httpConnections</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>httpConnections</tt>.</li></ul>
 
 
-<ul><li> XMLMISSING length XMLMISSING : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li></ul>
+<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li></ul>
 
 
 The returned statistics objects contains information of the request figures.
@@ -131,7 +131,7 @@ The returned statistics objects contains information of the request figures.
 <ul><li><tt>httpDuration</tt>: the distribution of the duration of the closed http connections during the interval.</li></ul>
 
 
-If  XMLMISSING length XMLMISSING  is <tt>current</tt> the figures for the current interval are returned.
+If   length   is <tt>current</tt> the figures for the current interval are returned.
 
 
 
@@ -182,19 +182,19 @@ The current figures:
 
 
 <a name="1HttpSystemRequestStatistics"></a>
- XMLMISSING GET /_admin/request-statistics XMLMISSING reads the request statistics XMLMISSING 
+  GET /_admin/request-statistics  reads the request statistics  
 
- XMLMISSING GET /_admin/request-statistics?granularity= XMLMISSING granularity XMLMISSING &figures= XMLMISSING figures XMLMISSING &length= XMLMISSING length XMLMISSING  XMLMISSING 
+  GET /_admin/request-statistics?granularity=  granularity  &figures=  figures  &length=  length    
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
-<ul><li> XMLMISSING granularity XMLMISSING : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li></ul>
+<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li></ul>
 
 
-<ul><li> XMLMISSING figures XMLMISSING : a list of figures, comma-separated. Possible figures are <tt>totalTime</tt>, <tt>queueTime</tt>, <tt>requestTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>totalTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>.</li></ul>
+<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>totalTime</tt>, <tt>queueTime</tt>, <tt>requestTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>totalTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>.</li></ul>
 
 
-<ul><li> XMLMISSING length XMLMISSING : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li></ul>
+<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li></ul>
 
 
 The returned statistics objects contains information of the request figures.
@@ -243,7 +243,7 @@ A distribution contains the following fields:
 <ul><li><tt>distribution</tt>: a list describing the distribution of the values per time interval. This corresponds to the field <tt>start</tt>. Each entry of the list is again a list. This list describes the number of requests per cut and corresponds to the fieldcuts}.</li></ul>
 
 
-If  XMLMISSING length XMLMISSING  is <tt>current</tt> the figures for the current interval are returned.
+If   length   is <tt>current</tt> the figures for the current interval are returned.
 
 
 

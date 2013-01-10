@@ -26,9 +26,9 @@ To limit the amount of results to be transferred in one batch, simple queries su
 If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
 
 <a name="1HttpSimpleAll"></a>
- XMLMISSING PUT /_api/simple/all XMLMISSING executes simple query "all" XMLMISSING 
+  PUT /_api/simple/all  executes simple query "all"  
 
- XMLMISSING PUT /_api/simple/all XMLMISSING 
+  PUT /_api/simple/all  
 
 Returns all documents of a collections. The call expects a JSON object as body with the following attributes:
 
@@ -105,9 +105,9 @@ Using a <tt>batchSize</tt> value
 
 
 <a name="1HttpSimpleByExample"></a>
- XMLMISSING PUT /_api/simple/by-example XMLMISSING executes simple query "by-example" XMLMISSING 
+  PUT /_api/simple/by-example  executes simple query "by-example"  
 
- XMLMISSING PUT /_api/simple/by-example XMLMISSING 
+  PUT /_api/simple/by-example  
 
 This will find all documents matching a given example.
 
@@ -193,9 +193,9 @@ Matching an attribute within a sub-document:
 
 
 <a name="1HttpSimpleFirstExample"></a>
- XMLMISSING PUT /_api/simple/first-example XMLMISSING executes simple query "first-example" XMLMISSING 
+  PUT /_api/simple/first-example  executes simple query "first-example"  
 
- XMLMISSING PUT /_api/simple/first-example XMLMISSING 
+  PUT /_api/simple/first-example  
 
 This will return the first document matching a given example.
 
@@ -245,9 +245,9 @@ If no document was found:
 
 
 <a name="1HttpSimpleRange"></a>
- XMLMISSING PUT /_api/simple/range XMLMISSING executes simple range query XMLMISSING 
+  PUT /_api/simple/range  executes simple range query  
 
- XMLMISSING PUT /_api/simple/range XMLMISSING 
+  PUT /_api/simple/range  
 
 This will find all documents within a given range. You must declare a skip-list index on the attribute in order to be able to use a range query.
 
@@ -299,13 +299,13 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 
 
 <a name="1HttpSimpleNear"></a>
- XMLMISSING PUT /_api/simple/near XMLMISSING executes simple query "near" XMLMISSING 
+  PUT /_api/simple/near  executes simple query "near"  
 
- XMLMISSING PUT /_api/simple/near XMLMISSING 
+  PUT /_api/simple/near  
 
 The default will find at most 100 documents near a given coordinate. The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached.
 
-In order to use the  XMLMISSING near XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the   near   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -395,13 +395,13 @@ With distance:
 
 
 <a name="1HttpSimpleWithin"></a>
- XMLMISSING PUT /_api/simple/within XMLMISSING executes simple query "within" XMLMISSING 
+  PUT /_api/simple/within  executes simple query "within"  
 
- XMLMISSING PUT /_api/simple/within XMLMISSING 
+  PUT /_api/simple/within  
 
-This will find all documents with in a given radius around the coordinate ( XMLMISSING latitude XMLMISSING ,  XMLMISSING longitude XMLMISSING ). The returned list is sorted by distance.
+This will find all documents with in a given radius around the coordinate (  latitude  ,   longitude  ). The returned list is sorted by distance.
 
-In order to use the  XMLMISSING within XMLMISSING  operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the   within   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 

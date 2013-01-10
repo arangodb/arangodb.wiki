@@ -7,27 +7,27 @@ This is an overview of ArangoDB's HTTP interface for miscellaneous functions.
 
 
   <a name="1HttpMiscVersion"></a>
- XMLMISSING GET /_admin/version XMLMISSING returns the server version number XMLMISSING 
+  GET /_admin/version  returns the server version number  
 
- XMLMISSING GET /_admin/version XMLMISSING 
+  GET /_admin/version  
 
 Returns an object containing the current server version in the <tt>version</tt> attribute.
 
 
 
 <a name="1HttpMiscTime"></a>
- XMLMISSING GET /_admin/time XMLMISSING returns the system time XMLMISSING 
+  GET /_admin/time  returns the system time  
 
- XMLMISSING GET /_admin/time XMLMISSING 
+  GET /_admin/time  
 
 The call returns an object with the attribute <tt>time</tt>. This contains the current system time as a Unix timestamp with microsecond precision. 
 
 
 
 <a name="1HttpMiscEcho"></a>
- XMLMISSING GET /_admin/echo XMLMISSING returns the current request XMLMISSING 
+  GET /_admin/echo  returns the current request  
 
- XMLMISSING GET /_admin/echo XMLMISSING 
+  GET /_admin/echo  
 
 The call returns an object with the following attributes:
 

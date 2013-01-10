@@ -18,9 +18,9 @@ In general the Arango Shells prints its as output to standard output channel usi
 { _id : "2223655/3993127", _rev : 3993127, name : "three" }]
 </pre>
 
- XMLMISSING start_pretty_print() XMLMISSING 
+  start_pretty_print()  
 
-While the standard JSON stringifier is very concise it is hard to read. Calling the function  XMLMISSING start_pretty_print XMLMISSING  will enable the pretty printer which formats the output in a human readable way.
+While the standard JSON stringifier is very concise it is hard to read. Calling the function   start_pretty_print   will enable the pretty printer which formats the output in a human readable way.
 
 <pre>arangosh> start_pretty_print();
 using pretty printing
@@ -49,7 +49,7 @@ arangosh> db.five.all().toArray();
 ]
 </pre>
 
- XMLMISSING stop_pretty_print() XMLMISSING 
+  stop_pretty_print()  
 
 The functions disable the pretty printer, switching back to the standard JSON output format. 
 

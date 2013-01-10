@@ -17,11 +17,11 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 ## Edges, Identifiers, Handles
 
- XMLMISSING Edge XMLMISSING : Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
+  Edge  : Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge. 
 
 
 
- XMLMISSING Edge Collection XMLMISSING : Edge collections are special collection where edge documents live. 
+  Edge Collection  : Edge collections are special collection where edge documents live. 
 
 
 
@@ -30,13 +30,13 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 ## Working with Edges
 
 <a name="1ShellEdgeCreate"></a>
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .save( XMLMISSING from XMLMISSING ,  XMLMISSING to XMLMISSING ,  XMLMISSING document XMLMISSING ) XMLMISSING 
+    edge-collection  .save(  from  ,   to  ,   document  )  
 
-Saves a new edge and returns the document-handle.  XMLMISSING from XMLMISSING  and  XMLMISSING to XMLMISSING  must be documents or document references.
+Saves a new edge and returns the document-handle.   from   and   to   must be documents or document references.
 
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .save( XMLMISSING from XMLMISSING ,  XMLMISSING to XMLMISSING ,  XMLMISSING document XMLMISSING ,  XMLMISSING waitForSync XMLMISSING ) XMLMISSING 
+    edge-collection  .save(  from  ,   to  ,   document  ,   waitForSync  )  
 
-The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  XMLMISSING waitForSync XMLMISSING  URL parameter can be used to force synchronisation of just specific operations. To use this, set the  XMLMISSING waitForSync XMLMISSING  parameter to <tt>true</tt>. If the  XMLMISSING waitForSync XMLMISSING  parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  XMLMISSING waitForSync XMLMISSING  URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional   waitForSync   parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the   waitForSync   parameter can be used to force synchronisation of just specific operations. To use this, set the   waitForSync   parameter to <tt>true</tt>. If the   waitForSync   parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The   waitForSync   parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 
 
@@ -53,13 +53,13 @@ The optional  XMLMISSING waitForSync XMLMISSING  parameter can be used to force 
 
 
 <a name="1ShellEdgeEdges"></a>
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .edges( XMLMISSING vertex XMLMISSING ) XMLMISSING 
+    edge-collection  .edges(  vertex  )  
 
-The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound) or ending in (inbound)  XMLMISSING vertex XMLMISSING .
+The   edges   operator finds all edges starting from (outbound) or ending in (inbound)   vertex  .
 
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .edges( XMLMISSING vertices XMLMISSING ) XMLMISSING 
+    edge-collection  .edges(  vertices  )  
 
-The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound) or ending in (inbound) a document from  XMLMISSING vertices XMLMISSING , which must a list of documents or document handles.
+The   edges   operator finds all edges starting from (outbound) or ending in (inbound) a document from   vertices  , which must a list of documents or document handles.
 
 
 
@@ -78,13 +78,13 @@ The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbou
 
 
 <a name="1ShellEdgeInEdges"></a>
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .inEdges( XMLMISSING vertex XMLMISSING ) XMLMISSING 
+    edge-collection  .inEdges(  vertex  )  
 
-The  XMLMISSING edges XMLMISSING  operator finds all edges ending in (inbound)  XMLMISSING vertex XMLMISSING .
+The   edges   operator finds all edges ending in (inbound)   vertex  .
 
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .inEdges( XMLMISSING vertices XMLMISSING ) XMLMISSING 
+    edge-collection  .inEdges(  vertices  )  
 
-The  XMLMISSING edges XMLMISSING  operator finds all edges ending in (inbound) a document from  XMLMISSING vertices XMLMISSING , which must a list of documents or document handles.
+The   edges   operator finds all edges ending in (inbound) a document from   vertices  , which must a list of documents or document handles.
 
 
 
@@ -106,13 +106,13 @@ The  XMLMISSING edges XMLMISSING  operator finds all edges ending in (inbound) a
 
 
 <a name="1ShellEdgeOutEdges"></a>
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .outEdges( XMLMISSING vertex XMLMISSING ) XMLMISSING 
+    edge-collection  .outEdges(  vertex  )  
 
-The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound)  XMLMISSING vertices XMLMISSING .
+The   edges   operator finds all edges starting from (outbound)   vertices  .
 
- XMLMISSING  XMLMISSING edge-collection XMLMISSING .outEdges( XMLMISSING vertices XMLMISSING ) XMLMISSING 
+    edge-collection  .outEdges(  vertices  )  
 
-The  XMLMISSING edges XMLMISSING  operator finds all edges starting from (outbound) a document from  XMLMISSING vertices XMLMISSING , which must a list of documents or document handles.
+The   edges   operator finds all edges starting from (outbound) a document from   vertices  , which must a list of documents or document handles.
 
 
 

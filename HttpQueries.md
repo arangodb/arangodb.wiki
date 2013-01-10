@@ -5,9 +5,9 @@ ArangoDB has an Http interface to syntactically validate AQL queries. Furthermor
 Both functionalities do not actually execute the supplied AQL query, but only inspect it and return meta information about it.
 
 <a name="1HttpExplainPost"></a>
- XMLMISSING POST /_api/explain XMLMISSING explains a query XMLMISSING 
+  POST /_api/explain  explains a query  
 
- XMLMISSING POST /_api/explain XMLMISSING 
+  POST /_api/explain  
 
 To explain how an AQL query would be executed on the server, the query string can be sent to the server via an HTTP POST request. The server will then validate the query and create an execution plan for it, but will not execute it.
 
@@ -132,9 +132,9 @@ Please note that the structure of the explain result data might change in future
 
 
 <a name="1HttpQueryPost"></a>
- XMLMISSING POST /_api/query XMLMISSING parses a query XMLMISSING 
+  POST /_api/query  parses a query  
 
- XMLMISSING POST /_api/query XMLMISSING 
+  POST /_api/query  
 
 To validate a query string without executing it, the query string can be passed to the server via an HTTP POST request.
 

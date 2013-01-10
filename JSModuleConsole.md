@@ -12,11 +12,11 @@ The implementation follows the CommonJS specification [Console](http://wiki.comm
 
 
 <a name="1JSModuleConsoleDebug"></a>
- XMLMISSING console.debug( XMLMISSING format XMLMISSING ,  XMLMISSING argument1 XMLMISSING , ...) XMLMISSING 
+  console.debug(  format  ,   argument1  , ...)  
 
-Formats the arguments according to  XMLMISSING format XMLMISSING  and logs the result as debug message.
+Formats the arguments according to   format   and logs the result as debug message.
 
-String substitution patterns, which can be used in  XMLMISSING format XMLMISSING .
+String substitution patterns, which can be used in   format  .
 
 <ul><li><tt>%s</tt> string</li><li><tt>%d</tt>, <tt>%i</tt> integer</li><li><tt>%f</tt> floating point number</li><li><tt>%o</tt> object hyperlink </li></ul>
 
@@ -26,43 +26,43 @@ String substitution patterns, which can be used in  XMLMISSING format XMLMISSING
 
 
 <a name="1JSModuleConsoleError"></a>
- XMLMISSING console.error( XMLMISSING format XMLMISSING ,  XMLMISSING argument1 XMLMISSING , ...) XMLMISSING 
+  console.error(  format  ,   argument1  , ...)  
 
-Formats the arguments according to  XMLMISSING format XMLMISSING  and logs the result as error message. 
+Formats the arguments according to   format   and logs the result as error message. 
 
  <hr>
 
 
 
 <a name="1JSModuleConsoleInfo"></a>
- XMLMISSING console.info( XMLMISSING format XMLMISSING ,  XMLMISSING argument1 XMLMISSING , ...) XMLMISSING 
+  console.info(  format  ,   argument1  , ...)  
 
-Formats the arguments according to  XMLMISSING format XMLMISSING  and logs the result as info message. 
+Formats the arguments according to   format   and logs the result as info message. 
 
  <hr>
 
 
 
 <a name="1JSModuleConsoleLog"></a>
- XMLMISSING console.log( XMLMISSING format XMLMISSING ,  XMLMISSING argument1 XMLMISSING , ...) XMLMISSING 
+  console.log(  format  ,   argument1  , ...)  
 
-Formats the arguments according to  XMLMISSING format XMLMISSING  and logs the result as log message. 
+Formats the arguments according to   format   and logs the result as log message. 
 
  <hr>
 
 
 
 <a name="1JSModuleConsoleWarn"></a>
- XMLMISSING console.warn( XMLMISSING format XMLMISSING ,  XMLMISSING argument1 XMLMISSING , ...) XMLMISSING 
+  console.warn(  format  ,   argument1  , ...)  
 
-Formats the arguments according to  XMLMISSING format XMLMISSING  and logs the result as warn message. 
+Formats the arguments according to   format   and logs the result as warn message. 
 
  <hr>
 
 
 
 <a name="1JSModuleConsoleGetline"></a>
- XMLMISSING console.getline() XMLMISSING 
+  console.getline()  
 
 Reads in a line from the console. 
 

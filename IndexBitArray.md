@@ -18,9 +18,9 @@ It is possible to define a bit-array index on one or more attributes (or paths) 
 ### Accessing BitArray Indexes from the Shell 
 
 <a name="1IndexBitArrayShellEnsureBitarray"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .ensureBitarray( XMLMISSING field1 XMLMISSING ,  XMLMISSING value1 XMLMISSING ,  XMLMISSING field2 XMLMISSING ,  XMLMISSING value2 XMLMISSING , ...,  XMLMISSING fieldn XMLMISSING ,  XMLMISSING valuen XMLMISSING ) XMLMISSING 
+    collection  .ensureBitarray(  field1  ,   value1  ,   field2  ,   value2  , ...,   fieldn  ,   valuen  )  
 
-Creates a bitarray index on documents using attributes as paths to the fields ( XMLMISSING field1 XMLMISSING ,...,  XMLMISSING fieldn XMLMISSING ). A value ( XMLMISSING value1 XMLMISSING ,..., XMLMISSING valuen XMLMISSING ) consists of an array of possible values that the field can take. At least one field and one set of possible values must be given.
+Creates a bitarray index on documents using attributes as paths to the fields (  field1  ,...,   fieldn  ). A value (  value1  ,...,  valuen  ) consists of an array of possible values that the field can take. At least one field and one set of possible values must be given.
 
 All documents, which do not have <em>all</em> of the attribute paths are ignored (that is, are not part of the bitarray index, they are however stored within the collection). A document which contains all of the attribute paths yet has one or more values which are <em>not</em> part of the defined range of values will be rejected and the document will not inserted within the collection. Note that, if a bitarray index is created subsequent to any documents inserted in the given collection, then the creation of the index will fail if one or more documents are rejected (due to attribute values being outside the designated range).
 

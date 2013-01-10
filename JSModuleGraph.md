@@ -2,7 +2,7 @@
 
 The graph module provides basic functions dealing with graph structures. The examples assume
 
-    arango> var Graph = require("graph").Graph;
+    arango> var Graph = require("org/arangodb/graph").Graph;
     
     arango> g = new Graph("graph", "vertices", "edges");
     Graph("graph")
@@ -25,17 +25,17 @@ The graph module provides basic functions dealing with graph structures. The exa
 ## Graph Constructors and Methods
 
 <a name="1JSModuleGraphGraphConstructor"></a>
- XMLMISSING Graph( XMLMISSING name XMLMISSING ,  XMLMISSING vertices XMLMISSING ,  XMLMISSING edges XMLMISSING ) XMLMISSING 
+  Graph(  name  ,   vertices  ,   edges  )  
 
-Constructs a new graph object using the collection  XMLMISSING vertices XMLMISSING  for all vertices and the collection  XMLMISSING edges XMLMISSING  for all edges. Note that it is possible to construct two graphs with the same vertex set, but different edge sets.
+Constructs a new graph object using the collection   vertices   for all vertices and the collection   edges   for all edges. Note that it is possible to construct two graphs with the same vertex set, but different edge sets.
 
- XMLMISSING Graph( XMLMISSING name XMLMISSING ) XMLMISSING 
+  Graph(  name  )  
 
 Returns a known graph.
 
 
 
-    arango> var Graph = require("graph").Graph;
+    arango> var Graph = require("org/arangodb/graph").Graph;
     
     arango> new Graph("graph", db.vertices, db.edges);
     Graph("graph")
@@ -49,21 +49,21 @@ Returns a known graph.
 
 
 <a name="1JSModuleGraphGraphAddEdge"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .addEdge( XMLMISSING out XMLMISSING ,  XMLMISSING in XMLMISSING ,  XMLMISSING id XMLMISSING ) XMLMISSING 
+    graph  .addEdge(  out  ,   in  ,   id  )  
 
-Creates a new edge from  XMLMISSING out XMLMISSING  to  XMLMISSING in XMLMISSING  and returns the edge object. The identifier  XMLMISSING id XMLMISSING  must be a unique identifier or null.
+Creates a new edge from   out   to   in   and returns the edge object. The identifier   id   must be a unique identifier or null.
 
- XMLMISSING  XMLMISSING graph XMLMISSING .addEdge( XMLMISSING out XMLMISSING ,  XMLMISSING in XMLMISSING ,  XMLMISSING id XMLMISSING ,  XMLMISSING label XMLMISSING ) XMLMISSING 
+    graph  .addEdge(  out  ,   in  ,   id  ,   label  )  
 
-Creates a new edge from  XMLMISSING out XMLMISSING  to  XMLMISSING in XMLMISSING  with  XMLMISSING label XMLMISSING  and returns the edge object.
+Creates a new edge from   out   to   in   with   label   and returns the edge object.
 
- XMLMISSING  XMLMISSING graph XMLMISSING .addEdge( XMLMISSING out XMLMISSING ,  XMLMISSING in XMLMISSING ,  XMLMISSING id XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
+    graph  .addEdge(  out  ,   in  ,   id  ,   data  )  
 
-Creates a new edge and returns the edge object. The edge contains the properties defined in  XMLMISSING data XMLMISSING .
+Creates a new edge and returns the edge object. The edge contains the properties defined in   data  .
 
- XMLMISSING  XMLMISSING graph XMLMISSING .addEdge( XMLMISSING out XMLMISSING ,  XMLMISSING in XMLMISSING ,  XMLMISSING id XMLMISSING ,  XMLMISSING label XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
+    graph  .addEdge(  out  ,   in  ,   id  ,   label  ,   data  )  
 
-Creates a new edge and returns the edge object. The edge has the label  XMLMISSING label XMLMISSING  and contains the properties defined in  XMLMISSING data XMLMISSING .
+Creates a new edge and returns the edge object. The edge has the label   label   and contains the properties defined in   data  .
 
 
 
@@ -86,13 +86,13 @@ Creates a new edge and returns the edge object. The edge has the label  XMLMISSI
 
 
 <a name="1JSModuleGraphGraphAddVertex"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .addVertex( XMLMISSING id XMLMISSING ) XMLMISSING 
+    graph  .addVertex(  id  )  
 
-Creates a new vertex and returns the vertex object. The identifier  XMLMISSING id XMLMISSING  must be a unique identifier or null.
+Creates a new vertex and returns the vertex object. The identifier   id   must be a unique identifier or null.
 
- XMLMISSING  XMLMISSING graph XMLMISSING .addVertex( XMLMISSING id XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
+    graph  .addVertex(  id  ,   data  )  
 
-Creates a new vertex and returns the vertex object. The vertex contains the properties defined in  XMLMISSING data XMLMISSING .
+Creates a new vertex and returns the vertex object. The vertex contains the properties defined in   data  .
 
 
 
@@ -116,9 +116,9 @@ With given properties:
 
 
 <a name="1JSModuleGraphGraphGetEdges"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .getEdges() XMLMISSING 
+    graph  .getEdges()  
 
-Returns an iterator for all edges of the graph. The iterator supports the methods  XMLMISSING hasNext XMLMISSING  and  XMLMISSING next XMLMISSING .
+Returns an iterator for all edges of the graph. The iterator supports the methods   hasNext   and   next  .
 
 
 
@@ -137,9 +137,9 @@ Returns an iterator for all edges of the graph. The iterator supports the method
 
 
 <a name="1JSModuleGraphGraphGetVertex"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .getVertex( XMLMISSING id XMLMISSING ) XMLMISSING 
+    graph  .getVertex(  id  )  
 
-Returns the vertex identified by  XMLMISSING id XMLMISSING  or <tt>null</tt>.
+Returns the vertex identified by   id   or <tt>null</tt>.
 
 
 
@@ -155,9 +155,9 @@ Returns the vertex identified by  XMLMISSING id XMLMISSING  or <tt>null</tt>.
 
 
 <a name="1JSModuleGraphGraphGetVertices"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .getVertices() XMLMISSING 
+    graph  .getVertices()  
 
-Returns an iterator for all vertices of the graph. The iterator supports the methods  XMLMISSING hasNext XMLMISSING  and  XMLMISSING next XMLMISSING .
+Returns an iterator for all vertices of the graph. The iterator supports the methods   hasNext   and   next  .
 
 
 
@@ -176,9 +176,9 @@ Returns an iterator for all vertices of the graph. The iterator supports the met
 
 
 <a name="1JSModuleGraphGraphRemoveVertex"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .removeVertex( XMLMISSING vertex XMLMISSING ) XMLMISSING 
+    graph  .removeVertex(  vertex  )  
 
-Deletes the  XMLMISSING vertex XMLMISSING  and all its edges.
+Deletes the   vertex   and all its edges.
 
 
 
@@ -202,9 +202,9 @@ Deletes the  XMLMISSING vertex XMLMISSING  and all its edges.
 
 
 <a name="1JSModuleGraphGraphRemoveEdge"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .removeEdge( XMLMISSING vertex XMLMISSING ) XMLMISSING 
+    graph  .removeEdge(  vertex  )  
 
-Deletes the  XMLMISSING edge XMLMISSING . Note that the in and out vertices are left untouched.
+Deletes the   edge  . Note that the in and out vertices are left untouched.
 
 
 
@@ -228,7 +228,7 @@ Deletes the  XMLMISSING edge XMLMISSING . Note that the in and out vertices are 
 
 
 <a name="1JSModuleGraphGraphDrop"></a>
- XMLMISSING  XMLMISSING graph XMLMISSING .drop() XMLMISSING 
+    graph  .drop()  
 
 Drops the graph, the vertices, and the edges. Handle with care. 
 
@@ -239,17 +239,17 @@ Drops the graph, the vertices, and the edges. Handle with care.
 ## Vertex Methods
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .addInEdge( XMLMISSING peer XMLMISSING ,  XMLMISSING id XMLMISSING ) XMLMISSING 
+    vertex  .addInEdge(  peer  ,   id  )  
 
-Creates a new edge from  XMLMISSING peer XMLMISSING  to  XMLMISSING vertex XMLMISSING  and returns the edge object. The identifier  XMLMISSING id XMLMISSING  must be a unique identifier or null.
+Creates a new edge from   peer   to   vertex   and returns the edge object. The identifier   id   must be a unique identifier or null.
 
- XMLMISSING  XMLMISSING vertex XMLMISSING .addInEdge( XMLMISSING peer XMLMISSING ,  XMLMISSING id XMLMISSING ,  XMLMISSING label XMLMISSING ) XMLMISSING 
+    vertex  .addInEdge(  peer  ,   id  ,   label  )  
 
-Creates a new edge from  XMLMISSING peer XMLMISSING  to  XMLMISSING vertex XMLMISSING  with given label and returns the edge object.
+Creates a new edge from   peer   to   vertex   with given label and returns the edge object.
 
- XMLMISSING  XMLMISSING vertex XMLMISSING .addInEdge( XMLMISSING peer XMLMISSING ,  XMLMISSING id XMLMISSING ,  XMLMISSING label XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
+    vertex  .addInEdge(  peer  ,   id  ,   label  ,   data  )  
 
-Creates a new edge from  XMLMISSING peer XMLMISSING  to  XMLMISSING vertex XMLMISSING  with given label and properties defined in  XMLMISSING data XMLMISSING . Returns the edge object.
+Creates a new edge from   peer   to   vertex   with given label and properties defined in   data  . Returns the edge object.
 
 
 
@@ -278,17 +278,17 @@ Creates a new edge from  XMLMISSING peer XMLMISSING  to  XMLMISSING vertex XMLMI
 
 
 <a name="1JSModuleGraphVertexAddOutEdge"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .addOutEdge( XMLMISSING peer XMLMISSING ) XMLMISSING 
+    vertex  .addOutEdge(  peer  )  
 
-Creates a new edge from  XMLMISSING vertex XMLMISSING  to  XMLMISSING peer XMLMISSING  and returns the edge object.
+Creates a new edge from   vertex   to   peer   and returns the edge object.
 
- XMLMISSING  XMLMISSING vertex XMLMISSING .addOutEdge( XMLMISSING peer XMLMISSING ,  XMLMISSING label XMLMISSING ) XMLMISSING 
+    vertex  .addOutEdge(  peer  ,   label  )  
 
-Creates a new edge from  XMLMISSING vertex XMLMISSING  to  XMLMISSING peer XMLMISSING  with given  XMLMISSING label XMLMISSING  and returns the edge object.
+Creates a new edge from   vertex   to   peer   with given   label   and returns the edge object.
 
- XMLMISSING  XMLMISSING vertex XMLMISSING .addOutEdge( XMLMISSING peer XMLMISSING ,  XMLMISSING label XMLMISSING ,  XMLMISSING data XMLMISSING ) XMLMISSING 
+    vertex  .addOutEdge(  peer  ,   label  ,   data  )  
 
-Creates a new edge from  XMLMISSING vertex XMLMISSING  to  XMLMISSING peer XMLMISSING  with given  XMLMISSING label XMLMISSING  and properties defined in  XMLMISSING data XMLMISSING . Returns the edge object.
+Creates a new edge from   vertex   to   peer   with given   label   and properties defined in   data  . Returns the edge object.
 
 
 
@@ -318,9 +318,9 @@ Creates a new edge from  XMLMISSING vertex XMLMISSING  to  XMLMISSING peer XMLMI
 
 
 <a name="1JSModuleGraphVertexEdges"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .edges() XMLMISSING 
+    vertex  .edges()  
 
-Returns a list of in- or outbound edges of the  XMLMISSING vertex XMLMISSING .
+Returns a list of in- or outbound edges of the   vertex  .
 
 
 
@@ -345,9 +345,9 @@ Returns a list of in- or outbound edges of the  XMLMISSING vertex XMLMISSING .
 
 
 <a name="1JSModuleGraphVertexGetId"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .getId() XMLMISSING 
+    vertex  .getId()  
 
-Returns the identifier of the  XMLMISSING vertex XMLMISSING . If the vertex was deleted, then <tt>undefined</tt> is returned.
+Returns the identifier of the   vertex  . If the vertex was deleted, then <tt>undefined</tt> is returned.
 
 
 
@@ -363,9 +363,9 @@ Returns the identifier of the  XMLMISSING vertex XMLMISSING . If the vertex was 
 
 
 <a name="1JSModuleGraphVertexGetInEdges"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .getInEdges( XMLMISSING label XMLMISSING , ...) XMLMISSING 
+    vertex  .getInEdges(  label  , ...)  
 
-Returns a list of inbound edges of the  XMLMISSING vertex XMLMISSING  with given label(s).
+Returns a list of inbound edges of the   vertex   with given label(s).
 
 
 
@@ -399,9 +399,9 @@ Returns a list of inbound edges of the  XMLMISSING vertex XMLMISSING  with given
 
 
 <a name="1JSModuleGraphVertexGetOutEdges"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .getOutEdges( XMLMISSING label XMLMISSING , ...) XMLMISSING 
+    vertex  .getOutEdges(  label  , ...)  
 
-Returns a list of outbound edges of the  XMLMISSING vertex XMLMISSING  with given label(s).
+Returns a list of outbound edges of the   vertex   with given label(s).
 
 
 
@@ -435,9 +435,9 @@ Returns a list of outbound edges of the  XMLMISSING vertex XMLMISSING  with give
 
 
 <a name="1JSModuleGraphVertexGetProperty"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .getProperty( XMLMISSING name XMLMISSING ) XMLMISSING 
+    vertex  .getProperty(  name  )  
 
-Returns the property  XMLMISSING name XMLMISSING  a  XMLMISSING vertex XMLMISSING .
+Returns the property   name   a   vertex  .
 
 
 
@@ -453,9 +453,9 @@ Returns the property  XMLMISSING name XMLMISSING  a  XMLMISSING vertex XMLMISSIN
 
 
 <a name="1JSModuleGraphVertexGetPropertyKeys"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .getPropertyKeys() XMLMISSING 
+    vertex  .getPropertyKeys()  
 
-Returns all propety names a  XMLMISSING vertex XMLMISSING .
+Returns all propety names a   vertex  .
 
 
 
@@ -477,9 +477,9 @@ Returns all propety names a  XMLMISSING vertex XMLMISSING .
 
 
 <a name="1JSModuleGraphVertexProperties"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .properties() XMLMISSING 
+    vertex  .properties()  
 
-Returns all properties and their values of a  XMLMISSING vertex XMLMISSING 
+Returns all properties and their values of a   vertex  
 
 
 
@@ -495,9 +495,9 @@ Returns all properties and their values of a  XMLMISSING vertex XMLMISSING
 
 
 <a name="1JSModuleGraphVertexSetProperty"></a>
- XMLMISSING  XMLMISSING vertex XMLMISSING .setProperty( XMLMISSING name XMLMISSING ,  XMLMISSING value XMLMISSING ) XMLMISSING 
+    vertex  .setProperty(  name  ,   value  )  
 
-Changes or sets the property  XMLMISSING name XMLMISSING  a  XMLMISSING vertex XMLMISSING  to  XMLMISSING value XMLMISSING .
+Changes or sets the property   name   a   vertex   to   value  .
 
 
 
@@ -521,9 +521,9 @@ Changes or sets the property  XMLMISSING name XMLMISSING  a  XMLMISSING vertex X
 ## Edge Methods
 
 <a name="1JSModuleGraphEdgeGetId"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .getId() XMLMISSING 
+    edge  .getId()  
 
-Returns the identifier of the  XMLMISSING edge XMLMISSING .
+Returns the identifier of the   edge  .
 
 
 
@@ -542,9 +542,9 @@ Returns the identifier of the  XMLMISSING edge XMLMISSING .
 
 
 <a name="1JSModuleGraphEdgeGetInVertex"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .getInVertex() XMLMISSING 
+    edge  .getInVertex()  
 
-Returns the vertex at the head of the  XMLMISSING edge XMLMISSING .
+Returns the vertex at the head of the   edge  .
 
 
 
@@ -563,9 +563,9 @@ Returns the vertex at the head of the  XMLMISSING edge XMLMISSING .
 
 
 <a name="1JSModuleGraphEdgeGetLabel"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .getLabel() XMLMISSING 
+    edge  .getLabel()  
 
-Returns the label of the  XMLMISSING edge XMLMISSING .
+Returns the label of the   edge  .
 
 
 
@@ -584,9 +584,9 @@ Returns the label of the  XMLMISSING edge XMLMISSING .
 
 
 <a name="1JSModuleGraphEdgeGetOutVertex"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .getOutVertex() XMLMISSING 
+    edge  .getOutVertex()  
 
-Returns the vertex at the tail of the  XMLMISSING edge XMLMISSING .
+Returns the vertex at the tail of the   edge  .
 
 
 
@@ -605,9 +605,9 @@ Returns the vertex at the tail of the  XMLMISSING edge XMLMISSING .
 
 
 <a name="1JSModuleGraphEdgeGetProperty"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .getProperty( XMLMISSING name XMLMISSING ) XMLMISSING 
+    edge  .getProperty(  name  )  
 
-Returns the property  XMLMISSING name XMLMISSING  an  XMLMISSING edge XMLMISSING .
+Returns the property   name   an   edge  .
 
 
 
@@ -626,9 +626,9 @@ Returns the property  XMLMISSING name XMLMISSING  an  XMLMISSING edge XMLMISSING
 
 
 <a name="1JSModuleGraphEdgeGetPropertyKeys"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .getPropertyKeys() XMLMISSING 
+    edge  .getPropertyKeys()  
 
-Returns all propety names an  XMLMISSING edge XMLMISSING .
+Returns all propety names an   edge  .
 
 
 
@@ -653,9 +653,9 @@ Returns all propety names an  XMLMISSING edge XMLMISSING .
 
 
 <a name="1JSModuleGraphEdgeProperties"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .properties() XMLMISSING 
+    edge  .properties()  
 
-Returns all properties and their values of an  XMLMISSING edge XMLMISSING 
+Returns all properties and their values of an   edge  
 
 
 
@@ -674,9 +674,9 @@ Returns all properties and their values of an  XMLMISSING edge XMLMISSING
 
 
 <a name="1JSModuleGraphEdgeSetProperty"></a>
- XMLMISSING  XMLMISSING edge XMLMISSING .setProperty( XMLMISSING name XMLMISSING ,  XMLMISSING value XMLMISSING ) XMLMISSING 
+    edge  .setProperty(  name  ,   value  )  
 
-Changes or sets the property  XMLMISSING name XMLMISSING  an  XMLMISSING edges XMLMISSING  to  XMLMISSING value XMLMISSING .
+Changes or sets the property   name   an   edges   to   value  .
 
 
 

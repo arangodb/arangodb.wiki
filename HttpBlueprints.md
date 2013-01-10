@@ -3,9 +3,9 @@
 Blueprints is a property graph model interface with provided implementations. Databases that implement the Blueprints interfaces automatically support Blueprints-enabled applications. ([http://tinkerpop.com/](http://tinkerpop.com/))
 
 <a name="graph"></a>
- XMLMISSING POST /_api/blueprints/graph XMLMISSING create graph XMLMISSING 
+  POST /_api/blueprints/graph  create graph  
 
- XMLMISSING POST /_api/blueprints/graph XMLMISSING 
+  POST /_api/blueprints/graph  
 
 Creates a new graph.
 
@@ -43,9 +43,9 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
 
 
 <a name="graph"></a>
- XMLMISSING GET /_api/blueprints/graph XMLMISSING get graph properties XMLMISSING 
+  GET /_api/blueprints/graph  get graph properties  
 
- XMLMISSING GET /_api/blueprints/graph/ XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  GET /_api/blueprints/graph/  graph-identifier    
 
 Returns an object with an attribute <tt>graph</tt> containing a list of all graph properties. 
 
@@ -98,9 +98,9 @@ get graph by document id
 
 
 <a name="graph"></a>
- XMLMISSING DELETE /_api/blueprints/graph XMLMISSING delete graph XMLMISSING 
+  DELETE /_api/blueprints/graph  delete graph  
 
- XMLMISSING DELETE /_api/blueprints/graph/ XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  DELETE /_api/blueprints/graph/  graph-identifier    
 
 Deletes graph, edges and vertices
 
@@ -121,9 +121,9 @@ Deletes graph, edges and vertices
 
 
 <a name="vertex"></a>
- XMLMISSING POST /_api/blueprints/vertex XMLMISSING create vertex XMLMISSING 
+  POST /_api/blueprints/vertex  create vertex  
 
- XMLMISSING POST /_api/blueprints/vertex?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  POST /_api/blueprints/vertex?graph=  graph-identifier    
 
 Creates a vertex in a graph.
 
@@ -159,9 +159,9 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
 
 
 <a name="vertex"></a>
- XMLMISSING GET /_api/blueprints/vertex XMLMISSING get vertex XMLMISSING 
+  GET /_api/blueprints/vertex  get vertex  
 
- XMLMISSING GET /_api/blueprints/vertex/ XMLMISSING vertex-identifier XMLMISSING ?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  GET /_api/blueprints/vertex/  vertex-identifier  ?graph=  graph-identifier    
 
 Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
 
@@ -212,9 +212,9 @@ get vertex properties by document id
 
 
 <a name="vertex"></a>
- XMLMISSING PUT /_api/blueprints/vertex XMLMISSING update vertex XMLMISSING 
+  PUT /_api/blueprints/vertex  update vertex  
 
- XMLMISSING PUT /_api/blueprints/vertex/ XMLMISSING vertex-identifier XMLMISSING ?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  PUT /_api/blueprints/vertex/  vertex-identifier  ?graph=  graph-identifier    
 
 Replaces the vertex properties.
 
@@ -252,9 +252,9 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
 
 
 <a name="vertex"></a>
- XMLMISSING DELETE /_api/blueprints/vertex XMLMISSING delete vertex XMLMISSING 
+  DELETE /_api/blueprints/vertex  delete vertex  
 
- XMLMISSING DELETE /_api/blueprints/vertex/ XMLMISSING vertex-identifier XMLMISSING ?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  DELETE /_api/blueprints/vertex/  vertex-identifier  ?graph=  graph-identifier    
 
 Deletes vertex and all in and out edges of the vertex
 
@@ -275,9 +275,9 @@ Deletes vertex and all in and out edges of the vertex
 
 
 <a name="vertices"></a>
- XMLMISSING POST /_api/blueprints/vertices XMLMISSING get vertices XMLMISSING 
+  POST /_api/blueprints/vertices  get vertices  
 
- XMLMISSING POST /_api/blueprints/vertices?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  POST /_api/blueprints/vertices?graph=  graph-identifier    
 
 Returns a cursor.
 
@@ -457,9 +457,9 @@ Select of vertices by key value
 
 
 <a name="edge"></a>
- XMLMISSING POST /_api/blueprints/edge XMLMISSING create edge XMLMISSING 
+  POST /_api/blueprints/edge  create edge  
 
- XMLMISSING POST /_api/blueprints/edge?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  POST /_api/blueprints/edge?graph=  graph-identifier    
 
 Creates an edge in a graph.
 
@@ -498,9 +498,9 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
 
 
 <a name="edge"></a>
- XMLMISSING GET /_api/blueprints/edge XMLMISSING get edge XMLMISSING 
+  GET /_api/blueprints/edge  get edge  
 
- XMLMISSING GET /_api/blueprints/edge/ XMLMISSING edge-identifier XMLMISSING ?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  GET /_api/blueprints/edge/  edge-identifier  ?graph=  graph-identifier    
 
 Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
 
@@ -531,9 +531,9 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
 
 
 <a name="edge"></a>
- XMLMISSING PUT /_api/blueprints/edge XMLMISSING update edge XMLMISSING 
+  PUT /_api/blueprints/edge  update edge  
 
- XMLMISSING PUT /_api/blueprints/edge/ XMLMISSING edge-identifier XMLMISSING ?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  PUT /_api/blueprints/edge/  edge-identifier  ?graph=  graph-identifier    
 
 Replaces the optional edge properties.
 
@@ -569,9 +569,9 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
 
 
 <a name="edge"></a>
- XMLMISSING DELETE /_api/blueprints/edge XMLMISSING delete edge XMLMISSING 
+  DELETE /_api/blueprints/edge  delete edge  
 
- XMLMISSING DELETE /_api/blueprints/edge/ XMLMISSING edge-identifier XMLMISSING ?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  DELETE /_api/blueprints/edge/  edge-identifier  ?graph=  graph-identifier    
 
 Deletes an edges of the graph
 
@@ -592,9 +592,9 @@ Deletes an edges of the graph
 
 
 <a name="edges"></a>
- XMLMISSING POST /_api/blueprints/edges XMLMISSING get edges XMLMISSING 
+  POST /_api/blueprints/edges  get edges  
 
- XMLMISSING POST /_api/blueprints/edges?graph= XMLMISSING graph-identifier XMLMISSING  XMLMISSING 
+  POST /_api/blueprints/edges?graph=  graph-identifier    
 
 Returns a cursor.
 

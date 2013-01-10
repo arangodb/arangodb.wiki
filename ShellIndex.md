@@ -17,23 +17,23 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 
 ## Indexes, Identifiers, Handles
 
- XMLMISSING Index XMLMISSING : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
+  Index  : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
 
 
 
- XMLMISSING Index Handle XMLMISSING : An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
+  Index Handle  : An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
 
 
 
- XMLMISSING Geo Index XMLMISSING : A geo index is used to find places on the surface of the earth fast. 
+  Geo Index  : A geo index is used to find places on the surface of the earth fast. 
 
 
 
- XMLMISSING Hash Index XMLMISSING : A hash index is used to find documents based on examples. 
+  Hash Index  : A hash index is used to find documents based on examples. 
 
 
 
- XMLMISSING Skiplist Index XMLMISSING : A skiplist is used to find ranges of documents. 
+  Skiplist Index  : A skiplist is used to find ranges of documents. 
 
 
 
@@ -43,13 +43,13 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 
 All indexs in ArangoDB have an index handle. This handle uniquely defines an index and is managed by ArangoDB. The interface allows you to access the indexs of a collection as:
 
-<tt>db. XMLMISSING collection XMLMISSING .index( XMLMISSING index-handle XMLMISSING )</tt>
+<tt>db.  collection  .index(  index-handle  )</tt>
 
-For example: Assume that the index handle, which is stored in the <tt>_id</tt> field of the index, is <tt>7254820/362549736</tt> and the index lives in a collection named  XMLMISSING demo XMLMISSING , then that index can be accessed as:
+For example: Assume that the index handle, which is stored in the <tt>_id</tt> field of the index, is <tt>7254820/362549736</tt> and the index lives in a collection named   demo  , then that index can be accessed as:
 
 <tt>db.demo.index("7254820/362549736")</tt>
 
-Because the index handle is unique within the database, you can leave out the  XMLMISSING collection XMLMISSING  and use the shortcut:
+Because the index handle is unique within the database, you can leave out the   collection   and use the shortcut:
 
 <tt>db._index("7254820/362549736")</tt>
 
@@ -62,24 +62,24 @@ Because the index handle is unique within the database, you can leave out the  X
 ### Collection Methods
 
 <a name="1ShellIndexRead"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .index( XMLMISSING index-handle XMLMISSING ) XMLMISSING 
+    collection  .index(  index-handle  )  
 
-Returns the index with  XMLMISSING index-handle XMLMISSING  or null if no such index exists.
+Returns the index with   index-handle   or null if no such index exists.
 
 
 
-    arango> db.example.getIndexes().map(function(x) { return x.id; });
-    ["93013/0"]
-    arango> db.example.index("93013/0");
-    { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
- 
+<pre>arango> db.example.getIndexes().map(function(x) { return x.id; });
+["93013/0"]
+arango> db.example.index("93013/0");
+{ "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
+</pre> 
 
  <hr>
 
 
 
 <a name="1ShellIndexReadAll"></a>
- XMLMISSING getIndexes() XMLMISSING 
+  getIndexes()  
 
 Returns a list of all indexes defined for the collection.
 
@@ -117,11 +117,11 @@ Returns a list of all indexes defined for the collection.
 
 
 <a name="1ShellIndexDelete"></a>
- XMLMISSING  XMLMISSING collection XMLMISSING .dropIndex( XMLMISSING index XMLMISSING ) XMLMISSING 
+    collection  .dropIndex(  index  )  
 
 Drops the index. If the index does not exist, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
- XMLMISSING  XMLMISSING collection XMLMISSING .dropIndex( XMLMISSING index-handle XMLMISSING ) XMLMISSING 
+    collection  .dropIndex(  index-handle  )  
 
 Same as above. Instead of an index an index handle can be given.
 
@@ -153,9 +153,9 @@ Same as above. Instead of an index an index handle can be given.
 ### Database Methods
 
 <a name="1ShellIndexDbRead"></a>
- XMLMISSING db._index( XMLMISSING index-handle XMLMISSING ) XMLMISSING 
+  db._index(  index-handle  )  
 
-Returns the index with  XMLMISSING index-handle XMLMISSING  or null if no such index exists.
+Returns the index with   index-handle   or null if no such index exists.
 
 
 
@@ -170,13 +170,13 @@ Returns the index with  XMLMISSING index-handle XMLMISSING  or null if no such i
 
 
 <a name="1ShellIndexDbDelete"></a>
- XMLMISSING db._dropIndex( XMLMISSING index XMLMISSING ) XMLMISSING 
+  db._dropIndex(  index  )  
 
-Drops the  XMLMISSING index XMLMISSING . If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
+Drops the   index  . If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
- XMLMISSING db._dropIndex( XMLMISSING index-handle XMLMISSING ) XMLMISSING 
+  db._dropIndex(  index-handle  )  
 
-Drops the index with  XMLMISSING index-handle XMLMISSING .
+Drops the index with   index-handle  .
 
 
 

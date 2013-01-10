@@ -15,27 +15,27 @@ This is an introduction to ArangoDB's Http interface for indexes in general. The
 
 ## Indexes
 
- XMLMISSING Index XMLMISSING : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
+  Index  : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
 
 
 
- XMLMISSING Index Handle XMLMISSING : An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
+  Index Handle  : An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
 
 
 
- XMLMISSING Geo Index XMLMISSING : A geo index is used to find places on the surface of the earth fast. 
+  Geo Index  : A geo index is used to find places on the surface of the earth fast. 
 
 
 
- XMLMISSING Hash Index XMLMISSING : A hash index is used to find documents based on examples. 
+  Hash Index  : A hash index is used to find documents based on examples. 
 
 
 
- XMLMISSING Skiplist Index XMLMISSING : A skiplist is used to find ranges of documents. 
+  Skiplist Index  : A skiplist is used to find ranges of documents. 
 
 
 
- XMLMISSING Priority Queue XMLMISSING : A priority queue based on an attribute of the documents. 
+  Priority Queue  : A priority queue based on an attribute of the documents. 
 
 
 
@@ -58,9 +58,9 @@ For example: Assume that the index handle is <tt>7254820/63563528</tt> then the 
 ## Working with Indexes using HTTP
 
 <a name="1HttpIndexRead"></a>
- XMLMISSING GET /_api/index XMLMISSING reads an index XMLMISSING 
+  GET /_api/index  reads an index  
 
- XMLMISSING GET /_api/index/ XMLMISSING index-handle XMLMISSING  XMLMISSING 
+  GET /_api/index/  index-handle    
 
 The result is an objects describing the index. It has at least the following attributes:
 
@@ -93,17 +93,17 @@ All other attributes are type-dependent.
 
 
 <a name="1HttpIndexCreate"></a>
- XMLMISSING POST /_api/index XMLMISSING creates an index XMLMISSING 
+  POST /_api/index  creates an index  
 
- XMLMISSING POST /_api/index?collection= XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
+  POST /_api/index?collection=  collection-identifier    
 
-Creates a new index in the collection  XMLMISSING collection-identifier XMLMISSING . Expects an object containing the index details.
+Creates a new index in the collection   collection-identifier  . Expects an object containing the index details.
 
 See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details. By default, non-unique indexes will be created. To change this, use the <tt>unique</tt> attribute in the index details and set its value to <tt>true</tt>.
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  XMLMISSING collection-identifier XMLMISSING  is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+If the   collection-identifier   is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
 
 
 
@@ -198,11 +198,11 @@ Creating a unique skip-list:
 
 
 <a name="1HttpIndexDelete"></a>
- XMLMISSING DELETE /_api/index XMLMISSING deletes an index XMLMISSING 
+  DELETE /_api/index  deletes an index  
 
- XMLMISSING DELETE /_api/index/ XMLMISSING index-handle XMLMISSING  XMLMISSING 
+  DELETE /_api/index/  index-handle    
 
-Deletes an index with  XMLMISSING index-handle XMLMISSING .
+Deletes an index with   index-handle  .
 
 
 
@@ -221,9 +221,9 @@ Deletes an index with  XMLMISSING index-handle XMLMISSING .
 
 
 <a name="1HttpIndexReadAll"></a>
- XMLMISSING GET /_api/index XMLMISSING reads all indexes of a collection XMLMISSING 
+  GET /_api/index  reads all indexes of a collection  
 
- XMLMISSING GET /_api/index?collection= XMLMISSING collection-identifier XMLMISSING  XMLMISSING 
+  GET /_api/index?collection=  collection-identifier    
 
 Returns an object with an attribute <tt>indexes</tt> containing a list of all index descriptions for the given collection. The same information is also available in the <tt>identifiers</tt> as hash map with the index handle as keys.
 

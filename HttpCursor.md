@@ -169,9 +169,9 @@ Do not do this:
 ## Accessing Cursors via HTTP
 
 <a name="1HttpCursorPost"></a>
- XMLMISSING POST /_api/cursor XMLMISSING creates a cursor XMLMISSING 
+  POST /_api/cursor  creates a cursor  
 
- XMLMISSING POST /_api/cursor XMLMISSING 
+  POST /_api/cursor  
 
 The query details include the query string plus optional query options and bind parameters. These values need to be passed in a JSON representation in the body of the POST request.
 
@@ -293,9 +293,9 @@ Bad queries:
 
 
 <a name="1HttpCursorPostQuery"></a>
- XMLMISSING POST /_api/query XMLMISSING parses a query XMLMISSING 
+  POST /_api/query  parses a query  
 
- XMLMISSING POST /_api/query XMLMISSING 
+  POST /_api/query  
 
 To validate a query string without executing it, the query string can be passed to the server via an HTTP POST request.
 
@@ -343,13 +343,13 @@ Invalid query:
 
 
 <a name="1HttpCursorPut"></a>
- XMLMISSING PUT /_api/cursor XMLMISSING reads next batch from a cursor XMLMISSING 
+  PUT /_api/cursor  reads next batch from a cursor  
 
- XMLMISSING PUT /_api/cursor/ XMLMISSING cursor-identifier XMLMISSING  XMLMISSING 
+  PUT /_api/cursor/  cursor-identifier    
 
 If the cursor is still alive, returns an object with the following attributes.
 
-<ul><li><tt>id</tt>: the  XMLMISSING cursor-identifier XMLMISSING </li><li><tt>result</tt>: a list of documents for the current batch</li><li><tt>hasMore</tt>: <tt>false</tt> if this was the last batch</li><li><tt>count</tt>: if present the total number of elements</li></ul>
+<ul><li><tt>id</tt>: the   cursor-identifier  </li><li><tt>result</tt>: a list of documents for the current batch</li><li><tt>hasMore</tt>: <tt>false</tt> if this was the last batch</li><li><tt>count</tt>: if present the total number of elements</li></ul>
 
 
 Note that even if <tt>hasMore</tt> returns <tt>true</tt>, the next call might still return no documents. If, however, <tt>hasMore</tt> is <tt>false</tt>, then the cursor is exhausted. Once the <tt>hasMore</tt> attribute has a value of <tt>false</tt>, the client can stop.
@@ -419,9 +419,9 @@ Unknown identifier
 
 
 <a name="1HttpCursorDelete"></a>
- XMLMISSING DELETE /_api/cursor XMLMISSING deletes a cursor XMLMISSING 
+  DELETE /_api/cursor  deletes a cursor  
 
- XMLMISSING DELETE /_api/cursor/ XMLMISSING cursor-identifier XMLMISSING  XMLMISSING 
+  DELETE /_api/cursor/  cursor-identifier    
 
 Deletes the cursor and frees the resources associated with it.
 

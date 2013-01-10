@@ -296,25 +296,25 @@ If you compiled ArangoDB from source and did not use any installation package, o
 
 The following command-line options are frequently used. For a full list of options see <a href="CommandLine">here</a>.
 
- XMLMISSING  XMLMISSING database-directory XMLMISSING  XMLMISSING 
+    database-directory    
 
-Uses the  XMLMISSING database-directory XMLMISSING  as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLine#wiki-1CommandLineArango">here</a>.
+Uses the   database-directory   as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLine#wiki-1CommandLineArango">here</a>.
 
- XMLMISSING --help XMLMISSING 
+  --help  
 
- XMLMISSING -h XMLMISSING 
+  -h  
 
 Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
 
 
 
- XMLMISSING --log  XMLMISSING level XMLMISSING  XMLMISSING 
+  --log   level    
 
-Allows the user to choose the level of information which is logged by the server. The  XMLMISSING level XMLMISSING  is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
+Allows the user to choose the level of information which is logged by the server. The   level   is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
 
- XMLMISSING --server.endpoint  XMLMISSING endpoint XMLMISSING  XMLMISSING 
+  --server.endpoint   endpoint    
 
-Specifies an  XMLMISSING endpoint XMLMISSING  for HTTP requests by clients. Endpoints have the following pattern:<ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li><li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li><li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li><li>ssl://[ipv6-address]:port - TCP/IP endpoint, using IPv6, SSL encryption</li><li>unix:///path/to/socket - Unix domain socket endpoint</li></ul>
+Specifies an   endpoint   for HTTP requests by clients. Endpoints have the following pattern:<ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li><li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li><li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li><li>ssl://[ipv6-address]:port - TCP/IP endpoint, using IPv6, SSL encryption</li><li>unix:///path/to/socket - Unix domain socket endpoint</li></ul>
 
 
 If a TCP/IP endpoint is specified without a port number, then the default port (8529) will be used. If multiple endpoints need to be used, the option can be repeated multiple times.
@@ -333,21 +333,21 @@ Note that if you are using SSL-encrypted endpoints, you must also supply the pat
 
 
 
- XMLMISSING --server.disable-authentication  XMLMISSING value XMLMISSING  XMLMISSING 
+  --server.disable-authentication   value    
 
-Setting  XMLMISSING value XMLMISSING  to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+Setting   value   to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
 The default value is <tt>false</tt>. 
 
 
 
- XMLMISSING --server.keep-alive-timeout XMLMISSING 
+  --server.keep-alive-timeout  
 
 Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
 
 
 
- XMLMISSING --daemon XMLMISSING 
+  --daemon  
 
 Runs the server as a daemon (as a background process).
 
