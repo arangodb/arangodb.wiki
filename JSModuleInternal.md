@@ -74,8 +74,8 @@ Changes the current log-level. Valid log-level are:
 
 Outputs the arguments to standard output.
 
-    arango> output("Hallo", " ", "World", "\\n");
-    Hallo World
+    arango> output("Hello", " ", "World", "\\n");
+    Hello World
  
 
  <hr>

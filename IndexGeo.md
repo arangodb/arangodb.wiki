@@ -145,7 +145,7 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
     .......> }
     
     arango> db.complex.near(0, 170).limit(5);
-    exception in file '/simple-query' at 1018,5: an geo-index must be known
+    exception in file '/simple-query' at 1018,5: a geo-index must be known
     
     arango> db.complex.ensureGeoIndex("home");
     arango> db.complex.near(0, 170).limit(5).toArray();
@@ -156,7 +156,7 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
       { _id : 48834092:72361516, _rev : 72361516, name : Name/0/-180, home : [ 0, -180 ], work : [ 0, 180 ] } ]      
     
     arango> db.complex.geo("work").near(0, 170).limit(5);
-    exception in file '/simple-query' at 1018,5: an geo-index must be known
+    exception in file '/simple-query' at 1018,5: a geo-index must be known
     
     arango> db.complex.ensureGeoIndex("work");
     arango> db.complex.geo("work").near(0, 170).limit(5).toArray();

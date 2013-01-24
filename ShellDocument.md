@@ -1,6 +1,6 @@
 # Handling Documents
 
- <ul><li><a href="ShellDocument">Handling Documents</a><ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles </a></li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of an Document </a><ul><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents </a><ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods </a><ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document</a></li><li><a href="ShellDocument#wiki-1ShellDocumentAny">collection.any</a></li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save</a></li><li><a href="ShellDocument#wiki-1ShellDocumentReplace">collection.replace</a></li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.update</a></li><li><a href="ShellDocument#wiki-1ShellDocumentRemove">collection.remove</a></li><li><a href="ShellDocument#wiki-1ShellDocumentRemoveByExample">collection.removeByExample</a></li></ul>
+ <ul><li><a href="ShellDocument">Handling Documents</a><ul><li><a href="ShellDocument#wiki-1ShellDocumentIntro">Documents, Identifiers, Handles </a></li><li><a href="ShellDocument#wiki-1ShellDocumentResource">Address and ETag of a Document </a><ul><li><a href="ShellDocument#wiki-1ShellDocumentShell">Working with Documents </a><ul><li><a href="ShellDocument#wiki-1ShellDocumentCollectionMethods">Collection Methods </a><ul><li><a href="ShellDocument#wiki-1ShellDocumentRead">collection.document</a></li><li><a href="ShellDocument#wiki-1ShellDocumentAny">collection.any</a></li><li><a href="ShellDocument#wiki-1ShellDocumentCreate">collection.save</a></li><li><a href="ShellDocument#wiki-1ShellDocumentReplace">collection.replace</a></li><li><a href="ShellDocument#wiki-1ShellDocumentUpdate">collection.update</a></li><li><a href="ShellDocument#wiki-1ShellDocumentRemove">collection.remove</a></li><li><a href="ShellDocument#wiki-1ShellDocumentRemoveByExample">collection.removeByExample</a></li></ul>
 </li><li><a href="ShellDocument#wiki-1ShellDocumentDatabaseMethods">Database Methods </a><ul><li><a href="ShellDocument#wiki-1ShellDocumentDbRead">db._document</a></li><li><a href="ShellDocument#wiki-1ShellDocumentDbReplace">db._replace</a></li><li><a href="ShellDocument#wiki-1ShellDocumentDbUpdate">db._update</a></li><li><a href="ShellDocument#wiki-1ShellDocumentDbRemove">db._remove</a> </li></ul>
 </li></ul>
 </li></ul>
@@ -57,7 +57,7 @@ ArangoDB currently uses 64bit unsigned integer values for document revisions. As
 
 <a name="1ShellDocumentResource"></a>
 
-## Address and ETag of an Document 
+## Address and ETag of a Document 
 
 All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. The interface allows you to access the documents of a collection as:
 
@@ -356,7 +356,7 @@ As before. Instead of document a   document-handle   can be passed as first argu
 Returns the document:
 
     arango> db._document("1432124/3053939");
-    { "_id" : "1432124/3053939", "_rev" : 3053939, "Hallo" : "World" }
+    { "_id" : "1432124/3053939", "_rev" : 3053939, "Hello" : "World" }
  
 
 

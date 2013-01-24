@@ -12,7 +12,7 @@ The graph module provides basic functions dealing with graph structures. The exa
 
  <ol><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraph">Graph Constructors and Methods</a> <ol><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddEdge">Graph.addEdge</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddVertex">Graph.addVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphConstructor">Graph constructor</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphGetVertex">Graph.getEdges</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphGetVertex">Graph.getVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphGetVertices">Graph.getVertices</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphRemoveEdge">Graph.removeEdge</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphRemoveVertex">Graph.removeVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphDrop">Graph.drop</a> </li></ol>
 </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertex">Vertex Methods</a> <ol><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddInEdge">Vertex.addInEdge</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddOutEdge">Vertex.addOutEdge</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexEdges">Vertex.edges</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexGetId">Vertex.getId</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexGetInEdges">Vertex.getInEdges</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexGetOutEdges">Vertex.getOutEdges</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexGetProperty">Vertex.getProperty</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexGetPropertyKeys">Vertex.getPropertyKeys</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexProperties">Vertex.properties</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexSetProperty">Vertex.setProperty</a> </li></ol>
-</li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdge">Edge Methods</a> <ol><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetId">Edge.getId</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetInVertex">Edge.getInVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetLabel">Edge.getLabel</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetOutVertex">Edge.getOutVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetProperty">Edge.getProperty</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetPropertyKeys">Edge.getPropertyKeys</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeProperties">Edge.properties</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeSetProperty">Edge.setProperty</a> </li></ol>
+</li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdge">Edge Methods</a> <ol><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetId">Edge.getId</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetInVertex">Edge.getInVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetLabel">Edge.getLabel</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetOutVertex">Edge.getOutVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetPeerVertex">Edge.getPeerVertex</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetProperty">Edge.getProperty</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetPropertyKeys">Edge.getPropertyKeys</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeProperties">Edge.properties</a> </li><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeSetProperty">Edge.setProperty</a> </li></ol>
 </li></ol>
 
 
@@ -599,6 +599,30 @@ Returns the vertex at the tail of the   edge  .
     arango> e.getOutVertex();
     Vertex(1)
  
+
+ <hr>
+
+
+
+<a name="1JSModuleGraphEdgeGetPeerVertex"></a>
+    edge  .getPeerVertex(  vertex  )  
+
+Returns the peer vertex of the   edge   and the   vertex  .
+
+
+
+<pre>arango> v1 = g.addVertex(1);
+Vertex(1)
+
+arango> v2 = g.addVertex(2);
+Vertex(2)
+
+arango> e = g.addEdge(v1, v2, "1->2", "knows");
+Edge("1->2")
+
+arango> e.getPeerVertex(v1);
+Vertex(2)
+</pre> 
 
  <hr>
 

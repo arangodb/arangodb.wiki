@@ -29,7 +29,7 @@ The most import call is the call to create a new collection, see <a href="ShellC
 
 
 
-  Collection Name  : A collection name identifies a collection in a database. It is an string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
+  Collection Name  : A collection name identifies a collection in a database. It is a string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name can consist of letters, digits and the characters <tt>_</tt> (underscore) and <tt>-</tt> (dash). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
 
 
 
@@ -62,6 +62,8 @@ There is a short-cut
 <tt>db.  collection-name  </tt>
 
 This call will either return the collection named   collection-name   or create a new one with that name and a set of default properties.
+
+Note: creating a collection on the fly using <tt>db.  collection-name  </tt> does not work in arangosh. To create a new collection from arangosh, please use <tt>db._create(  collection-name  );</tt>.
 
 <a name="1ShellCollectionShell"></a>
 
@@ -374,7 +376,7 @@ Truncates a collection:
 
     arango> col = db.examples;
     [ArangoCollection 91022, "examples" (status new born)]
-    arango> col.save({ "Hallo" : "World" });
+    arango> col.save({ "Hello" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
     arango> col.count();
     1
@@ -387,7 +389,7 @@ Truncates a collection identified by name:
 
     arango> col = db.examples;
     [ArangoCollection 91022, "examples" (status new born)]
-    arango> col.save({ "Hallo" : "World" });
+    arango> col.save({ "Hello" : "World" });
     { "_id" : "91022/1532814", "_rev" : 1532814 }
     arango> col.count();
     1

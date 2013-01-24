@@ -2,7 +2,7 @@
 
 This is an introduction to ArangoDB's REST interface for documents.
 
-<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of an Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /_api/document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentReplace">PUT /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PATCH /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /_api/document?collection=collection-identifier</a> </li></ul>
+<ul><li><a href="RestDocument">REST Interface for Documents</a> <ul><li><a href="RestDocument#wiki-1RestDocumentIntro">Documents, Identifiers, Handles</a> </li><li><a href="RestDocument#wiki-1RestDocumentResource">Address and ETag of a Document</a> </li><li><a href="RestDocument#wiki-1RestDocumentHttp">Working with Documents using REST</a> <ul><li><a href="RestDocument#wiki-1RestDocumentRead">GET /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentCreate">POST /_api/document?collection=collection-identifier</a> </li><li><a href="RestDocument#wiki-1RestDocumentReplace">PUT /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentUpdate">PATCH /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentDelete">DELETE /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentHead">HEAD /_api/document/document-handle</a> </li><li><a href="RestDocument#wiki-1RestDocumentReadAll">GET /_api/document?collection=collection-identifier</a> </li></ul>
 
 
   </li></ul>
@@ -62,7 +62,7 @@ The basic operations (create, read, update, delete) for documents are mapped to 
 
 <a name="1RestDocumentResource"></a>
 
-## Address and ETag of an Document
+## Address and ETag of a Document
 
 All documents in ArangoDB have a document handle. This handle uniquely defines a document and is managed by ArangoDB. All documents are found under the URI:
 
@@ -110,7 +110,7 @@ Use a document handle:
     {
       "_rev": 28411694,
       "_id": "73482/28411694",
-      "Hallo": "World"
+      "Hello": "World"
     }
 
 
@@ -168,7 +168,7 @@ Instead of a   collection-identifier  , a   collection-name   can be used. If   
 Create a document given a collection identifier <tt>161039</tt> for the collection named <tt>demo</tt>. Note that the revision identifier might or might by equal to the last part of the document handle. It generally will be equal, but there is no guaranty.
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=73482
-    { "Hallo" : "World" }
+    { "Hello" : "World" }
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
@@ -185,7 +185,7 @@ Create a document given a collection identifier <tt>161039</tt> for the collecti
 Create a document in a collection with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>.
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=2957066
-    { "Hallo" : "World" }
+    { "Hello" : "World" }
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
@@ -219,7 +219,7 @@ Create a document in a collection with a collection-level <tt>waitForSync</tt> v
 Create a document in a known, named collection
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=example
-    { "Hallo" : "World" }
+    { "Hello" : "World" }
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
@@ -236,7 +236,7 @@ Create a document in a known, named collection
 Create a document in a new, named collection
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/document?collection=example&createCollection=true
-    { "Hallo" : "World" }
+    { "Hello" : "World" }
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
@@ -321,7 +321,7 @@ If   policy   is set to <tt>last</tt>, then the replacement will succeed, even i
 Using document handle:
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_api/document/73482/29853486
-    { "World" : "Hallo" }
+    { "World" : "Hello" }
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -352,7 +352,7 @@ Unknown document handle:
 Produce a revision conflict:
 
     > curl --data @- -X PUT '-H if-match: "30050093"' --dump - http://_api/localhost:8529/document/73482/30050094
-    { "World" : "Hallo" }
+    { "World" : "Hello" }
     
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
@@ -367,7 +367,7 @@ Produce a revision conflict:
 Last write wins:
 
     > curl --data @- -X PUT '-H if-match: "30246701"' --dump - http://localhost:8529/_api/document/73482/30246702?policy=last
-    { "World" : "Hallo" }
+    { "World" : "Hello" }
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
@@ -382,7 +382,7 @@ Last write wins:
 Alternative to header field:
 
     > curl --data @- -X PUT --dump - http://localhost:8529/_api/document/73482/30443310?rev=30443309
-    { "World" : "Hallo" }
+    { "World" : "Hello" }
     
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8

@@ -1,4 +1,4 @@
-# ArangoDB's DBA Manual (1.1.1)
+# ArangoDB's DBA Manual (1.1.2)
 
 
 

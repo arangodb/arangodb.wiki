@@ -57,16 +57,7 @@ make sure to start the server once with the <tt>--upgrade</tt> option.
 
 The ArangoDB database package comes with the following programs:
 
-<ul><li><em>arangod</em>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStop">Details about the ArangoDB Server </a>.</li><li><em>arangosh</em>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="FirstStepsArangoDB#wiki-1FirstStepsShellStartStop">Details about the ArangoDB Shell </a>.</li><li><em>arangoimp</em>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB's Importer Manual (1.1.1)</a></li></ul>
-
-
-<a name="1FirstStepsArangoDBBinaries"></a>
-
-## ArangoDB programs 
-
-The ArangoDB database package comes with the following programs:
-
-<ul><li><em>arangod</em>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStop">Details about the ArangoDB Server </a>.</li><li><em>arangosh</em>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="FirstStepsArangoDB#wiki-1FirstStepsShellStartStop">Details about the ArangoDB Shell </a>.</li><li><em>arangoimp</em>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB's Importer Manual (1.1.1)</a></li></ul>
+<ul><li><em>arangod</em>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStop">Details about the ArangoDB Server </a>.</li><li><em>arangosh</em>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="FirstStepsArangoDB#wiki-1FirstStepsShellStartStop">Details about the ArangoDB Shell </a>.</li><li><em>arangoimp</em>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB's Importer Manual (1.1.2)</a></li></ul>
 
 
 <a name="1FirstStepsArangoDBFirstSteps"></a>
@@ -75,7 +66,7 @@ The ArangoDB database package comes with the following programs:
 
 ArangoDB is a database that serves documents to clients.
 
-<ul><li>A <em>document</em> contains zero or more attributes, each of these attribute has a value. A value can either be a atomic type, i. e., integer, strings, boolean or a list or an embedded document. Documents are normally represented as JSON objects.</li><li>Documents are grouped into <em>collections</em>. A collection can contains zero or more documents.</li><li><em>Queries</em> are used to extract documents based on filtere criterias; queries can be as simple as a query by-example or as complex as a joins using many collections or graph structures.</li><li><em>Cursors</em> are used to iterate over the result of a query.</li><li><em>Indexes</em> are used to speed up of searches; there are various different types of indexes like hash indexes, geo-indexes, bit-indexes.</li></ul>
+<ul><li>A <em>document</em> contains zero or more attributes, each of these attribute has a value. A value can either be a atomic type, i. e., integer, strings, boolean or a list or an embedded document. Documents are normally represented as JSON objects.</li><li>Documents are grouped into <em>collections</em>. A collection can contains zero or more documents.</li><li><em>Queries</em> are used to extract documents based on filter criteria; queries can be as simple as a query by-example or as complex as a joins using many collections or graph structures.</li><li><em>Cursors</em> are used to iterate over the result of a query.</li><li><em>Indexes</em> are used to speed up of searches; there are various different types of indexes like hash indexes, geo-indexes, bit-indexes.</li></ul>
 
 
 If you are familiar with RDBMS then it is safe to compare collections to tables and documents to rows. However, bringing structure to the "rows" has many advantages - as you will see later.
@@ -160,7 +151,7 @@ After the collection has been create you can easily access it using the path <tt
 
 Whenever you use a collection, ArangoDB will automatically load it into memory for you.
 
-In order to create new documents in a collection, use the <tt>save</tt> operator.     arangosh> db.example.save({ Hallo : "World" });
+In order to create new documents in a collection, use the <tt>save</tt> operator.     arangosh> db.example.save({ Hello : "World" });
     { error : false, _id : "70628/1512420", _rev : 1512420 }
     arangosh> db.example.save({ name : "Mustermann", age : 29 });
     { error : false, _id : "70628/1774564", _rev : 1774564 }
@@ -189,7 +180,7 @@ The command <tt>stop_pretty_print</tt> will switch off pretty printing again. No
       { 
         _id : "4538791/5980583", 
         _rev : 5980583, 
-        Hallo : "World"
+        Hello : "World"
        }
     ]
 
@@ -224,7 +215,7 @@ Now we want to look for a person with a given name, we can use <tt>byExample</tt
     ]
 
 
-While the <tt>byExample</tt> works very well for simple queries where you <tt>and</tt> conditions together, the above syntax becomes messy for joins and <tt>or</tt> conditions. Therefore, ArangoDB also supports a full-blown query language.     arangosh> db._query('FOR user IN example FILTER user.name == "Musterfrau" return user').toArray()
+While the <tt>byExample</tt> works very well for simple queries where you <tt>and</tt> conditions together, the above syntax becomes messy for joins and <tt>or</tt> conditions. Therefore, ArangoDB also supports a full-blown query language.     arangosh> db._query('FOR user IN example FILTER user.name == "Musterfrau" RETURN user').toArray()
     [
       { 
         _id : "4538791/6308263", 
@@ -235,7 +226,7 @@ While the <tt>byExample</tt> works very well for simple queries where you <tt>an
     ]
 
 
-Search for all persons over 30.     arangosh> db._query('FOR user IN example FILTER user.age > 30" return user').toArray()
+Search for all persons over 30.     arangosh> db._query('FOR user IN example FILTER user.age > 30 RETURN user').toArray()
     [
       { 
         _id : "4538791/6308263", 

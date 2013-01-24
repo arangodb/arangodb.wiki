@@ -24,7 +24,7 @@ Or, for instance, if you want to apply some statistics to large data-sets and yo
 
 Actions are also useful if you want to restrict and filter data according to some complex permission system.
 
-The ArangoDB server can deliver all kinds of information, JSON being only one possible format. You can also generate HTML or images. However, a Web server is normally better suited for the task as it also implements various caching strategies, language selection, compression and so on. Having said that, there are still situations where it might be suitable to use the ArangoDB to deliver HTML pages - static or dynamic. An simple example is the built-in administration interface. You can access it using any modern browser and there is no need for a separate Apache or IIS.
+The ArangoDB server can deliver all kinds of information, JSON being only one possible format. You can also generate HTML or images. However, a Web server is normally better suited for the task as it also implements various caching strategies, language selection, compression and so on. Having said that, there are still situations where it might be suitable to use the ArangoDB to deliver HTML pages - static or dynamic. A simple example is the built-in administration interface. You can access it using any modern browser and there is no need for a separate Apache or IIS.
 
 The following sections will explain actions within ArangoDB and show how to define them. The examples start with delivering static HTML pages - even if this is not the primary use-case for actions. The later sections will then show you how to code some pieces of your business logic and return JSON objects.
 
@@ -216,12 +216,12 @@ There are a lot of different ways on how to deliver content. We have already see
 
 You can specify a body and a content-type.     { content: {
         contentType: "text/html",
-        body: "<html><body>Hallo World</body></html>"
+        body: "<html><body>Hello World</body></html>"
       }
     }
 
 
-If the content type is <tt>text/plain</tt> then you can use the short-cut     { content: "Hallo World" }
+If the content type is <tt>text/plain</tt> then you can use the short-cut     { content: "Hello World" }
 
 
 <a name="1UserManualActionsContentAction"></a>
@@ -298,7 +298,7 @@ You can use     { action: { prefixController: "org/arangodb/actions" } }
 
 to define a prefix controller. If the URL <tt>/hello/echoController</tt> is given, then the module <tt>org/arangodb/actions/echoController</tt> is used.
 
-If you use an prefix controller, you should make certain that no unwanted actions are available under the prefix.
+If you use a prefix controller, you should make certain that no unwanted actions are available under the prefix.
 
 The definition     { action: "org/arangodb/actions" }
 
@@ -358,7 +358,7 @@ You may also pass options to the called function:     arangosh> db._routing.save
     ........>   action: {
     ........>     controller: "org/arangodb/actions",
     ........>     do: "echoRequest",
-    ........>     options: { "Hallo": "World" } } });
+    ........>     options: { "Hello": "World" } } });
 
 
 You should now see the options in the result.     {
@@ -366,7 +366,7 @@ You should now see the options in the result.     {
             ...
         },
         "options": {
-            "Hallo": "World"
+            "Hello": "World"
         }
     }
 
@@ -551,7 +551,7 @@ First connect the url path to the collection.     arangosh> app.mountStaticPages
 
 Next create a file <tt>index.html</tt> at `/tmp/example/index.html".     <html>
       <body>
-        Hallo World!
+        Hello World!
       </body>
     </html>
 

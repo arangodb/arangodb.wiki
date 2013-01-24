@@ -154,7 +154,7 @@ You should note that the data transferred inside the protocol is still HTTP, reg
 
 To specify an endpoint, ArangoDB 1.1 introduces a new option <tt>--server.endpoint</tt>. The values accepted by this option have the following specification syntax:
 
-<ul><li><tt>tcp://host:port (HTTP over IPv4)</tt></li><li><tt>tcp://[host]:port (HTTP over IPv6)</tt></li><li><tt>ssl://host:port (HTTP over SSL-encrypted IPv4)</tt></li><li><tt>ssl://[host]:port (HTTP over SSL-encrypted IPv6)</tt></li><li><tt>unix://path/to/socket (HTTP over Unix domain socket)</tt></li></ul>
+<ul><li><tt>tcp://host:port (HTTP over IPv4)</tt></li><li><tt>tcp://[host]:port (HTTP over IPv6)</tt></li><li><tt>ssl://host:port (HTTP over SSL-encrypted IPv4)</tt></li><li><tt>ssl://[host]:port (HTTP over SSL-encrypted IPv6)</tt></li><li><tt>unix:///path/to/socket (HTTP over Unix domain socket)</tt></li></ul>
 
 
 ### TCP endpoints

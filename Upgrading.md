@@ -74,7 +74,7 @@ The <tt>--server.endpoint</tt> option must be specified on server start, either 
 
 The server can be bound to one or multiple endpoints at once. The following endpoint specification sytnax is currently supported:
 
-<ul><li><tt>tcp://host:port</tt> (HTTP over IPv4)</li><li><tt>tcp://[host]:port</tt> (HTTP over IPv6)</li><li><tt>ssl://host:port</tt> (HTTP over SSL-encrypted IPv4)</li><li><tt>ssl://[host]:port</tt> (HTTP over SSL-encrypted IPv6)</li><li><tt>unix://path/to/socket</tt> (HTTP over UNIX socket)</li></ul>
+<ul><li><tt>tcp://host:port</tt> (HTTP over IPv4)</li><li><tt>tcp://[host]:port</tt> (HTTP over IPv6)</li><li><tt>ssl://host:port</tt> (HTTP over SSL-encrypted IPv4)</li><li><tt>ssl://[host]:port</tt> (HTTP over SSL-encrypted IPv6)</li><li><tt>unix:///path/to/socket</tt> (HTTP over UNIX socket)</li></ul>
 
 
 An example value for the option is <tt>--server.endpoint tcp://127.0.0.1:8529</tt>. This will make the server listen to requests coming in on IP address 127.0.0.1 on port 8529, and that use HTTP over TCP/IPv4.

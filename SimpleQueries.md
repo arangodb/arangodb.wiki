@@ -189,7 +189,7 @@ Converts the collection into an array of documents. Never use this call in a pro
 
 The ArangoDB allows to select documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbors that is a magnitude faster than a simple R* index.
 
-In general a geo coordinate is a pair of latitude and longitude. This can either be an list with two elements like <tt>[-10, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10, lat: +30}</tt>. In order to find all documents within a given radius around a coordinate use the   within   operator. In order to find all documents near a given document use the   near   operator.
+In general a geo coordinate is a pair of latitude and longitude. This can either be a list with two elements like <tt>[-10, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10, lat: +30}</tt>. In order to find all documents within a given radius around a coordinate use the   within   operator. In order to find all documents near a given document use the   near   operator.
 
 It is possible to define more than one geo-spatial index per collection. In this case you must give a hint using the   geo   operator which of indexes should be used in a query.
 
@@ -295,7 +295,7 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
     .......> }
     
     arango> db.complex.near(0, 170).limit(5);
-    exception in file '/simple-query' at 1018,5: an geo-index must be known
+    exception in file '/simple-query' at 1018,5: a geo-index must be known
     
     arango> db.complex.ensureGeoIndex("home");
     arango> db.complex.near(0, 170).limit(5).toArray();
@@ -306,7 +306,7 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
       { _id : 48834092:72361516, _rev : 72361516, name : Name/0/-180, home : [ 0, -180 ], work : [ 0, 180 ] } ]      
     
     arango> db.complex.geo("work").near(0, 170).limit(5);
-    exception in file '/simple-query' at 1018,5: an geo-index must be known
+    exception in file '/simple-query' at 1018,5: a geo-index must be known
     
     arango> db.complex.ensureGeoIndex("work");
     arango> db.complex.geo("work").near(0, 170).limit(5).toArray();
@@ -346,10 +346,6 @@ In general the input to   limit   should be sorted. Otherwise it will be unclear
     arango> db.five.all().limit(2).toArray();
     [ { _id : 159896:1798296, _rev : 1798296, doc : 3 },
       { _id : 159896:1732760, _rev : 1732760, doc : 2 } ]
-    
-    arango> db.five.all().limit(-2);
-    [ { _id : 159896:1667224, _rev : 1667224, doc : 1 },
-      { _id : 159896:1929368, _rev : 1929368, doc : 5 } ]
  
 
 

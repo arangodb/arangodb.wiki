@@ -1,4 +1,4 @@
-# ArangoDB's Installation Manual (1.1.1)
+# ArangoDB's Installation Manual (1.1.2)
 
 
 
