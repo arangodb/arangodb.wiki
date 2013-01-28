@@ -6,7 +6,7 @@
 
   ArangoDB only provides a very simple authentication interface and no authorisation. We plan to add authorisation features in later releases, which will allow the administrator to restrict access to collections and queries to certain users, given them either read or write access.
 
-Currently, you can only secure the access to the HTTP client and admin port in a all-or-nothing fashion. The collection <tt>_users</tt> contains all user and the SHA256 of their passwords. A user can be active or inactive. A typical document of this collection is
+Currently, you can only secure the access to ArangoDB in an all-or-nothing fashion. The collection <tt>_users</tt> contains all user and the SHA256 of their passwords. A user can be active or inactive. A typical document of this collection is
 
     {
       "_id" : "103022/1675886",
@@ -20,5 +20,13 @@ Currently, you can only secure the access to the HTTP client and admin port in a
 <a name="1DbaManualAuthenticationCommandLine"></a>
 
 ## Command-Line Options for the Authentication and Authorisation
+
+  --server.disable-authentication   value    
+
+Setting   value   to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+
+The default value is <tt>false</tt>. 
+
+ 
 
 
