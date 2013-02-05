@@ -1,6 +1,6 @@
 # Cap Constraint
 
-This is an introduction to ArangoDB's size restrictions aka cap for collections.
+This is an introduction to ArangoDB's size restrictions aka cap constraints for collections.
 
 <ul><li><a href="IndexCap">Cap Constraint</a> <ul><li><a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint</a>  </li><li><a href="IndexCap#wiki-1IndexCapShell">Accessing Cap Constraints from the Shell</a> <ul><li><a href="IndexCap#wiki-1IndexCapShellEnsureCapConstraint">collection.ensureCapConstraint</a> </li></ul>
 </li></ul>
@@ -13,7 +13,7 @@ This is an introduction to ArangoDB's size restrictions aka cap for collections.
 
 ## Cap Constraint
 
-It is possible to restrict the size of collection. If you add a document and the size exceeds the limit, then the least recently created or updated document will be dropped.
+It is possible to restrict the size of collections. If you add a document and the size exceeds the limit, then the least recently created or updated document will be dropped. The size of a collection is measured in the number of (non-deleted) documents a collection contains.
 
 <a name="1IndexCapShell"></a>
 

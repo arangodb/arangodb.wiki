@@ -99,7 +99,9 @@ All other attributes are type-dependent.
 
 Creates a new index in the collection   collection-identifier  . Expects an object containing the index details.
 
-See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details. By default, non-unique indexes will be created. To change this, use the <tt>unique</tt> attribute in the index details and set its value to <tt>true</tt>.
+See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details.
+
+By default, non-unique indexes will be created. To change this, use the <tt>unique</tt> attribute in the index details and set its value to <tt>true</tt>.
 
 If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 

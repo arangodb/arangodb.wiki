@@ -39,15 +39,15 @@
 </li></ul>
 
 
- <ul><li><a href="IndexGeoHttp">Accessing Geo Indexes via Http</a> <ul><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpEnsureGeo">POST /_api/index</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpNear">POST /_api/simple/near</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpWithin">POST /_api/simple/within</a> </li></ul>
+ <ul><li><a href="IndexGeoHttp">Accessing Geo Indexes via Http</a> <ul><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpEnsureGeo">POST /_api/index</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpNear">PUT /_api/simple/near</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpWithin">PUT /_api/simple/within</a> </li></ul>
 </li></ul>
 
 
- <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureHash">POST /_api/index</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpByExample">POST /_api/simple/by-example</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpFirstExample">POST /_api/simple/first-example</a> </li></ul>
+ <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a> <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureHash">POST /_api/index</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpByExample">PUT /_api/simple/by-example</a> </li><li><a href="IndexHashHttp#wiki-1IndexHashHttpFirstExample">PUT /_api/simple/first-example</a> </li></ul>
 </li></ul>
 
 
- <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a> </li><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">POST /_api/simple/range</a> </li></ul>
+ <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a> </li><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">PUT /_api/simple/range</a> </li></ul>
 </li></ul>
 
 

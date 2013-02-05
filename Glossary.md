@@ -44,19 +44,23 @@ ArangoDB currently uses 64bit unsigned integer values for document revisions. As
 
 
 
-  Geo Index  : A geo index is used to find places on the surface of the earth fast. 
-
-
-
-  Hash Index  : A hash index is used to find documents based on examples. 
-
-
-
   Index  : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
 
 
 
   Index Handle  : An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
+
+
+
+  Edges Index  : An edges index is automatically created for edge collections. It contains connections between vertex documents and is invoked when the connecting edges of a vertex are queried. There is no way to explicitly create or delete edge indexes. 
+
+
+
+  Geo Index  : A geo index is used to find places on the surface of the earth fast. 
+
+
+
+  Hash Index  : A hash index is used to find documents based on examples. 
 
 
 

@@ -1,11 +1,11 @@
 # Accessing Geo Indexes via Http
 
-<ul><li><a href="IndexGeoHttp">Accessing Geo Indexes via Http</a> <ul><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpEnsureGeo">POST /_api/index</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpNear">POST /_api/simple/near</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpWithin">POST /_api/simple/within</a> </li></ul>
+<ul><li><a href="IndexGeoHttp">Accessing Geo Indexes via Http</a> <ul><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpEnsureGeo">POST /_api/index</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpNear">PUT /_api/simple/near</a> </li><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpWithin">PUT /_api/simple/within</a> </li></ul>
 </li></ul>
 
 
   <a name="1IndexGeoHttpEnsureGeo"></a>
-  GET /_api/index  creates a geo-spatial index  
+  POST /_api/index  creates a geo-spatial index  
 
   POST /_api/index?collection=  collection-identifier    
 
