@@ -28,7 +28,7 @@
 </li></ul>
 
 
- <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">POST /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">POST /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">POST /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleRange">POST /_api/simple/range</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">POST /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">POST /_api/simple/within</a> </li></ul>
+ <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP</a> <ul><li><a href="HttpSimple#wiki-1HttpSimpleAll">PUT /_api/simple/all</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleByExample">PUT /_api/simple/by-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleFirstExample">PUT /_api/simple/first-example</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleRange">PUT /_api/simple/range</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleNear">PUT /_api/simple/near</a> </li><li><a href="HttpSimple#wiki-1HttpSimpleWithin">PUT /_api/simple/within</a> </li></ul>
 
 
   </li></ul>
