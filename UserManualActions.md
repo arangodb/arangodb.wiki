@@ -82,10 +82,6 @@ then the match must be exact. Only the request for <tt>/hello/world</tt> will ma
 The following definition is a short-cut for an exact match.     { url: "/hello/world" }
 
 
-Please note that while the two definitions will result in the same URL matching, there is a subtle difference between them:
-
-The former definition (defining <tt>url</tt> as an object with a <tt>match</tt> attribute) will result in the URL being accessible via all supported HTTP methods (e.g. <tt>GET</tt>, <tt>POST</tt>, <tt>PUT</tt>, <tt>DELETE</tt>, ...), whereas the latter definition (providing a string <tt>url</tt> attribute) will result in the URL being accessible via HTTP <tt>GET</tt> and HTTP <tt>HEAD</tt> only, with all other HTTP methods being disabled. Calling a URL with an unsupported or disabled HTTP method will result in an HTTP 501 error.
-
 <a name="1UserManualActionsMatchesPrefix"></a>
 
 ### Prefix Match 
@@ -152,15 +148,12 @@ then the URL <tt>/hello/world</tt> will be matched by the first route, because i
 
 ### Method Restriction 
 
-You can restrict the match to specific HTTP methods.
+You can restrict the match to specific methods.
 
 If the definition is     { url: { match: "/hello/world", methods: [ "post", "put" ] }
 
 
-then only HTTP <tt>POST</tt> and <tt>PUT</tt> requests will match. Calling with a different HTTP method will result in an HTTP 501 error.
-
-Please note that if <tt>url</tt> is defined as a simple string, then only the HTTP methods <tt>GET</tt> and <tt>HEAD</tt> will be allowed, an all other methods will be disabled:     { url: "/hello/world" }
-
+then only <tt>POST</tt> and <tt>PUT</tt> requests will match.
 
 <a name="1UserManualActionsMatching"></a>
 

@@ -101,8 +101,8 @@ This will compile the ArangoDB and create a binary of the server in
 
 Check the binary by starting it using the command line.
 
-<pre>./arangod --server.endpoint tcp://127.0.0.1:12345 --server.disable-authentication true /tmp/vocbase
-</pre>
+    ./arangod --server.endpoint tcp://127.0.0.1:12345 --server.disable-authentication true /tmp/vocbase
+
 
 This will start up the ArangoDB and listen for HTTP requests on port 12345 bound to IP address 127.0.0.1. You should see the startup messages
 
@@ -116,8 +116,8 @@ If it fails with a message about the database directory, please make sure the da
 
 Use your favorite browser to access the URL
 
-<pre>http://127.0.0.1:12345/version
-</pre>
+    http://127.0.0.1:12345/version 
+
 
 This should produce a JSON object like
 
