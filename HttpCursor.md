@@ -32,7 +32,7 @@ There are two ways the client can get the result set from the server:
 
 The server will only transfer a certain number of result documents back to the client in one roundtrip. This number is controllable by the client by setting the <tt>batchSize</tt> attribute when issueing the query.
 
-If the complete result can be transferred to the client in one go, the client does not need to issue any further request. The client can check whether it has retrieved the complete result set by checking the <tt>hasMore</tt> attribute of the result set. If it is set to false, then the client has fetched the complete result set from the server.
+If the complete result can be transferred to the client in one go, the client does not need to issue any further request. The client can check whether it has retrieved the complete result set by checking the <tt>hasMore</tt> attribute of the result set. If it is set to false, then the client has fetched the complete result set from the server. In this case no server side cursor will be created.
 
 
 
