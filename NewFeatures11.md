@@ -74,7 +74,7 @@ Using the batch request API may save network overhead because it reduces the num
 
 It should be noted that packing multiple individual requests into one aggregate request on the client side introduces some overhead itself. The same is true for the aggregate request unpacking and assembling on the server side. Using batch requests may still be beneficial in many cases, but it should be obvious that they should be used only when they replace a considerable amount of individual requests.
 
-For more information see <a href="HttpBatch">HTTP Interface for Batch Requests</a> and <a href="http://www.arangodb.org/2012/10/04/gain-factor-of-5-using-batch-updates>this blog article</a>.
+For more information see <a href="HttpBatch">HTTP Interface for Batch Requests</a> and <a href="http://www.arangodb.org/2012/10/04/gain-factor-of-5-using-batch-updates">this blog article</a>.
 
 <a name="1NewFeatures11PartialUpdates"></a>
 

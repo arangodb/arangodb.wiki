@@ -396,7 +396,7 @@ Which options are available on your platform is determined by the OpenSSL versio
     ...
 
 
-A description of the options can be found online in the OpenSSL documentation at: <a href="http://www.openssl.org/docs/ssl/SSL_CTX_set_options.html>http://www.openssl.org/docs/ssl/SSL_CTX_set_options.html</a>
+A description of the options can be found online in the OpenSSL documentation at: <a href="http://www.openssl.org/docs/ssl/SSL_CTX_set_options.html">http://www.openssl.org/docs/ssl/SSL_CTX_set_options.html</a>
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
@@ -430,7 +430,7 @@ Note: this option is only relevant if at least one SSL endpoint is used.
 <a name="1CommandLineArangoDisableAdminInterface"></a>
   --disable-admin-interface  value    
 
-If this option is specified and  value   is <tt>true</tt>, then the HTML administration interface at URL <tt><a href="http://server:port/>http://server:port/</a></tt> will be disabled and cannot used by any user at all.
+If this option is specified and  value   is <tt>true</tt>, then the HTML administration interface at URL <tt><a href="http://server:port/">http://server:port/</a></tt> will be disabled and cannot used by any user at all.
 
 <a name="1CommandLineArangoDirectory"></a>
 

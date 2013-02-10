@@ -236,10 +236,10 @@ Some distributions, for example Centos 5, provide only very out-dated versions o
 Install or download the prerequisites
 
 
-<ul><li>Google's V8 engine (see <a href="http://code.google.com/p/v8>http://code.google.com/p/v8</a>)</li>
-<li>SCons for compiling V8 (see <a href="http://www.scons.org>http://www.scons.org</a>)</li>
-<li>libev (see <a href="http://software.schmorp.de/pkg/libev.html>http://software.schmorp.de/pkg/libev.html</a>)</li>
-<li>OpenSSL (<a href="http://openssl.org/>http://openssl.org/</a>)</li>
+<ul><li>Google's V8 engine (see <a href="http://code.google.com/p/v8">http://code.google.com/p/v8</a>)</li>
+<li>SCons for compiling V8 (see <a href="http://www.scons.org">http://www.scons.org</a>)</li>
+<li>libev (see <a href="http://software.schmorp.de/pkg/libev.html">http://software.schmorp.de/pkg/libev.html</a>)</li>
+<li>OpenSSL (<a href="http://openssl.org/">http://openssl.org/</a>)</li>
 </ul>
 
 

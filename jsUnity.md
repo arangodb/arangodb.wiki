@@ -15,7 +15,7 @@
 
 ## jsUnity 
 
-The ArangoDB contains a wrapper for <a href="http://jsunity.com/>jsUnity</a>, a lightyweight universal JavAScript unit testing framework.
+The ArangoDB contains a wrapper for <a href="http://jsunity.com/">jsUnity</a>, a lightyweight universal JavAScript unit testing framework.
 
 <a name="1jsUnityRunningTest"></a>
 
@@ -50,7 +50,7 @@ Then you can run the test suite using  jsunity.runTest
 
 ## Running jsUnity Tests with Coverage 
 
-You can use the coverage tool <a href="https://github.com/visionmedia/node-jscoverage><tt>node-jscoverage</tt></a>.
+You can use the coverage tool <a href="https://github.com/visionmedia/node-jscoverage"><tt>node-jscoverage</tt></a>.
 
 Assume that your file live in a directory called <tt>lib</tt>. Use 
 

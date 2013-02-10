@@ -224,7 +224,7 @@ In 1.0, arangod always logged its output to the syslog, regardless of any other 
 
 ## Troubleshooting 
 
-If you cannot find a solution here, please ask the Google-Group at <a href="http://groups.google.com/group/arangodb>http://groups.google.com/group/arangodb</a>
+If you cannot find a solution here, please ask the Google-Group at <a href="http://groups.google.com/group/arangodb">http://groups.google.com/group/arangodb</a>
 
 ## Problem: ArangoDB does not start after upgrade
 
@@ -263,7 +263,7 @@ These directories and all files have to be readable and writable for the user "a
 
 
 
-<ul><li>Check the name of the repository here:<a href="http://www.arangodb.org/download>http://www.arangodb.org/download</a></li>
+<ul><li>Check the name of the repository here:<a href="http://www.arangodb.org/download">http://www.arangodb.org/download</a></li>
 </ul>
 
 

@@ -21,7 +21,7 @@
 
 ## Console Module 
 
-The implementation follows the CommonJS specification <a href="http://wiki.commonjs.org/wiki/Console>Console</a>.
+The implementation follows the CommonJS specification <a href="http://wiki.commonjs.org/wiki/Console">Console</a>.
 
 <a name="1JSModuleConsoleDebug"></a>
 
