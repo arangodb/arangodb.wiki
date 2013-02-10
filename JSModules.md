@@ -16,7 +16,7 @@
 
 ## Javascript Modules 
 
-The ArangoDB uses a [CommonJS](http://wiki.commonjs.org/wiki/Modules) compatible module concept. You can use the function  require   in order to load a module.  require   returns the exported variables and functions of the module. You can use the option  startup.modules-path   to specify the location of the JavaScript files.
+The ArangoDB uses a <a href="http://wiki.commonjs.org/wiki/Modules>CommonJS</a> compatible module concept. You can use the function  require   in order to load a module.  require   returns the exported variables and functions of the module. You can use the option  startup.modules-path   to specify the location of the JavaScript files.
 
 <a name="1JSModulesRequire"></a>
 
@@ -52,6 +52,6 @@ Then you can use  require   to load the file and access the exports.
     1
 
 
-  require   follows the specification [Modules/1.1.1](http://wiki.commonjs.org/wiki/Modules/1.1.1). 
+  require   follows the specification <a href="http://wiki.commonjs.org/wiki/Modules/1.1.1>Modules/1.1.1</a>. 
 
 

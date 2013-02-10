@@ -27,7 +27,7 @@ The web interfaced can be access as
 
 assuming you are using the standard port and no user routings. If you have any application installed, the home page might point to that application instead. In this case use
 
-[http://localhost:8529/_admin/html/index.html](http://localhost:8529/_admin/html/index.html)
+<a href="http://localhost:8529/_admin/html/index.html>http://localhost:8529/_admin/html/index.html</a>
 
 <a name="1UserManualWebInterfaceCollections"></a>
 

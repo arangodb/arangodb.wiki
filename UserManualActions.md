@@ -673,7 +673,7 @@ This function is available as <tt>org/arangodb/actions/logRequest</tt>. You need
 
 ## Application Deployment 
 
-Using single routes or <a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">bundles</a> can be become a bit messy in large applications. Therefore a deployment tool exists inside <em>arangosh</em> to simplify the task. This tool was inspired by the ArangoDB deployment tool <tt>[https://github.com/kaerus/arangodep](https://github.com/kaerus/arangodep)</tt> written in node.js by kaerus.
+Using single routes or <a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">bundles</a> can be become a bit messy in large applications. Therefore a deployment tool exists inside <em>arangosh</em> to simplify the task. This tool was inspired by the ArangoDB deployment tool <tt><a href="https://github.com/kaerus/arangodep>https://github.com/kaerus/arangodep</a></tt> written in node.js by kaerus.
 
 An application is a bunch of routes, static pages stored in collections, and small scriptlets stored modules.
 

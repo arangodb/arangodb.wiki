@@ -53,22 +53,23 @@ Key features include:
 For more in-depth information
 
 
-<ul><li>read more on the [design goals](http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives) of ArangoDB</li>
-<li>[watch the video](http://vimeo.com/36411892)</li>
+<ul><li>read more on the <a href="http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives>design goals</a> of ArangoDB</li>
+<li><a href="http://vimeo.com/36411892>watch the video</a></li>
 <li>Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li>
-<li>or give it a <a href="http://www.arangodb.org/try">try</a>.</li>
+<li>or give it a <a href="http://www.arangodb.org/try>try</a>.</li>
 </ul>
+
 
 <a name="1FirstStepsArangoDBServerStart"></a>
 
 ## Getting Familiar with ArangoDB 
 
-First of all download and install the corresponding RPM or Debian package or use homebrew on the MacOS X. See the [installation manual](InstallManual.html) for more details. In case you just want to experiment with ArangoDB you can use the [on-line](http://www.arangodb.org/try) demo without installing ArangoDB locally.
+First of all download and install the corresponding RPM or Debian package or use homebrew on the MacOS X. See the <a href="InstallManual.html>installation manual</a> for more details. In case you just want to experiment with ArangoDB you can use the <a href="http://www.arangodb.org/try>on-line</a> demo without installing ArangoDB locally.
 
 For Linux:
 
 
-<ul><li>visit the official ArangoDB download page at [http://www.arangodb.org/download](http://www.arangodb.org/download) and download the correct package for you Linux distribution</li>
+<ul><li>visit the official ArangoDB download page at <a href="http://www.arangodb.org/download>http://www.arangodb.org/download</a> and download the correct package for you Linux distribution</li>
 <li>install the package using your favorite package manager</li>
 <li>start up the database server, normally this is done by executing <tt>/etc/init.d/arangod start</tt>. The exact command depends on your Linux distribution</li>
 </ul>
@@ -198,7 +199,7 @@ If the configuration reveals something is not configured right, the config file 
 
 
 
-<ul><li>test if <tt>curl</tt> can connect: once the server is started, you can quickly verify whether it responds to requests at all. This check allows you to determine whether connection errors are client-specific or not. If at least one client can connect, it is likely that connection problems of other clients are not due to ArangoDB's configuration, but due to client or in-between network configurations.You can test connectivity using a simple command such as:<tt>curl --dump - -X GET [http://127.0.0.1:8529/_api/version](http://127.0.0.1:8529/_api/version) && echo</tt>This should return a response with an <tt>HTTP 200</tt> status code when the server is running. If it does, it also means the server is generally accepting connections. Alternative tools to check connectivity are <tt>lynx</tt> or <tt>ab</tt>.</li>
+<ul><li>test if <tt>curl</tt> can connect: once the server is started, you can quickly verify whether it responds to requests at all. This check allows you to determine whether connection errors are client-specific or not. If at least one client can connect, it is likely that connection problems of other clients are not due to ArangoDB's configuration, but due to client or in-between network configurations.You can test connectivity using a simple command such as:<tt>curl --dump - -X GET <a href="http://127.0.0.1:8529/_api/version>http://127.0.0.1:8529/_api/version</a> && echo</tt>This should return a response with an <tt>HTTP 200</tt> status code when the server is running. If it does, it also means the server is generally accepting connections. Alternative tools to check connectivity are <tt>lynx</tt> or <tt>ab</tt>.</li>
 </ul>
 
 

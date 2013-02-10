@@ -26,7 +26,7 @@
 
 This is an introduction to ArangoDB's geo indexes.
 
-ArangoDB uses Hilbert curves to implement geo-spatial indexes. See this [blog](http://www.arangodb.org/2012/03/31/using-hilbert-curves-and-polyhedrons-for-geo-indexing) for details.
+ArangoDB uses Hilbert curves to implement geo-spatial indexes. See this <a href="http://www.arangodb.org/2012/03/31/using-hilbert-curves-and-polyhedrons-for-geo-indexing>blog</a> for details.
 
 A geo-spatial index assumes that the latitude is between -90 and 90 degree and the longitude is between -180 and 180 degree. A geo index will ignore all documents which do not fulfill these requirements.
 
@@ -49,7 +49,7 @@ In case that the index was successfully created, the index identifier is returne
 
 As above which the exception, that the order within the list is longitude followed by latitude. This corresponds to the format described in
 
-[http://geojson.org/geojson-spec.html#positions](http://geojson.org/geojson-spec.html#positions)
+<a href="http://geojson.org/geojson-spec.html#positions>http://geojson.org/geojson-spec.html#positions</a>
 
     collection  .ensureGeoIndex(  latitude  ,  longitude  )  
 

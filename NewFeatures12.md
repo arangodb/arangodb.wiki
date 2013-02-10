@@ -263,7 +263,7 @@ Note: <tt>try</tt> in this context means that the query optimiser will try to ap
 
 ArangoDB 1.2 offers support for Cross-Origin Resource Sharing (CORS), allowing it to be used as AJAX back end even in a cross-domain request setup.
 
-Browsers will normally not allow cross-domain requests for AJAX calls due to security reasons. Modern browsers allow defined exceptions from this same-origin policy rule, provided the client code sets some specific properties in the XMLHttpRequest object. Browsers will then patch requests with some additional headers, and will allow cross-domain requests if the server returns that request with a specifically patched response (see [CORS on Wikipedia](http://en.wikipedia.org/wiki/Cross-origin_resource_sharing) for more details.
+Browsers will normally not allow cross-domain requests for AJAX calls due to security reasons. Modern browsers allow defined exceptions from this same-origin policy rule, provided the client code sets some specific properties in the XMLHttpRequest object. Browsers will then patch requests with some additional headers, and will allow cross-domain requests if the server returns that request with a specifically patched response (see <a href="http://en.wikipedia.org/wiki/Cross-origin_resource_sharing>CORS on Wikipedia</a> for more details.
 
 To support CORS, ArangoDB 1.2 will answer requests that include a HTTP <tt>Origin</tt> header with an <tt>Access-Control-Allow-Origin</tt> header with the originally request value. ArangoDB 1.2 will also answer CORS preflight requests that are issued from browsers via the HTTP OPTIONS method. More details on how ArangoDB handles CORS requests can be found in <a href="Communication#wiki-1CommunicationCors">Cross Origin Resource Sharing (CORS) requests </a>.
 

@@ -25,7 +25,7 @@
 
 ## Linux 
 
-You can find binary packages for various Linux distributions [here](http://www.arangodb.org/download/).
+You can find binary packages for various Linux distributions <a href="http://www.arangodb.org/download/>here</a>.
 
 We provide packages for
 
@@ -52,7 +52,7 @@ Follow the instructions on the download page to use your favorite package manage
 
 
 
-Please use the [portage](https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB) provided by @mgiken.
+Please use the <a href="https://github.com/mgiken/portage-overlay/tree/master/dev-db/ArangoDB>portage</a> provided by @mgiken.
 
 <a name="1InstallingDebian"></a>
 
@@ -107,7 +107,7 @@ You can find the Mac OS X packages here:
 
 ### Homebrew 
 
-If you are using[homebrew](http://mxcl.github.com/homebrew/), then you can install the ArangoDB using <tt>brew</tt> as follows: 
+If you are using<a href="http://mxcl.github.com/homebrew/>homebrew</a>, then you can install the ArangoDB using <tt>brew</tt> as follows: 
 
     brew install arangodb
 

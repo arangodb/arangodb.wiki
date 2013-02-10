@@ -44,7 +44,7 @@ Creates a geo-spatial index in the collection  collection-name  , if it does not
 
  
 
- [http://geojson.org/geojson-spec.html#positions](http://geojson.org/geojson-spec.html#positions)</li>
+ <a href="http://geojson.org/geojson-spec.html#positions>http://geojson.org/geojson-spec.html#positions</a></li>
 </ul>
 
 

@@ -14,7 +14,7 @@
 </ul>
 
 
- The implementation follows the CommonJS specification [Filesystem/A/0](http://wiki.commonjs.org/wiki/Filesystem/A/0).
+ The implementation follows the CommonJS specification <a href="http://wiki.commonjs.org/wiki/Filesystem/A/0>Filesystem/A/0</a>.
 
 <a name="1JSModuleFsExists"></a>
 
