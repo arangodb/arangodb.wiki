@@ -7,7 +7,7 @@
 <ul><li><a href="Upgrading12#wiki-1Upgrading12VersionCheck">Database Directory Version Check and Upgrade </a></li>
 </ul>
 </li>
-<li><a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting </a></li>
+<li><a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting</a></li>
 <li><a href="Upgrading12#wiki-1Upgrading12APIChanges">API changes in ArangoDB 1.2 </a></li>
 <li><a href="Upgrading12#wiki-1Upgrading12ConfigChanges">Removed Features </a></li>
 <li><a href="Upgrading12#wiki-1Upgrading12RemovedFeatures">Removed Features </a>
@@ -29,7 +29,7 @@ In addition, a few of the existing APIs have changed in ArangoDB 1.2 to exploit 
 
 The following list contains changes in ArangoDB 1.2 that are not 100% downwards-compatible to ArangoDB 1.1 (and partly, to ArangoDB 1.0).
 
-Existing users of ArangoDB 1.1 should read the list carefully and make sure they have undertaken all necessary steps and precautions before upgrading from ArangoDB 1.1 to ArangoDB 1.2. Please also check <a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting </a>.
+Existing users of ArangoDB 1.1 should read the list carefully and make sure they have undertaken all necessary steps and precautions before upgrading from ArangoDB 1.1 to ArangoDB 1.2. Please also check <a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting</a>.
 
 <a name="1Upgrading12VersionCheck"></a>
 
@@ -85,7 +85,7 @@ All collection datafiles will be backed up in the original collection directorie
 
 <a name="1Upgrading12Troubleshooting"></a>
 
-## Troubleshooting 
+## Troubleshooting
 
 ## Problem: ArangoDB fails on startup with "directory not writable"
 
@@ -372,6 +372,6 @@ The parameter <tt>--reuse-ids</tt> for <tt>arangoimp</tt> was removed. This para
 
 In ArangoDB 1.0 and 1.1 ArangoDB was shipped with a shell script named "arango-password" to create new users for ArangoDB. This has been removed in ArangoDB 1.2 in favor of managing users via <tt>arangosh</tt> or <tt>arangod</tt> directly.
 
-Please refer to <a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting </a> for more information on how to manage users in ArangoDB 1.2. 
+Please refer to <a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting</a> for more information on how to manage users in ArangoDB 1.2. 
 
 
