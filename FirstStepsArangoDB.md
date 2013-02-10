@@ -58,7 +58,7 @@ For more in-depth information
 <li>Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li>
 <li>or give it a [try](http://www.arangodb.org/try).</li>
 </ul>
-
+or give it a [try](http://www.arangodb.org/try).
 
 <a name="1FirstStepsArangoDBServerStart"></a>
 
