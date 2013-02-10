@@ -54,7 +54,7 @@ For more in-depth information
 
 
 <ul><li>read more on the <a href="http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives">design goals</a> of ArangoDB</li>
-<li><a href="http://vimeo.com/36411892">watch the video</a> : Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li>
+<li><a href="http://vimeo.com/36411892">watch the video</a>: Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li>
 <li>or give it a <a href="http://www.arangodb.org/try">try</a>.</li>
 </ul>
 
@@ -88,7 +88,12 @@ After these steps there should be a running instance of <em>arangod</em> - the A
     arangodb 14536 0.1 0.6 5307264 23464 s002 S 1:21pm 0:00.18 /usr/local/sbin/arangod
 
 
-If there is no such process, check the log file <tt>/var/log/arangodb/arangod.log</tt> for errors. If you see a log message like 2012-12-03T11:35:29Z [12882] ERROR Database directory version (1) is lower than server version (1.2). 2012-12-03T11:35:29Z [12882] ERROR It seems like you have upgraded the ArangoDB binary. If this is what you wanted to do, please restart with the --upgrade option to upgrade the data in the database directory. 2012-12-03T11:35:29Z [12882] FATAL Database version check failed. Please start the server with the --upgrade option
+If there is no such process, check the log file <tt>/var/log/arangodb/arangod.log</tt> for errors. If you see a log message like 
+
+    2012-12-03T11:35:29Z [12882] ERROR Database directory version (1) is lower than server version (1.2).
+    2012-12-03T11:35:29Z [12882] ERROR It seems like you have upgraded the ArangoDB binary. If this is what you wanted to do, please restart with the --upgrade option to upgrade the data in the database directory.
+    2012-12-03T11:35:29Z [12882] FATAL Database version check failed. Please start the server with the --upgrade option
+
 
 make sure to start the server once with the <tt>--upgrade</tt> option.
 
