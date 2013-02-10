@@ -1,10 +1,25 @@
 # New Features in ArangoDB 1.1
 
- <ul><li><a href="NewFeatures11#wiki-1NewFeatures11Introduction">Features and Improvements </a><ul><li><a href="NewFeatures11#wiki-1NewFeatures11CollectionTypes">Collection Types </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11BatchRequests">Batch Requests </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11PartialUpdates">Support for Partial Updates </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11AqlImprovements">AQL Improvements </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11DiskSynchronisation">Disk Synchronisation Improvements </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11ServerStatistics">Server Statistics </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11Endpoints">Endpoints and SSL support </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11RequestHandling">Improved HTTP Request Handling </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11V8Options">Using V8 Options </a></li><li><a href="NewFeatures11#wiki-1NewFeatures11Other">Other Improvements </a> </li></ul>
-</li></ul>
+ 
 
 
-  
+<ul><li><a href="NewFeatures11#wiki-1NewFeatures11Introduction">Features and Improvements </a>
+<ul><li><a href="NewFeatures11#wiki-1NewFeatures11CollectionTypes">Collection Types </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11BatchRequests">Batch Requests </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11PartialUpdates">Support for Partial Updates </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11AqlImprovements">AQL Improvements </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11DiskSynchronisation">Disk Synchronisation Improvements </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11ServerStatistics">Server Statistics </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11Endpoints">Endpoints and SSL support </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11RequestHandling">Improved HTTP Request Handling </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11V8Options">Using V8 Options </a></li>
+<li><a href="NewFeatures11#wiki-1NewFeatures11Other">Other Improvements </a> </li>
+</ul>
+</li>
+</ul>
+
+
+ 
 
 <a name="1NewFeatures11Introduction"></a>
 
@@ -18,19 +33,28 @@ The following list shows in detail which features have been added or improved in
 
 In ArangoDB 1.1, collections are now explicitly typed:
 
-<ul><li>regular documents go into <em>document</em>-only collections,</li><li>and edges go into <em>edge</em> collections.</li></ul>
+
+<ul><li>regular documents go into <em>document</em>-only collections,</li>
+<li>and edges go into <em>edge</em> collections.</li>
+</ul>
 
 
 In 1.0, collections were untyped, and edges and documents could be mixed in the same collection. Whether or not a collection was to be treated as an <em>edge</em> or <em>document</em> collection was decided at runtime by looking at the prefix used (e.g. <tt>db.xxx</tt> vs. <tt>edges.xxx</tt>).
 
-The explicit collection types used in ArangoDB allow users to query the collection type at runtime and make decisions based on the type:     arangosh> db.users.type();
+The explicit collection types used in ArangoDB allow users to query the collection type at runtime and make decisions based on the type: 
+
+    arangosh> db.users.type();
 
 
-Extra Javascript functions have been introduced to create collections:     arangosh> db._createDocumentCollection("users");
+Extra Javascript functions have been introduced to create collections: 
+
+    arangosh> db._createDocumentCollection("users");
     arangosh> db._createEdgeCollection("relationships");
 
 
-The "traditional" functions are still available:     arangosh> db._create("users");
+The "traditional" functions are still available: 
+
+    arangosh> db._create("users");
     arangosh> edges._create("relationships");
 
 
@@ -60,10 +84,14 @@ The REST API for documents now offers the HTTP PATCH method to partially update 
 
 Completely overwriting/replacing entire documents is still available via the HTTP PUT method in ArangoDB 1.0. In <em>arangosh</em>, the partial update method is named <em>update</em>, and the previously existing <em>replace</em> method still performs a replacement of the entire document as before.
 
-This call with replace just the <tt>active</tt> attribute of the document <tt>user</tt>. All other attributes will remain unmodified. The document revision number will of course be updated as updating creates a new revision:     arangosh> db.users.update(user, { "active" : false });
+This call with replace just the <tt>active</tt> attribute of the document <tt>user</tt>. All other attributes will remain unmodified. The document revision number will of course be updated as updating creates a new revision: 
+
+    arangosh> db.users.update(user, { "active" : false });
 
 
-Contrary, the <tt>replace</tt> method will replace the entire existing document with the data supplied. All other attributes will be removed. Replacing will also create a new revision:     arangosh> db.users.replace(user, { "active" : false });
+Contrary, the <tt>replace</tt> method will replace the entire existing document with the data supplied. All other attributes will be removed. Replacing will also create a new revision: 
+
+    arangosh> db.users.replace(user, { "active" : false });
 
 
 For more information, please check <a href="RestDocument">REST Interface for Documents</a>.
@@ -74,7 +102,13 @@ For more information, please check <a href="RestDocument">REST Interface for Doc
 
 The following functions have been added or extended in the ArangoDB Query Language (AQL) in ArangoDB 1.1:
 
-<ul><li><tt>MERGE_RECURSIVE()</tt>: new function that merges documents recursively. Especially, it will merge sub-attributes, a functionality not provided by the previously existing <tt>MERGE()</tt> function.</li><li><tt>NOT_NULL()</tt>: now works with any number of arguments and returns the first non-null argument. If all arguments are <tt>null</tt>, the function will return <tt>null</tt>, too.</li><li><tt>FIRST_LIST()</tt>: new function that returns the first argument that is a list, and <tt>null</tt> if none of the arguments are lists.</li><li><tt>FIRST_DOCUMENT()</tt>: new function that returns the first argument that is a document, and <tt>null</tt> if none of the arguments are documents.</li><li><tt>TO_LIST()</tt>: converts the argument into a list.</li></ul>
+
+<ul><li><tt>MERGE_RECURSIVE()</tt>: new function that merges documents recursively. Especially, it will merge sub-attributes, a functionality not provided by the previously existing <tt>MERGE()</tt> function.</li>
+<li><tt>NOT_NULL()</tt>: now works with any number of arguments and returns the first non-null argument. If all arguments are <tt>null</tt>, the function will return <tt>null</tt>, too.</li>
+<li><tt>FIRST_LIST()</tt>: new function that returns the first argument that is a list, and <tt>null</tt> if none of the arguments are lists.</li>
+<li><tt>FIRST_DOCUMENT()</tt>: new function that returns the first argument that is a document, and <tt>null</tt> if none of the arguments are documents.</li>
+<li><tt>TO_LIST()</tt>: converts the argument into a list.</li>
+</ul>
 
 
 <a name="1NewFeatures11DiskSynchronisation"></a>
@@ -109,17 +143,33 @@ This parameter can be used to force synchronisation for operations that work on 
 
 The following REST API methods support the parameter <tt>waitForSync</tt> to force synchronisation:
 
-<ul><li><tt>POST /_api/document</tt>: adding a document</li><li><tt>POST /_api/edge</tt>: adding an edge</li><li><tt>PATCH /_api/document</tt>: partially update a document</li><li><tt>PATCH /_api/edge</tt>: partially update an edge</li><li><tt>PUT /_api/document</tt>: replace a document</li><li><tt>PUT /_api/edge</tt>: replace an edge</li><li><tt>DELETE /_api/document</tt>: delete a document</li><li><tt>DELETE /_api/edge</tt>: delete an edge</li></ul>
+
+<ul><li><tt>POST /_api/document</tt>: adding a document</li>
+<li><tt>POST /_api/edge</tt>: adding an edge</li>
+<li><tt>PATCH /_api/document</tt>: partially update a document</li>
+<li><tt>PATCH /_api/edge</tt>: partially update an edge</li>
+<li><tt>PUT /_api/document</tt>: replace a document</li>
+<li><tt>PUT /_api/edge</tt>: replace an edge</li>
+<li><tt>DELETE /_api/document</tt>: delete a document</li>
+<li><tt>DELETE /_api/edge</tt>: delete an edge</li>
+</ul>
 
 
 If the <tt>waitForSync</tt> parameter is omitted or set to <tt>false</tt>, the collection-level synchronisation behavior will be applied. Setting the parameter to <tt>true</tt> will force synchronisation.
 
 The following Javascript methods support forcing synchronisation, too:
 
-<ul><li><tt>save()</tt></li><li><tt>update()</tt></li><li><tt>relace()</tt></li><li><tt>delete()</tt></li></ul>
+
+<ul><li><tt>save()</tt></li>
+<li><tt>update()</tt></li>
+<li><tt>relace()</tt></li>
+<li><tt>delete()</tt></li>
+</ul>
 
 
-Force synchronisation of a save operation:     > db.users.save({"name":"foo"}, true);
+Force synchronisation of a save operation: 
+
+    > db.users.save({"name":"foo"}, true);
 
 
 If the second parameter is omitted or set to <tt>false</tt>, the collection-level synchronisation behavior will be applied. Setting the parameter to <tt>true</tt> will force synchronisation.
@@ -130,7 +180,10 @@ If the second parameter is omitted or set to <tt>false</tt>, the collection-leve
 
 ArangoDB 1.1 allows querying the server status via the administration front-end (see <a href="UserManualWebInterface#wiki-1UserManualWebInterfaceStatistics">Statistics Tab </a>) or via REST API methods.
 
-The following methods are available:<ul><li><tt>GET /_admin/connection-statistics</tt>: provides connection statistics</li><li><tt>GET /_admin/request-statistics</tt>: provides request statistics</li></ul>
+The following methods are available:
+<ul><li><tt>GET /_admin/connection-statistics</tt>: provides connection statistics</li>
+<li><tt>GET /_admin/request-statistics</tt>: provides request statistics</li>
+</ul>
 
 
 Both methods return the current figures and historical values. The historical figures are aggregated. They can be used to monitor the current server status as well as to get an overview of how the figures developed over time and look for trends.
@@ -147,14 +200,24 @@ ArangoDB can now listen to incoming connections on one or many "endpoint" of dif
 
 The currently supported protocol types are:
 
-<ul><li><tt>tcp</tt>: for unencrypted connection over TCP/IP</li><li><tt>ssl</tt>: for secure connections using SSL over TCP/IP</li><li><tt>unix</tt>: for connections over Unix domain sockets</li></ul>
+
+<ul><li><tt>tcp</tt>: for unencrypted connection over TCP/IP</li>
+<li><tt>ssl</tt>: for secure connections using SSL over TCP/IP</li>
+<li><tt>unix</tt>: for connections over Unix domain sockets</li>
+</ul>
 
 
 You should note that the data transferred inside the protocol is still HTTP, regardless of the chosen protocol. The endpoint protocol can thus be understood as the envelope that all HTTP communication is shipped inside.
 
 To specify an endpoint, ArangoDB 1.1 introduces a new option <tt>--server.endpoint</tt>. The values accepted by this option have the following specification syntax:
 
-<ul><li><tt>tcp://host:port (HTTP over IPv4)</tt></li><li><tt>tcp://[host]:port (HTTP over IPv6)</tt></li><li><tt>ssl://host:port (HTTP over SSL-encrypted IPv4)</tt></li><li><tt>ssl://[host]:port (HTTP over SSL-encrypted IPv6)</tt></li><li><tt>unix:///path/to/socket (HTTP over Unix domain socket)</tt></li></ul>
+
+<ul><li><tt>tcp://host:port (HTTP over IPv4)</tt></li>
+<li><tt>tcp://[host]:port (HTTP over IPv6)</tt></li>
+<li><tt>ssl://host:port (HTTP over SSL-encrypted IPv4)</tt></li>
+<li><tt>ssl://[host]:port (HTTP over SSL-encrypted IPv6)</tt></li>
+<li><tt>unix:///path/to/socket (HTTP over Unix domain socket)</tt></li>
+</ul>
 
 
 ### TCP endpoints
@@ -164,10 +227,14 @@ To specify an endpoint, ArangoDB 1.1 introduces a new option <tt>--server.endpoi
 
 The configuration options for the <tt>tcp</tt> endpoint type are hostname/ip address and an optional port number. If the port is ommitted, the default port number of 8529 is used.
 
-To make the server listen to connections coming in for IP 192.168.173.13 on TCP/IP port 8529:     > bin/arangod --server.endpoint tcp://192.168.173.13:8529 
+To make the server listen to connections coming in for IP 192.168.173.13 on TCP/IP port 8529: 
+
+    > bin/arangod --server.endpoint tcp://192.168.173.13:8529 
 
 
-To make the server listen to connections coming in for IP 127.0.0.1 TCP/IP port 999:     > bin/arangod --server.endpoint tcp://127.0.0.1:999 
+To make the server listen to connections coming in for IP 127.0.0.1 TCP/IP port 999: 
+
+    > bin/arangod --server.endpoint tcp://127.0.0.1:999 
 
 
 ### SSL endpoints
@@ -179,10 +246,14 @@ SSL endpoints can be used for secure, encrypted connections to ArangoDB. The con
 
 The configuration options for the <tt>ssl</tt> endpoint type are the same as for <tt>tcp</tt> endpoints.
 
-To make the server listen to SSL connections coming in for IP 192.168.173.13 on TCP/IP port 8529:     > bin/arangod --server.endpoint ssl://192.168.173.13:8529 
+To make the server listen to SSL connections coming in for IP 192.168.173.13 on TCP/IP port 8529: 
+
+    > bin/arangod --server.endpoint ssl://192.168.173.13:8529 
 
 
-As multiple endpoints can be configured, ArangoDB can serve SSL and non-SSL requests in parallel, provided they use different ports:     > bin/arangod --server.endpoint tcp://192.168.173.13:8529 --server.endpoint ssl://192.168.173.13:8530
+As multiple endpoints can be configured, ArangoDB can serve SSL and non-SSL requests in parallel, provided they use different ports: 
+
+    > bin/arangod --server.endpoint tcp://192.168.173.13:8529 --server.endpoint ssl://192.168.173.13:8530
 
 
 ### Unix domain socket endpoints
@@ -194,7 +265,9 @@ The <tt>unix</tt> endpoint type can only be used if clients are on the same host
 
 The configuration option for a <tt>unix</tt> endpoint type is the socket descriptor filename:
 
-To make the server use a Unix domain socket with filename <tt>/var/run/arango.sock</tt>:     > bin/arangod --server.endpoint unix:///var/run/arango.sock
+To make the server use a Unix domain socket with filename <tt>/var/run/arango.sock</tt>: 
+
+    > bin/arangod --server.endpoint unix:///var/run/arango.sock
 
 
 <a name="1NewFeatures11RequestHandling"></a>
@@ -208,7 +281,11 @@ To make the server use a Unix domain socket with filename <tt>/var/run/arango.so
 
 ArangoDB 1.1 better handles malformed HTTP requests than ArangoDB 1.0 did. When it encounters an invalid HTTP request, it might answer with some HTTP status codes that ArangoDB 1.0 did not use:
 
-<ul><li><tt>HTTP 411 Length Required</tt> will be returned for requests that have a negative value in their <tt>Content-Length</tt> HTTP header.</li><li><tt>HTTP 413 Request Entity Too Large</tt> will be returned for too big requests. The maximum size is 512 MB at the moment.</li><li><tt>HTTP 431 Request Header Field Too Large</tt> will be returned for requests with too long HTTP headers. The maximum size per header field is 1 MB at the moment.</li></ul>
+
+<ul><li><tt>HTTP 411 Length Required</tt> will be returned for requests that have a negative value in their <tt>Content-Length</tt> HTTP header.</li>
+<li><tt>HTTP 413 Request Entity Too Large</tt> will be returned for too big requests. The maximum size is 512 MB at the moment.</li>
+<li><tt>HTTP 431 Request Header Field Too Large</tt> will be returned for requests with too long HTTP headers. The maximum size per header field is 1 MB at the moment.</li>
+</ul>
 
 
 For requests that are not completely shipped from the client to the server, the server will allow the client 90 seconds of time before closing the dangling connection.
@@ -222,7 +299,13 @@ If the <tt>Content-Length</tt> HTTP header in an incoming request is set and con
 
 In version 1.1, ArangoDB will behave as follows when it comes to HTTP keep-alive:
 
-<ul><li>if a client sends a <tt>Connection: close</tt> HTTP header, the server will close the connection as requested</li><li>if a client sends a <tt>Connection: keep-alive</tt> HTTP header, the server will not close the connection but keep it alive as requested</li><li>if a client does not send any <tt>Connection</tt> HTTP header, the server will assume <em>keep-alive</em> if the request was an HTTP/1.1 request, and <em>close</em> if the request was an HTTP/1.0 request</li><li>dangling keep-alive connections will be closed automatically by the server after a configurable amount of seconds. To adjust the value, use the new server option <tt>--server.keep-alive-timeout</tt>.</li><li>Keep-alive can be turned off in ArangoDB by setting <tt>--server.keep-alive-timeout</tt> to a value of <tt>0</tt>.</li></ul>
+
+<ul><li>if a client sends a <tt>Connection: close</tt> HTTP header, the server will close the connection as requested</li>
+<li>if a client sends a <tt>Connection: keep-alive</tt> HTTP header, the server will not close the connection but keep it alive as requested</li>
+<li>if a client does not send any <tt>Connection</tt> HTTP header, the server will assume <em>keep-alive</em> if the request was an HTTP/1.1 request, and <em>close</em> if the request was an HTTP/1.0 request</li>
+<li>dangling keep-alive connections will be closed automatically by the server after a configurable amount of seconds. To adjust the value, use the new server option <tt>--server.keep-alive-timeout</tt>.</li>
+<li>Keep-alive can be turned off in ArangoDB by setting <tt>--server.keep-alive-timeout</tt> to a value of <tt>0</tt>.</li>
+</ul>
 
 
 ### Configurable Backlog
@@ -240,7 +323,9 @@ The default value in ArangoDB is 10, the maximum value is platform-dependent.
 
 To use arbitrary options the V8 engine provides, ArangoDB 1.1 introduces a new startup option <tt>--javascript.v8-options</tt>. All options that shall be passed to V8 without being interpreted by ArangoDB can be put inside this option. ArangoDB itself will ignore these options and will let V8 handle them. It is up to V8 to handle these options and complain about wrong options. In case of invalid options, V8 may refuse to start, which will also abort the startup of ArangoDB.
 
-To get a list of all options that the V8 engine in the currently used version of ArangoDB supports, you can use the value <tt>--help</tt>, which will just be passed through to V8:     > bin/arangod --javascript.v8-options "--help" /tmp/voctest
+To get a list of all options that the V8 engine in the currently used version of ArangoDB supports, you can use the value <tt>--help</tt>, which will just be passed through to V8: 
+
+    > bin/arangod --javascript.v8-options "--help" /tmp/voctest
 
 
 <a name="1NewFeatures11Other"></a>
@@ -270,7 +355,7 @@ Installations may benefit if they use unique or non-unqiue hash indexes on colle
 
 
 
-ArangoDb uses ICU - International Components for Unicode (icu-project.org) for string sorting and string normalization.
+ArangoDB uses ICU - International Components for Unicode (icu-project.org) for string sorting and string normalization.
 
 ArangoDB 1.1 adds the option <tt>--default-language</tt> to select a locale for sorting and comparing strings. The default locale is set to be the system locale on that platform. 
 

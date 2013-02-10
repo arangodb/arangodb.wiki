@@ -1,29 +1,43 @@
 # Accessing Cap Constraints via Http
 
-<ul><li><a href="IndexCapHttp">Accessing Cap Constraints via Http</a> <ul><li><a href="IndexCapHttp#wiki-1IndexCapHttpEnsureCapConstraint">POST /_api/index</a> </li></ul>
-</li></ul>
 
 
-  <a name="1IndexCapHttpEnsureCapConstraint"></a>
+
+<ul><li><a href="IndexCapHttp">Accessing Cap Constraints via Http</a>
+<ul><li><a href="IndexCapHttp#wiki-1IndexCapHttpEnsureCapConstraint">POST /_api/index</a> </li>
+</ul>
+</li>
+</ul>
+
+
+ <a name="1IndexCapHttpEnsureCapConstraint"></a>
+
+
   POST /_api/index  creates a cap constraint  
 
-  POST /_api/index?collection=  collection-identifier    
+  POST /_api/index?collection=  collection-name    
 
-Creates a cap constraint for the collection   collection-identifier  , if it does not already exist. Expects an object containing the index details.
-
-<ul><li><tt>type</tt>: must be equal to <tt>"cap"</tt>.</li></ul>
+Creates a cap constraint (<a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint </a>) for the collection  collection-name  , if it does not already exist. Expects an object containing the index details.
 
 
-<ul><li><tt>size</tt>: The maximal size of documents.</li></ul>
+<ul><li><tt>type</tt>: must be equal to <tt>"cap"</tt>.</li>
+</ul>
 
 
-If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the   collection-identifier   is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+<ul><li><tt>size</tt>: The maximal number of documents for the collection.</li>
+</ul>
+
+
+If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
+
+If the  collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
 Creating a cap collection
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=1786279
     { "type" : "cap", "size" : 10 }
@@ -39,8 +53,6 @@ Creating a cap collection
       "isNewlyCreated": true,
       "error": false
     }
- 
-
  
 
 

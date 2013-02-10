@@ -1,76 +1,87 @@
 # HTTP Interface for Indexes
 
-This is an introduction to ArangoDB's Http interface for indexes in general. There are special sections for various index types.
-
-<ul><li><a href="HttpIndex">HTTP Interface for Indexes</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a> </li><li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index</a> </li><li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP</a> <ul><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index?collection=collection-identifier</a> </li><li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/index-handle</a> </li><li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index?collection=index-handle</a> </li></ul>
 
 
-  </li></ul>
-</li></ul>
+
+<ul><li><a href="HttpIndex">HTTP Interface for Indexes</a>
+<ul><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a></li>
+<li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index </a></li>
+<li><a href="HttpIndex#wiki-1HttpIndexHttp">Working with Indexes using HTTP </a>
+<ul><li><a href="HttpIndex#wiki-1HttpIndexRead">GET /_api/index/index-handle</a></li>
+<li><a href="HttpIndex#wiki-1HttpIndexCreate">POST /_api/index?collection=collection-name</a></li>
+<li><a href="HttpIndex#wiki-1HttpIndexDelete">DELETE /_api/index/index-handle</a></li>
+<li><a href="HttpIndex#wiki-1HttpIndexReadAll">GET /_api/index?collection=index-handle</a> </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
 
 
-  
+
 
 <a name="1HttpIndexIntro"></a>
 
 ## Indexes
 
-  Index  : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document identifier. 
+This is an introduction to ArangoDB's Http interface for indexes in general. There are special sections for various index types.
 
+  Index  : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. 
 
-
-  Index Handle  : An index handle uniquely identifies an index in the database. It is a string and consists of a collection identifier and a index identifier separated by <tt>/</tt>. 
-
-
+  Index Handle  : An index handle uniquely identifies an index in the database. It is a string and consists of a collection name and an index identifier separated by <tt>/</tt>. 
 
   Geo Index  : A geo index is used to find places on the surface of the earth fast. 
 
-
-
   Hash Index  : A hash index is used to find documents based on examples. 
 
-
+  Edges Index  : An edges index is automatically created for edge collections. It contains connections between vertex documents and is invoked when the connecting edges of a vertex are queried. There is no way to explicitly create or delete edge indexes. 
 
   Skiplist Index  : A skiplist is used to find ranges of documents. 
 
+  Fulltext Index  : A fulltext index can be used to find words, or prefixes of words inside documents. A fulltext index can be set on one attribute only, and will index all words contained in documents that have a textual value in this attribute. Only words with a (specifyable) minimum length are indexed. Word tokenisation is done using the word boundary analysis provided by libicu, which is taking into account the selected language provided at server start. Words are indexed in their lower-cased form. The index supports complete match queries (full words) and prefix queries. 
 
-
-  Priority Queue  : A priority queue based on an attribute of the documents. 
-
-
-
-The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (POST, GET, PUT, DELETE).
+The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (<tt>POST</tt>, <tt>GET</tt>, <tt>PUT</tt>, <tt>DELETE</tt>).
 
 <a name="1HttpIndexResource"></a>
 
-## Address of an Index
+## Address of an Index 
 
-All indexes in ArangoDB have an unique handle. This index handle identifies an index and is managed by ArangoDB. All indexes are found under the URI
+All indexes in ArangoDB have an unique handle. This index handle identifies an index and is managed by ArangoDB. All indexes are found under the URI 
 
-<tt>[http://server:port/_api/index/index-handle](http://server:port/_api/index/index-handle)</tt>
+    http://server:port/_api/index/index-handle
 
-For example: Assume that the index handle is <tt>7254820/63563528</tt> then the URL of that index is:
 
-<tt>[http://localhost:8529/_api/index/7254820/63563528](http://localhost:8529/_api/index/7254820/63563528)</tt>
+For example: Assume that the index handle is <tt>demo/63563528</tt> then the URL of that index is: 
+
+    http://localhost:8529/_api/index/demo/63563528
+
 
 <a name="1HttpIndexHttp"></a>
 
-## Working with Indexes using HTTP
+## Working with Indexes using HTTP 
 
 <a name="1HttpIndexRead"></a>
+
+
   GET /_api/index  reads an index  
 
   GET /_api/index/  index-handle    
 
 The result is an objects describing the index. It has at least the following attributes:
 
-<ul><li><tt>id</tt>: The identifier of the collection.</li></ul>
+
+<ul><li><tt>id</tt>: The identifier of the index.</li>
+</ul>
 
 
-<ul><li><tt>type</tt>: The type of the collection.</li></ul>
+
+<ul><li><tt>type</tt>: The type of the collection.</li>
+</ul>
 
 
 All other attributes are type-dependent.
+
+
 
 
 
@@ -90,24 +101,28 @@ All other attributes are type-dependent.
     }
  
 
-
-
 <a name="1HttpIndexCreate"></a>
+
+
   POST /_api/index  creates an index  
 
-  POST /_api/index?collection=  collection-identifier    
+  POST /_api/index?collection=  collection-name    
 
-Creates a new index in the collection   collection-identifier  . Expects an object containing the index details.
+Creates a new index in the collection  collection-name  . Expects an object containing the index details.
 
-See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details. By default, non-unique indexes will be created. To change this, use the <tt>unique</tt> attribute in the index details and set its value to <tt>true</tt>.
+See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, <a href="IndexFulltextHttp">Accessing Fulltext Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details.
 
-If the index does not already exists and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
+By default, non-unique indexes will be created. To change this, use the <tt>unique</tt> attribute in the index details and set its value to <tt>true</tt>.
 
-If the   collection-identifier   is unknown, then a <tt>HTTP 404</tt> is returned. It is possible to specify a name instead of an identifier.
+If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
+
+If the  collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
-Creating an unique constraint:
+Creating a unique constraint:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=102901008
     { "type" : "hash", "unique" : true, "fields" : [ "a", "b" ] }
@@ -131,6 +146,8 @@ Creating an unique constraint:
 
 Creating a hash index:
 
+
+
     > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=105981200
     { "type" : "hash", "unique" : false, "fields" : [ "a", "b" ] }
     
@@ -152,6 +169,8 @@ Creating a hash index:
 
 
 Creating a skip-list:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=109061392
     { "type" : "skiplist", "unique" : false, "fields" : [ "a", "b" ] }
@@ -175,6 +194,8 @@ Creating a skip-list:
 
 Creating a unique skip-list:
 
+
+
     > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=112141584
     { "type" : "skiplist", "unique" : true, "fields" : [ "a", "b" ] }
     
@@ -193,16 +214,40 @@ Creating a unique skip-list:
       "unique": true,
       "error": false
     }
+
+
+Creating a fulltext index:
+
+
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/index?collection=109061392
+    { "type" : "fulltext", "fields" : [ "text" ] }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "code": 201,
+      "fields": [
+        "text"
+      ],
+      "id": "109061392/1748352392",
+      "type": "fulltext",
+      "isNewlyCreated": true,
+      "error": false
+    }
  
 
-
-
 <a name="1HttpIndexDelete"></a>
+
+
   DELETE /_api/index  deletes an index  
 
   DELETE /_api/index/  index-handle    
 
-Deletes an index with   index-handle  .
+Deletes an index with  index-handle  .
+
+
 
 
 
@@ -218,18 +263,20 @@ Deletes an index with   index-handle  .
     }
  
 
-
-
 <a name="1HttpIndexReadAll"></a>
+
+
   GET /_api/index  reads all indexes of a collection  
 
-  GET /_api/index?collection=  collection-identifier    
+  GET /_api/index?collection=  collection-name    
 
 Returns an object with an attribute <tt>indexes</tt> containing a list of all index descriptions for the given collection. The same information is also available in the <tt>identifiers</tt> as hash map with the index handle as keys.
 
 
 
 Return information about all indexes:
+
+
 
     > curl -X GET --dump - http://localhost:8529/_api/index?collection=115221776
     
@@ -258,8 +305,6 @@ Return information about all indexes:
         }
       }
     }
- 
-
  
 
 

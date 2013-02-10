@@ -1,16 +1,32 @@
 # Authentication and Authorisation
 
-<ul><li><a href="DbaManualAuthentication">Authentication and Authorisation</a> <ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationCommandLine">Command-Line Options for the Authentication and Authorisation</a> </li></ul>
-</li></ul>
 
 
-  ArangoDB only provides a very simple authentication interface and no authorisation. We plan to add authorisation features in later releases, which will allow the administrator to restrict access to collections and queries to certain users, given them either read or write access.
 
-Currently, you can only secure the access to the HTTP client and admin port in a all-or-nothing fashion. The collection <tt>_users</tt> contains all user and the SHA256 of their passwords. A user can be active or inactive. A typical document of this collection is
+<ul><li><a href="DbaManualAuthentication">Authentication and Authorisation</a>
+<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationIntro">Authentication and Authorisation </a>
+<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationCommandLine">Command-Line Options for the Authentication and Authorisation </a> </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+ 
+
+<a name="1DbaManualAuthenticationIntro"></a>
+
+## Authentication and Authorisation 
+
+ArangoDB only provides a very simple authentication interface and no authorisation. We plan to add authorisation features in later releases, which will allow the administrator to restrict access to collections and queries to certain users, given them either read or write access.
+
+Currently, you can only secure the access to ArangoDB in an all-or-nothing fashion. The collection <tt>_users</tt> contains all user and the SHA256 of their passwords. A user can be active or inactive. A typical document of this collection is 
 
     {
-      "_id" : "103022/1675886",
-      "_rev" : 2147452,
+      "_id" : "_users/1675886",
+      "_rev" : "2147452",
+      "_key" : "1675886"
       "active" : true,
       "user" : "admin",
       "password" : "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918"
@@ -19,6 +35,12 @@ Currently, you can only secure the access to the HTTP client and admin port in a
 
 <a name="1DbaManualAuthenticationCommandLine"></a>
 
-## Command-Line Options for the Authentication and Authorisation
+### Command-Line Options for the Authentication and Authorisation 
+
+  --server.disable-authentication  value    
+
+Setting  value   to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+
+The default value is <tt>false</tt>. 
 
 

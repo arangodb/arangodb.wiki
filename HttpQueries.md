@@ -5,6 +5,8 @@ ArangoDB has an Http interface to syntactically validate AQL queries. Furthermor
 Both functionalities do not actually execute the supplied AQL query, but only inspect it and return meta information about it.
 
 <a name="1HttpExplainPost"></a>
+
+
   POST /_api/explain  explains a query  
 
   POST /_api/explain  
@@ -22,6 +24,8 @@ The server will respond with <tt>HTTP 400</tt> in case of a malformed request, o
 
 
 Valid query:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/explain
     { "query" : "FOR u IN users FILTER u.id == @id LIMIT 2 RETURN u.name", "bindVars": { "id" : 3 } }
@@ -84,6 +88,8 @@ Valid query:
 
 Invalid query:
 
+
+
     > curl --data @- -X POST --dump - http://localhost:8529/_api/explain
     { "query" : "FOR u IN users FILTER u.name == @name LIMIT 2 RETURN u.n" }
     
@@ -99,6 +105,8 @@ Invalid query:
 
 
 The data returned in the <tt>plan</tt> attribute of the result contains one element per AQL top-level statement (i.e. <tt>FOR</tt>, <tt>RETURN</tt>, <tt>FILTER</tt> etc.). If the query optimiser removed some unnecessary statements, the result might also contain less elements than there were top-level statements in the AQL query. The following example shows a query with a non-sensible filter condition that the optimiser has removed so that there are less top-level statements:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/explain
     { "query" : "FOR i IN [ 1, 2, 3 ] FILTER 1 == 2 RETURN i" } 
@@ -123,15 +131,25 @@ The data returned in the <tt>plan</tt> attribute of the result contains one elem
     }
 
 
-The top-level statements will appear in the result in the same order in which they have been used in the original query. Each result element has at most the following attributes:<ul><li><tt>id</tt>: the row number of the top-level statement, starting at 1</li><li><tt>type</tt>: the type of the top-level statement (e.g. <tt>for</tt>, <tt>return</tt> ...)</li><li><tt>loopLevel</tt>: the nesting level of the top-level statement, starting at 1 Depending on the type of top-level statement, there might be other attributes providing additional information, for example, if and which indexed will be used. Many top-level statements will provide an <tt>expression</tt> attribute that contains data about the expression they operate on. This is true for <tt>FOR</tt>, <tt>FILTER</tt>, <tt>SORT</tt>, <tt>COLLECT</tt>, and <tt>RETURN</tt> statements. The <tt>expression</tt> attribute has the following sub-attributes:</li><li><tt>type</tt>: the type of the expression. Some possible values are:<ul><li><tt>collection</tt>: an iteration over documents from a collection. The <tt>value</tt> attribute will then contain the collection name. The <tt>extra</tt> attribute will contain information about if and which index is used when accessing the documents from the collection. If no index is used, the <tt>accessType</tt> sub-attribute of the <tt>extra</tt> attribute will have the value <tt>all</tt>, otherwise it will be <tt>index</tt>.</li><li><tt>list</tt>: a list of dynamic values. The <tt>value</tt> attribute will contain the list elements.</li><li><tt>const list</tt>: a list of constant values. The <tt>value</tt> attribute will contain the list elements.</li><li><tt>reference</tt>: a reference to another variable. The <tt>value</tt> attribute will contain the name of the variable that is referenced.</li></ul>
-</li></ul>
+The top-level statements will appear in the result in the same order in which they have been used in the original query. Each result element has at most the following attributes:
+<ul><li><tt>id</tt>: the row number of the top-level statement, starting at 1</li>
+<li><tt>type</tt>: the type of the top-level statement (e.g. <tt>for</tt>, <tt>return</tt> ...)</li>
+<li><tt>loopLevel</tt>: the nesting level of the top-level statement, starting at 1 Depending on the type of top-level statement, there might be other attributes providing additional information, for example, if and which indexed will be used. Many top-level statements will provide an <tt>expression</tt> attribute that contains data about the expression they operate on. This is true for <tt>FOR</tt>, <tt>FILTER</tt>, <tt>SORT</tt>, <tt>COLLECT</tt>, and <tt>RETURN</tt> statements. The <tt>expression</tt> attribute has the following sub-attributes:</li>
+<li><tt>type</tt>: the type of the expression. Some possible values are:
+<ul><li><tt>collection</tt>: an iteration over documents from a collection. The <tt>value</tt> attribute will then contain the collection name. The <tt>extra</tt> attribute will contain information about if and which index is used when accessing the documents from the collection. If no index is used, the <tt>accessType</tt> sub-attribute of the <tt>extra</tt> attribute will have the value <tt>all</tt>, otherwise it will be <tt>index</tt>.</li>
+<li><tt>list</tt>: a list of dynamic values. The <tt>value</tt> attribute will contain the list elements.</li>
+<li><tt>const list</tt>: a list of constant values. The <tt>value</tt> attribute will contain the list elements.</li>
+<li><tt>reference</tt>: a reference to another variable. The <tt>value</tt> attribute will contain the name of the variable that is referenced.</li>
+</ul>
+</li>
+</ul>
 
 
 Please note that the structure of the explain result data might change in future versions of ArangoDB without further notice and without maintaining backwards compatibility. 
 
-
-
 <a name="1HttpQueryPost"></a>
+
+
   POST /_api/query  parses a query  
 
   POST /_api/query  
@@ -147,6 +165,8 @@ The server will respond with <tt>HTTP 400</tt> in case of a malformed request, o
 
 
 Valid query:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/query
     { "query" : "FOR u IN users FILTER u.name == @name LIMIT 2 RETURN u.n" }
@@ -165,6 +185,8 @@ Valid query:
 
 Invalid query:
 
+
+
     > curl --data @- -X POST --dump - http://localhost:8529/_api/query
     { "query" : "FOR u IN users FILTER u.name = @name LIMIT 2 RETURN u.n" }
     
@@ -177,8 +199,6 @@ Invalid query:
       "error": true,
       "code": 400
     }
- 
-
  
 
 

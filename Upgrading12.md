@@ -1,0 +1,377 @@
+# Upgrading to ArangoDB 1.2
+
+ 
+
+
+<ul><li><a href="Upgrading12#wiki-1Upgrading12Introduction">Upgrading </a>
+<ul><li><a href="Upgrading12#wiki-1Upgrading12VersionCheck">Database Directory Version Check and Upgrade </a></li>
+</ul>
+</li>
+<li><a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting </a></li>
+<li><a href="Upgrading12#wiki-1Upgrading12APIChanges">API changes in ArangoDB 1.2 </a></li>
+<li><a href="Upgrading12#wiki-1Upgrading12ConfigChanges">Removed Features </a></li>
+<li><a href="Upgrading12#wiki-1Upgrading12RemovedFeatures">Removed Features </a>
+<ul><li><a href="Upgrading12#wiki-1Upgrading12RemovedFunctionality">Removed Functionality </a> </li>
+</ul>
+</li>
+</ul>
+
+
+ 
+
+<a name="1Upgrading12Introduction"></a>
+
+## Upgrading 
+
+ArangoDB 1.2 provides a lot of new features and APIs when compared to ArangoDB 1.1.
+
+In addition, a few of the existing APIs have changed in ArangoDB 1.2 to exploit some of the new features and to make using ArangoDB even easier. This causes some backwards-incompatibilities but is unavoidable to make the new features available to end users.
+
+The following list contains changes in ArangoDB 1.2 that are not 100% downwards-compatible to ArangoDB 1.1 (and partly, to ArangoDB 1.0).
+
+Existing users of ArangoDB 1.1 should read the list carefully and make sure they have undertaken all necessary steps and precautions before upgrading from ArangoDB 1.1 to ArangoDB 1.2. Please also check <a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting </a>.
+
+<a name="1Upgrading12VersionCheck"></a>
+
+### Database Directory Version Check and Upgrade 
+
+Starting with ArangoDB 1.1, <em>arangod</em> will perform a database version check at startup. This has not changed in ArangoDB 1.2.
+
+The version check will look for a file named <em>VERSION</em> in its database directory. If the file is not present, <em>arangod</em> in version 1.2 will perform an auto-upgrade (can also be considered a database "initialisation"). This auto-upgrade will create the system collections necessary to run ArangoDB, and it will also create the VERSION file with a version number of <tt>1.2</tt> inside.
+
+If the <em>VERSION</em> file is present but is from a non-matching version of ArangoDB (e.g. ArangoDB 1.1 if you upgrade), <em>arangod</em> will refuse to start. Instead, it will ask you start the server with the option <tt>--upgrade</tt>. Using the <tt>--upgrade</tt> option will make the server trigger any required upgrade tasks to migrate data from ArangoDB 1.1 to ArangoDB 1.2.
+
+This manual invocation of an upgrade shall ensure that users have full control over when they perform any updates/upgrades of their data, and do not risk running an incompatible tandem of server and database versions.
+
+If you try starting an ArangoDB 1.2 server with a database created by an earlier version of ArangoDB, and did not invoke the upgrade procedure, the output of ArangoDB will look like this: 
+
+    > bin/arangod --server.endpoint tcp://127.0.0.1:8529 --database.directory /tmp/11
+    
+    ...
+    2013-02-06T14:44:35Z [4399] ERROR Database directory version (1.1) is lower than server version (1.3).
+    2013-02-06T14:44:35Z [4399] ERROR It seems like you have upgraded the ArangoDB binary. If this is what you wanted to do, please restart with the --upgrade option to upgrade the data in the database directory.
+    2013-02-06T14:44:35Z [4399] FATAL Database version check failed. Please start the server with the --upgrade option
+    ...
+
+
+So it is really necessary to forcefully invoke the upgrade procedure. Please create a backup of your database directory before upgrading. Please also make sure that the database directory and all subdirectories and files in it are writeable for the user you run ArangoDB with.
+
+As mentioned, invoking the upgrade procedure can be done by specifying the additional command line option <tt>--upgrade</tt> as follows: 
+
+    > bin/arangod --server.endpoint tcp://127.0.0.1:8529 --database.directory /tmp/11 --upgrade
+    
+    ...
+    2013-02-06T14:47:36Z [4482] INFO Starting upgrade from version 1.1 to 1.2.beta1
+    2013-02-06T14:47:36Z [4482] INFO Found 12 defined task(s), 3 task(s) to run
+    2013-02-06T14:47:36Z [4482] INFO Executing task #1 (upgradeMarkers12): update markers in all collection datafiles
+    2013-02-06T14:48:18Z [4482] INFO Task successful
+    2013-02-06T14:48:18Z [4482] INFO Executing task #2 (setupStructures): setup _structures collection
+    2013-02-06T14:48:18Z [4482] INFO Task successful
+    2013-02-06T14:48:18Z [4482] INFO Executing task #3 (createStructuresIndex): create index on collection attribute in _structures collection
+    2013-02-06T14:48:19Z [4482] INFO Task successful
+    2013-02-06T14:48:19Z [4482] INFO Upgrade successfully finished
+    ...
+
+
+The upgrade procecure will execute the defined tasks to run <em>arangod</em> with all new features and data formats. It should normally run without problems and indicate success at its end. If it detects a problem that it cannot fix, it will halt on the first error and warn you.
+
+Re-starting arangod with the <tt>--upgrade</tt> option will execute only the previously failed and not yet executed tasks.
+
+Upgrading from ArangoDB 1.1 to ArangoDB 1.2 will modify some header data inside the collection datafiles. The upgrade procedure will create a backup of all collection files it processes, in case something goes wrong.
+
+In case the upgrade did not produce any problems and ArangoDB works well for you after the upgrade, you may want to remove these backup files manually.
+
+All collection datafiles will be backed up in the original collection directories in the database directory. You can easily detect the backup files because they have a file ending of <tt>.old</tt>.
+
+<a name="1Upgrading12Troubleshooting"></a>
+
+## Troubleshooting 
+
+## Problem: ArangoDB fails on startup with "directory not writable"
+
+
+
+
+ArangoDB 1.2 will check on startup whether the database directory and all collection directories in it are writeable for the user ArangoDB is started with. This check has been added to prevent errors caused by ArangoDB not having permissions to write to its own database directory.
+
+When the server is started and ArangoDB detects that one of the directories is not writeable, it will abort with a message as follows: 
+
+    ...
+    2013-02-06T15:10:09Z [5034] ERROR database directory '/tmp/migrate/' is not writable for current user
+    2013-02-06T15:07:46Z [4990] FATAL cannot open database '/tmp/migrate/'
+    ...
+
+
+or 
+
+    ...
+    2013-02-06T15:07:46Z [4990] ERROR database subdirectory '/tmp/migrate//collection-33374320' is not writable for current user
+    2013-02-06T15:07:46Z [4990] FATAL cannot open database '/tmp/migrate/'
+    ...
+
+
+If this happens, please make sure the user that ArangoDB is run with has all necessary privileges (especially write privileges) for the database directory, the collection subdirectories and files in it.
+
+## Problem: How to create a new ArangoDB user?
+
+
+
+
+In ArangoDB 1.0 and 1.1, ArangoDB provided a separate shell script named "arango-password" to create new users for ArangoDB. Using this shell script required exclusive access to the database so this was no proper solution.
+
+Starting with ArangoDB 1.2, users can be managed from ArangoDB itself.
+
+For example, <tt>arangosh</tt> can be used to add, update, and change users. Example: 
+
+    arangosh> var users = require("org/arangodb/users");
+    arangosh> users.save("myuser@example.com", "examplepassword");
+    { "error" : false, "_id" : "_users/316955178143", "_rev" : "316955178143", "_key" : "316955178143" }
+
+
+To update the password of an existing user: 
+
+    arangosh> var users = require("org/arangodb/users");
+    arangosh> users.replace("myuser@example.com", "newpassword");
+    { "error" : false, "_id" : "_users/316955178143", "_rev" : "316955505823", "_key" : "316955178143" }
+
+
+To remove an existing user: 
+
+    arangosh> users.remove("myuser@example.com");
+    true
+
+
+Please note that any modifications to user data will be saved by ArangoDB in the <tt>_users</tt> system collection. The contents of this collection are cached. To flush the cache and reload the user data from this collection, you should run the following command in addition: 
+
+    arangosh> users.reload();
+    true
+
+
+Please make sure that in case you specify a password in arangosh, you do not save the arangosh command history.
+
+If the server is run with authentication turned on, <tt>arangosh</tt> can only connect to the server if username and password are specified when <tt>arangosh</tt> is started. If you do not have a username or a password of an existing user, you can use the ArangoDB emergency console to setup a new user. This should be considered the last resort, as the <tt>arangod</tt> emergency console requires exclusive access to the database, and cannot be used over a network connection.
+
+To invoke the emergency console to manage users, do the following: 
+
+    > bin/arangod --console /tmp/voctest
+    
+    ArangoDB JavaScript emergency console [V8 version 3.9.4, DB version 1.3.alpha]
+    arangod> var users = require("org/arangodb/users");
+    arangod> users.save("WillNever", "ForgetMyPasswordAgain");
+    { "_id" : "_users/316955911976", "_rev" : "316955911976", "_key" : "316955911976" }
+
+
+Please also refer to <a href="Upgrading11#wiki-1Upgrading11Troubleshooting">Troubleshooting </a>.
+
+<a name="1Upgrading12APIChanges"></a>
+
+## API changes in ArangoDB 1.2 
+
+## Changed format for document handles (<tt>_id</tt>)
+
+
+
+
+ArangoDB 1.2 uses a modified format for the value returned in the <tt>_id</tt> attribute of a document. While ArangoDB 1.1 and earlier generated the <tt>_id</tt> value as a combination of collection name and server-generated document id, ArangoDB will return a combination of collection name and user-defined document key.
+
+A document returned by ArangoDB 1.1 and earlier looked like this: 
+
+    { "_id" : "1234/6789", ... }
+
+
+with <tt>1234</tt> being the collection id, and <tt>6789</tt> being the document id.
+
+In ArangoDB 1.2, the same document would look like this (provided the name of the collection is "mycollection"): 
+
+    { "_id" : "mycollection/6789", ... }
+
+
+It is possible for users to define their own value for the <tt>_key</tt> attribute of a document upon document creation. In case the document was created with a <tt>_key</tt> value of <tt>mytest</tt>: 
+
+    { "_id" : "mycollection/mytest", ... }
+
+
+## <tt>_key</tt> attribute returned for documents
+
+
+
+
+In ArangoDB 1.2, all documents returned by the server will have an extra <tt>_key</tt> attribute. This attribute was not present in ArangoDB 1.1. The value of the <tt>_key</tt> attribute is a unique string (unique only in the context of the collection the document is contained in).
+
+The value for <tt>_key</tt> is a server-generated value, or a user-generated value if the user provides <tt>_key</tt> values on document creation.
+
+## Document revision id (<tt>_rev</tt>) returned as string
+
+
+
+
+Document revision ids created and returned by ArangoDB 1.2 are now returned as strings with the numeric revision id value inside. ArangoDB 1.0 and ArangoDB 1.1 returned revision ids as simple numeric values without encapsulating them in a string. The revision id is part of every document stored in ArangoDB and is returned by ArangoDB in the <tt>_rev</tt> attribute.
+
+A document in ArangoDB 1.1 will be returned as follows: 
+
+    { "_rev": 1234, ... } 
+
+
+whereas a document in ArangoDB 1.2 will be returned as follows: 
+
+    { "_rev": "1234", ... } 
+
+
+The change was determined to be necessary to prevent potential value overrun/truncation in any part of the client/server workflow. The integer values returned by previous versions of ArangoDB may not work for clients that do not provide an arbitrary, or at least 64 bit, precision integer type. Clients that store big integers values in IEEE754 doubles are subject to precision loss if the values get too big.
+
+The change affects both the internal Javascript APIs and the public REST APIs, primarily <a href="RestDocument">REST Interface for Documents</a> and <a href="RestEdge">REST Interface for Edges</a>.
+
+Clients that are strictly typed may need to be adjusted to work with this change.
+
+## Collection id returned as string
+
+
+
+
+The same change as for the document revision ids has been carried out for collection ids in ArangoDB 1.2. That means that collection ids in ArangoDB 1.2 will be returned as numeric values encapsulated in strings.
+
+A collection object from ArangoDB 1.1 has looked like this: 
+
+    { "id": 9327643, "name": "test", ... }
+
+
+A collection object returned by ArangoDB 1.2 looks like this: 
+
+    { "id": "9327643", "name": "test", ... }
+
+
+This change affects the internal Javascript APIs that deal with collection ids, and all public REST APIs that return the collection id, mostly <a href="HttpCollection">HTTP Interface for Collections</a>).
+
+Clients that are strictly typed may need to be adjusted to work with this change.
+
+## Cursor ids returned as strings
+
+
+
+
+Cursor ids returned by ArangoDB are also returned as numeric values encapsulated in strings starting from ArangoDB 1.2. As with the other types, they have been returned as simple integers numbers in ArangoDB 1.1 and before.
+
+A cursor object returned by ArangoDB 1.0 / 1.1 has looked like this: 
+
+    { "id": 11734292, "hasMore": true, ... } 
+
+
+whereas a cursor object returned by ArangoDB 1.2 looks like this: 
+
+    { "id": "11734292", "hasMore": true, ... } 
+
+
+This change affects the AQL query and cursor cursor management REST API (<a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP </a>).
+
+Clients that are strictly typed may need to be adjusted to work with this change.
+
+## Index id returned as string
+
+
+
+
+Index ids are also returned as numeric values encapsulated in strings starting with ArangoDB 1.2. They have been returned as simple integers in ArangoDB 1.1 and before.
+
+This change affects the internal Javascript APIs that deal with index ids, and the public REST index API (<a href="HttpIndex">HTTP Interface for Indexes</a>).
+
+Clients that are strictly typed may need to be adjusted to work with this change.
+
+## Additional return attributes
+
+
+
+
+A few REST API functions return additional attributes in ArangoDB 1.2:
+<ul><li><tt>GET /_api/collection/<collection-name>/figures</tt> returns an extra attribute <tt>shapes</tt></li>
+<li><tt>GET /_api/collection/<collection-name>/figures</tt> returns an extra attribute <tt>isVolatile</tt></li>
+<li><tt>GET /_api/collection/<collection-name>/properties</tt> returns an extra attribute <tt>isVolatile</tt></li>
+<li><tt>GET /_api/collection/<collection-name>/count</tt> returns an extra attribute <tt>isVolatile</tt></li>
+</ul>
+
+
+Clients that are strictly typed may need to be adjusted to work with this change.
+
+## Changed error return codes
+
+
+
+
+When an unknown collection was used in an AQL query, ArangoDB 1.1 and before returned the error code <tt>1520</tt> (<tt>Unable to open collection</tt>). ArangoDB 1.2 will instead return the standard error code <tt>1203</tt> (<tt>Collection not found</tt>), which is also returned by other parts of ArangoDB in case a non-existing collection is accessed.
+
+# Changes in available global variables and functions
+
+
+
+
+Some variables, functions, and objects have been removed from the global scope in ArangoDB 1.2, and have been moved into namespaced modules.
+
+This change primarily affects usage of console features in <tt>arangosh</tt> and <tt>arangod</tt>, but may also affect custom user actions carried out by ArangoDB when used as an application server.
+
+Most of the functions previously available in the global scope have been moved to the <tt>internal</tt> namespace, which can be made available from both <tt>arangosh</tt> and <tt>arangod</tt> as follows: 
+
+    arangosh> var internal = require("internal");
+
+
+After that, there will be variable named <tt>internal</tt> which can be used as previously in ArangoDB 1.1.
+
+For convenience, <tt>arangosh</tt> in ArangoDB 1.2 still provides the global object <tt>db</tt> to access all collections easily. However, the global <tt>edges</tt> variable is gone in ArangoDB 1.2. Instead of using the <tt>edges</tt> object to create or access a collection, use the <tt>db</tt> object in ArangoDB 1.2: 
+
+    arangosh> db._create("myCollection");
+    arangosh> db._createEdgeCollection("myEdgeCollection");
+    arangosh> db.myEdgeCollection.save(...);
+
+
+In <tt>arangod</tt>, either in daemon mode or when running the emergency console, the following global variables are missing in ArangoDB 1.2:
+
+
+<ul><li><tt>db</tt>: can be made available by <tt>var db = require("org/arangodb").db;</tt></li>
+<li><tt>edges</tt>: not needed in ArangoDB 1.2. Please use <tt>db</tt>'s functionality instead.</li>
+<li><tt>internal</tt>: can be made available via <tt>var internal = require("internal");</tt></li>
+</ul>
+
+
+<a name="1Upgrading12ConfigChanges"></a>
+
+## Removed Features 
+
+The file locations for readline console history files have been unified in ArangoDB 1.2 as follows:
+<ul><li>the history for <tt>arangod</tt><tt>s emergency console is now stored in file </tt>$HOME/.arangod<tt>. It was stored in</tt>$HOME/.arango<tt>before.</tt></li>
+<li><tt>the history for</tt>arangosh<tt>is still stored in file</tt>$HOME/.arangosh<tt>as before.</tt></li>
+<li><tt>the history for</tt>arangoirb<tt>is now stored in file</tt>$HOME/.arangoirb<tt>. It was stored in</tt>$HOME/.arango-mrb` before.</li>
+</ul>
+
+
+<a name="1Upgrading12RemovedFeatures"></a>
+
+## Removed Features 
+
+<a name="1Upgrading12RemovedFunctionality"></a>
+
+### Removed Functionality 
+
+### arangosh
+
+
+
+
+The global <tt>edges</tt> variable has been removed in <tt>arangosh</tt>. In ArangoDB 1.1 and before this variable could be used to create and access edge collections.
+
+Since ArangoDb 1.1, all collections can be accessed using the <tt>db</tt> variable, and there was no need to keep the <tt>edges</tt> variable any longer.
+
+### arangoimp
+
+
+
+
+The parameter <tt>--reuse-ids</tt> for <tt>arangoimp</tt> was removed. This parameter was a workaround in ArangoDB 1.1 to re-import documents with a specific document id. This is not necessary in ArangoDB 1.2 as this version provides user-defined key values which can and should be used instead.
+
+### arango-password
+
+
+
+
+In ArangoDB 1.0 and 1.1 ArangoDB was shipped with a shell script named "arango-password" to create new users for ArangoDB. This has been removed in ArangoDB 1.2 in favor of managing users via <tt>arangosh</tt> or <tt>arangod</tt> directly.
+
+Please refer to <a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting </a> for more information on how to manage users in ArangoDB 1.2. 
+
+

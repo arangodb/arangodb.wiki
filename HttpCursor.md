@@ -1,38 +1,60 @@
 # HTTP Interface for AQL Query Cursors
 
+
+
+
+<ul><li><a href="HttpCursor">HTTP Interface for AQL Query Cursors</a>
+<ul><li><a href="HttpCursor#wiki-1HttpCursorIntro">Database Cursors </a></li>
+<li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results </a>
+<ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip </a></li>
+<li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor </a></li>
+</ul>
+</li>
+<li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP </a>
+<ul><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a></li>
+<li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a></li>
+<li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a></li>
+<li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+ 
+
+<a name="1HttpCursorIntro"></a>
+
+## Database Cursors 
+
 This is an introduction to ArangoDB's Http interface for Queries. Results of AQL and simple queries are returned as cursors in order to batch the communication between server and client. Each call returns a number of documents in a batch and an indication, if the current batch has been the final batch. Depending on the query, the total number of documents in the result set might or might not be known in advance. In order to free server resources the client should delete the cursor as soon as it is no longer needed.
 
-<ul><li><a href="HttpCursor">HTTP Interface for AQL Query Cursors</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorResultsSingle">Single roundtrip</a> </li><li><a href="HttpCursor#wiki-1HttpCursorResultsCursor">Using a Cursor</a> </li></ul>
-</li><li><a href="HttpCursor#wiki-1HttpCursorHttp">Accessing Cursors via HTTP</a> <ul><li><a href="HttpCursor#wiki-1HttpCursorPost">POST /_api/cursor</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPostQuery">POST /_api/query</a> </li><li><a href="HttpCursor#wiki-1HttpCursorPut">PUT /_api/cursor/cursor-identifier</a> </li><li><a href="HttpCursor#wiki-1HttpCursorDelete">DELETE /_api/cursor/cursor-identifier</a> </li></ul>
-
-
-  </li></ul>
-</li></ul>
-
-
-  To run a select query, the query details need to be shipped from the client to the server via a HTTP POST request.
+To run a select query, the query details need to be shipped from the client to the server via a HTTP POST request.
 
 <a name="1HttpCursorResults"></a>
 
-## Retrieving query results
+## Retrieving query results 
 
 Select queries are executed on-the-fly on the server and the result set will be returned back to the client.
 
 There are two ways the client can get the result set from the server:
 
-<ul><li>in a single roundtrip</li></ul>
 
-
-<ul><li>using a cursor</li></ul>
+<ul><li>in a single roundtrip</li>
+<li>using a cursor</li>
+</ul>
 
 
 <a name="1HttpCursorResultsSingle"></a>
 
-### Single roundtrip
+### Single roundtrip 
 
 The server will only transfer a certain number of result documents back to the client in one roundtrip. This number is controllable by the client by setting the <tt>batchSize</tt> attribute when issueing the query.
 
-If the complete result can be transferred to the client in one go, the client does not need to issue any further request. The client can check whether it has retrieved the complete result set by checking the <tt>hasMore</tt> attribute of the result set. If it is set to false, then the client has fetched the complete result set from the server. In this case no server side cursor will be created.
+If the complete result can be transferred to the client in one go, the client does not need to issue any further request. The client can check whether it has retrieved the complete result set by checking the <tt>hasMore</tt> attribute of the result set. If it is set to <tt>false</tt>, then the client has fetched the complete result set from the server. In this case no server side cursor will be created.
+
+
 
 
 
@@ -48,12 +70,12 @@ If the complete result can be transferred to the client in one go, the client do
       "result": [
         {
           "n": 0,
-          "_rev": 21030455,
+          "_rev": "21030455",
           "_id": "19588663/21030455"
         },
         {
           "n": 1,
-          "_rev": 21030455,
+          "_rev": "21030455",
           "_id": "19588663/21030455"
         }
       ],
@@ -64,13 +86,15 @@ If the complete result can be transferred to the client in one go, the client do
 
 <a name="1HttpCursorResultsCursor"></a>
 
-### Using a Cursor
+### Using a Cursor 
 
 If the result set contains more documents than should be transferred in a single roundtrip (i.e. as set via the <tt>batchSize</tt> attribute), the server will return the first few documents and create a temporary cursor. The cursor identifier will also be returned to the client. The server will put the cursor identifier in the <tt>id</tt> attribute of the response object. Furthermore, the <tt>hasMore</tt> attribute of the response object will be set to <tt>true</tt>. This is an indication for the client that there are additional results to fetch from the server.
 
 
 
 Create and extract first batch:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
     { "query" : "FOR u IN users LIMIT 5 RETURN u", "count" : true, "batchSize" : 2 }
@@ -85,12 +109,12 @@ Create and extract first batch:
       "result": [
         {
           "n": 0,
-          "_rev": 25880119,
+          "_rev": "25880119",
           "_id": "23914039/25880119"
         },
         {
           "n": 1,
-          "_rev": 25880119,
+          "_rev": "25880119",
           "_id": "23914039/25880119"
         }
       ],
@@ -100,6 +124,8 @@ Create and extract first batch:
 
 
 Extract next batch, still have more:
+
+
 
     > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
@@ -113,12 +139,12 @@ Extract next batch, still have more:
       "result": [
         {
           "n": 2,
-          "_rev": 25880119,
+          "_rev": "25880119",
           "_id": "23914039/25880119"
         },
         {
           "n": 3,
-          "_rev": 25880119,
+          "_rev": "25880119",
           "_id": "23914039/25880119"
         }
       ],
@@ -128,6 +154,8 @@ Extract next batch, still have more:
 
 
 Extract next batch, done:
+
+
 
     > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
@@ -140,7 +168,7 @@ Extract next batch, done:
       "result": [
         {
           "n": 4,
-          "_rev": 25880119,
+          "_rev": "25880119",
           "_id": "23914039/25880119"
         }
       ],
@@ -150,6 +178,8 @@ Extract next batch, done:
 
 
 Do not do this:
+
+
 
     > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
@@ -166,9 +196,11 @@ Do not do this:
 
 <a name="1HttpCursorHttp"></a>
 
-## Accessing Cursors via HTTP
+## Accessing Cursors via HTTP 
 
 <a name="1HttpCursorPost"></a>
+
+
   POST /_api/cursor  creates a cursor  
 
   POST /_api/cursor  
@@ -177,54 +209,82 @@ The query details include the query string plus optional query options and bind 
 
 The following attributes can be used inside the JSON object:
 
-<ul><li><tt>query</tt>: contains the query string to be executed (mandatory)</li></ul>
+
+<ul><li><tt>query</tt>: contains the query string to be executed (mandatory)</li>
+</ul>
 
 
-<ul><li><tt>count</tt>: boolean flag that indicates whether the number of documents found should be returned as "count" attribute in the result set (optional). Calculating the "count" attribute might have a performance penalty for some queries so this option is turned off by default.</li></ul>
+
+<ul><li><tt>count</tt>: boolean flag that indicates whether the number of documents found should be returned as "count" attribute in the result set (optional). Calculating the "count" attribute might have a performance penalty for some queries so this option is turned off by default.</li>
+</ul>
 
 
-<ul><li><tt>batchSize</tt>: maximum number of result documents to be transferred from the server to the client in one roundtrip (optional). If this attribute is not set, a server-controlled default value will be used.</li></ul>
+
+<ul><li><tt>batchSize</tt>: maximum number of result documents to be transferred from the server to the client in one roundtrip (optional). If this attribute is not set, a server-controlled default value will be used.</li>
+</ul>
 
 
-<ul><li><tt>bindVars</tt>: key/value list of bind parameters (optional).</li></ul>
+
+<ul><li><tt>bindVars</tt>: key/value list of bind parameters (optional).</li>
+</ul>
 
 
 If the result set can be created by the server, the server will respond with <tt>HTTP 201</tt>. The body of the response will contain a JSON object with the result set.
 
 The JSON object has the following properties:
 
-<ul><li><tt>error</tt>: boolean flag to indicate that an error occurred (<tt>false</tt> in this case)</li></ul>
+
+<ul><li><tt>error</tt>: boolean flag to indicate that an error occurred (<tt>false</tt> in this case)</li>
+</ul>
 
 
-<ul><li><tt>code</tt>: the HTTP status code</li></ul>
+
+<ul><li><tt>code</tt>: the HTTP status code</li>
+</ul>
 
 
-<ul><li><tt>result</tt>: an array of result documents (might be empty if query has no results)</li></ul>
+
+<ul><li><tt>result</tt>: an array of result documents (might be empty if query has no results)</li>
+</ul>
 
 
-<ul><li><tt>hasMore</tt>: a boolean indicator whether there are more results available on the server</li></ul>
+
+<ul><li><tt>hasMore</tt>: a boolean indicator whether there are more results available on the server</li>
+</ul>
 
 
-<ul><li><tt>count</tt>: the total number of result documents available (only available if the query was executed with the <tt>count</tt> attribute set.</li></ul>
+
+<ul><li><tt>count</tt>: the total number of result documents available (only available if the query was executed with the <tt>count</tt> attribute set.</li>
+</ul>
 
 
-<ul><li><tt>id</tt>: id of temporary cursor created on the server (optional, see above)</li></ul>
+
+<ul><li><tt>id</tt>: id of temporary cursor created on the server (optional, see above)</li>
+</ul>
 
 
 If the JSON representation is malformed or the query specification is missing from the request, the server will respond with <tt>HTTP 400</tt>.
 
 The body of the response will contain a JSON object with additional error details. The object has the following attributes:
 
-<ul><li><tt>error</tt>: boolean flag to indicate that an error occurred (<tt>true</tt> in this case)</li></ul>
+
+<ul><li><tt>error</tt>: boolean flag to indicate that an error occurred (<tt>true</tt> in this case)</li>
+</ul>
 
 
-<ul><li><tt>code</tt>: the HTTP status code</li></ul>
+
+<ul><li><tt>code</tt>: the HTTP status code</li>
+</ul>
 
 
-<ul><li><tt>errorNum</tt>: the server error number</li></ul>
+
+<ul><li><tt>errorNum</tt>: the server error number</li>
+</ul>
 
 
-<ul><li><tt>errorMessage</tt>: a descriptive error message</li></ul>
+
+<ul><li><tt>errorMessage</tt>: a descriptive error message</li>
+</ul>
 
 
 If the query specification is complete, the server will process the query. If an error occurs during query processing, the server will respond with <tt>HTTP 400</tt>. Again, the body of the response will contain details about the error.
@@ -234,6 +294,8 @@ A list of query errors can be found <a href="ArangoErrors">Error codes and meani
 
 
 Executes a query and extract the result in a single go:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
     { "query" : "FOR u IN users LIMIT 2 RETURN u", "count" : true, "batchSize" : 2 }
@@ -247,12 +309,12 @@ Executes a query and extract the result in a single go:
       "result": [
         {
           "n": 0,
-          "_rev": 21030455,
+          "_rev": "21030455",
           "_id": "19588663/21030455"
         },
         {
           "n": 1,
-          "_rev": 21030455,
+          "_rev": "21030455",
           "_id": "19588663/21030455"
         }
       ],
@@ -262,6 +324,8 @@ Executes a query and extract the result in a single go:
 
 
 Bad queries:
+
+
 
     > curl -X POST --dump - http://localhost:8529/_api/cursor
     
@@ -274,6 +338,8 @@ Bad queries:
       "error": true,
       "errorMessage": "query specification invalid"
     }
+
+
 
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
@@ -290,9 +356,9 @@ Bad queries:
     }
  
 
-
-
 <a name="1HttpCursorPostQuery"></a>
+
+
   POST /_api/query  parses a query  
 
   POST /_api/query  
@@ -308,6 +374,8 @@ The server will respond with <tt>HTTP 400</tt> in case of a malformed request, o
 
 
 Valid query:
+
+
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/query
     { "query" : "FOR u IN users FILTER u.name == @name LIMIT 2 RETURN u.n" }
@@ -326,6 +394,8 @@ Valid query:
 
 Invalid query:
 
+
+
     > curl --data @- -X POST --dump - http://localhost:8529/_api/query
     { "query" : "FOR u IN users FILTER u.name = @name LIMIT 2 RETURN u.n" }
     
@@ -340,16 +410,21 @@ Invalid query:
     }
  
 
-
-
 <a name="1HttpCursorPut"></a>
+
+
   PUT /_api/cursor  reads next batch from a cursor  
 
   PUT /_api/cursor/  cursor-identifier    
 
 If the cursor is still alive, returns an object with the following attributes.
 
-<ul><li><tt>id</tt>: the   cursor-identifier  </li><li><tt>result</tt>: a list of documents for the current batch</li><li><tt>hasMore</tt>: <tt>false</tt> if this was the last batch</li><li><tt>count</tt>: if present the total number of elements</li></ul>
+
+<ul><li><tt>id</tt>: the  cursor-identifier  </li>
+<li><tt>result</tt>: a list of documents for the current batch</li>
+<li><tt>hasMore</tt>: <tt>false</tt> if this was the last batch</li>
+<li><tt>count</tt>: if present the total number of elements</li>
+</ul>
 
 
 Note that even if <tt>hasMore</tt> returns <tt>true</tt>, the next call might still return no documents. If, however, <tt>hasMore</tt> is <tt>false</tt>, then the cursor is exhausted. Once the <tt>hasMore</tt> attribute has a value of <tt>false</tt>, the client can stop.
@@ -359,6 +434,8 @@ The server will respond with <tt>HTTP 200</tt> in case of success. If the cursor
 
 
 Valid request for next batch:
+
+
 
     > curl -X PUT --dump - http://localhost:8529/_api/cursor/26011191
     
@@ -372,12 +449,12 @@ Valid request for next batch:
       "result": [
         {
           "n": 2,
-          "_rev": 25880119,
+          "_rev": "25880119",
           "_id": "23914039/25880119"
         },
         {
           "n": 3,
-          "_rev": 25880119,
+          "_rev": "25880119",
           "_id": "23914039/25880119"
         }
       ],
@@ -387,6 +464,8 @@ Valid request for next batch:
 
 
 Missing identifier
+
+
 
     > curl -X PUT --dump - http://localhost:8529/_api/cursor
     
@@ -403,6 +482,8 @@ Missing identifier
 
 Unknown identifier
 
+
+
     > curl -X PUT --dump - http://localhost:8529/_api/cursor/123456
     
     HTTP/1.1 400 Bad Request
@@ -416,9 +497,9 @@ Unknown identifier
     }
  
 
-
-
 <a name="1HttpCursorDelete"></a>
+
+
   DELETE /_api/cursor  deletes a cursor  
 
   DELETE /_api/cursor/  cursor-identifier    
@@ -435,6 +516,8 @@ Note: the server will also destroy abandoned cursors automatically after a certa
 
 
 
+
+
     > curl -X DELETE --dump - http://localhost:8529/_api/cursor/8679702
     
     HTTP/1.1 202 Accepted
@@ -445,8 +528,6 @@ Note: the server will also destroy abandoned cursors automatically after a certa
       "id": "8679702",
       "error": false
     }
- 
-
  
 
 

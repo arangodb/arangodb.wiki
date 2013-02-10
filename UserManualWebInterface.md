@@ -1,16 +1,28 @@
 # ArangoDB's Web-Interface
 
- <ul><li><a href="UserManualWebInterface">ArangoDB's Web-Interface</a><ul><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceCollections">Collections Tab </a></li><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceQuery">Query Tab </a></li><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceShell">Shell Tab </a></li><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceLogs">Logs Tab </a></li><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceStatistics">Statistics Tab </a> </li></ul>
-</li></ul>
+ 
 
 
-  
+<ul><li><a href="UserManualWebInterface">ArangoDB's Web-Interface</a>
+<ul><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceCollections">Collections Tab </a></li>
+<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceQuery">Query Tab </a></li>
+<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceShell">Shell Tab </a></li>
+<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceLogs">Logs Tab </a></li>
+<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceStatistics">Statistics Tab </a> </li>
+</ul>
+</li>
+</ul>
+
+
+ 
 
 <a name="1UserManualWebInterfaceAccess"></a>
 
 ## Accessing the Web-Interface 
 
-The web interfaced can be access as     http://localhost:8529
+The web interfaced can be access as 
+
+    http://localhost:8529
 
 
 assuming you are using the standard port and no user routings. If you have any application installed, the home page might point to that application instead. In this case use

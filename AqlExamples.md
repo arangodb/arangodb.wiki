@@ -1,18 +1,29 @@
-# ArangoDB Query Language (AQL) Examples
+# AQL Examples
 
-This page contains some examples for how to write queries in AQL. For better understandability, the query results are also included.
+ 
+
+
+<ul><li><a href="AqlExamples">AQL Examples</a> </li>
+</ul>
+
+
+ 
 
 <a name="1AqlExamplesSimple"></a>
 
-## Simple queries
+## Simple queries 
 
-    /* a query that returns a string value. the result string is contained in a list because the result of every valid query is a list */ 
+This page contains some examples for how to write queries in AQL. For better understandability, the query results are also included.
+
+A query that returns a string value. the result string is contained in a list because the result of every valid query is a list: 
+
     RETURN "this will be returned"
     
     ["this will be returned"]
-    
-    
-    /* a query that creates the cross products of two lists, and runs a projection on it */
+
+
+A query that creates the cross products of two lists, and runs a projection on it: 
+
     FOR year in [ 2011, 2012, 2013 ]
       FOR quarter IN [ 1, 2, 3, 4 ]
         RETURN { "y" : "year", "q" : quarter, "nice" : CONCAT(TO_STRING(quarter), "/", TO_STRING(year)) }
@@ -33,21 +44,23 @@ This page contains some examples for how to write queries in AQL. For better und
 
 <a name="1AqlExamplesCollection"></a>
 
-## Collection-based queries
+## Collection-based queries 
 
-    /* return 5 documents from a users collection, unaltered */
+Return 5 documents from a users collection, unaltered: 
+
     FOR u IN users 
       LIMIT 0, 5
       RETURN u
     
-    [ { "_id" : "9259836/10505020", "_rev" : 10505020, "active" : true, "id" : 100, "age" : 37, "name" : "John", "gender" : "m" }, 
-      { "_id" : "9259836/11553596", "_rev" : 11553596, "active" : true, "id" : 107, "age" : 30, "gender" : "m", "name" : "Anthony" }, 
-      { "_id" : "9259836/11094844", "_rev" : 11094844, "active" : true, "id" : 101, "age" : 36, "name" : "Fred", "gender" : "m" }, 
-      { "_id" : "9259836/11619132", "_rev" : 11619132, "active" : true, "id" : 108, "age" : 29, "name" : "Jim", "gender" : "m" }, 
-      { "_id" : "9259836/11160380", "_rev" : 11160380, "active" : false, "id" : 102, "age" : 35, "name" : "Jacob", "gender" : "m" } ]
-    
-    
-    /* return a projection from a users collection */
+    [ { "_id" : "9259836/10505020", "_rev" : "10505020", "active" : true, "id" : 100, "age" : 37, "name" : "John", "gender" : "m" }, 
+      { "_id" : "9259836/11553596", "_rev" : "11553596", "active" : true, "id" : 107, "age" : 30, "gender" : "m", "name" : "Anthony" }, 
+      { "_id" : "9259836/11094844", "_rev" : "11094844", "active" : true, "id" : 101, "age" : 36, "name" : "Fred", "gender" : "m" }, 
+      { "_id" : "9259836/11619132", "_rev" : "11619132", "active" : true, "id" : 108, "age" : 29, "name" : "Jim", "gender" : "m" }, 
+      { "_id" : "9259836/11160380", "_rev" : "11160380", "active" : false, "id" : 102, "age" : 35, "name" : "Jacob", "gender" : "m" } ]
+
+
+Return a projection from a users collection: 
+
     FOR u IN users 
       LIMIT 0, 5
       RETURN { "user" : { "isActive": u.active ? "yes" : "no", "name" : u.name } }
@@ -57,9 +70,10 @@ This page contains some examples for how to write queries in AQL. For better und
       { "user" : { "isActive" : "yes", "name" : "Fred" } }, 
       { "user" : { "isActive" : "yes", "name" : "Jim" } }, 
       { "user" : { "isActive" : "no", "name" : "Jacob" } } ]
-    
-    
-    /* return a filtered projection from a users collection */
+
+
+Return a filtered projection from a users collection: 
+
     FOR u IN users 
       FILTER u.active == true && u.age >= 30
       SORT u.age DESC
@@ -81,9 +95,10 @@ This page contains some examples for how to write queries in AQL. For better und
 
 <a name="1AqlExamplesJoins"></a>
 
-## Joins
+## Joins 
 
-    /* getting the names of friends (also users) for users. this is achieved by "joining" a relations table */
+Getting the names of friends (also users) for users. this is achieved by "joining" a relations table: 
+
     FOR u IN users
       FILTER u.active == true 
       LET friends = (FOR f IN userRelations 
@@ -110,9 +125,10 @@ This page contains some examples for how to write queries in AQL. For better und
       { "user" : "Isabella", "friends" : ["Madison", "Diego"] }, 
       { "user" : "Mary", "friends" : ["Isabella", "Diego", "Michael"] }, 
       { "user" : "Mariah", "friends" : ["Madison", "Ethan", "Eva"] } ]
-    
-    
-    /* getting users favorite song names from a joined "songs" collection */
+
+
+Getting users favorite song names from a joined "songs" collection: 
+
     FOR u IN users 
       LET likes = (
         FOR s IN songs
@@ -131,14 +147,14 @@ This page contains some examples for how to write queries in AQL. For better und
       { "user" : "Abigail", "likes" : ["Tina Turner - Typical male", "Liquido - Narcotic"] }, 
       { "user" : "Jim", "likes" : ["Berlin - Take my breath away", "Ashford & Simpson - Solid", "Fine Young Cannibals - She drives me cracy", "Cut'N'Move - Give it up", "Cyndi Lauper - Time after time"] }, 
       { "user" : "Jacob", "likes" : ["Kylie Minogue - The Loco-motion", "Eruption - Runaway"] } ]
-    
 
 
 <a name="1AqlExamplesGrouping"></a>
 
-## Grouping
+## Grouping 
 
-    /* group users by age */
+Group users by age: 
+
     FOR u IN users 
       FILTER u.active == true
       COLLECT age = u.age INTO group
@@ -154,9 +170,10 @@ This page contains some examples for how to write queries in AQL. For better und
       { "age" : 30, "users" : ["Isabella", "Anthony"] }, 
       { "age" : 29, "users" : ["Mary", "Jim"] }, 
       { "age" : 28, "users" : ["Mariah", "Diego"] } ]
-    
-    
-    /* group users by agegroup and gender */
+
+
+Group users by agegroup and gender: 
+
     FOR u IN users 
       FILTER u.active == true
       COLLECT ageGroup = FLOOR(u.age/5) * 5, gender = u.gender INTO group
@@ -169,9 +186,10 @@ This page contains some examples for how to write queries in AQL. For better und
       { "ageGroup" : 30, "gender" : "m", "numUsers" : 4 }, 
       { "ageGroup" : 25, "gender" : "f", "numUsers" : 2 }, 
       { "ageGroup" : 25, "gender" : "m", "numUsers" : 2 } ]
-    
-    
-    /* get the 3 agegroups with most users */
+
+
+Get the 3 agegroups with most users: 
+
     FOR u IN users 
       FILTER u.active == true
       COLLECT ageGroup = FLOOR(u.age/5) * 5 INTO group
@@ -182,7 +200,6 @@ This page contains some examples for how to write queries in AQL. For better und
     
     [ { "ageGroup" : 30, "numUsers" : 8, "users" : ["Alexander", "Isabella", "Michael", "Abigail", "Anthony", "Daniel", "Madison", "Chloe"] }, 
       { "ageGroup" : 25, "numUsers" : 4, "users" : ["Mariah", "Mary", "Jim", "Diego"] }, 
-      { "ageGroup" : 35, "numUsers" : 4, "users" : ["Emma", "Sophia", "Fred", "John"] } ]
- 
+      { "ageGroup" : 35, "numUsers" : 4, "users" : ["Emma", "Sophia", "Fred", "John"] } ]__~3__ 
 
 

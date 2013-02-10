@@ -1,27 +1,42 @@
 # Module "actions"
 
-The action module provides the infrastructure for defining HTTP actions.
-
-<hr>
-
- <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsBasics">Basics</a> <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsDefineHttp">actions.defineHttp</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultError">actions.resultError</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsGetErrorMessage">actions.getErrorMessage</a> </li></ol>
-</li><li><a href="JSModuleActions#wiki-1JSModuleActionsHTTP">Standard HTTP Result Generators</a> <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsResultOk">actions.resultOK</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultBad">actions.resultBad</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultNotFound">actions.resultNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultUnsupported">actions.resultUnsupported</a> </li></ol>
-</li><li><a href="JSModuleActions#wiki-1JSModuleActionsArangoDB">ArangoDB Result Generators</a> <ol><li><a href="JSModuleActions#wiki-1JSModuleActionsCollectionNotFound">actions.collectionNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsIndexNotFound">actions.indexNotFound</a> </li><li><a href="JSModuleActions#wiki-1JSModuleActionsResultException">actions.resultException</a> </li></ol>
-</li></ol>
 
 
- <hr>
+
+<ul><li><a href="JSModuleActions#wiki-1JSModuleActionsBasics">Basics </a>
+<ul><li><a href="JSModuleActions#wiki-1JSModuleActionsDefineHttp">actions.defineHttp</a></li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsResultError">actions.resultError</a></li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsGetErrorMessage">actions.getErrorMessage</a></li>
+</ul>
+</li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsHTTP">Standard HTTP Result Generators </a>
+<ul><li><a href="JSModuleActions#wiki-1JSModuleActionsResultOk">actions.resultOK</a></li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsResultBad">actions.resultBad</a></li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsResultNotFound">actions.resultNotFound</a></li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsResultUnsupported">actions.resultUnsupported</a></li>
+</ul>
+</li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsArangoDB">ArangoDB Result Generators </a>
+<ul><li><a href="JSModuleActions#wiki-1JSModuleActionsCollectionNotFound">actions.collectionNotFound</a></li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsIndexNotFound">actions.indexNotFound</a></li>
+<li><a href="JSModuleActions#wiki-1JSModuleActionsResultException">actions.resultException</a> </li>
+</ul>
+</li>
+</ul>
 
 
+ The action module provides the infrastructure for defining HTTP actions.
 
 <a name="1JSModuleActionsBasics"></a>
 
-## Basics
+## Basics 
 
 <a name="1JSModuleActionsDefineHttp"></a>
+
+
   actions.defineHttp(  options  )  
 
-Defines a new action. The   options   are as follows:
+Defines a new action. The  options   are as follows:
 
   options.url  
 
@@ -39,113 +54,103 @@ It is possible to specify a list of contexts, in case an actions belongs to more
 
 Note that the url for "user" actions is automatically prefixed with <tt>_action</tt>. This applies to all specified contexts. For example, if the context contains "admin" and "user" and the url is <tt>hallo</tt>, then the action is accessible under <tt>/_action/hallo</tt> - even for the admin context.
 
-  options.callback  (  request  ,   response  )
+  options.callback  (  request  ,  response  )
 
 The request argument contains a description of the request. A request parameter <tt>foo</tt> is accessible as <tt>request.parametrs.foo</tt>. A request header <tt>bar</tt> is accessible as <tt>request.headers.bar</tt>. Assume that the action is defined for the url <tt>/foo/bar</tt> and the request url is <tt>/foo/bar/hugo/egon</tt>. Then the suffix parts <tt>[ "hugon", "egon" ]</tt> are availible in <tt>request.suffix</tt>.
 
-The callback must define fill the   response  .
-
-<ul><li><tt>  response  .responseCode</tt>: the response code</li><li><tt>  response  .contentType</tt>: the content type of the response</li><li><tt>  response  .body</tt>: the body of the response</li></ul>
+The callback must define fill the  response  .
 
 
-You can use the functions   ResultOk   and   ResultError   to easily generate a response.
+<ul><li><tt>  response  .responseCode</tt>: the response code</li>
+<li><tt>  response  .contentType</tt>: the content type of the response</li>
+<li><tt>  response  .body</tt>: the body of the response</li>
+</ul>
+
+
+You can use the functions  ResultOk   and  ResultError   to easily generate a response.
 
   options.parameters  
 
-Normally the parameters are passed to the callback as strings. You can use the   options  , to force a converstion of the parameter to
-
-<ul><li><tt>"collection"</tt> </li><li><tt>"collection-identifier"</tt> </li><li><tt>"collection-name"</tt> </li><li><tt>"number"</tt> </li><li><tt>"string"</tt> </li></ul>
+Normally the parameters are passed to the callback as strings. You can use the  options  , to force a converstion of the parameter to
 
 
- <hr>
-
+<ul><li><tt>"collection"</tt> </li>
+<li><tt>"collection-identifier"</tt> </li>
+<li><tt>"collection-name"</tt> </li>
+<li><tt>"number"</tt> </li>
+<li><tt>"string"</tt> </li>
+</ul>
 
 
 <a name="1JSModuleActionsResultError"></a>
-  actions.resultError(  req  ,   res  ,   code  ,   errorNum  ,   errorMessage  ,   headers  ,   keyvals  )  
-
-The function generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message   errorMessage  , <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing   code  , <tt>errorNum</tt> containing   errorNum  , and <tt>errorMessage</tt> containing the error message   errorMessage  .   keyvals   are mixed into the result. 
-
- <hr>
 
 
+  actions.resultError(  req  ,  res  ,  code  ,  errorNum  ,   errorMessage  ,  headers  ,  keyvals  )  
+
+The function generates an error response. The response body is an array with an attribute <tt>errorMessage</tt> containing the error message   errorMessage  , <tt>error</tt> containing <tt>true</tt>, <tt>code</tt> containing   code  , <tt>errorNum</tt> containing  errorNum  , and <tt>errorMessage</tt> containing the error message  errorMessage  .  keyvals   are mixed into the result. 
 
 <a name="1JSModuleActionsGetErrorMessage"></a>
+
+
   actions.getErrorMessage(  code  )  
 
 Returns the error message for an error code. 
 
- <hr>
-
-
-
 <a name="1JSModuleActionsHTTP"></a>
 
-## Standard HTTP Result Generators
+## Standard HTTP Result Generators 
 
 <a name="1JSModuleActionsResultOk"></a>
-  actions.resultOk(  req  ,   res  ,   code  ,   result  ,   headers    )}
-
-The function defines a response.   code   is the status code to return.   result   is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value   code   to the   result  . 
-
- <hr>
 
 
+  actions.resultOk(  req  ,  res  ,  code  ,  result  ,  headers    )}
+
+The function defines a response.  code   is the status code to return.  result   is the result object, which will be returned as JSON object in the body. <tt>headers</tt> is an array of headers to returned. The function adds the attribute <tt>error</tt> with value <tt>false</tt> and <tt>code</tt> with value  code   to the  result  . 
 
 <a name="1JSModuleActionsResultBad"></a>
-  actions.resultBad(  req  ,   res  ,   error-code  ,   msg  ,   headers  )  
+
+
+  actions.resultBad(  req  ,  res  ,  error-code  ,  msg  ,  headers  )  
 
 The function generates an error response. 
-
- <hr>
-
-
 
 <a name="1JSModuleActionsResultNotFound"></a>
-  actions.resultNotFound(  req  ,   res  ,   code  ,   msg  ,   headers  )  
+
+
+  actions.resultNotFound(  req  ,  res  ,  code  ,  msg  ,  headers  )  
 
 The function generates an error response. 
-
- <hr>
-
-
 
 <a name="1JSModuleActionsResultUnsupported"></a>
-  actions.resultUnsupported(  req  ,   res  ,   headers  )  
+
+
+  actions.resultUnsupported(  req  ,  res  ,  headers  )  
 
 The function generates an error response. 
-
- <hr>
-
-
 
 <a name="1JSModuleActionsArangoDB"></a>
 
-## ArangoDB Result Generators
+## ArangoDB Result Generators 
 
 <a name="1JSModuleActionsCollectionNotFound"></a>
-  actions.collectionNotFound(  req  ,   res  ,   collection  ,   headers  )  
+
+
+  actions.collectionNotFound(  req  ,  res  ,  collection  ,  headers  )  
 
 The function generates an error response. 
-
- <hr>
-
-
 
 <a name="1JSModuleActionsIndexNotFound"></a>
-  actions.collectionNotFound(  req  ,   res  ,   collection  ,   index  ,   headers  )  
+
+
+  actions.collectionNotFound(  req  ,  res  ,  collection  ,  index  ,  headers  )  
 
 The function generates an error response. 
-
- <hr>
-
-
 
 <a name="1JSModuleActionsResultException"></a>
-  actions.resultException(  req  ,   res  ,   err  ,   headers  )  
+
+
+  actions.resultException(  req  ,  res  ,  err  ,  headers  )  
 
 The function generates an error response. 
-
- 
 
 

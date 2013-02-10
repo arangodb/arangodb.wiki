@@ -1,12 +1,23 @@
 # HTTP Interface for Administration and Monitoring
 
-This is an introduction to ArangoDB's Http interface for administration and monitoring of the server.
-
-<ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a> <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a> </li><li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a> </li><li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a> </li><li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li></ul>
-</li></ul>
 
 
-  <a name="1HttpSystemLog"></a>
+
+<ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a>
+<ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li>
+</ul>
+</li>
+</ul>
+
+
+ This is an introduction to ArangoDB's Http interface for administration and monitoring of the server.
+
+<a name="1HttpSystemLog"></a>
+
+
   GET /_admin/log  reads the log information  
 
   GET /_admin/log  
@@ -15,35 +26,51 @@ Returns all fatal, error, warning or info log messages.
 
 The returned object contains the attributes:
 
-<ul><li><tt>lid</tt>: a list of log-entry identifiers. Each log message is uniquely identified by its <tt>lid</tt> and the identifiers are in ascending order.</li></ul>
+
+<ul><li><tt>lid</tt>: a list of log-entry identifiers. Each log message is uniquely identified by its <tt>lid</tt> and the identifiers are in ascending order.</li>
+</ul>
 
 
-<ul><li><tt>level</tt>: a list of the log-level of the log-entry.</li></ul>
+
+<ul><li><tt>level</tt>: a list of the log-level of the log-entry.</li>
+</ul>
 
 
-<ul><li><tt>timestamp</tt>: a list of the timestamp as seconds since 1970-01-01 of the log-entry.</li></ul>
+
+<ul><li><tt>timestamp</tt>: a list of the timestamp as seconds since 1970-01-01 of the log-entry.</li>
+</ul>
 
 
-<ul><li><tt>text</tt>: a list of the text of the log-entry.</li></ul>
+
+<ul><li><tt>text</tt>: a list of the text of the log-entry.</li>
+</ul>
 
 
-<ul><li><tt>totalAmount</tt>: the total amount of log entries before pagination.</li></ul>
+
+<ul><li><tt>totalAmount</tt>: the total amount of log entries before pagination.</li>
+</ul>
 
 
   GET /_admin/log?upto=  log-level    
 
-Returns all log entries upto   log-level  . Note that   log-level   must be:
+Returns all log entries upto  log-level  . Note that  log-level   must be:
 
-<ul><li><tt>fatal</tt> / <tt>0</tt></li><li><tt>error</tt> / <tt>1</tt></li><li><tt>warning</tt> / <tt>2</tt></li><li><tt>info</tt> / <tt>3</tt></li><li><tt>debug</tt> / <tt>4</tt></li></ul>
+
+<ul><li><tt>fatal</tt> / <tt>0</tt></li>
+<li><tt>error</tt> / <tt>1</tt></li>
+<li><tt>warning</tt> / <tt>2</tt></li>
+<li><tt>info</tt> / <tt>3</tt></li>
+<li><tt>debug</tt> / <tt>4</tt></li>
+</ul>
 
 
   GET /_admin/log?level=  log-level    
 
-Returns all log entries of   log-level  . Note that <tt>level=</tt> and <tt>upto=</tt> are mutably exclusive.
+Returns all log entries of  log-level  . Note that <tt>level=</tt> and <tt>upto=</tt> are mutably exclusive.
 
   GET /_admin/log?size=  size  &offset=  offset    
 
-Paginates the result. Skip the first   offset   entries and limit the number of returned log-entries to   size  .
+Paginates the result. Skip the first  offset   entries and limit the number of returned log-entries to  size  .
 
   GET /_admin/log?start=  lid    
 
@@ -51,91 +78,129 @@ Returns all log entries such that their log-entry identifier is greater or equal
 
   GET /_admin/log?sort=  direction    
 
-Sort the log-entries either ascending if   direction   is <tt>asc</tt>, or descending if it is <tt>desc</tt> according to their <tt>lid</tt>. Note that the <tt>lid</tt> imposes a chronological order.
+Sort the log-entries either ascending if  direction   is <tt>asc</tt>, or descending if it is <tt>desc</tt> according to their <tt>lid</tt>. Note that the <tt>lid</tt> imposes a chronological order.
 
   GET /_admin/log?search=  text    
 
-Only return the log-entries containing the   text   string. 
-
-
+Only return the log-entries containing the  text   string. 
 
 <a name="1HttpSystemStatus"></a>
+
+
   GET /_admin/status  reads the system status  
 
   GET /_admin/status  
 
 The call returns an object with the following attributes:
 
-<ul><li><tt>system.userTime</tt>: Amount of time that this process has been scheduled in user mode, measured in clock ticks divided by sysconf(_SC_CLK_TCK) aka seconds.</li></ul>
+
+<ul><li><tt>system.userTime</tt>: Amount of time that this process has been scheduled in user mode, measured in clock ticks divided by sysconf(_SC_CLK_TCK) aka seconds.</li>
+</ul>
 
 
-<ul><li><tt>system.systemTime</tt>: mount of time that this process has been scheduled in kernel mode, measured in clock ticks divided by sysconf(_SC_CLK_TCK) aka seconds.</li></ul>
+
+<ul><li><tt>system.systemTime</tt>: mount of time that this process has been scheduled in kernel mode, measured in clock ticks divided by sysconf(_SC_CLK_TCK) aka seconds.</li>
+</ul>
 
 
-<ul><li><tt>system.numberOfThreads</tt>: Number of threads in this process.</li></ul>
+
+<ul><li><tt>system.numberOfThreads</tt>: Number of threads in this process.</li>
+</ul>
 
 
-<ul><li><tt>system.residentSize</tt>: Resident Set Size: number of pages the process has in real memory. This is just the pages which count toward text, data, or stack space. This does not include pages which have not been demand-loaded in, or which are swapped out.</li></ul>
+
+<ul><li><tt>system.residentSize</tt>: Resident Set Size: number of pages the process has in real memory. This is just the pages which count toward text, data, or stack space. This does not include pages which have not been demand-loaded in, or which are swapped out.</li>
+</ul>
 
 
-<ul><li><tt>system.virtualSize</tt>: Virtual memory size in bytes.</li></ul>
+
+<ul><li><tt>system.virtualSize</tt>: Virtual memory size in bytes.</li>
+</ul>
 
 
-<ul><li><tt>system.minorPageFaults</tt>: The number of minor faults the process has made which have not required loading a memory page from disk.</li></ul>
+
+<ul><li><tt>system.minorPageFaults</tt>: The number of minor faults the process has made which have not required loading a memory page from disk.</li>
+</ul>
 
 
-<ul><li><tt>system.majorPageFaults</tt>: The number of major faults the process has made which have required loading a memory page from disk. </li></ul>
 
-
+<ul><li><tt>system.majorPageFaults</tt>: The number of major faults the process has made which have required loading a memory page from disk. </li>
+</ul>
 
 
 <a name="1HttpSystemConnectionStatistics"></a>
+
+
   GET /_admin/connection-statistics  reads the connection statistics  
 
   GET /_admin/connection-statistics?granularity=  granularity  &figures=  figures  &length=  length    
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
-<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li></ul>
+
+<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li>
+</ul>
 
 
-<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>httpConnections</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>httpConnections</tt>.</li></ul>
+
+<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>httpConnections</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>httpConnections</tt>.</li>
+</ul>
 
 
-<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li></ul>
+
+<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li>
+</ul>
 
 
 The returned statistics objects contains information of the request figures.
 
-<ul><li><tt>resolution</tt>: the resolution in seconds aka granularity. The length of the time intervals.</li></ul>
+
+<ul><li><tt>resolution</tt>: the resolution in seconds aka granularity. The length of the time intervals.</li>
+</ul>
 
 
-<ul><li><tt>start</tt>: a list of time stamps in seconds since 1970-01-01. Each entry marks the start of an interval for which the figures were computed. The length of the interval is given by <tt>resolution</tt>.</li></ul>
+
+<ul><li><tt>start</tt>: a list of time stamps in seconds since 1970-01-01. Each entry marks the start of an interval for which the figures were computed. The length of the interval is given by <tt>resolution</tt>.</li>
+</ul>
 
 
-<ul><li><tt>length</tt>: the number of returned intervals.</li></ul>
+
+<ul><li><tt>length</tt>: the number of returned intervals.</li>
+</ul>
 
 
-<ul><li><tt>totalLength</tt>: the number of available intervals.</li></ul>
+
+<ul><li><tt>totalLength</tt>: the number of available intervals.</li>
+</ul>
 
 
-<ul><li><tt>totalTime</tt>: the distribution of the total time.</li></ul>
+
+<ul><li><tt>totalTime</tt>: the distribution of the total time.</li>
+</ul>
 
 
-<ul><li><tt>queueTime</tt>: the distribution of the queue time.</li></ul>
+
+<ul><li><tt>queueTime</tt>: the distribution of the queue time.</li>
+</ul>
 
 
-<ul><li><tt>httpConnections</tt>: the number of opened http connections during the interval.</li></ul>
+
+<ul><li><tt>httpConnections</tt>: the number of opened http connections during the interval.</li>
+</ul>
 
 
-<ul><li><tt>httpDuration</tt>: the distribution of the duration of the closed http connections during the interval.</li></ul>
+
+<ul><li><tt>httpDuration</tt>: the distribution of the duration of the closed http connections during the interval.</li>
+</ul>
 
 
-If   length   is <tt>current</tt> the figures for the current interval are returned.
+If  length   is <tt>current</tt> the figures for the current interval are returned.
 
 
 
 A time-series:
+
+
 
     > curl -dump http://localhost:8529/_admin/connection-statistics?granularity=minutes&length=all
     
@@ -160,6 +225,8 @@ A time-series:
 
 The current figures:
 
+
+
     > curl -dump http://localhost:8529/_admin/connection-statistics?granularity=minutes&length=current
     
     {
@@ -179,75 +246,111 @@ The current figures:
     }
 
 
-
-
 <a name="1HttpSystemRequestStatistics"></a>
+
+
   GET /_admin/request-statistics  reads the request statistics  
 
   GET /_admin/request-statistics?granularity=  granularity  &figures=  figures  &length=  length    
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
-<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li></ul>
+
+<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li>
+</ul>
 
 
-<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>totalTime</tt>, <tt>queueTime</tt>, <tt>requestTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>totalTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>.</li></ul>
+
+<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>totalTime</tt>, <tt>queueTime</tt>, <tt>requestTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>totalTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>.</li>
+</ul>
 
 
-<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li></ul>
+
+<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li>
+</ul>
 
 
 The returned statistics objects contains information of the request figures.
 
-<ul><li><tt>resolution</tt>: the resolution in seconds aka granularity. The length of the time intervals.</li></ul>
+
+<ul><li><tt>resolution</tt>: the resolution in seconds aka granularity. The length of the time intervals.</li>
+</ul>
 
 
-<ul><li><tt>start</tt>: a list of time stamps in seconds since 1970-01-01. Each entry marks the start of an interval for which the figures were computed. The length of the interval is given by <tt>resolution</tt>.</li></ul>
+
+<ul><li><tt>start</tt>: a list of time stamps in seconds since 1970-01-01. Each entry marks the start of an interval for which the figures were computed. The length of the interval is given by <tt>resolution</tt>.</li>
+</ul>
 
 
-<ul><li><tt>length</tt>: the number of returned intervals.</li></ul>
+
+<ul><li><tt>length</tt>: the number of returned intervals.</li>
+</ul>
 
 
-<ul><li><tt>totalLength</tt>: the number of available intervals.</li></ul>
+
+<ul><li><tt>totalLength</tt>: the number of available intervals.</li>
+</ul>
 
 
-<ul><li><tt>totalTime</tt>: the distribution of the total time.</li></ul>
+
+<ul><li><tt>totalTime</tt>: the distribution of the total time.</li>
+</ul>
 
 
-<ul><li><tt>queueTime</tt>: the distribution of the queue time.</li></ul>
+
+<ul><li><tt>queueTime</tt>: the distribution of the queue time.</li>
+</ul>
 
 
-<ul><li><tt>requestTime</tt>: the distribution of the request time.</li></ul>
+
+<ul><li><tt>requestTime</tt>: the distribution of the request time.</li>
+</ul>
 
 
-<ul><li><tt>bytesSent</tt>: the distribution of the number of bytes sent.</li></ul>
+
+<ul><li><tt>bytesSent</tt>: the distribution of the number of bytes sent.</li>
+</ul>
 
 
-<ul><li><tt>bytesReceived</tt>: the distribution of the number of bytes received.</li></ul>
+
+<ul><li><tt>bytesReceived</tt>: the distribution of the number of bytes received.</li>
+</ul>
 
 
 A distribution contains the following fields:
 
-<ul><li><tt>count</tt>: a list describing the number of requests per time interval. This corresponds to the field <tt>start</tt>.</li></ul>
+
+<ul><li><tt>count</tt>: a list describing the number of requests per time interval. This corresponds to the field <tt>start</tt>.</li>
+</ul>
 
 
-<ul><li><tt>mean</tt>: a list describing the mean of the values per time interval. This corresponds to the field <tt>start</tt>.</li></ul>
+
+<ul><li><tt>mean</tt>: a list describing the mean of the values per time interval. This corresponds to the field <tt>start</tt>.</li>
+</ul>
 
 
-<ul><li><tt>max</tt>: a list describing the maximum of the values per time interval. This corresponds to the field <tt>start</tt>.</li></ul>
+
+<ul><li><tt>max</tt>: a list describing the maximum of the values per time interval. This corresponds to the field <tt>start</tt>.</li>
+</ul>
 
 
-<ul><li><tt>cuts</tt>: a list [N1, N2, ... Nx] of numbers defining the intervals for the figure. The first interval is [0 .. N1), the last interval is [Nx .. INF).</li></ul>
+
+<ul><li><tt>cuts</tt>: a list [N1, N2, ... Nx] of numbers defining the intervals for the figure. The first interval is [0 .. N1), the last interval is [Nx .. INF).</li>
+</ul>
 
 
-<ul><li><tt>distribution</tt>: a list describing the distribution of the values per time interval. This corresponds to the field <tt>start</tt>. Each entry of the list is again a list. This list describes the number of requests per cut and corresponds to the fieldcuts}.</li></ul>
+
+<ul><li><tt>distribution</tt>: a list describing the distribution of the values per time interval. This corresponds to the field <tt>start</tt>. Each entry of the list is again a list. This list describes the number of requests per cut and corresponds to the fieldcuts}.</li>
+</ul>
 
 
-If   length   is <tt>current</tt> the figures for the current interval are returned.
+If  length   is <tt>current</tt> the figures for the current interval are returned.
 
 
 
 A time-series:
+
+
 
     > curl -dump http://localhost:8529/_admin/request-statistics?granularity=minutes&figures=all&length=all
     
@@ -303,6 +406,8 @@ A time-series:
 
 The current figures:
 
+
+
     > curl -dump http://localhost:8529/_admin/request-statistics?granularity=minutes&figures=all&length=current
     
     HTTP/1.1 200 OK
@@ -351,7 +456,5 @@ The current figures:
       }
     }
 
-
- 
 
 
