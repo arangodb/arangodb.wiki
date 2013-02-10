@@ -54,8 +54,7 @@ For more in-depth information
 
 
 <ul><li>read more on the <a href="http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives">design goals</a> of ArangoDB</li>
-<li><a href="http://vimeo.com/36411892">watch the video</a></li>
-<li>Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li>
+<li><a href="http://vimeo.com/36411892">watch the video</a> : Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li>
 <li>or give it a <a href="http://www.arangodb.org/try">try</a>.</li>
 </ul>
 
