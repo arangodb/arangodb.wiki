@@ -26,11 +26,11 @@ The implementation follows the CommonJS specification <a href="http://wiki.commo
 <a name="1JSModuleConsoleDebug"></a>
 
 
-  console.debug(  format  ,  argument1  , ...)  
+ <tt>console.debug(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to  format   and logs the result as debug message.
+Formats the arguments according to <tt>format</tt> and logs the result as debug message.
 
-String substitution patterns, which can be used in  format  .
+String substitution patterns, which can be used in <tt>format</tt>.
 
 
 <ul><li><tt>%s</tt> string</li>
@@ -43,35 +43,35 @@ String substitution patterns, which can be used in  format  .
 <a name="1JSModuleConsoleError"></a>
 
 
-  console.error(  format  ,  argument1  , ...)  
+ <tt>console.error(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to  format   and logs the result as error message. 
+Formats the arguments according to <tt>format</tt> and logs the result as error message. 
 
 <a name="1JSModuleConsoleInfo"></a>
 
 
-  console.info(  format  ,  argument1  , ...)  
+ <tt>console.info(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to  format   and logs the result as info message. 
+Formats the arguments according to <tt>format</tt> and logs the result as info message. 
 
 <a name="1JSModuleConsoleLog"></a>
 
 
-  console.log(  format  ,  argument1  , ...)  
+ <tt>console.log(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to  format   and logs the result as log message. 
+Formats the arguments according to <tt>format</tt> and logs the result as log message. 
 
 <a name="1JSModuleConsoleWarn"></a>
 
 
-  console.warn(  format  ,  argument1  , ...)  
+ <tt>console.warn(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to  format   and logs the result as warn message. 
+Formats the arguments according to <tt>format</tt> and logs the result as warn message. 
 
 <a name="1JSModuleConsoleGetline"></a>
 
 
-  console.getline()  
+ <tt>console.getline()</tt>
 
 Reads in a line from the console. 
 

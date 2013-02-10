@@ -41,19 +41,19 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 </ul>
 
 
-  Index  : Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. 
+ <tt>Index</tt>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. 
 
-  Index Handle  : An index handle uniquely identifies an index in the database. It is a string and consists of a collection name and an index identifier separated by <tt>/</tt>. 
+ <tt>Index Handle</tt>: An index handle uniquely identifies an index in the database. It is a string and consists of a collection name and an index identifier separated by <tt>/</tt>. 
 
-  Geo Index  : A geo index is used to find places on the surface of the earth fast. 
+ <tt>Geo Index</tt>: A geo index is used to find places on the surface of the earth fast. 
 
-  Hash Index  : A hash index is used to find documents based on examples. 
+ <tt>Hash Index</tt>: A hash index is used to find documents based on examples. 
 
-  Edges Index  : An edges index is automatically created for edge collections. It contains connections between vertex documents and is invoked when the connecting edges of a vertex are queried. There is no way to explicitly create or delete edge indexes. 
+ <tt>Edges Index</tt>: An edges index is automatically created for edge collections. It contains connections between vertex documents and is invoked when the connecting edges of a vertex are queried. There is no way to explicitly create or delete edge indexes. 
 
-  Skiplist Index  : A skiplist is used to find ranges of documents. 
+ <tt>Skiplist Index</tt>: A skiplist is used to find ranges of documents. 
 
-  Fulltext Index  : A fulltext index can be used to find words, or prefixes of words inside documents. A fulltext index can be set on one attribute only, and will index all words contained in documents that have a textual value in this attribute. Only words with a (specifyable) minimum length are indexed. Word tokenisation is done using the word boundary analysis provided by libicu, which is taking into account the selected language provided at server start. Words are indexed in their lower-cased form. The index supports complete match queries (full words) and prefix queries. 
+ <tt>Fulltext Index</tt>: A fulltext index can be used to find words, or prefixes of words inside documents. A fulltext index can be set on one attribute only, and will index all words contained in documents that have a textual value in this attribute. Only words with a (specifyable) minimum length are indexed. Word tokenisation is done using the word boundary analysis provided by libicu, which is taking into account the selected language provided at server start. Words are indexed in their lower-cased form. The index supports complete match queries (full words) and prefix queries. 
 
 <a name="1HandlingIndexesResource"></a>
 
@@ -61,14 +61,14 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 
 All indexs in ArangoDB have an index handle. This handle uniquely defines an index and is managed by ArangoDB. The interface allows you to access the indexs of a collection as:
 
-db.  collection  .index(  index-handle  )
+db. <tt>collection</tt>.index( <tt>index-handle</tt>)
 
-For example: Assume that the index handle, which is stored in the <tt>_id</tt> attribute of the index, is <tt>demo/362549736</tt> and the index lives in a collection named  demo  , then that index can be accessed as: 
+For example: Assume that the index handle, which is stored in the <tt>_id</tt> attribute of the index, is <tt>demo/362549736</tt> and the index lives in a collection named <tt>demo</tt>, then that index can be accessed as: 
 
     db.demo.index("demo/362549736")
 
 
-Because the index handle is unique within the database, you can leave out the   collection   and use the shortcut: 
+Because the index handle is unique within the database, you can leave out the  <tt>collection</tt> and use the shortcut: 
 
     db._index("demo/362549736")
 
@@ -84,9 +84,9 @@ Because the index handle is unique within the database, you can leave out the   
 <a name="1HandlingIndexesRead"></a>
 
 
-    collection  .index(  index-handle  )  
+ <tt> <tt>collection</tt>.index( <tt>index-handle</tt>) </tt>
 
-Returns the index with  index-handle   or null if no such index exists.
+Returns the index with <tt>index-handle</tt> or null if no such index exists.
 
 
 
@@ -99,7 +99,7 @@ arango&gt; db.example.index("93013/0");
 <a name="1HandlingIndexesReadAll"></a>
 
 
-  getIndexes()  
+ <tt>getIndexes()</tt>
 
 Returns a list of all indexes defined for the collection.
 
@@ -137,11 +137,11 @@ Returns a list of all indexes defined for the collection.
 <a name="1HandlingIndexesDelete"></a>
 
 
-    collection  .dropIndex(  index  )  
+ <tt> <tt>collection</tt>.dropIndex( <tt>index</tt>) </tt>
 
 Drops the index. If the index does not exist, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
-    collection  .dropIndex(  index-handle  )  
+ <tt> <tt>collection</tt>.dropIndex( <tt>index-handle</tt>) </tt>
 
 Same as above. Instead of an index an index handle can be given.
 
@@ -173,9 +173,9 @@ Same as above. Instead of an index an index handle can be given.
 <a name="1HandlingIndexesDbRead"></a>
 
 
-  db._index(  index-handle  )  
+ <tt>db._index(<tt>index-handle</tt>) </tt>
 
-Returns the index with  index-handle   or null if no such index exists.
+Returns the index with <tt>index-handle</tt> or null if no such index exists.
 
 
 
@@ -190,13 +190,13 @@ Returns the index with  index-handle   or null if no such index exists.
 <a name="1HandlingIndexesDbDelete"></a>
 
 
-  db._dropIndex(  index  )  
+ <tt>db._dropIndex(<tt>index</tt>) </tt>
 
-Drops the  index  . If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
+Drops the <tt>index</tt>. If the index does not exists, then <tt>false</tt> is returned. If the index existed and was dropped, then <tt>true</tt> is returned. Note that you cannot drop the primary index.
 
-  db._dropIndex(  index-handle  )  
+ <tt>db._dropIndex(<tt>index-handle</tt>) </tt>
 
-Drops the index with  index-handle  .
+Drops the index with <tt>index-handle</tt>.
 
 
 

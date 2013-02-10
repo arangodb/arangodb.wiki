@@ -17,11 +17,11 @@
 <a name="1IndexHashHttpEnsureHash"></a>
 
 
-  POST /_api/index  creates a hash index  
+ <tt>POST /_api/index</tt> - creates a hash index
 
-  POST /_api/index?collection=  collection-name    
+ <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
 
-Creates a hash index for the collection  collection-name  , if it does not already exist. The call expects an object containing the index details.
+Creates a hash index for the collection <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"hash"</tt>.</li>
@@ -40,7 +40,7 @@ Creates a hash index for the collection  collection-name  , if it does not alrea
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
+If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 If the collection already contains documents and you try to create a unique hash index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
 
@@ -97,9 +97,9 @@ Creating a hash index:
 <a name="1IndexHashHttpByExample"></a>
 
 
-  PUT /_api/simple/by-example  executes simple query "by-example"  
+ <tt>PUT /_api/simple/by-example</tt> - executes simple query "by-example"
 
-  PUT /_api/simple/by-example  
+ <tt>PUT /_api/simple/by-example</tt>
 
 This will find all documents matching a given example.
 
@@ -199,9 +199,9 @@ Matching an attribute within a sub-document:
 <a name="1IndexHashHttpFirstExample"></a>
 
 
-  PUT /_api/simple/first-example  executes simple query "first-example"  
+ <tt>PUT /_api/simple/first-example</tt> - executes simple query "first-example"
 
-  PUT /_api/simple/first-example  
+ <tt>PUT /_api/simple/first-example</tt>
 
 This will return the first document matching a given example.
 

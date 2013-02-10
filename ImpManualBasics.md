@@ -80,7 +80,7 @@ The command line to execute the import then is:
     arangoimp \-\-file "data.csv" \-\-type csv \-\-collection "users"
 
 
-Note that the quote and separator characters can be adjusted via the   --quote   and  --separator   arguments when invoking <em>arangoimp</em>. It is also possible to change the end-of-line character from the default value of <tt>\\\n</tt> to another value using the  --eol   argument.
+Note that the quote and separator characters can be adjusted via the  <tt>--quote </tt> and <tt>--separator </tt> arguments when invoking <em>arangoimp</em>. It is also possible to change the end-of-line character from the default value of <tt>\\\n</tt> to another value using the <tt>--eol </tt> argument.
 
 <a name="1ImpManualBasicsTsv"></a>
 
@@ -90,7 +90,7 @@ You may also import tab-separated values (TSV) from a file. This format is very 
 
 As with CSV, the first line in the TSV file must contain the attribute names, and all lines must have an identical number of values.
 
-If a different separator character or string should be used, it can be specified with the  --separator   argument. The end-of-line character can be adjusted using the  --eol   argument.
+If a different separator character or string should be used, it can be specified with the <tt>--separator </tt> argument. The end-of-line character can be adjusted using the <tt>--eol </tt> argument.
 
 An example command line to execute the TSV import is: 
 

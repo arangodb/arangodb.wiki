@@ -3,9 +3,9 @@
 <a name="graph"></a>
 
 
-  POST /_api/graph  create graph  
+ <tt>POST /_api/graph</tt> - create graph
 
-  POST /_api/graph  
+ <tt>POST /_api/graph</tt>
 
 Creates a new graph.
 
@@ -46,9 +46,9 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
 <a name="graph"></a>
 
 
-  GET /_api/graph  get graph properties  
+ <tt>GET /_api/graph</tt> - get graph properties
 
-  GET /_api/graph/  graph-name    
+ <tt>GET /_api/graph/<tt>graph-name</tt> </tt>
 
 Returns an object with an attribute <tt>graph</tt> containing a list of all graph properties. 
 
@@ -77,9 +77,9 @@ get graph by name
 <a name="graph"></a>
 
 
-  DELETE /_api/graph  delete graph  
+ <tt>DELETE /_api/graph</tt> - delete graph
 
-  DELETE /_api/graph/  graph-name    
+ <tt>DELETE /_api/graph/<tt>graph-name</tt> </tt>
 
 Deletes graph, edges and vertices
 
@@ -102,9 +102,9 @@ Deletes graph, edges and vertices
 <a name="vertex"></a>
 
 
-  POST /_api/graph/  graph-name  /vertex  create vertex  
+ <tt>POST /_api/graph/<tt>graph-name</tt>/vertex </tt> - create vertex
 
-  POST /_api/graph/  graph-name  /vertex  
+ <tt>POST /_api/graph/<tt>graph-name</tt>/vertex </tt>
 
 Creates a vertex in a graph.
 
@@ -144,9 +144,9 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
 <a name="vertex"></a>
 
 
-  GET /_api/graph/  graph-name  /vertex  get vertex  
+ <tt>GET /_api/graph/<tt>graph-name</tt>/vertex </tt> - get vertex
 
-  GET /_api/graph/  graph-name  /vertex/  vertex-name    
+ <tt>GET /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
 
 Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
 
@@ -177,9 +177,9 @@ get vertex properties by name
 <a name="vertex"></a>
 
 
-  PUT /_api/graph/  graph-name  /vertex  update vertex  
+ <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex </tt> - update vertex
 
-  PUT /_api/graph/  graph-name  /vertex/  vertex-name    
+ <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
 
 Replaces the vertex properties.
 
@@ -212,9 +212,9 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
 <a name="vertex"></a>
 
 
-  DELETE /_api/graph/  graph-name  /vertex  delete vertex  
+ <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex </tt> - delete vertex
 
-  DELETE /_api/graph/  graph-name  /vertex/  vertex-name    
+ <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
 
 Deletes vertex and all in and out edges of the vertex
 
@@ -237,9 +237,9 @@ Deletes vertex and all in and out edges of the vertex
 <a name="edge"></a>
 
 
-  POST /_api/graph/  graph-name  /edge  create edge  
+ <tt>POST /_api/graph/<tt>graph-name</tt>/edge </tt> - create edge
 
-  POST /_api/graph/  graph-name  /edge  
+ <tt>POST /_api/graph/<tt>graph-name</tt>/edge </tt>
 
 Creates an edge in a graph.
 
@@ -284,9 +284,9 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
 <a name="edge"></a>
 
 
-  GET /_api/graph/  graph-name  /edge  get edge  
+ <tt>GET /_api/graph/<tt>graph-name</tt>/edge </tt> - get edge
 
-  GET /_api/graph/  graph-name  /edge/  edge-name    
+ <tt>GET /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
 
 Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
 
@@ -317,9 +317,9 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
 <a name="edge"></a>
 
 
-  PUT /_api/graph/  graph-name  /edge  update edge  
+ <tt>PUT /_api/graph/<tt>graph-name</tt>/edge </tt> - update edge
 
-  PUT /_api/graph/  graph-name  /edge/  edge-name    
+ <tt>PUT /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
 
 Replaces the optional edge properties.
 
@@ -355,9 +355,9 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
 <a name="edge"></a>
 
 
-  DELETE /_api/graph/  graph-name  /edge  delete edge  
+ <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge </tt> - delete edge
 
-  DELETE /_api/graph/  graph-name  /edge/  edge-name    
+ <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
 
 Deletes an edge of the graph
 
@@ -383,9 +383,9 @@ Deletes an edge of the graph
 <a name="vertices"></a>
 
 
-  POST /_api/graph/  graph-name  /vertices/  vertice-name    get vertices  
+ <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/ <tt>vertice-name</tt> </tt> - get vertices
 
-  POST /_api/graph/  graph-name  /vertices/  vertice-name    
+ <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/ <tt>vertice-name</tt> </tt>
 
 Returns a cursor.
 
@@ -475,9 +475,9 @@ Select all vertices
 <a name="edges"></a>
 
 
-  POST /_api/graph/  graph-name  /edges/  vertex-name    get edges  
+ <tt>POST /_api/graph/<tt>graph-name</tt>/edges/ <tt>vertex-name</tt> </tt> - get edges
 
-  POST /_api/graph/  graph-name  /edges/  vertex-name    
+ <tt>POST /_api/graph/<tt>graph-name</tt>/edges/ <tt>vertex-name</tt> </tt>
 
 Returns a cursor.
 

@@ -35,9 +35,9 @@ Currently, you can only secure the access to ArangoDB in an all-or-nothing fashi
 
 ### Command-Line Options for the Authentication and Authorisation 
 
-  --server.disable-authentication  value    
+ <tt>--server.disable-authentication <tt>value</tt> </tt>
 
-Setting  value   to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+Setting <tt>value</tt> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
 The default value is <tt>false</tt>. 
 

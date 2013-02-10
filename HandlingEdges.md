@@ -25,11 +25,11 @@
 
 This is an introduction to ArangoDB's interface for edges and how handle edges from the JavaScript shell <tt>arangosh</tt>. For other languages see the corresponding language API.
 
-  Edge  : Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_key</tt>, <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge.
+ <tt>Edge</tt>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_key</tt>, <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge.
 
 The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved. 
 
-  Edge Collection  : Edge collections are special collection that store edge documents. Edge documents are connection documents that reference other documents. The type of a collection must be specified when a collection is created and cannot be changed afterwards. 
+ <tt>Edge Collection</tt>: Edge collections are special collection that store edge documents. Edge documents are connection documents that reference other documents. The type of a collection must be specified when a collection is created and cannot be changed afterwards. 
 
 <a name="1HandlingEdgesShell"></a>
 
@@ -38,13 +38,13 @@ The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved.
 <a name="1HandlingEdgesCreate"></a>
 
 
-    edge-collection  .save(  from  ,  to  ,  document  )  
+ <tt> <tt>edge-collection</tt>.save( <tt>from</tt>, <tt>to</tt>, <tt>document</tt>) </tt>
 
-Saves a new edge and returns the document-handle.  from   and  to   must be documents or document references.
+Saves a new edge and returns the document-handle. <tt>from</tt> and <tt>to</tt> must be documents or document references.
 
-    edge-collection  .save(  from  ,  to  ,  document  ,  waitForSync  )  
+ <tt> <tt>edge-collection</tt>.save( <tt>from</tt>, <tt>to</tt>, <tt>document</tt>, <tt>waitForSync</tt>) </tt>
 
-The optional  waitForSync   parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  waitForSync   parameter can be used to force synchronisation of just specific operations. To use this, set the  waitForSync   parameter to <tt>true</tt>. If the  waitForSync   parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  waitForSync   parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 
 
@@ -63,13 +63,13 @@ The optional  waitForSync   parameter can be used to force synchronisation of th
 <a name="1HandlingEdgesEdges"></a>
 
 
-    edge-collection  .edges(  vertex  )  
+ <tt> <tt>edge-collection</tt>.edges( <tt>vertex</tt>) </tt>
 
-The  edges   operator finds all edges starting from (outbound) or ending in (inbound)  vertex  .
+The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <tt>vertex</tt>.
 
-    edge-collection  .edges(  vertices  )  
+ <tt> <tt>edge-collection</tt>.edges( <tt>vertices</tt>) </tt>
 
-The  edges   operator finds all edges starting from (outbound) or ending in (inbound) a document from  vertices  , which must a list of documents or document handles.
+The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <tt>vertices</tt>, which must a list of documents or document handles.
 
 
 
@@ -90,13 +90,13 @@ The  edges   operator finds all edges starting from (outbound) or ending in (inb
 <a name="1HandlingEdgesInEdges"></a>
 
 
-    edge-collection  .inEdges(  vertex  )  
+ <tt> <tt>edge-collection</tt>.inEdges( <tt>vertex</tt>) </tt>
 
-The  edges   operator finds all edges ending in (inbound)  vertex  .
+The <tt>edges</tt> operator finds all edges ending in (inbound) <tt>vertex</tt>.
 
-    edge-collection  .inEdges(  vertices  )  
+ <tt> <tt>edge-collection</tt>.inEdges( <tt>vertices</tt>) </tt>
 
-The  edges   operator finds all edges ending in (inbound) a document from   vertices  , which must a list of documents or document handles.
+The <tt>edges</tt> operator finds all edges ending in (inbound) a document from  <tt>vertices</tt>, which must a list of documents or document handles.
 
 
 
@@ -120,13 +120,13 @@ The  edges   operator finds all edges ending in (inbound) a document from   vert
 <a name="1HandlingEdgesOutEdges"></a>
 
 
-    edge-collection  .outEdges(  vertex  )  
+ <tt> <tt>edge-collection</tt>.outEdges( <tt>vertex</tt>) </tt>
 
-The  edges   operator finds all edges starting from (outbound)   vertices  .
+The <tt>edges</tt> operator finds all edges starting from (outbound)  <tt>vertices</tt>.
 
-    edge-collection  .outEdges(  vertices  )  
+ <tt> <tt>edge-collection</tt>.outEdges( <tt>vertices</tt>) </tt>
 
-The  edges   operator finds all edges starting from (outbound) a document from  vertices  , which must a list of documents or document handles.
+The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <tt>vertices</tt>, which must a list of documents or document handles.
 
 
 

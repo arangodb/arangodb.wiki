@@ -201,9 +201,9 @@ Do not do this:
 <a name="1HttpCursorPost"></a>
 
 
-  POST /_api/cursor  creates a cursor  
+ <tt>POST /_api/cursor</tt> - creates a cursor
 
-  POST /_api/cursor  
+ <tt>POST /_api/cursor</tt>
 
 The query details include the query string plus optional query options and bind parameters. These values need to be passed in a JSON representation in the body of the POST request.
 
@@ -359,9 +359,9 @@ Bad queries:
 <a name="1HttpCursorPostQuery"></a>
 
 
-  POST /_api/query  parses a query  
+ <tt>POST /_api/query</tt> - parses a query
 
-  POST /_api/query  
+ <tt>POST /_api/query</tt>
 
 To validate a query string without executing it, the query string can be passed to the server via an HTTP POST request.
 
@@ -413,14 +413,14 @@ Invalid query:
 <a name="1HttpCursorPut"></a>
 
 
-  PUT /_api/cursor  reads next batch from a cursor  
+ <tt>PUT /_api/cursor</tt> - reads next batch from a cursor
 
-  PUT /_api/cursor/  cursor-identifier    
+ <tt>PUT /_api/cursor/<tt>cursor-identifier</tt> </tt>
 
 If the cursor is still alive, returns an object with the following attributes.
 
 
-<ul><li><tt>id</tt>: the  cursor-identifier  </li>
+<ul><li><tt>id</tt>: the <tt>cursor-identifier</tt></li>
 <li><tt>result</tt>: a list of documents for the current batch</li>
 <li><tt>hasMore</tt>: <tt>false</tt> if this was the last batch</li>
 <li><tt>count</tt>: if present the total number of elements</li>
@@ -500,9 +500,9 @@ Unknown identifier
 <a name="1HttpCursorDelete"></a>
 
 
-  DELETE /_api/cursor  deletes a cursor  
+ <tt>DELETE /_api/cursor</tt> - deletes a cursor
 
-  DELETE /_api/cursor/  cursor-identifier    
+ <tt>DELETE /_api/cursor/<tt>cursor-identifier</tt> </tt>
 
 Deletes the cursor and frees the resources associated with it.
 

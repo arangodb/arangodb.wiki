@@ -18,9 +18,9 @@
 <a name="1HttpSystemLog"></a>
 
 
-  GET /_admin/log  reads the log information  
+ <tt>GET /_admin/log</tt> - reads the log information
 
-  GET /_admin/log  
+ <tt>GET /_admin/log</tt>
 
 Returns all fatal, error, warning or info log messages.
 
@@ -51,9 +51,9 @@ The returned object contains the attributes:
 </ul>
 
 
-  GET /_admin/log?upto=  log-level    
+ <tt>GET /_admin/log?upto=<tt>log-level</tt> </tt>
 
-Returns all log entries upto  log-level  . Note that  log-level   must be:
+Returns all log entries upto <tt>log-level</tt>. Note that <tt>log-level</tt> must be:
 
 
 <ul><li><tt>fatal</tt> / <tt>0</tt></li>
@@ -64,32 +64,32 @@ Returns all log entries upto  log-level  . Note that  log-level   must be:
 </ul>
 
 
-  GET /_admin/log?level=  log-level    
+ <tt>GET /_admin/log?level=<tt>log-level</tt> </tt>
 
-Returns all log entries of  log-level  . Note that <tt>level=</tt> and <tt>upto=</tt> are mutably exclusive.
+Returns all log entries of <tt>log-level</tt>. Note that <tt>level=</tt> and <tt>upto=</tt> are mutably exclusive.
 
-  GET /_admin/log?size=  size  &offset=  offset    
+ <tt>GET /_admin/log?size=<tt>size</tt>&offset= <tt>offset</tt> </tt>
 
-Paginates the result. Skip the first  offset   entries and limit the number of returned log-entries to  size  .
+Paginates the result. Skip the first <tt>offset</tt> entries and limit the number of returned log-entries to <tt>size</tt>.
 
-  GET /_admin/log?start=  lid    
+ <tt>GET /_admin/log?start=<tt>lid</tt> </tt>
 
 Returns all log entries such that their log-entry identifier is greater or equal to <tt>lid</tt>.
 
-  GET /_admin/log?sort=  direction    
+ <tt>GET /_admin/log?sort=<tt>direction</tt> </tt>
 
-Sort the log-entries either ascending if  direction   is <tt>asc</tt>, or descending if it is <tt>desc</tt> according to their <tt>lid</tt>. Note that the <tt>lid</tt> imposes a chronological order.
+Sort the log-entries either ascending if <tt>direction</tt> is <tt>asc</tt>, or descending if it is <tt>desc</tt> according to their <tt>lid</tt>. Note that the <tt>lid</tt> imposes a chronological order.
 
-  GET /_admin/log?search=  text    
+ <tt>GET /_admin/log?search=<tt>text</tt> </tt>
 
-Only return the log-entries containing the  text   string. 
+Only return the log-entries containing the <tt>text</tt> string. 
 
 <a name="1HttpSystemStatus"></a>
 
 
-  GET /_admin/status  reads the system status  
+ <tt>GET /_admin/status</tt> - reads the system status
 
-  GET /_admin/status  
+ <tt>GET /_admin/status</tt>
 
 The call returns an object with the following attributes:
 
@@ -131,24 +131,24 @@ The call returns an object with the following attributes:
 <a name="1HttpSystemConnectionStatistics"></a>
 
 
-  GET /_admin/connection-statistics  reads the connection statistics  
+ <tt>GET /_admin/connection-statistics</tt> - reads the connection statistics
 
-  GET /_admin/connection-statistics?granularity=  granularity  &figures=  figures  &length=  length    
+ <tt>GET /_admin/connection-statistics?granularity=<tt>granularity</tt>&figures= <tt>figures</tt>&length= <tt>length</tt> </tt>
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
 
-<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li>
+<ul><li> <tt>granularity</tt>: use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li>
 </ul>
 
 
 
-<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>httpConnections</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>httpConnections</tt>.</li>
+<ul><li> <tt>figures</tt>: a list of figures, comma-separated. Possible figures are <tt>httpConnections</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>httpConnections</tt>.</li>
 </ul>
 
 
 
-<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li>
+<ul><li> <tt>length</tt>: If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li>
 </ul>
 
 
@@ -194,7 +194,7 @@ The returned statistics objects contains information of the request figures.
 </ul>
 
 
-If  length   is <tt>current</tt> the figures for the current interval are returned.
+If <tt>length</tt> is <tt>current</tt> the figures for the current interval are returned.
 
 
 
@@ -249,24 +249,24 @@ The current figures:
 <a name="1HttpSystemRequestStatistics"></a>
 
 
-  GET /_admin/request-statistics  reads the request statistics  
+ <tt>GET /_admin/request-statistics</tt> - reads the request statistics
 
-  GET /_admin/request-statistics?granularity=  granularity  &figures=  figures  &length=  length    
+ <tt>GET /_admin/request-statistics?granularity=<tt>granularity</tt>&figures= <tt>figures</tt>&length= <tt>length</tt> </tt>
 
 The call returns statistics about the current and past requests. The following parameter control which information is returned.
 
 
-<ul><li>  granularity  : use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li>
+<ul><li> <tt>granularity</tt>: use <tt>minutes</tt> for a granularity of minutes, <tt>hours</tt> for hours, and <tt>days</tt> for days. The default is <tt>minutes</tt>.</li>
 </ul>
 
 
 
-<ul><li>  figures  : a list of figures, comma-separated. Possible figures are <tt>totalTime</tt>, <tt>queueTime</tt>, <tt>requestTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>totalTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>.</li>
+<ul><li> <tt>figures</tt>: a list of figures, comma-separated. Possible figures are <tt>totalTime</tt>, <tt>queueTime</tt>, <tt>requestTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>. You can use <tt>all</tt> to get all figures. The default is <tt>totalTime</tt>, <tt>bytesSent</tt>, and <tt>bytesReceived</tt>.</li>
 </ul>
 
 
 
-<ul><li>  length  : If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li>
+<ul><li> <tt>length</tt>: If you want a time series, the maximal length of the series as integer. You can use <tt>all</tt> to get all available information. You can use <tt>current</tt> to get the latest interval.</li>
 </ul>
 
 
@@ -344,7 +344,7 @@ A distribution contains the following fields:
 </ul>
 
 
-If  length   is <tt>current</tt> the figures for the current interval are returned.
+If <tt>length</tt> is <tt>current</tt> the figures for the current interval are returned.
 
 
 

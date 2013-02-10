@@ -31,9 +31,9 @@ It is possible to restrict the size of collections. If you add a document and th
 <a name="1IndexCapShellEnsureCapConstraint"></a>
 
 
-    collection  .ensureCapConstraint(  size  )  
+ <tt> <tt>collection</tt>.ensureCapConstraint( <tt>size</tt>) </tt>
 
-Creates a size restriction aka cap for the collection of  size  . If the restriction is in place and the (  size   plus one) document is added to the collection, then the least recently created or updated document is removed.
+Creates a size restriction aka cap for the collection of <tt>size</tt>. If the restriction is in place and the ( <tt>size</tt> plus one) document is added to the collection, then the least recently created or updated document is removed.
 
 Note that at most one cap constraint is allowed per collection.
 

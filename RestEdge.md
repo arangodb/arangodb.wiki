@@ -38,7 +38,7 @@ Example:
 
 ## Documents, Identifiers, Handles 
 
-  Edge  : Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_key</tt>, <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge.
+ <tt>Edge</tt>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_key</tt>, <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge.
 
 The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved. 
 
@@ -66,20 +66,20 @@ For example: Assume that the document handle, which is stored in the <tt>_id</tt
 ## Working with Edges using REST 
 
 <a name="1RestEdgeRead"></a>
-  GET /_api/edge  reads an edge  
+ <tt>GET /_api/edge</tt> - reads an edge
 
-  GET /_api/edge/  document-handle    
+ <tt>GET /_api/edge/<tt>document-handle</tt> </tt>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeCreate"></a>
 
 
-  POST /_api/edge  creates an edge  
+ <tt>POST /_api/edge</tt> - creates an edge
 
-  POST /_api/edge?collection=  collection-name  &from=  from-handle  &to=  to-handle    
+ <tt>POST /_api/edge?collection=<tt>collection-name</tt>&from= <tt>from-handle</tt>&to= <tt>to-handle</tt> </tt>
 
-Creates a new edge in the collection identified by  collection-name  . A JSON representation of the edge document must be passed as the body of the POST request. This JSON object may contain the edge's document key in the <tt>_key</tt> attribute if needed. The document handle of the start point must be passed in  from-handle  . The document handle of the end point must be passed in  to-handle  .
+Creates a new edge in the collection identified by <tt>collection-name</tt>. A JSON representation of the edge document must be passed as the body of the POST request. This JSON object may contain the edge's document key in the <tt>_key</tt> attribute if needed. The document handle of the start point must be passed in <tt>from-handle</tt>. The document handle of the end point must be passed in <tt>to-handle</tt>.
 
 <tt>from-handle</tt> and <tt>to-handle</tt> are immutable once the edge has been created.
 
@@ -125,42 +125,42 @@ Read an edge:
  
 
 <a name="1RestEdgeUpdate"></a>
-  PUT /_api/edge  updates an edge  
+ <tt>PUT /_api/edge</tt> - updates an edge
 
-  PUT /_api/edge/  document-handle    
+ <tt>PUT /_api/edge/<tt>document-handle</tt> </tt>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeDelete"></a>
-  DELETE /_api/edge  deletes an edge  
+ <tt>DELETE /_api/edge</tt> - deletes an edge
 
-  DELETE /_api/edge/  document-handle    
+ <tt>DELETE /_api/edge/<tt>document-handle</tt> </tt>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeHead"></a>
-  GET /_api/edge  reads an edge header  
+ <tt>GET /_api/edge</tt> - reads an edge header
 
-  HEAD /_api/edge/  document-handle    
+ <tt>HEAD /_api/edge/<tt>document-handle</tt> </tt>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeEdges"></a>
 
 
-  GET /_api/edges  reads in- or outbound edges  
+ <tt>GET /_api/edges</tt> - reads in- or outbound edges
 
-  GET /_api/edges/  collection-identifier  ?vertex=  vertex-handle  &direction=any  
+ <tt>GET /_api/edges/<tt>collection-identifier</tt>?vertex= <tt>vertex-handle</tt>&direction=any </tt>
 
-Returns the list of edges starting or ending in the vertex identified by   vertex-handle  .
+Returns the list of edges starting or ending in the vertex identified by  <tt>vertex-handle</tt>.
 
-  GET /_api/edges/  collection-identifier  ?vertex=  vertex-handle  &direction=in  
+ <tt>GET /_api/edges/<tt>collection-identifier</tt>?vertex= <tt>vertex-handle</tt>&direction=in </tt>
 
-Returns the list of edges ending in the vertex identified by   vertex-handle  .
+Returns the list of edges ending in the vertex identified by  <tt>vertex-handle</tt>.
 
-  GET /_api/edges/  collection-identifier  ?vertex=  vertex-handle  &direction=out  
+ <tt>GET /_api/edges/<tt>collection-identifier</tt>?vertex= <tt>vertex-handle</tt>&direction=out </tt>
 
-Returns the list of edges starting in the vertex identified by   vertex-handle  .
+Returns the list of edges starting in the vertex identified by  <tt>vertex-handle</tt>.
 
 
 

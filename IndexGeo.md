@@ -39,21 +39,21 @@ A geo-spatial constraint makes the same assumptions, but documents not fulfillin
 <a name="1IndexGeoShellEnsureGeoIndex"></a>
 
 
-    collection  .ensureGeoIndex(  location  )  
+ <tt> <tt>collection</tt>.ensureGeoIndex( <tt>location</tt>) </tt>
 
-Creates a geo-spatial index on all documents using  location   as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
+Creates a geo-spatial index on all documents using <tt>location</tt> as path to the coordinates. The value of the attribute must be a list with at least two double values. The list must contain the latitude (first value) and the longitude (second value). All documents, which do not have the attribute path or with value that are not suitable, are ignored.
 
 In case that the index was successfully created, the index identifier is returned.
 
-    collection  .ensureGeoIndex(  location  , <tt>true</tt>)  
+ <tt> <tt>collection</tt>.ensureGeoIndex( <tt>location</tt>, <tt>true</tt>) </tt>
 
 As above which the exception, that the order within the list is longitude followed by latitude. This corresponds to the format described in
 
 <a href="http://geojson.org/geojson-spec.html#positions">http://geojson.org/geojson-spec.html#positions</a>
 
-    collection  .ensureGeoIndex(  latitude  ,  longitude  )  
+ <tt> <tt>collection</tt>.ensureGeoIndex( <tt>latitude</tt>, <tt>longitude</tt>) </tt>
 
-Creates a geo-spatial index on all documents using  latitude   and   longitude   as paths the latitude and the longitude. The value of the attribute  latitude   and of the attribute  longitude   must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
+Creates a geo-spatial index on all documents using <tt>latitude</tt> and  <tt>longitude</tt> as paths the latitude and the longitude. The value of the attribute <tt>latitude</tt> and of the attribute <tt>longitude</tt> must a double. All documents, which do not have the attribute paths or which values are not suitable, are ignored.
 
 In case that the index was successfully created, the index identifier is returned.
 
@@ -124,32 +124,32 @@ Create an geo index for a hash array attribute:
 <a name="1IndexGeoShellEnsureGeoConstraint"></a>
 
 
-    collection  .ensureGeoConstraint(  location  ,  ignore-null  )  
+ <tt> <tt>collection</tt>.ensureGeoConstraint( <tt>location</tt>, <tt>ignore-null</tt>) </tt>
 
-    collection  .ensureGeoConstraint(  location  , <tt>true</tt>,  ignore-null  )  
+ <tt> <tt>collection</tt>.ensureGeoConstraint( <tt>location</tt>, <tt>true</tt>, <tt>ignore-null</tt>) </tt>
 
-    collection  .ensureGeoConstraint(  latitude  ,  longitude  ,  ignore-null  )  
+ <tt> <tt>collection</tt>.ensureGeoConstraint( <tt>latitude</tt>, <tt>longitude</tt>, <tt>ignore-null</tt>) </tt>
 
-Works like  ensureGeoIndex   but requires that the documents contain a valid geo definition. If  ignore-null   is true, then documents with a null in  location   or at least one null in  latitude   or   longitude   are ignored. 
+Works like <tt>ensureGeoIndex</tt> but requires that the documents contain a valid geo definition. If <tt>ignore-null</tt> is true, then documents with a null in <tt>location</tt> or at least one null in <tt>latitude</tt> or  <tt>longitude</tt> are ignored. 
 
 <a name="1IndexGeoShellGeo"></a>
 
 
-    collection  .geo(  location  )  
+ <tt> <tt>collection</tt>.geo( <tt>location</tt>) </tt>
 
-The next  near   or  within   operator will use the specific geo-spatial index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
 
-    collection  .geo(  location  , <tt>true</tt>)  
+ <tt> <tt>collection</tt>.geo( <tt>location</tt>, <tt>true</tt>) </tt>
 
-The next  near   or  within   operator will use the specific geo-spatial index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
 
-    collection  .geo(  latitude  ,  longitude  )  
+ <tt> <tt>collection</tt>.geo( <tt>latitude</tt>, <tt>longitude</tt>) </tt>
 
-The next  near   or  within   operator will use the specific geo-spatial index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
 
 
 
-Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the   geo   operator to select, which coordinates to use in a near query.
+Assume you have a location stored as list in the attribute <tt>home</tt> and a destination stored in the attribute <tt>work</tt>. Than you can use the  <tt>geo</tt> operator to select, which coordinates to use in a near query.
 
 
 
@@ -187,29 +187,29 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
 <a name="1IndexGeoShellNear"></a>
 
 
-    collection  .near(  latitude  ,  longitude  )  
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>) </tt>
 
-The default will find at most 100 documents near the coordinate (  latitude  ,  longitude  ). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the   limit   operator.
+The default will find at most 100 documents near the coordinate ( <tt>latitude</tt>, <tt>longitude</tt>). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the  <tt>limit</tt> operator.
 
-In order to use the  near   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  geo   operator to select a particular index.
+In order to use the <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
 
-  near   does not support negative skips. However, you can still use   limit   followed to  skip  .
-
-
-    collection  .near(  latitude  ,  longitude  ).limit(  limit  )  
-
-Limits the result to  limit   documents instead of the default 100.
-
-Unlike with multiple explicit limits,  limit   will raise the implicit default limit imposed by  within  .
+ <tt>near</tt> does not support negative skips. However, you can still use  <tt>limit</tt> followed to <tt>skip</tt>.
 
 
-    collection  .near(  latitude  ,  longitude  ).distance()  
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>).limit( <tt>limit</tt>) </tt>
+
+Limits the result to <tt>limit</tt> documents instead of the default 100.
+
+Unlike with multiple explicit limits, <tt>limit</tt> will raise the implicit default limit imposed by <tt>within</tt>.
+
+
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>).distance() </tt>
 
 This will add an attribute <tt>distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
-    collection  .near(  latitude  ,  longitude  ).distance(  name  )  
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>).distance( <tt>name</tt>) </tt>
 
-This will add an attribute  name   to all documents returned, which contains the distance between the given point and the document in meter.
+This will add an attribute <tt>name</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -222,7 +222,7 @@ To get the nearst two locations:
       { _id : 131840:22348544, _rev : "22348544", name : Name/-10/0, loc : [ -10, 0 ] } ]
 
 
-If you need the distance as well, then you can use the  distance   operator:
+If you need the distance as well, then you can use the <tt>distance</tt> operator:
 
 
 
@@ -234,19 +234,19 @@ If you need the distance as well, then you can use the  distance   operator:
 <a name="1IndexGeoShellWithin"></a>
 
 
-    collection  .within(  latitude  ,  longitude  ,  radius  )  
+ <tt> <tt>collection</tt>.within( <tt>latitude</tt>, <tt>longitude</tt>, <tt>radius</tt>) </tt>
 
-This will find all documents with in a given radius around the coordinate (  latitude  ,  longitude  ). The returned list is sorted by distance.
+This will find all documents with in a given radius around the coordinate ( <tt>latitude</tt>, <tt>longitude</tt>). The returned list is sorted by distance.
 
-In order to use the  within   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  geo   operator to select a particular index.
+In order to use the <tt>within</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
 
-    collection  .within(  latitude  ,  longitude  ,  radius  ).distance()  
+ <tt> <tt>collection</tt>.within( <tt>latitude</tt>, <tt>longitude</tt>, <tt>radius</tt>).distance() </tt>
 
 This will add an attribute <tt>_distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
-    collection  .within(  latitude  ,  longitude  ,  radius  ).distance(  name  )  
+ <tt> <tt>collection</tt>.within( <tt>latitude</tt>, <tt>longitude</tt>, <tt>radius</tt>).distance( <tt>name</tt>) </tt>
 
-This will add an attribute  name   to all documents returned, which contains the distance between the given point and the document in meter.
+This will add an attribute <tt>name</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 

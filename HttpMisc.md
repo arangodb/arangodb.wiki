@@ -17,27 +17,27 @@
 <a name="1HttpMiscVersion"></a>
 
 
-  GET /_admin/version  returns the server version number  
+ <tt>GET /_admin/version</tt> - returns the server version number
 
-  GET /_admin/version  
+ <tt>GET /_admin/version</tt>
 
 Returns an object containing the current server version in the <tt>version</tt> attribute.
 
 <a name="1HttpMiscTime"></a>
 
 
-  GET /_admin/time  returns the system time  
+ <tt>GET /_admin/time</tt> - returns the system time
 
-  GET /_admin/time  
+ <tt>GET /_admin/time</tt>
 
 The call returns an object with the attribute <tt>time</tt>. This contains the current system time as a Unix timestamp with microsecond precision. 
 
 <a name="1HttpMiscEcho"></a>
 
 
-  GET /_admin/echo  returns the current request  
+ <tt>GET /_admin/echo</tt> - returns the current request
 
-  GET /_admin/echo  
+ <tt>GET /_admin/echo</tt>
 
 The call returns an object with the following attributes:
 

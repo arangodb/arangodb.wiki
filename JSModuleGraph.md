@@ -51,7 +51,7 @@
 
 ## First Steps with Graphs 
 
-A Graph consists of vertices and edges. The vertex collection contains the documents forming the vertices. The edge collection contains the documents forming the edges. Together both collections form a graph. Assume that the vertex collection is called <tt>vertices</tt> and the edges collection <tt>edges</tt>, then you can build a graph using the  Graph   constructor.
+A Graph consists of vertices and edges. The vertex collection contains the documents forming the vertices. The edge collection contains the documents forming the edges. Together both collections form a graph. Assume that the vertex collection is called <tt>vertices</tt> and the edges collection <tt>edges</tt>, then you can build a graph using the <tt>Graph</tt> constructor.
 
 
 
@@ -90,11 +90,11 @@ The graph module provides basic functions dealing with graph structures. The exa
 <a name="1JSModuleGraphGraphConstructor"></a>
 
 
-  Graph(  name  ,  vertices  ,  edges  )  
+ <tt>Graph(<tt>name</tt>, <tt>vertices</tt>, <tt>edges</tt>) </tt>
 
-Constructs a new graph object using the collection  vertices   for all vertices and the collection  edges   for all edges. Note that it is possible to construct two graphs with the same vertex set, but different edge sets.
+Constructs a new graph object using the collection <tt>vertices</tt> for all vertices and the collection <tt>edges</tt> for all edges. Note that it is possible to construct two graphs with the same vertex set, but different edge sets.
 
-  Graph(  name  )  
+ <tt>Graph(<tt>name</tt>) </tt>
 
 Returns a known graph.
 
@@ -114,21 +114,21 @@ Returns a known graph.
 <a name="1JSModuleGraphGraphAddEdge"></a>
 
 
-    graph  .addEdge(  out  ,  in  ,  id  )  
+ <tt> <tt>graph</tt>.addEdge( <tt>out</tt>, <tt>in</tt>, <tt>id</tt>) </tt>
 
-Creates a new edge from  out   to  in   and returns the edge object. The identifier  id   must be a unique identifier or null.
+Creates a new edge from <tt>out</tt> to <tt>in</tt> and returns the edge object. The identifier <tt>id</tt> must be a unique identifier or null.
 
-    graph  .addEdge(  out  ,  in  ,  id  ,  label  )  
+ <tt> <tt>graph</tt>.addEdge( <tt>out</tt>, <tt>in</tt>, <tt>id</tt>, <tt>label</tt>) </tt>
 
-Creates a new edge from  out   to  in   with  label   and returns the edge object.
+Creates a new edge from <tt>out</tt> to <tt>in</tt> with <tt>label</tt> and returns the edge object.
 
-    graph  .addEdge(  out  ,  in  ,  id  ,  data  )  
+ <tt> <tt>graph</tt>.addEdge( <tt>out</tt>, <tt>in</tt>, <tt>id</tt>, <tt>data</tt>) </tt>
 
-Creates a new edge and returns the edge object. The edge contains the properties defined in  data  .
+Creates a new edge and returns the edge object. The edge contains the properties defined in <tt>data</tt>.
 
-    graph  .addEdge(  out  ,  in  ,  id  ,  label  ,  data  )  
+ <tt> <tt>graph</tt>.addEdge( <tt>out</tt>, <tt>in</tt>, <tt>id</tt>, <tt>label</tt>, <tt>data</tt>) </tt>
 
-Creates a new edge and returns the edge object. The edge has the label  label   and contains the properties defined in  data  .
+Creates a new edge and returns the edge object. The edge has the label <tt>label</tt> and contains the properties defined in <tt>data</tt>.
 
 
 
@@ -153,13 +153,13 @@ Creates a new edge and returns the edge object. The edge has the label  label   
 <a name="1JSModuleGraphGraphAddVertex"></a>
 
 
-    graph  .addVertex(  id  )  
+ <tt> <tt>graph</tt>.addVertex( <tt>id</tt>) </tt>
 
-Creates a new vertex and returns the vertex object. The identifier   id   must be a unique identifier or null.
+Creates a new vertex and returns the vertex object. The identifier  <tt>id</tt> must be a unique identifier or null.
 
-    graph  .addVertex(  id  ,  data  )  
+ <tt> <tt>graph</tt>.addVertex( <tt>id</tt>, <tt>data</tt>) </tt>
 
-Creates a new vertex and returns the vertex object. The vertex contains the properties defined in  data  .
+Creates a new vertex and returns the vertex object. The vertex contains the properties defined in <tt>data</tt>.
 
 
 
@@ -185,9 +185,9 @@ With given properties:
 <a name="1JSModuleGraphGraphGetEdges"></a>
 
 
-    graph  .getEdges()  
+ <tt> <tt>graph</tt>.getEdges() </tt>
 
-Returns an iterator for all edges of the graph. The iterator supports the methods  hasNext   and  next  .
+Returns an iterator for all edges of the graph. The iterator supports the methods <tt>hasNext</tt> and <tt>next</tt>.
 
 
 
@@ -206,9 +206,9 @@ Returns an iterator for all edges of the graph. The iterator supports the method
 <a name="1JSModuleGraphGraphGetVertex"></a>
 
 
-    graph  .getVertex(  id  )  
+ <tt> <tt>graph</tt>.getVertex( <tt>id</tt>) </tt>
 
-Returns the vertex identified by  id   or <tt>null</tt>.
+Returns the vertex identified by <tt>id</tt> or <tt>null</tt>.
 
 
 
@@ -224,9 +224,9 @@ Returns the vertex identified by  id   or <tt>null</tt>.
 <a name="1JSModuleGraphGraphGetVertices"></a>
 
 
-    graph  .getVertices()  
+ <tt> <tt>graph</tt>.getVertices() </tt>
 
-Returns an iterator for all vertices of the graph. The iterator supports the methods  hasNext   and  next  .
+Returns an iterator for all vertices of the graph. The iterator supports the methods <tt>hasNext</tt> and <tt>next</tt>.
 
 
 
@@ -245,9 +245,9 @@ Returns an iterator for all vertices of the graph. The iterator supports the met
 <a name="1JSModuleGraphGraphRemoveVertex"></a>
 
 
-    graph  .removeVertex(  vertex  )  
+ <tt> <tt>graph</tt>.removeVertex( <tt>vertex</tt>) </tt>
 
-Deletes the  vertex   and all its edges.
+Deletes the <tt>vertex</tt> and all its edges.
 
 
 
@@ -271,9 +271,9 @@ Deletes the  vertex   and all its edges.
 <a name="1JSModuleGraphGraphRemoveEdge"></a>
 
 
-    graph  .removeEdge(  vertex  )  
+ <tt> <tt>graph</tt>.removeEdge( <tt>vertex</tt>) </tt>
 
-Deletes the  edge  . Note that the in and out vertices are left untouched.
+Deletes the <tt>edge</tt>. Note that the in and out vertices are left untouched.
 
 
 
@@ -297,7 +297,7 @@ Deletes the  edge  . Note that the in and out vertices are left untouched.
 <a name="1JSModuleGraphGraphDrop"></a>
 
 
-    graph  .drop()  
+ <tt> <tt>graph</tt>.drop() </tt>
 
 Drops the graph, the vertices, and the edges. Handle with care. 
 
@@ -308,17 +308,17 @@ Drops the graph, the vertices, and the edges. Handle with care.
 <a name="1JSModuleGraphVertexAddInEdge"></a>
 
 
-    vertex  .addInEdge(  peer  ,  id  )  
+ <tt> <tt>vertex</tt>.addInEdge( <tt>peer</tt>, <tt>id</tt>) </tt>
 
-Creates a new edge from  peer   to  vertex   and returns the edge object. The identifier  id   must be a unique identifier or null.
+Creates a new edge from <tt>peer</tt> to <tt>vertex</tt> and returns the edge object. The identifier <tt>id</tt> must be a unique identifier or null.
 
-    vertex  .addInEdge(  peer  ,  id  ,  label  )  
+ <tt> <tt>vertex</tt>.addInEdge( <tt>peer</tt>, <tt>id</tt>, <tt>label</tt>) </tt>
 
-Creates a new edge from  peer   to  vertex   with given label and returns the edge object.
+Creates a new edge from <tt>peer</tt> to <tt>vertex</tt> with given label and returns the edge object.
 
-    vertex  .addInEdge(  peer  ,  id  ,  label  ,  data  )  
+ <tt> <tt>vertex</tt>.addInEdge( <tt>peer</tt>, <tt>id</tt>, <tt>label</tt>, <tt>data</tt>) </tt>
 
-Creates a new edge from  peer   to  vertex   with given label and properties defined in  data  . Returns the edge object.
+Creates a new edge from <tt>peer</tt> to <tt>vertex</tt> with given label and properties defined in <tt>data</tt>. Returns the edge object.
 
 
 
@@ -349,17 +349,17 @@ Creates a new edge from  peer   to  vertex   with given label and properties def
 <a name="1JSModuleGraphVertexAddOutEdge"></a>
 
 
-    vertex  .addOutEdge(  peer  )  
+ <tt> <tt>vertex</tt>.addOutEdge( <tt>peer</tt>) </tt>
 
-Creates a new edge from  vertex   to  peer   and returns the edge object.
+Creates a new edge from <tt>vertex</tt> to <tt>peer</tt> and returns the edge object.
 
-    vertex  .addOutEdge(  peer  ,  label  )  
+ <tt> <tt>vertex</tt>.addOutEdge( <tt>peer</tt>, <tt>label</tt>) </tt>
 
-Creates a new edge from  vertex   to  peer   with given  label   and returns the edge object.
+Creates a new edge from <tt>vertex</tt> to <tt>peer</tt> with given <tt>label</tt> and returns the edge object.
 
-    vertex  .addOutEdge(  peer  ,  label  ,  data  )  
+ <tt> <tt>vertex</tt>.addOutEdge( <tt>peer</tt>, <tt>label</tt>, <tt>data</tt>) </tt>
 
-Creates a new edge from  vertex   to  peer   with given  label   and properties defined in  data  . Returns the edge object.
+Creates a new edge from <tt>vertex</tt> to <tt>peer</tt> with given <tt>label</tt> and properties defined in <tt>data</tt>. Returns the edge object.
 
 
 
@@ -393,9 +393,9 @@ Creates a new edge from  vertex   to  peer   with given  label   and properties 
 <a name="1JSModuleGraphVertexEdges"></a>
 
 
-    vertex  .edges()  
+ <tt> <tt>vertex</tt>.edges() </tt>
 
-Returns a list of in- or outbound edges of the  vertex  .
+Returns a list of in- or outbound edges of the <tt>vertex</tt>.
 
 
 
@@ -420,9 +420,9 @@ Returns a list of in- or outbound edges of the  vertex  .
 <a name="1JSModuleGraphVertexGetId"></a>
 
 
-    vertex  .getId()  
+ <tt> <tt>vertex</tt>.getId() </tt>
 
-Returns the identifier of the  vertex  . If the vertex was deleted, then <tt>undefined</tt> is returned.
+Returns the identifier of the <tt>vertex</tt>. If the vertex was deleted, then <tt>undefined</tt> is returned.
 
 
 
@@ -438,9 +438,9 @@ Returns the identifier of the  vertex  . If the vertex was deleted, then <tt>und
 <a name="1JSModuleGraphVertexGetInEdges"></a>
 
 
-    vertex  .getInEdges(  label  , ...)  
+ <tt> <tt>vertex</tt>.getInEdges( <tt>label</tt>, ...) </tt>
 
-Returns a list of inbound edges of the  vertex   with given label(s).
+Returns a list of inbound edges of the <tt>vertex</tt> with given label(s).
 
 
 
@@ -474,9 +474,9 @@ Returns a list of inbound edges of the  vertex   with given label(s).
 <a name="1JSModuleGraphVertexGetOutEdges"></a>
 
 
-    vertex  .getOutEdges(  label  , ...)  
+ <tt> <tt>vertex</tt>.getOutEdges( <tt>label</tt>, ...) </tt>
 
-Returns a list of outbound edges of the  vertex   with given label(s).
+Returns a list of outbound edges of the <tt>vertex</tt> with given label(s).
 
 
 
@@ -510,16 +510,16 @@ Returns a list of outbound edges of the  vertex   with given label(s).
 <a name="1JSModuleGraphVertexGetEdges"></a>
 
 
-    vertex  .getEdges(  label  , ...)  
+ <tt> <tt>vertex</tt>.getEdges( <tt>label</tt>, ...) </tt>
 
-Returns a list of in- or outbound edges of the  vertex   with given label(s). 
+Returns a list of in- or outbound edges of the <tt>vertex</tt> with given label(s). 
 
 <a name="1JSModuleGraphVertexGetProperty"></a>
 
 
-    vertex  .getProperty(  name  )  
+ <tt> <tt>vertex</tt>.getProperty( <tt>name</tt>) </tt>
 
-Returns the property  name   a  vertex  .
+Returns the property <tt>name</tt> a <tt>vertex</tt>.
 
 
 
@@ -535,9 +535,9 @@ Returns the property  name   a  vertex  .
 <a name="1JSModuleGraphVertexGetPropertyKeys"></a>
 
 
-    vertex  .getPropertyKeys()  
+ <tt> <tt>vertex</tt>.getPropertyKeys() </tt>
 
-Returns all propety names a  vertex  .
+Returns all propety names a <tt>vertex</tt>.
 
 
 
@@ -559,9 +559,9 @@ Returns all propety names a  vertex  .
 <a name="1JSModuleGraphVertexProperties"></a>
 
 
-    vertex  .properties()  
+ <tt> <tt>vertex</tt>.properties() </tt>
 
-Returns all properties and their values of a  vertex  
+Returns all properties and their values of a <tt>vertex</tt>
 
 
 
@@ -577,9 +577,9 @@ Returns all properties and their values of a  vertex
 <a name="1JSModuleGraphVertexSetProperty"></a>
 
 
-    vertex  .setProperty(  name  ,  value  )  
+ <tt> <tt>vertex</tt>.setProperty( <tt>name</tt>, <tt>value</tt>) </tt>
 
-Changes or sets the property  name   a  vertex   to  value  .
+Changes or sets the property <tt>name</tt> a <tt>vertex</tt> to <tt>value</tt>.
 
 
 
@@ -605,9 +605,9 @@ Changes or sets the property  name   a  vertex   to  value  .
 <a name="1JSModuleGraphEdgeGetId"></a>
 
 
-    edge  .getId()  
+ <tt> <tt>edge</tt>.getId() </tt>
 
-Returns the identifier of the  edge  .
+Returns the identifier of the <tt>edge</tt>.
 
 
 
@@ -626,9 +626,9 @@ Returns the identifier of the  edge  .
 <a name="1JSModuleGraphEdgeGetInVertex"></a>
 
 
-    edge  .getInVertex()  
+ <tt> <tt>edge</tt>.getInVertex() </tt>
 
-Returns the vertex at the head of the  edge  .
+Returns the vertex at the head of the <tt>edge</tt>.
 
 
 
@@ -647,9 +647,9 @@ Returns the vertex at the head of the  edge  .
 <a name="1JSModuleGraphEdgeGetLabel"></a>
 
 
-    edge  .getLabel()  
+ <tt> <tt>edge</tt>.getLabel() </tt>
 
-Returns the label of the  edge  .
+Returns the label of the <tt>edge</tt>.
 
 
 
@@ -668,9 +668,9 @@ Returns the label of the  edge  .
 <a name="1JSModuleGraphEdgeGetOutVertex"></a>
 
 
-    edge  .getOutVertex()  
+ <tt> <tt>edge</tt>.getOutVertex() </tt>
 
-Returns the vertex at the tail of the  edge  .
+Returns the vertex at the tail of the <tt>edge</tt>.
 
 
 
@@ -689,9 +689,9 @@ Returns the vertex at the tail of the  edge  .
 <a name="1JSModuleGraphEdgeGetPeerVertex"></a>
 
 
-    edge  .getPeerVertex(  vertex  )  
+ <tt> <tt>edge</tt>.getPeerVertex( <tt>vertex</tt>) </tt>
 
-Returns the peer vertex of the  edge   and the  vertex  .
+Returns the peer vertex of the <tt>edge</tt> and the <tt>vertex</tt>.
 
 
 
@@ -711,9 +711,9 @@ Vertex(2)
 <a name="1JSModuleGraphEdgeGetProperty"></a>
 
 
-    edge  .getProperty(  name  )  
+ <tt> <tt>edge</tt>.getProperty( <tt>name</tt>) </tt>
 
-Returns the property  name   an  edge  .
+Returns the property <tt>name</tt> an <tt>edge</tt>.
 
 
 
@@ -732,9 +732,9 @@ Returns the property  name   an  edge  .
 <a name="1JSModuleGraphEdgeGetPropertyKeys"></a>
 
 
-    edge  .getPropertyKeys()  
+ <tt> <tt>edge</tt>.getPropertyKeys() </tt>
 
-Returns all propety names an  edge  .
+Returns all propety names an <tt>edge</tt>.
 
 
 
@@ -759,9 +759,9 @@ Returns all propety names an  edge  .
 <a name="1JSModuleGraphEdgeProperties"></a>
 
 
-    edge  .properties()  
+ <tt> <tt>edge</tt>.properties() </tt>
 
-Returns all properties and their values of an  edge  
+Returns all properties and their values of an <tt>edge</tt>
 
 
 
@@ -780,9 +780,9 @@ Returns all properties and their values of an  edge
 <a name="1JSModuleGraphEdgeSetProperty"></a>
 
 
-    edge  .setProperty(  name  ,  value  )  
+ <tt> <tt>edge</tt>.setProperty( <tt>name</tt>, <tt>value</tt>) </tt>
 
-Changes or sets the property  name   an  edges   to  value  .
+Changes or sets the property <tt>name</tt> an <tt>edges</tt> to <tt>value</tt>.
 
 
 

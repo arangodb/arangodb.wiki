@@ -31,11 +31,11 @@ It is possible to define a fulltext index on one textual attribute of a collecti
 <a name="1IndexFulltextShellEnsureFulltextIndex"></a>
 
 
-  ensureFulltextIndex(  field  ,  minWordLength    
+ <tt>ensureFulltextIndex(<tt>field</tt>, <tt>minWordLength</tt> </tt>
 
-Creates a fulltext index on all documents on attribute  field  . All documents, which do not have the attribute  field   or that have a non-textual value inside their  field   attribute are ignored.
+Creates a fulltext index on all documents on attribute <tt>field</tt>. All documents, which do not have the attribute <tt>field</tt> or that have a non-textual value inside their <tt>field</tt> attribute are ignored.
 
-The minimum length of words that are indexed can be specified with the   minWordLength   parameter. Words shorter than  minWordLength   characters will not be indexed.  minWordLength   has a default value of 2, but this value might be changed in future versions of ArangoDB. It is thus recommended to explicitly specify this value
+The minimum length of words that are indexed can be specified with the  <tt>minWordLength</tt> parameter. Words shorter than <tt>minWordLength</tt> characters will not be indexed. <tt>minWordLength</tt> has a default value of 2, but this value might be changed in future versions of ArangoDB. It is thus recommended to explicitly specify this value
 
 In case that the index was successfully created, the index identifier is returned.
 

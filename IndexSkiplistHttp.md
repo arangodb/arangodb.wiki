@@ -16,11 +16,11 @@
 <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
 
 
-  POST /_api/index  creates a hash index  
+ <tt>POST /_api/index</tt> - creates a hash index
 
-  POST /_api/index?collection=  collection-name    
+ <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
 
-Creates a skip-list index for the collection  collection-name  , if it does not already exist. The call expects an object containing the index details.
+Creates a skip-list index for the collection <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"skiplist"</tt>.</li>
@@ -39,7 +39,7 @@ Creates a skip-list index for the collection  collection-name  , if it does not 
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
+If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 If the collection already contains documents and you try to create a unique skip-list index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
 
@@ -72,9 +72,9 @@ Creating a skiplist:
 <a name="1IndexSkiplistHttpRange"></a>
 
 
-  PUT /_api/simple/range  executes simple range query  
+ <tt>PUT /_api/simple/range</tt> - executes simple range query
 
-  PUT /_api/simple/range  
+ <tt>PUT /_api/simple/range</tt>
 
 This will find all documents within a given range. You must declare a skip-list index on the attribute in order to be able to use a range query.
 

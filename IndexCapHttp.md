@@ -13,11 +13,11 @@
  <a name="1IndexCapHttpEnsureCapConstraint"></a>
 
 
-  POST /_api/index  creates a cap constraint  
+ <tt>POST /_api/index</tt> - creates a cap constraint
 
-  POST /_api/index?collection=  collection-name    
+ <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
 
-Creates a cap constraint (<a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint </a>) for the collection  collection-name  , if it does not already exist. Expects an object containing the index details.
+Creates a cap constraint (<a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint </a>) for the collection <tt>collection-name</tt>, if it does not already exist. Expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"cap"</tt>.</li>
@@ -31,7 +31,7 @@ Creates a cap constraint (<a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint 
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
+If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 

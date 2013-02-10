@@ -16,11 +16,11 @@
 <a name="1IndexFulltextHttpEnsureFulltextIndex"></a>
 
 
-  POST /_api/index  creates a fulltext index  
+ <tt>POST /_api/index</tt> - creates a fulltext index
 
-  POST /_api/index?collection=  collection-name    
+ <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
 
-Creates a fulltext index for the collection  collection-name  , if it does not already exist. The call expects an object containing the index details.
+Creates a fulltext index for the collection <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"fulltext"</tt>.</li>
@@ -39,7 +39,7 @@ Creates a fulltext index for the collection  collection-name  , if it does not a
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  collection-name   is unknown, then a <tt>HTTP 404</tt> is returned.
+If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -68,13 +68,13 @@ Creating a fulltext index:
 <a name="1IndexFulltextHttpFulltext"></a>
 
 
-  PUT /_api/simple/fulltext  executes simple query "fulltext"  
+ <tt>PUT /_api/simple/fulltext</tt> - executes simple query "fulltext"
 
-  PUT /_api/simple/fulltext  
+ <tt>PUT /_api/simple/fulltext</tt>
 
-This will find all documents from the collection that match the fulltext query specified in  query  .
+This will find all documents from the collection that match the fulltext query specified in <tt>query</tt>.
 
-In order to use the  fulltext   operator, a fulltext index must be defined for the collection and the specified attribute.
+In order to use the <tt>fulltext</tt> operator, a fulltext index must be defined for the collection and the specified attribute.
 
 The call expects a JSON hash array as body with the following attributes:
 

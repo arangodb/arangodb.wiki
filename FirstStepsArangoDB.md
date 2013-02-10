@@ -396,23 +396,23 @@ If you compiled ArangoDB from source and did not use any installation package, o
 
 The following command-line options are frequently used. For a full list of options see <a href="CommandLine">here</a>.
 
-    database-directory    
+ <tt> <tt>database-directory</tt> </tt>
 
-Uses the  database-directory   as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLine#wiki-1CommandLineArangod">here</a>.
+Uses the <tt>database-directory</tt> as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLine#wiki-1CommandLineArangod">here</a>.
 
-  --help  
+ <tt>--help </tt>
 
-  -h  
+ <tt>-h </tt>
 
 Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
 
-  --log  level    
+ <tt>--log <tt>level</tt> </tt>
 
-Allows the user to choose the level of information which is logged by the server. The  level   is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
+Allows the user to choose the level of information which is logged by the server. The <tt>level</tt> is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
 
-  --server.endpoint  endpoint    
+ <tt>--server.endpoint <tt>endpoint</tt> </tt>
 
-Specifies an  endpoint   for HTTP requests by clients. Endpoints have the following pattern:
+Specifies an <tt>endpoint</tt> for HTTP requests by clients. Endpoints have the following pattern:
 <ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li>
 <li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li>
 <li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li>
@@ -437,17 +437,17 @@ If a TCP/IP endpoint is specified without a port number, then the default port (
 
 Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile option. 
 
-  --server.disable-authentication  value    
+ <tt>--server.disable-authentication <tt>value</tt> </tt>
 
-Setting  value   to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+Setting <tt>value</tt> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
 The default value is <tt>false</tt>. 
 
-  --server.keep-alive-timeout  
+ <tt>--server.keep-alive-timeout </tt>
 
 Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
 
-  --daemon  
+ <tt>--daemon </tt>
 
 Runs the server as a daemon (as a background process).
 

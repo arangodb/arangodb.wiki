@@ -43,9 +43,9 @@ If the server has more documents than should be returned in a single batch, the 
 <a name="1HttpSimpleAll"></a>
 
 
-  PUT /_api/simple/all  executes simple query "all"  
+ <tt>PUT /_api/simple/all</tt> - executes simple query "all"
 
-  PUT /_api/simple/all  
+ <tt>PUT /_api/simple/all</tt>
 
 Returns all documents of a collections. The call expects a JSON object as body with the following attributes:
 
@@ -132,9 +132,9 @@ Using a <tt>batchSize</tt> value
 <a name="1HttpSimpleByExample"></a>
 
 
-  PUT /_api/simple/by-example  executes simple query "by-example"  
+ <tt>PUT /_api/simple/by-example</tt> - executes simple query "by-example"
 
-  PUT /_api/simple/by-example  
+ <tt>PUT /_api/simple/by-example</tt>
 
 This will find all documents matching a given example.
 
@@ -234,9 +234,9 @@ Matching an attribute within a sub-document:
 <a name="1HttpSimpleFirstExample"></a>
 
 
-  PUT /_api/simple/first-example  executes simple query "first-example"  
+ <tt>PUT /_api/simple/first-example</tt> - executes simple query "first-example"
 
-  PUT /_api/simple/first-example  
+ <tt>PUT /_api/simple/first-example</tt>
 
 This will return the first document matching a given example.
 
@@ -294,9 +294,9 @@ If no document was found:
 <a name="1HttpSimpleAny"></a>
 
 
-  PUT /_api/simple/any  executes simple query "any"  
+ <tt>PUT /_api/simple/any</tt> - executes simple query "any"
 
-  PUT /_api/simple/any  
+ <tt>PUT /_api/simple/any</tt>
 
 Returns a random document of a collection. The call expects a JSON object as body with the following attributes:
 
@@ -330,9 +330,9 @@ content-length: 114
 <a name="1HttpSimpleRange"></a>
 
 
-  PUT /_api/simple/range  executes simple range query  
+ <tt>PUT /_api/simple/range</tt> - executes simple range query
 
-  PUT /_api/simple/range  
+ <tt>PUT /_api/simple/range</tt>
 
 This will find all documents within a given range. You must declare a skip-list index on the attribute in order to be able to use a range query.
 
@@ -400,13 +400,13 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 <a name="1HttpSimpleNear"></a>
 
 
-  PUT /_api/simple/near  executes simple query "near"  
+ <tt>PUT /_api/simple/near</tt> - executes simple query "near"
 
-  PUT /_api/simple/near  
+ <tt>PUT /_api/simple/near</tt>
 
 The default will find at most 100 documents near a given coordinate. The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached.
 
-In order to use the  near   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -514,13 +514,13 @@ With distance:
 <a name="1HttpSimpleWithin"></a>
 
 
-  PUT /_api/simple/within  executes simple query "within"  
+ <tt>PUT /_api/simple/within</tt> - executes simple query "within"
 
-  PUT /_api/simple/within  
+ <tt>PUT /_api/simple/within</tt>
 
-This will find all documents with in a given radius around the coordinate (  latitude  ,  longitude  ). The returned list is sorted by distance.
+This will find all documents with in a given radius around the coordinate ( <tt>latitude</tt>, <tt>longitude</tt>). The returned list is sorted by distance.
 
-In order to use the  within   operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
+In order to use the <tt>within</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> field to select a particular index.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -661,13 +661,13 @@ With distance:
 <a name="1HttpSimpleFulltext"></a>
 
 
-  PUT /_api/simple/fulltext  executes simple query "fulltext"  
+ <tt>PUT /_api/simple/fulltext</tt> - executes simple query "fulltext"
 
-  PUT /_api/simple/fulltext  
+ <tt>PUT /_api/simple/fulltext</tt>
 
-This will find all documents from the collection that match the fulltext query specified in  query  .
+This will find all documents from the collection that match the fulltext query specified in <tt>query</tt>.
 
-In order to use the  fulltext   operator, a fulltext index must be defined for the collection and the specified attribute.
+In order to use the <tt>fulltext</tt> operator, a fulltext index must be defined for the collection and the specified attribute.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -737,9 +737,9 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
 <a name="1HttpSimpleRemoveByExample"></a>
 
 
-  PUT /_api/simple/remove-by-example  removes documents by example  
+ <tt>PUT /_api/simple/remove-by-example</tt> - removes documents by example
 
-  PUT /_api/simple/remove-by-example  
+ <tt>PUT /_api/simple/remove-by-example</tt>
 
 This will find all documents in the collection that match the specified example object.
 

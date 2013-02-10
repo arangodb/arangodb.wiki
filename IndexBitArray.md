@@ -29,9 +29,9 @@ It is possible to define a bit-array index on one or more attributes (or paths) 
 <a name="1IndexBitArrayShellEnsureBitarray"></a>
 
 
-    collection  .ensureBitarray(  field1  ,  value1  ,  field2  ,  value2  , ...,  fieldn  ,  valuen  )  
+ <tt> <tt>collection</tt>.ensureBitarray( <tt>field1</tt>, <tt>value1</tt>, <tt>field2</tt>, <tt>value2</tt>, ..., <tt>fieldn</tt>, <tt>valuen</tt>) </tt>
 
-Creates a bitarray index on documents using attributes as paths to the fields (  field1  ,...,  fieldn  ). A value (  value1  ,...,  valuen  ) consists of an array of possible values that the field can take. At least one field and one set of possible values must be given.
+Creates a bitarray index on documents using attributes as paths to the fields ( <tt>field1</tt>,..., <tt>fieldn</tt>). A value ( <tt>value1</tt>,..., <tt>valuen</tt>) consists of an array of possible values that the field can take. At least one field and one set of possible values must be given.
 
 All documents, which do not have <em>all</em> of the attribute paths are ignored (that is, are not part of the bitarray index, they are however stored within the collection). A document which contains all of the attribute paths yet has one or more values which are <em>not</em> part of the defined range of values will be rejected and the document will not inserted within the collection. Note that, if a bitarray index is created subsequent to any documents inserted in the given collection, then the creation of the index will fail if one or more documents are rejected (due to attribute values being outside the designated range).
 

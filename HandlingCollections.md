@@ -44,15 +44,15 @@ This is an introduction to ArangoDB's interface for collections and how handle c
 
 The most import call is the call to create a new collection, see <a href="HandlingCollections#wiki-1HandlingCollectionsCreate">_create</a>.
 
-  Collection  : A collection consists of documents. It is uniquely identified by the server via its collection identifier. It also has a unique name that clients should use to identify and access it. Collections have a type that is specified by the user when the collection is created. There currently are <em>document</em> and <em>edge</em> collections. The default type is <em>document</em>. 
+ <tt>Collection</tt>: A collection consists of documents. It is uniquely identified by the server via its collection identifier. It also has a unique name that clients should use to identify and access it. Collections have a type that is specified by the user when the collection is created. There currently are <em>document</em> and <em>edge</em> collections. The default type is <em>document</em>. 
 
-  Collection Identifier  : A collection identifier identifies a collection in a database. It is a string value and is unique within the database. Up to including ArangoDB 1.1, the collection identifier has been a client's primary means to access collections. Starting with ArangoDB 1.2, clients should instead use a collection's unique name to access a collection instead of its identifier.
+ <tt>Collection Identifier</tt>: A collection identifier identifies a collection in a database. It is a string value and is unique within the database. Up to including ArangoDB 1.1, the collection identifier has been a client's primary means to access collections. Starting with ArangoDB 1.2, clients should instead use a collection's unique name to access a collection instead of its identifier.
 
 ArangoDB currently uses 64bit unsigned integer values to maintain collection ids internally. When returning collection ids to clients, ArangoDB will put them into a string to ensure the collection id is not clipped by clients that do not support big integers. Clients should treat the collection ids returned by ArangoDB as opaque strings when they store or use it locally.
 
 Note: collection ids have been returned as integers up to including ArangoDB 1.1 
 
-  Collection Name  : A collection name identifies a collection in a database. It is a string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name must consist of letters, digits and the characters <tt>_</tt> (underscore), <tt>-</tt> (dash), and <tt>:</tt> (colon). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
+ <tt>Collection Name</tt>: A collection name identifies a collection in a database. It is a string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name must consist of letters, digits and the characters <tt>_</tt> (underscore), <tt>-</tt> (dash), and <tt>:</tt> (colon). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
 
 <a name="1HandlingCollectionsResource"></a>
 
@@ -60,9 +60,9 @@ Note: collection ids have been returned as integers up to including ArangoDB 1.1
 
 All collections in ArangoDB have an unique identifier and a unique name. ArangoDB internally uses the collection's unique identifier to look up collections. This identifier however is managed by ArangoDB and the user has no control over it. In order to allow users use their own names, each collection also has a unique name, which is specified by the user. To access a collection from the user perspective, the collection name should be used, i.e.:
 
-db._collection(  collection-name  )
+db._collection( <tt>collection-name</tt>)
 
-A collection is created by a  db._create   call, see <a href="HandlingCollections#wiki-1HandlingCollectionsCreate">_create</a>.
+A collection is created by a <tt>db._create</tt> call, see <a href="HandlingCollections#wiki-1HandlingCollectionsCreate">_create</a>.
 
 For example: Assume that the collection identifier is <tt>7254820</tt> and the name is <tt>demo</tt>, then the collection can be accessed as: 
 
@@ -73,13 +73,13 @@ If no collection with such a name exists, then <tt>null</tt> is returned.
 
 There is a short-cut that can be used for non-system collections:
 
-db.  collection-name  
+db. <tt>collection-name</tt>
 
-This call will either return the collection named  collection-name   or create a new one with that name and a set of default properties.
+This call will either return the collection named <tt>collection-name</tt> or create a new one with that name and a set of default properties.
 
-Note: creating a collection on the fly using <tt>db.  collection-name  </tt> does not work in arangosh. To create a new collection from arangosh, please use
+Note: creating a collection on the fly using <tt>db. <tt>collection-name</tt></tt> does not work in arangosh. To create a new collection from arangosh, please use
 
-db._create(  collection-name  )
+db._create( <tt>collection-name</tt>)
 
 <a name="1HandlingCollectionsShell"></a>
 
@@ -92,9 +92,9 @@ db._create(  collection-name  )
 <a name="1HandlingCollectionsDrop"></a>
 
 
-    collection  .drop()  
+ <tt> <tt>collection</tt>.drop() </tt>
 
-Drops a  collection   and all its indexes.
+Drops a <tt>collection</tt> and all its indexes.
 
 
 
@@ -112,9 +112,9 @@ Drops a collection:
 <a name="1HandlingCollectionsTruncate"></a>
 
 
-    collection  .truncate()  
+ <tt> <tt>collection</tt>.truncate() </tt>
 
-Truncates a  collection  , removing all documents but keeping all its indexes.
+Truncates a <tt>collection</tt>, removing all documents but keeping all its indexes.
 
 
 
@@ -134,7 +134,7 @@ arango&gt; col.count();
 <a name="1HandlingCollectionsProperties"></a>
 
 
-    collection  .properties()  
+ <tt> <tt>collection</tt>.properties() </tt>
 
 Returns an object containing all collection properties.
 
@@ -153,9 +153,9 @@ Returns an object containing all collection properties.
 </ul>
 
 
-    collection  .properties(  properties  )  
+ <tt> <tt>collection</tt>.properties( <tt>properties</tt>) </tt>
 
-Changes the collection properties.  properties   must be a object with one or more of the following attribute(s):
+Changes the collection properties. <tt>properties</tt> must be a object with one or more of the following attribute(s):
 
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li>
@@ -192,7 +192,7 @@ Change a property
 <a name="1HandlingCollectionsFigures"></a>
 
 
-    collection  .figures()  
+ <tt> <tt>collection</tt>.figures() </tt>
 
 Returns an object containing all collection figures.
 
@@ -222,7 +222,7 @@ Returns an object containing all collection figures.
 <a name="1HandlingCollectionsLoad"></a>
 
 
-    collection  .load()  
+ <tt> <tt>collection</tt>.load() </tt>
 
 Loads a collection into memory.
 
@@ -240,7 +240,7 @@ Loads a collection into memory.
 <a name="1HandlingCollectionsRevision"></a>
 
 
-    collection  .revision()  
+ <tt> <tt>collection</tt>.revision() </tt>
 
 Returns the revision id of the collection
 
@@ -253,7 +253,7 @@ The revision id returned is a string value. Clients should treat this value as a
 <a name="1HandlingCollectionsUnload"></a>
 
 
-    collection  .unload()  
+ <tt> <tt>collection</tt>.unload() </tt>
 
 Starts unloading a collection from memory. Note that unloading is deferred until all query have finished.
 
@@ -271,9 +271,9 @@ Starts unloading a collection from memory. Note that unloading is deferred until
 <a name="1HandlingCollectionsRename"></a>
 
 
-    collection  .rename(  new-name  )  
+ <tt> <tt>collection</tt>.rename( <tt>new-name</tt>) </tt>
 
-Renames a collection using the  new-name  . The  new-name   must not already be used for a different collection.  new-name   must also be a valid collection name. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
+Renames a collection using the <tt>new-name</tt>. The <tt>new-name</tt> must not already be used for a different collection. <tt>new-name</tt> must also be a valid collection name. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
 
 If renaming fails for any reason, an error is thrown.
 
@@ -295,11 +295,11 @@ If renaming fails for any reason, an error is thrown.
 <a name="1HandlingCollectionsRead"></a>
 
 
-  db._collection(  collection-name  )  
+ <tt>db._collection(<tt>collection-name</tt>) </tt>
 
 Returns the collection with the given name or null if no such collection exists.
 
-  db._collection(  collection-identifier  )  
+ <tt>db._collection(<tt>collection-identifier</tt>) </tt>
 
 Returns the collection with the given identifier or null if no such collection exists. Accessing collections by identifier is discouraged for end users. End users should access collections using the collection name.
 
@@ -332,19 +332,19 @@ Unknown collection:
 <a name="1HandlingCollectionsCreate"></a>
 
 
-  db._create(  collection-name  )  
+ <tt>db._create(<tt>collection-name</tt>) </tt>
 
-Creates a new collection named  collection-name  . If the collection name already exists or if the name format is invalid, an error is thrown. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
+Creates a new collection named <tt>collection-name</tt>. If the collection name already exists or if the name format is invalid, an error is thrown. For more information on valid collection names please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a>.
 
-The type of the collection is automatically determined by the object that   _create   is invoked with:
+The type of the collection is automatically determined by the object that  <tt>_create</tt> is invoked with:
 <ul><li>if invoked on <tt>db</tt>, a document collection will be created</li>
 <li>if invoked on <tt>edges</tt>, an edge collection will be created</li>
 </ul>
 
 
-  db._create(  collection-name  ,  properties  )  
+ <tt>db._create(<tt>collection-name</tt>, <tt>properties</tt>) </tt>
 
-  properties   must be an object with the following attributes:
+ <tt>properties</tt> must be an object with the following attributes:
 
 
 <ul><li><tt>waitForSync</tt> (optional, default <tt>false</tt>): If <tt>true</tt> creating a document will only return after the data was synced to disk.</li>
@@ -357,7 +357,7 @@ The type of the collection is automatically determined by the object that   _cre
 
 
 
-<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If <tt>true</tt>, create a system collection. In this case  collection-name   should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li>
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If <tt>true</tt>, create a system collection. In this case <tt>collection-name</tt> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li>
 </ul>
 
 
@@ -391,7 +391,7 @@ With properties:
 <a name="1HandlingCollectionsReadAll"></a>
 
 
-  db._collections()  
+ <tt>db._collections()</tt>
 
 Returns all collections of the given database.
 
@@ -408,9 +408,9 @@ Returns all collections of the given database.
 <a name="1HandlingCollectionsReadShortCut"></a>
 
 
-  db.  collection-name    
+ <tt>db.<tt>collection-name</tt> </tt>
 
-Returns the collection with the given  collection-name  . If no such collection exists, create a collection named  collection-name   with the default properties.
+Returns the collection with the given <tt>collection-name</tt>. If no such collection exists, create a collection named <tt>collection-name</tt> with the default properties.
 
 
 
@@ -423,17 +423,17 @@ Returns the collection with the given  collection-name  . If no such collection 
 <a name="1HandlingCollectionsDropDb"></a>
 
 
-  db._drop(  collection  )  
+ <tt>db._drop(<tt>collection</tt>) </tt>
 
-Drops a  collection   and all its indexes.
+Drops a <tt>collection</tt> and all its indexes.
 
-  db._drop(  collection-identifier  )  
+ <tt>db._drop(<tt>collection-identifier</tt>) </tt>
 
-Drops a collection identified by  collection-identifier   and all its indexes. No error is thrown if there is no such collection.
+Drops a collection identified by <tt>collection-identifier</tt> and all its indexes. No error is thrown if there is no such collection.
 
-  db._drop(  collection-name  )  
+ <tt>db._drop(<tt>collection-name</tt>) </tt>
 
-Drops a collection named  collection-name   and all its indexes. No error is thrown if there is no such collection.
+Drops a collection named <tt>collection-name</tt> and all its indexes. No error is thrown if there is no such collection.
 
 
 
@@ -462,17 +462,17 @@ Drops a collection identified by name:
 <a name="1HandlingCollectionsTruncateDb"></a>
 
 
-  db._truncate(  collection  )  
+ <tt>db._truncate(<tt>collection</tt>) </tt>
 
-Truncates a  collection  , removing all documents but keeping all its indexes.
+Truncates a <tt>collection</tt>, removing all documents but keeping all its indexes.
 
-  db._truncate(  collection-identifier  )  
+ <tt>db._truncate(<tt>collection-identifier</tt>) </tt>
 
-Truncates a collection identified by  collection-identified  . No error is thrown if there is no such collection.
+Truncates a collection identified by <tt>collection-identified</tt>. No error is thrown if there is no such collection.
 
-  db._truncate(  collection-name  )  
+ <tt>db._truncate(<tt>collection-name</tt>) </tt>
 
-Truncates a collection named  collection-name  . No error is thrown if there is no such collection.
+Truncates a collection named <tt>collection-name</tt>. No error is thrown if there is no such collection.
 
 
 

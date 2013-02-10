@@ -29,25 +29,25 @@ The following functions are used internally.
 <a name="1JSModuleInternalExecute"></a>
 
 
-  internal.execute(  script  ,  sandbox  ,  filename  )  
+ <tt>internal.execute(<tt>script</tt>, <tt>sandbox</tt>, <tt>filename</tt>) </tt>
 
-Executes the  script   with the  sandbox   as context. Global variables assigned inside the  script  , will be visible in the  sandbox   object after execution. The  filename   is used for displaying error messages.
+Executes the <tt>script</tt> with the <tt>sandbox</tt> as context. Global variables assigned inside the <tt>script</tt>, will be visible in the <tt>sandbox</tt> object after execution. The <tt>filename</tt> is used for displaying error messages.
 
-If  sandbox   is undefined, then  execute   uses the current context. 
+If <tt>sandbox</tt> is undefined, then <tt>execute</tt> uses the current context. 
 
 <a name="1JSModuleInternalLoad"></a>
 
 
-  internal.load(  filename  )  
+ <tt>internal.load(<tt>filename</tt>) </tt>
 
 Reads in a files and executes the contents in the current context. 
 
 <a name="1JSModuleInternalLog"></a>
 
 
-  internal.log(  level  ,  message  )  
+ <tt>internal.log(<tt>level</tt>, <tt>message</tt>) </tt>
 
-Logs the  message   at the given log  level  .
+Logs the <tt>message</tt> at the given log <tt>level</tt>.
 
 Valid log-level are:
 
@@ -64,7 +64,7 @@ Valid log-level are:
 <a name="1JSModuleInternalLogLevel"></a>
 
 
-  internal.logLevel()  
+ <tt>internal.logLevel()</tt>
 
 Returns the current log-level as string.
 
@@ -74,7 +74,7 @@ Returns the current log-level as string.
     "info"
 
 
-  internal.logLevel(  level  )  
+ <tt>internal.logLevel(<tt>level</tt>) </tt>
 
 Changes the current log-level. Valid log-level are:
 
@@ -97,7 +97,7 @@ Changes the current log-level. Valid log-level are:
 <a name="1JSModuleInternalOutput"></a>
 
 
-  internal.output(  string1  ,  string2  ,  string3  , ...)  
+ <tt>internal.output(<tt>string1</tt>, <tt>string2</tt>, <tt>string3</tt>, ...) </tt>
 
 Outputs the arguments to standard output.
 
@@ -110,7 +110,7 @@ Outputs the arguments to standard output.
 <a name="1JSModuleInternalProcessStat"></a>
 
 
-  internal.processStat()  
+ <tt>internal.processStat()</tt>
 
 Returns information about the current process:
 
@@ -164,21 +164,21 @@ Returns information about the current process:
 <a name="1JSModuleInternalRead"></a>
 
 
-  internal.read(  filename  )  
+ <tt>internal.read(<tt>filename</tt>) </tt>
 
 Reads in a file and returns the content as string. 
 
 <a name="1JSModuleInternalSPrintF"></a>
 
 
-  internal.sprintf(  format  ,  argument1  , ...)  
+ <tt>internal.sprintf(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to the format string  format  . 
+Formats the arguments according to the format string <tt>format</tt>. 
 
 <a name="1JSModuleInternalTime"></a>
 
 
-  internal.time()  
+ <tt>internal.time()</tt>
 
 Returns the current time in seconds.
 

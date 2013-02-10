@@ -19,36 +19,36 @@
 <a name="1JSModuleFsExists"></a>
 
 
-  fs.exists(  path  )  
+ <tt>fs.exists(<tt>path</tt>) </tt>
 
 Returns true if a file (of any type) or a directory exists at a given path. If the file is a broken symbolic link, returns false. 
 
 <a name="1JSModuleFsIsDirectory"></a>
 
 
-  fs.isDirectory(  path  )  
+ <tt>fs.isDirectory(<tt>path</tt>) </tt>
 
-Returns true if the  path   points to a directory. 
+Returns true if the <tt>path</tt> points to a directory. 
 
 <a name="1JSModuleFsListTree"></a>
 
 
-  fs.listTree(  path  )  
+ <tt>fs.listTree(<tt>path</tt>) </tt>
 
 The function returns an array that starts with the given path, and all of the paths relative to the given path, discovered by a depth first traversal of every directory in any visited directory, reporting but not traversing symbolic links to directories. The first path is always <tt>""</tt>, the path relative to itself. 
 
 <a name="1JSModuleFsMove"></a>
 
 
-  fs.move(  source  ,  destination  )  
+ <tt>fs.move(<tt>source</tt>, <tt>destination</tt>) </tt>
 
-Moves  source   to  destination  . Failure to move the file, or specifying a directory for target when source is a file will throw an exception. 
+Moves <tt>source</tt> to <tt>destination</tt>. Failure to move the file, or specifying a directory for target when source is a file will throw an exception. 
 
 <a name="1JSModuleFsRemove"></a>
 
 
-  fs.remove(  filename  )  
+ <tt>fs.remove(<tt>filename</tt>) </tt>
 
-Removes the file  filename   at the given path. Throws an exception if the path corresponds to anything that is not a file or a symbolic link. If "path" refers to a symbolic link, removes the symbolic link. 
+Removes the file <tt>filename</tt> at the given path. Throws an exception if the path corresponds to anything that is not a file or a symbolic link. If "path" refers to a symbolic link, removes the symbolic link. 
 
 
