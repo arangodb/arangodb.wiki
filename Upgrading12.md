@@ -335,9 +335,9 @@ In <tt>arangod</tt>, either in daemon mode or when running the emergency console
 ## Removed Features 
 
 The file locations for readline console history files have been unified in ArangoDB 1.2 as follows:
-<ul><li>the history for <tt>arangod</tt><tt>s emergency console is now stored in file </tt>$HOME/.arangod<tt>. It was stored in</tt>$HOME/.arango<tt>before.</tt></li>
-<li><tt>the history for</tt>arangosh<tt>is still stored in file</tt>$HOME/.arangosh<tt>as before.</tt></li>
-<li><tt>the history for</tt>arangoirb<tt>is now stored in file</tt>$HOME/.arangoirb<tt>. It was stored in</tt>$HOME/.arango-mrb` before.</li>
+<ul><li>the history for <tt>arangod</tt>'s emergency console is now stored in file <tt>$HOME/.arangod</tt>. It was stored in <tt>$HOME/.arango</tt> before.</li>
+<li>the history for <tt>arangosh</tt> is still stored in file <tt>$HOME/.arangosh</tt> as before.</li>
+<li>the history for <tt>arangoirb</tt> is now stored in file <tt>$HOME/.arangoirb</tt>. It was stored in <tt>$HOME/.arango-mrb</tt> before.</li>
 </ul>
 
 
