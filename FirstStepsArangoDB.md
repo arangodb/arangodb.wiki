@@ -56,9 +56,8 @@ For more in-depth information
 <ul><li>read more on the [design goals](http://www.arangodb.org/2012/03/07/avocadodbs-design-objectives) of ArangoDB</li>
 <li>[watch the video](http://vimeo.com/36411892)</li>
 <li>Martin Schoenert, architect of ArangoDB, gives an introduction of what the ArangoDB project is about</li>
-<li>or give it a [try](http://www.arangodb.org/try).</li>
+<li>or give it a < href="http://www.arangodb.org/try">here</a>.</li>
 </ul>
-or give it a [try](http://www.arangodb.org/try).
 
 <a name="1FirstStepsArangoDBServerStart"></a>
 
