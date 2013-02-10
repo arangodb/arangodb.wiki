@@ -39,7 +39,7 @@ In case that the index was successfully created, the index identifier is returne
 
 In the example below we create a bitarray index with one field and that field can have the values of either <tt>0</tt> or <tt>1</tt>. Any document which has the attribute <tt>x</tt> defined and does not have a value of <tt>0</tt> or <tt>1</tt> will be rejected and therefore not inserted within the collection. Documents without the attribute <tt>x</tt> defined will not take part in the index.
 
-<pre>arango> arangod> db.example.ensureBitarray("x", [0,1]);
+<pre>arango&gt; arangod&gt; db.example.ensureBitarray("x", [0,1]);
 { 
   "id" : "2755894/3607862", 
   "unique" : false, 
@@ -52,7 +52,7 @@ In the example below we create a bitarray index with one field and that field ca
 
 In the example below we create a bitarray index with one field and that field can have the values of either <tt>0</tt>, <tt>1</tt> or <em>other</em> (indicated by <tt>[]</tt>). Any document which has the attribute <tt>x</tt> defined will take part in the index. Documents without the attribute <tt>x</tt> defined will not take part in the index.
 
-<pre>arangod> db.example.ensureBitarray("x", [0,1,[]]);
+<pre>arangod&gt; db.example.ensureBitarray("x", [0,1,[]]);
 { 
   "id" : "2755894/4263222", 
   "unique" : false, 
@@ -65,7 +65,7 @@ In the example below we create a bitarray index with one field and that field ca
 
 In the example below we create a bitarray index with two fields. Field <tt>x</tt> can have the values of either <tt>0</tt> or <tt>1</tt>; while field <tt>y</tt> can have the values of <tt>2</tt> or <tt>"a"</tt>. A document which does not have <em>both</em> attributes <tt>x</tt> and <tt>y</tt> will not take part within the index. A document which does have both attributes <tt>x</tt> and <tt>y</tt> defined must have the values <tt>0</tt> or <tt>1</tt> for attribute <tt>x</tt> and <tt>2</tt> or <tt>a</tt> for attribute <tt>y</tt>, otherwise the document will not be inserted within the collection.
 
-<pre>arangod> db.example.ensureBitarray("x", [0,1], "y", [2,"a"]);
+<pre>arangod&gt; db.example.ensureBitarray("x", [0,1], "y", [2,"a"]);
 { 
   "id" : "2755894/5246262", 
   "unique" : false, 
@@ -78,7 +78,7 @@ In the example below we create a bitarray index with two fields. Field <tt>x</tt
 
 In the example below we create a bitarray index with two fields. Field <tt>x</tt> can have the values of either <tt>0</tt> or <tt>1</tt>; while field <tt>y</tt> can have the values of <tt>2</tt>, <tt>"a"</tt> or <em>other</em> . A document which does not have <em>both</em> attributes <tt>x</tt> and <tt>y</tt> will not take part within the index. A document which does have both attributes <tt>x</tt> and <tt>y</tt> defined must have the values <tt>0</tt> or <tt>1</tt> for attribute <tt>x</tt> and any value for attribute <tt>y</tt> will be acceptable, otherwise the document will not be inserted within the collection.
 
-<pre>arangod> db.example.ensureBitarray("x", [0,1], "y", [2,"a",[]]);
+<pre>arangod&gt; db.example.ensureBitarray("x", [0,1], "y", [2,"a",[]]);
 { 
   "id" : "2755894/5770550", 
   "unique" : false, 

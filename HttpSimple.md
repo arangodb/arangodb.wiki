@@ -309,7 +309,7 @@ Returns a JSON object with the document stored in the attribute <tt>document</tt
 
 
 
-<pre>> curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/any
+<pre>&gt; curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/any
 { "collection" : 222186062247 }
 
 HTTP/1.1 200 OK

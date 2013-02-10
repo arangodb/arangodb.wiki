@@ -695,16 +695,16 @@ Returns the peer vertex of the  edge   and the  vertex  .
 
 
 
-<pre>arango> v1 = g.addVertex("1");
+<pre>arango&gt; v1 = g.addVertex("1");
 Vertex("1")
 
-arango> v2 = g.addVertex("2");
+arango&gt; v2 = g.addVertex("2");
 Vertex("2")
 
-arango> e = g.addEdge(v1, v2, "1->2", "knows");
-Edge("1->2")
+arango&gt; e = g.addEdge(v1, v2, "1-&gt;2", "knows");
+Edge("1-&gt;2")
 
-arango> e.getPeerVertex(v1);
+arango&gt; e.getPeerVertex(v1);
 Vertex(2)
 </pre> 
 

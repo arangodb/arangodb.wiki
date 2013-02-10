@@ -3,13 +3,11 @@
 
 
 
-<ul><li><a href="DbaManualAuthentication">Authentication and Authorisation</a>
 <ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationIntro">Authentication and Authorisation </a>
-<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationCommandLine">Command-Line Options for the Authentication and Authorisation </a> </li>
+<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationCommandLine">Command-Line Options for the Authentication and Authorisation </a></li>
 </ul>
 </li>
-</ul>
-</li>
+<li><a href="DbaManualAuthentication#wiki-1UserManagementIntro">Introduction to User Management </a> </li>
 </ul>
 
 
@@ -42,5 +40,22 @@ Currently, you can only secure the access to ArangoDB in an all-or-nothing fashi
 Setting  value   to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
 The default value is <tt>false</tt>. 
+
+<a name="1UserManagementIntro"></a>
+
+## Introduction to User Management 
+
+ArangoDB provides basic functionality to add, modify and remove database users programmatically. The following functionality is provided by the <tt>users</tt> module and can be used from inside arangosh and arangod.
+
+Please note that this functionality is not available from within the web interface.
+
+<a name="1UserManagementSave"></a>
+
+
+<a name="1UserManagementReplace"></a>
+
+
+<a name="1UserManagementRemove"></a>
+
 
 

@@ -90,9 +90,9 @@ Returns the index with  index-handle   or null if no such index exists.
 
 
 
-<pre>arango> db.example.getIndexes().map(function(x) { return x.id; });
+<pre>arango&gt; db.example.getIndexes().map(function(x) { return x.id; });
 ["93013/0"]
-arango> db.example.index("93013/0");
+arango&gt; db.example.index("93013/0");
 { "id" : "93013/0", "type" : "primary", "fields" : ["_id"] }
 </pre> 
 

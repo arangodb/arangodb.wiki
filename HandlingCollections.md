@@ -120,14 +120,14 @@ Truncates a  collection  , removing all documents but keeping all its indexes.
 
 Truncates a collection:
 
-<pre>arango> col = db.examples;
+<pre>arango&gt; col = db.examples;
 [ArangoCollection 91022, "examples" (status new born)]
-arango> col.save({ "Hallo" : "World" });
+arango&gt; col.save({ "Hallo" : "World" });
 { "_id" : "91022/1532814", "_rev" : 1532814 }
-arango> col.count();
+arango&gt; col.count();
 1
-arango> col.truncate();
-arango> col.count();
+arango&gt; col.truncate();
+arango&gt; col.count();
 0
 </pre> 
 

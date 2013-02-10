@@ -222,7 +222,7 @@ The  any   method returns a random document from the collection. It returns <tt>
 
 
 
-<pre>arangod> db.example.any()
+<pre>arangod&gt; db.example.any()
 { "_id" : "example/222716379559", "_rev" : "222716379559", "Hello" : "World" }
 </pre> 
 
@@ -649,7 +649,7 @@ The optional  waitForSync   parameter can be used to force synchronisation of th
 
 
 
-<pre>arangod> db.content.removeByExample({ "domain": "de.celler" })
+<pre>arangod&gt; db.content.removeByExample({ "domain": "de.celler" })
 </pre> 
 
 

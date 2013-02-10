@@ -599,8 +599,8 @@ The following comparison operators are supported:
 <li><tt>!=</tt> inequality</li>
 <li><tt>&lt;</tt> less than</li>
 <li><tt>&lt;=</tt> less or equal</li>
-<li><tt>></tt> greater than</li>
-<li><tt>>=</tt> greater or equal</li>
+<li><tt>&gt;</tt> greater than</li>
+<li><tt>&gt;=</tt> greater or equal</li>
 <li><tt>in</tt> test if a value is contained in a list</li>
 </ul>
 
@@ -701,7 +701,7 @@ The operator precedence in AQL is as follows (lowest precedence first):
 <li><tt>&&</tt> logical and</li>
 <li><tt>==</tt>, <tt>!=</tt> equality and inequality</li>
 <li><tt>in</tt> in operator</li>
-<li><tt>&lt;</tt>, <tt>&lt;=</tt>, <tt>>=</tt>, <tt>></tt> less than, less equal, greater equal, greater than</li>
+<li><tt>&lt;</tt>, <tt>&lt;=</tt>, <tt>&gt;=</tt>, <tt>&gt;</tt> less than, less equal, greater equal, greater than</li>
 <li><tt>+</tt>, <tt>-</tt> addition, subtraction</li>
 <li><tt>*</tt>, <tt>/</tt>, <tt>%</tt> multiplication, division, modulus</li>
 <li><tt>!</tt>, <tt>+</tt>, <tt>-</tt> logical negation, unary plus, unary minus</li>

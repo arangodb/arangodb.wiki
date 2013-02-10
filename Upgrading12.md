@@ -97,16 +97,16 @@ ArangoDB 1.2 will check on startup whether the database directory and all collec
 When the server is started and ArangoDB detects that one of the directories is not writeable, it will abort with a message as follows: 
 
     ...
-    2013-02-06T15:10:09Z [5034] ERROR database directory '/tmp/migrate/' is not writable for current user
-    2013-02-06T15:07:46Z [4990] FATAL cannot open database '/tmp/migrate/'
+    2013-02-06T15:10:09Z [5034] ERROR database directory '/tmp/migrate' is not writable for current user
+    2013-02-06T15:07:46Z [4990] FATAL cannot open database '/tmp/migrate'
     ...
 
 
 or 
 
     ...
-    2013-02-06T15:07:46Z [4990] ERROR database subdirectory '/tmp/migrate//collection-33374320' is not writable for current user
-    2013-02-06T15:07:46Z [4990] FATAL cannot open database '/tmp/migrate/'
+    2013-02-06T15:07:46Z [4990] ERROR database subdirectory '/tmp/migrate/collection-33374320' is not writable for current user
+    2013-02-06T15:07:46Z [4990] FATAL cannot open database '/tmp/migrate'
     ...
 
 
@@ -282,10 +282,10 @@ Clients that are strictly typed may need to be adjusted to work with this change
 
 
 A few REST API functions return additional attributes in ArangoDB 1.2:
-<ul><li><tt>GET /_api/collection/<collection-name>/figures</tt> returns an extra attribute <tt>shapes</tt></li>
-<li><tt>GET /_api/collection/<collection-name>/figures</tt> returns an extra attribute <tt>isVolatile</tt></li>
-<li><tt>GET /_api/collection/<collection-name>/properties</tt> returns an extra attribute <tt>isVolatile</tt></li>
-<li><tt>GET /_api/collection/<collection-name>/count</tt> returns an extra attribute <tt>isVolatile</tt></li>
+<ul><li><tt>GET /_api/collection/&lt;collection-name&gt;/figures</tt> returns an extra attribute <tt>shapes</tt></li>
+<li><tt>GET /_api/collection/&lt;collection-name&gt;/figures</tt> returns an extra attribute <tt>isVolatile</tt></li>
+<li><tt>GET /_api/collection/&lt;collection-name&gt;/properties</tt> returns an extra attribute <tt>isVolatile</tt></li>
+<li><tt>GET /_api/collection/&lt;collection-name&gt;/count</tt> returns an extra attribute <tt>isVolatile</tt></li>
 </ul>
 
 
