@@ -1,6 +1,6 @@
 # ArangoDB's Actions
 
- <a href="AqlExamples.md">prev</a> | <a href="UserManual.md">home</a> | <a href="CommandLine.md">next</a> 
+ <a href="AqlExamples">prev</a> | <a href="UserManual">home</a> | <a href="CommandLine">next</a> 
 
 
 <ul><li><a href="UserManualActions">ArangoDB's Actions</a>

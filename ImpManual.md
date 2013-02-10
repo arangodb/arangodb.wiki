@@ -1,6 +1,6 @@
 # ArangoDB's Importer Manual (1.3.alpha)
 
- <a href="DbaManual.md">prev</a> | <a href="Home.md">home</a> | <a href="Glossary.md">next</a>
+ <a href="DbaManual">prev</a> | <a href="Home">home</a> | <a href="Glossary">next</a>
 
 
 <ul><li><a href="ImpManualBasics">ArangoDB Importer</a>

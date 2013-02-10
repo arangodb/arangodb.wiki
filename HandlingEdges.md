@@ -1,6 +1,6 @@
 # Handling Edges
 
- <a href="HandlingDocuments.md">prev</a> | <a href="UserManual.md">home</a> | <a href="SimpleQueries.md">next</a> 
+ <a href="HandlingDocuments">prev</a> | <a href="UserManual">home</a> | <a href="SimpleQueries">next</a> 
 
 
 <ul><li><a href="HandlingEdges">Handling Edges</a>

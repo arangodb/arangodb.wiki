@@ -1,6 +1,6 @@
 # ArangoDB for API Implementors (1.3.alpha)
 
- <a href="InstallManual.md">prev</a> | <a href="Home.md">home</a> | <a href="RefManual.md">next</a>
+ <a href="InstallManual">prev</a> | <a href="Home">home</a> | <a href="RefManual">next</a>
 
 
 <ul><li><a href="RestDocument">REST Interface for Documents</a>

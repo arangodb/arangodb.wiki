@@ -1,6 +1,6 @@
 # ArangoDB's Web-Interface
 
- <a href="UserManualArangosh.md">prev</a> | <a href="UserManual.md">home</a> | <a href="HandlingCollections.md">next</a> 
+ <a href="UserManualArangosh">prev</a> | <a href="UserManual">home</a> | <a href="HandlingCollections">next</a> 
 
 
 <ul><li><a href="UserManualWebInterface">ArangoDB's Web-Interface</a>

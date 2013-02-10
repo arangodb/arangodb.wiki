@@ -1,6 +1,6 @@
 # Simple Queries
 
- <a href="HandlingEdges.md">prev</a> | <a href="UserManual.md">home</a> | <a href="Aql.md">next</a> 
+ <a href="HandlingEdges">prev</a> | <a href="UserManual">home</a> | <a href="Aql">next</a> 
 
 
 <ul><li><a href="SimpleQueries">Simple Queries</a>

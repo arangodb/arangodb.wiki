@@ -1,6 +1,6 @@
 # Fulltext indexes
 
- <a href="IndexGeo.md">prev</a> | <a href="DbaManual.md">home</a> | <a href="IndexHash.md">next</a> 
+ <a href="IndexGeo">prev</a> | <a href="DbaManual">home</a> | <a href="IndexHash">next</a> 
 
 
 <ul><li><a href="IndexFulltext">Fulltext indexes</a>

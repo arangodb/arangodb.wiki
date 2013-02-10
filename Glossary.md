@@ -1,6 +1,6 @@
 # Glossary
 
- <a href="CommandLine.md">prev</a> | <a href="UserManual.md">home</a> | next 
+ <a href="CommandLine">prev</a> | <a href="UserManual">home</a> | next 
 
 
 <ul><li><a href="Glossary#wiki-1GlossaryIntro">Glossary </a> </li>

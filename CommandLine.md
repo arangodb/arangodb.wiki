@@ -1,6 +1,6 @@
 # Command-Line Options
 
- <a href="UserManualActions.md">prev</a> | <a href="UserManual.md">home</a> | <a href="Glossary.md">next</a> 
+ <a href="UserManualActions">prev</a> | <a href="UserManual">home</a> | <a href="Glossary">next</a> 
 
 
 <ul><li><a href="CommandLine">Command-Line Options</a>

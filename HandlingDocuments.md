@@ -1,6 +1,6 @@
 # Handling Documents
 
- <a href="HandlingCollections.md">prev</a> | <a href="UserManual.md">home</a> | <a href="HandlingEdges.md">next</a> 
+ <a href="HandlingCollections">prev</a> | <a href="UserManual">home</a> | <a href="HandlingEdges">next</a> 
 
 
 <ul><li><a href="HandlingDocuments">Handling Documents</a>

@@ -1,6 +1,6 @@
 # ArangoDB's User Manual (1.3.alpha)
 
- <a href="Upgrading11.md">prev</a> | <a href="Home.md">home</a> | <a href="DbaManual.md">next</a>
+ <a href="Upgrading11">prev</a> | <a href="Home">home</a> | <a href="DbaManual">next</a>
 
 
 <ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a>

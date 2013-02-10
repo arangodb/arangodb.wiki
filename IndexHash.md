@@ -1,6 +1,6 @@
 # Hash Indexes
 
- <a href="IndexFulltext.md">prev</a> | <a href="DbaManual.md">home</a> | <a href="IndexSkiplist.md">next</a> 
+ <a href="IndexFulltext">prev</a> | <a href="DbaManual">home</a> | <a href="IndexSkiplist">next</a> 
 
 
 <ul><li><a href="IndexHash">Hash Indexes</a>

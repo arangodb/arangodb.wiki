@@ -1,6 +1,6 @@
 # Upgrading to ArangoDB 1.1
 
- <a href="NewFeatures11.md">prev</a> | <a href="Home.md">home</a> | <a href="UserManual.md">next</a> 
+ <a href="NewFeatures11">prev</a> | <a href="Home">home</a> | <a href="UserManual">next</a> 
 
 
 <ul><li><a href="Upgrading11#wiki-1Upgrading11Introduction">Upgrading </a>

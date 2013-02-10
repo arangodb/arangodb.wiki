@@ -1,6 +1,6 @@
 # Geo Indexes
 
- <a href="IndexCap.md">prev</a> | <a href="DbaManual.md">home</a> | <a href="IndexFulltext.md">next</a> 
+ <a href="IndexCap">prev</a> | <a href="DbaManual">home</a> | <a href="IndexFulltext">next</a> 
 
 
 <ul><li><a href="IndexGeo">Geo Indexes</a>

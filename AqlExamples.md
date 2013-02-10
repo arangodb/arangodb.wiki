@@ -1,6 +1,6 @@
 # AQL Examples
 
- <a href="Aql.md">prev</a> | <a href="UserManual.md">home</a> | <a href="UserManualActions.md">next</a> 
+ <a href="Aql">prev</a> | <a href="UserManual">home</a> | <a href="UserManualActions">next</a> 
 
 
 <ul><li><a href="AqlExamples">AQL Examples</a> </li>

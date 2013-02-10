@@ -1,6 +1,6 @@
 # First Steps with ArangoDB
 
- <a href="Compiling.md">prev</a> | <a href="UserManual.md">home</a> | <a href="UserManualArangosh.md">next</a> 
+ <a href="Compiling">prev</a> | <a href="UserManual">home</a> | <a href="UserManualArangosh">next</a> 
 
 
 <ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a>
