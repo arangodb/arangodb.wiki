@@ -52,10 +52,72 @@ Please note that this functionality is not available from within the web interfa
 <a name="1UserManagementSave"></a>
 
 
+ <tt> <tt>users</tt>.save( <tt>username</tt>, <tt>passwd</tt>) </tt>
+
+This will create a new ArangoDB user. The username must be a string and contain only the letters a-z (lower or upper case), the digits 0-9, the dash or the underscore symbol.
+
+The password must be given as a string, too, but can be left empty if required.
+
+This method will fail if either the username or the passwords are not specified or given in a wrong format, or there already exists a user with the specified name.
+
+The new user account can only be used after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1JSF#wiki-reloadUsers">JSF_reloadUsers</a>).
+
+Note: this function will not work from within the web interface
+
+
+
+
+
+    arangosh> require("users").save("my-user", "my-secret-password");
+    arangosh> require("users").reload();
+ 
+
 <a name="1UserManagementReplace"></a>
 
 
+ <tt> <tt>users</tt>.replace( <tt>username</tt>, <tt>passwd</tt>) </tt>
+
+This will update an existing ArangoDB user with a new password.
+
+The username must be a string and contain only the letters a-z (lower or upper case), the digits 0-9, the dash or the underscore symbol. The user must already exist in the database.
+
+The password must be given as a string, too, but can be left empty if required.
+
+This method will fail if either the username or the passwords are not specified or given in a wrong format, or if the specified user cannot be found in the database.
+
+The update is effective only after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1JSF#wiki-reloadUsers">JSF_reloadUsers</a>).
+
+Note: this function will not work from within the web interface
+
+
+
+
+
+    arangosh> require("users").replace("my-user", "my-changed-password");
+    arangosh> require("users").reload();
+ 
+
 <a name="1UserManagementRemove"></a>
 
+
+ <tt> <tt>users</tt>.remove( <tt>username</tt>, <tt>passwd</tt>) </tt>
+
+Removes an existing ArangoDB user from the database.
+
+The username must be a string and contain only the letters a-z (lower or upper case), the digits 0-9, the dash or the underscore symbol. The user must already exist in the database.
+
+This method will fail if the user cannot be found in the database.
+
+The deletion is effective only after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1JSF#wiki-reloadUsers">JSF_reloadUsers</a>).
+
+Note: this function will not work from within the web interface
+
+
+
+
+
+    arangosh> require("users").remove("my-user");
+    arangosh> require("users").reload();
+ 
 
 
