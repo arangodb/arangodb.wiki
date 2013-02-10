@@ -38,7 +38,7 @@ Older Releases:
 <ul><li><a href="wiki/UserManual">ArangoDB's User Manual (1.3.alpha)</a></li>
 <li><a href="wiki/DbaManual">ArangoDB's DBA Manual (1.3.alpha)</a></li>
 <li><a href="wiki/ImpManual">ArangoDB's Importer Manual (1.3.alpha)</a></li>
-<li><a href="wiki/Glossary">Glossary</a></li>
+<li>also see the <a href="wiki/Glossary">Glossary</a></li>
 </ul>
 
 
