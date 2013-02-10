@@ -9,7 +9,7 @@
 </li>
 <li><a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting</a></li>
 <li><a href="Upgrading12#wiki-1Upgrading12APIChanges">API changes in ArangoDB 1.2 </a></li>
-<li><a href="Upgrading12#wiki-1Upgrading12ConfigChanges">Removed Features </a></li>
+<li><a href="Upgrading12#wiki-1Upgrading12ConfigChanges">File Layout </a></li>
 <li><a href="Upgrading12#wiki-1Upgrading12RemovedFeatures">Removed Features </a>
 <ul><li><a href="Upgrading12#wiki-1Upgrading12RemovedFunctionality">Removed Functionality </a> </li>
 </ul>
@@ -332,7 +332,7 @@ In <tt>arangod</tt>, either in daemon mode or when running the emergency console
 
 <a name="1Upgrading12ConfigChanges"></a>
 
-## Removed Features 
+## File Layout 
 
 The file locations for readline console history files have been unified in ArangoDB 1.2 as follows:
 <ul><li>the history for <tt>arangod</tt>'s emergency console is now stored in file <tt>$HOME/.arangod</tt>. It was stored in <tt>$HOME/.arango</tt> before.</li>
