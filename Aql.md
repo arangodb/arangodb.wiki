@@ -1,6 +1,6 @@
 # ArangoDB's Query Language (AQL)
 
-<a href="SimpleQueries.html">prev</a> | <a href="UserManual.html">home</a> | <a href="AqlExamples.html">next</a>
+ <a href="SimpleQueries.md">prev</a> | <a href="UserManual.md">home</a> | <a href="AqlExamples.md">next</a> 
 
 
 <ul><li><a href="Aql">ArangoDB's Query Language (AQL)</a>

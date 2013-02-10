@@ -1,6 +1,6 @@
 # Handling Indexes
 
-<a href="DbaManualEmergencyConsole.html">prev</a> | <a href="DbaManual.html">home</a> | <a href="IndexCap.html">next</a>
+ <a href="DbaManualEmergencyConsole.md">prev</a> | <a href="DbaManual.md">home</a> | <a href="IndexCap.md">next</a> 
 
 
 <ul><li><a href="HandlingIndexes">Handling Indexes</a>

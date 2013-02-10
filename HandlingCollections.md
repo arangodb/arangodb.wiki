@@ -1,6 +1,6 @@
 # Handling Collections
 
-<a href="UserManualWebInterface.html">prev</a> | <a href="UserManual.html">home</a> | <a href="HandlingDocuments.html">next</a>
+ <a href="UserManualWebInterface.md">prev</a> | <a href="UserManual.md">home</a> | <a href="HandlingDocuments.md">next</a> 
 
 
 <ul><li><a href="HandlingCollections">Handling Collections</a>

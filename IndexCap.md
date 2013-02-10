@@ -1,6 +1,6 @@
 # Cap Constraint
 
-<a href="HandlingIndexes.html">prev</a> | <a href="DbaManual.html">home</a> | <a href="IndexGeo.html">next</a>
+ <a href="HandlingIndexes.md">prev</a> | <a href="DbaManual.md">home</a> | <a href="IndexGeo.md">next</a> 
 
 
 <ul><li><a href="IndexCap">Cap Constraint</a>

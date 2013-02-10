@@ -1,6 +1,6 @@
 # ArangoDB's DBA Manual (1.3.alpha)
 
-<a href="UserManual.html">prev</a> | <a href="Home.html">home</a> | <a href="ImpManual.html">next</a> 
+ <a href="UserManual.md">prev</a> | <a href="Home.md">home</a> | <a href="ImpManual.md">next</a>
 
 
 <ul><li><a href="DbaManualBasics">Administrating ArangoDB</a>

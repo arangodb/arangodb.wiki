@@ -1,6 +1,6 @@
 # ArangoDB's Reference Manual (1.3.alpha)
 
-<a href="ImplementorManual.html">prev</a> | <a href="Home.html">home</a> | next 
+ <a href="ImplementorManual.md">prev</a> | <a href="Home.md">home</a> | next
 
 
 <ul><li><a href="JSModules#wiki-1JSModulesIntro">Javascript Modules </a>

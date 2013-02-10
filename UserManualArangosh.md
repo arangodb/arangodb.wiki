@@ -1,6 +1,6 @@
 # The Arango Shell
 
-<a href="FirstStepsArangoDB.html">prev</a> | <a href="UserManual.html">home</a> | <a href="UserManualWebInterface.html">next</a>
+ <a href="FirstStepsArangoDB.md">prev</a> | <a href="UserManual.md">home</a> | <a href="UserManualWebInterface.md">next</a> 
 
 
 <ul><li><a href="UserManualArangosh">The Arango Shell</a> </li>

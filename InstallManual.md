@@ -1,6 +1,6 @@
 # ArangoDB's Installation Manual (1.3.alpha)
 
-<a href="Glossary.html">prev</a> | <a href="Home.html">home</a> | <a href="ImplementorManual.html">next</a> 
+ <a href="Glossary.md">prev</a> | <a href="Home.md">home</a> | <a href="ImplementorManual.md">next</a>
 
 
 <ul><li><a href="Installing">Installing ArangoDB</a>

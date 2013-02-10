@@ -1,6 +1,6 @@
 # Skip-Lists
 
-<a href="IndexHash.html">prev</a> | <a href="DbaManual.html">home</a> | <a href="IndexBitArray.html">next</a>
+ <a href="IndexHash.md">prev</a> | <a href="DbaManual.md">home</a> | <a href="IndexBitArray.md">next</a> 
 
 
 <ul><li><a href="IndexSkiplist">Skip-Lists</a>
