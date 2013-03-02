@@ -4,8 +4,8 @@
 
 
 <ul><li><a href="IndexCap">Cap Constraint</a>
-<ul><li><a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint </a></li>
-<li><a href="IndexCap#wiki-1IndexCapShell">Accessing Cap Constraints from the Shell </a>
+<ul><li><a href="IndexCap#wiki-1IndexCapIntro">Introduction to Cap Constraints</a></li>
+<li><a href="IndexCap#wiki-1IndexCapShell">Accessing Cap Constraints from the Shell</a>
 <ul><li><a href="IndexCap#wiki-1IndexCapShellEnsureCapConstraint">collection.ensureCapConstraint</a> </li>
 </ul>
 </li>
@@ -18,7 +18,7 @@
 
 <a name="1IndexCapIntro"></a>
 
-## Cap Constraint 
+## Introduction to Cap Constraints
 
 This is an introduction to ArangoDB's size restrictions aka cap constraints for collections.
 
@@ -26,7 +26,7 @@ It is possible to restrict the size of collections. If you add a document and th
 
 <a name="1IndexCapShell"></a>
 
-## Accessing Cap Constraints from the Shell 
+## Accessing Cap Constraints from the Shell
 
 <a name="1IndexCapShellEnsureCapConstraint"></a>
 

@@ -1,6 +1,6 @@
 # Accessing Geo Indexes via Http
 
-
+ <a href="IndexSkiplistHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexFulltextHttp">next</a> 
 
 
 <ul><li><a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>

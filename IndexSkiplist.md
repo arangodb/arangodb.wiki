@@ -4,8 +4,8 @@
 
 
 <ul><li><a href="IndexSkiplist">Skip-Lists</a>
-<ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistIntro">Skiplist Indexes </a></li>
-<li><a href="IndexSkiplist#wiki-1IndexSkiplistShell">Accessing Skip-List Indexes from the Shell </a>
+<ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistIntro">Introduction to Skiplist Indexes</a></li>
+<li><a href="IndexSkiplist#wiki-1IndexSkiplistShell">Accessing Skip-List Indexes from the Shell</a>
 <ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistShellEnsureUniqueSkiplist">collection.ensureUniqueSkiplist</a></li>
 <li><a href="IndexSkiplist#wiki-1IndexSkiplistShellEnsureSkiplist">collection.ensureSkiplist</a> </li>
 </ul>
@@ -19,7 +19,7 @@
 
 <a name="1IndexSkiplistIntro"></a>
 
-## Skiplist Indexes 
+## Introduction to Skiplist Indexes
 
 This is an introduction to ArangoDB's skip-lists.
 
@@ -27,7 +27,7 @@ It is possible to define a skip-list index on one or more attributes (or paths) 
 
 <a name="1IndexSkiplistShell"></a>
 
-## Accessing Skip-List Indexes from the Shell 
+## Accessing Skip-List Indexes from the Shell
 
 <a name="1IndexSkiplistShellEnsureUniqueSkiplist"></a>
 

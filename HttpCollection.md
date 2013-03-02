@@ -1,6 +1,6 @@
 # HTTP Interface for Collections
 
-
+ <a href="HttpSimple">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpIndex">next</a> 
 
 
 <ul><li><a href="HttpCollection">HTTP Interface for Collections</a>
@@ -509,6 +509,8 @@ Using an identifier and requesting the figures of the collection:
  <tt>GET /_api/collection</tt>
 
 Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
+
+By providing the optional URL parameter <tt>excludeSystem</tt> with a value of <tt>true</tt>, all system collections will be excluded from the response.
 
 
 

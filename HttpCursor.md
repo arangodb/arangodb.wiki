@@ -1,6 +1,6 @@
 # HTTP Interface for AQL Query Cursors
 
-
+ <a href="RestEdge">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpQuery">next</a> 
 
 
 <ul><li><a href="HttpCursor">HTTP Interface for AQL Query Cursors</a>

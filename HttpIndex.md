@@ -1,6 +1,6 @@
 # HTTP Interface for Indexes
 
-
+ <a href="HttpCollection">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexCapHttp">next</a> 
 
 
 <ul><li><a href="HttpIndex">HTTP Interface for Indexes</a>
@@ -18,7 +18,7 @@
 </ul>
 
 
-
+ 
 
 <a name="1HttpIndexIntro"></a>
 

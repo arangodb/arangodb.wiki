@@ -1,10 +1,11 @@
 # Module "graph"
 
+ <a href="jsUnity">prev</a> | <a href="RefManual">home</a> | <a href="JSModuleActions">next</a> 
 
 
-
-<ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphIntro">First Steps with Graphs </a></li>
-<li><a href="JSModuleGraph#wiki-1JSModuleGraphGraph">Graph Constructors and Methods </a>
+<ul><li><a href="JSModuleGraph">Module "graph"</a>
+<ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphIntro">First Steps with Graphs</a></li>
+<li><a href="JSModuleGraph#wiki-1JSModuleGraphGraph">Graph Constructors and Methods</a>
 <ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddEdge">Graph.addEdge</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddVertex">Graph.addVertex</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphConstructor">Graph constructor</a></li>
@@ -16,7 +17,7 @@
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphDrop">Graph.drop</a></li>
 </ul>
 </li>
-<li><a href="JSModuleGraph#wiki-1JSModuleGraphVertex">Vertex Methods </a>
+<li><a href="JSModuleGraph#wiki-1JSModuleGraphVertex">Vertex Methods</a>
 <ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddInEdge">Vertex.addInEdge</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddOutEdge">Vertex.addOutEdge</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexEdges">Vertex.edges</a></li>
@@ -30,7 +31,7 @@
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexSetProperty">Vertex.setProperty</a></li>
 </ul>
 </li>
-<li><a href="JSModuleGraph#wiki-1JSModuleGraphEdge">Edge Methods </a>
+<li><a href="JSModuleGraph#wiki-1JSModuleGraphEdge">Edge Methods</a>
 <ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetId">Edge.getId</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetInVertex">Edge.getInVertex</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetLabel">Edge.getLabel</a></li>
@@ -43,13 +44,15 @@
 </ul>
 </li>
 </ul>
+</li>
+</ul>
 
 
  
 
 <a name="1JSModuleGraphIntro"></a>
 
-## First Steps with Graphs 
+## First Steps with Graphs
 
 A Graph consists of vertices and edges. The vertex collection contains the documents forming the vertices. The edge collection contains the documents forming the edges. Together both collections form a graph. Assume that the vertex collection is called <tt>vertices</tt> and the edges collection <tt>edges</tt>, then you can build a graph using the <tt>Graph</tt> constructor.
 
@@ -75,7 +78,7 @@ It is, however, impossible to use different vertices with the same edges. Edges 
 
 <a name="1JSModuleGraphGraph"></a>
 
-## Graph Constructors and Methods 
+## Graph Constructors and Methods
 
 The graph module provides basic functions dealing with graph structures. The examples assume
 
@@ -303,7 +306,7 @@ Drops the graph, the vertices, and the edges. Handle with care.
 
 <a name="1JSModuleGraphVertex"></a>
 
-## Vertex Methods 
+## Vertex Methods
 
 <a name="1JSModuleGraphVertexAddInEdge"></a>
 
@@ -600,7 +603,7 @@ Changes or sets the property <tt>name</tt> a <tt>vertex</tt> to <tt>value</tt>.
 
 <a name="1JSModuleGraphEdge"></a>
 
-## Edge Methods 
+## Edge Methods
 
 <a name="1JSModuleGraphEdgeGetId"></a>
 

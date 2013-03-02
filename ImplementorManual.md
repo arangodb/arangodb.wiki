@@ -1,4 +1,4 @@
-# ArangoDB for API Implementors (1.3.alpha)
+# ArangoDB for API Implementors (1.2.0)
 
  <a href="InstallManual">prev</a> | <a href="Home">home</a> | <a href="RefManual">next</a>
 
@@ -60,9 +60,9 @@
 
 
 
-<ul><li><a href="HttpQueries">HTTP Interface for AQL Queries</a>
-<ul><li><a href="HttpQueries#wiki-1HttpExplainPost">POST /_api/explain</a></li>
-<li><a href="HttpQueries#wiki-1HttpQueryPost">POST /_api/query</a> </li>
+<ul><li><a href="HttpQuery">HTTP Interface for AQL Queries</a>
+<ul><li><a href="HttpQuery#wiki-1HttpExplainPost">POST /_api/explain</a></li>
+<li><a href="HttpQuery#wiki-1HttpQueryPost">POST /_api/query</a> </li>
 </ul>
 </li>
 </ul>
@@ -80,7 +80,9 @@
 <li><a href="HttpSimple#wiki-1HttpSimpleNear">PUT /_api/simple/near</a></li>
 <li><a href="HttpSimple#wiki-1HttpSimpleWithin">PUT /_api/simple/within</a></li>
 <li><a href="HttpSimple#wiki-1HttpSimpleFulltext">PUT /_api/simple/fulltext</a></li>
-<li><a href="HttpSimple#wiki-1HttpSimpleRemoveByExample">PUT /_api/simple/remove-by-example</a> </li>
+<li><a href="HttpSimple#wiki-1HttpSimpleRemoveByExample">PUT /_api/simple/remove-by-example</a></li>
+<li><a href="HttpSimple#wiki-1HttpSimpleReplaceByExample">PUT /_api/simple/replace-by-example</a></li>
+<li><a href="HttpSimple#wiki-1HttpSimpleUpdateByExample">PUT /_api/simple/update-by-example</a> </li>
 </ul>
 </li>
 </ul>
@@ -193,11 +195,13 @@
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-vertex">POST /_api/graph/graph-name/vertex</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-vertex">GET /_api/graph/graph-name/vertex</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PUT#wiki-graph#wiki-vertex">PUT /_api/graph/graph-name/vertex</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PATCH#wiki-graph#wiki-vertex">PATCH /_api/graph/graph-name/vertex</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-DELETE#wiki-graph#wiki-vertex">DELETE /_api/graph/graph-name/vertex</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-vertices">POST /_api/graph/graph-name/vertices</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-edge">POST /_api/graph/graph-name/edge</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-edge">GET /_api/graph/graph-name/edge</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PUT#wiki-graph#wiki-edge">PUT /_api/graph/graph-name/edge</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PATCH#wiki-graph#wiki-edge">PATCH /_api/graph/graph-name/edge</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-DELETE#wiki-graph#wiki-edge">DELETE /_api/graph/graph-name/edge</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-edges">POST /_api/graph/graph-name/edges</a> </li>
 </ul>
@@ -208,7 +212,8 @@
 
 <ul><li><a href="HttpImport">HTTP Interface for bulk imports</a>
 <ul><li><a href="HttpImport#wiki-1HttpImportSelfContained">Importing self-contained documents </a></li>
-<li><a href="HttpImport#wiki-1HttpImportHeaderData">Importing headers and values </a> </li>
+<li><a href="HttpImport#wiki-1HttpImportHeaderData">Importing headers and values </a></li>
+<li><a href="HttpImport#wiki-1HttpImportEdges">Importing in edge collections </a> </li>
 </ul>
 </li>
 </ul>
@@ -223,8 +228,25 @@
 <ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a>
 <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemRoutingReloads">POST /_admin/routing/reload</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemFlushServerModules">POST /_admin/modules/flush</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul><li><a href="HttpUser">HTTP Interface for User Management</a>
+<ul><li><a href="HttpUser#wiki-1HttpUserIntro">User Management </a>
+<ul><li><a href="HttpUser#wiki-1HttpUserSave">POST /_api/user</a></li>
+<li><a href="HttpUser#wiki-1HttpUserReplace">PUT /_api/user/username</a></li>
+<li><a href="HttpUser#wiki-1HttpUserUpdate">PATCH /_api/user/username</a></li>
+<li><a href="HttpUser#wiki-1HttpUserRemove">DELETE /_api/user/username</a></li>
+<li><a href="HttpUser#wiki-1HttpUserDocument">GET /_api/user/username</a> </li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -261,7 +283,7 @@
 
 
 
-<ul><li><a href="ArangoErrors">Error codes and meanings</a> </li>
+<ul><li><a href="ImplementorManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
 

@@ -1,6 +1,6 @@
 # Module "actions"
 
-
+ <a href="JSModuleGraph">prev</a> | <a href="RefManual">home</a> | <a href="JSModuleInternal">next</a> 
 
 
 <ul><li><a href="JSModuleActions#wiki-1JSModuleActionsBasics">Basics </a>

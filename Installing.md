@@ -1,6 +1,6 @@
 # Installing ArangoDB
 
- <a href="IndexBitArray">prev</a> | <a href="InstallManual">home</a> | <a href="Compiling">next</a> 
+ prev | <a href="InstallManual">home</a> | <a href="Compiling">next</a> 
 
 
 <ul><li><a href="Installing">Installing ArangoDB</a>

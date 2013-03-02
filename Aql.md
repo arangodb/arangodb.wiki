@@ -518,7 +518,7 @@ If the two compared operands have the same data types, then the operands values 
 <ul><li>null: <tt>null</tt> is equal to <tt>null</tt></li>
 <li>boolean:<tt>false</tt> is less than <tt>true</tt></li>
 <li>number: numeric values are ordered by their cardinal value</li>
-<li>string: string values are ordered using a byte-wise comparison</li>
+<li>string: string values are ordered using a localized comparison, see <a href="CommandLine#wiki-1CommandLineDefaultLanguage">--default-language</a></li>
 </ul>
 
 
@@ -975,6 +975,16 @@ AQL supports the following functions to operate on document values:
 
 
 <ul><li> <tt>ATTRIBUTES(<tt>document</tt>, <tt>removeInternal</tt>, <tt>sort</tt>) </tt>: returns the attribute names of the document <tt>document</tt> as a list. If <tt>removeInternal</tt> is set to <tt>true</tt>, then all internal attributes (such as <tt>_id</tt>, <tt>_key</tt> etc.) are removed from the result. If <tt>sort</tt> is set to <tt>true</tt>, then the attribute names in the result will be sorted. Otherwise they will be returned in any order.</li>
+</ul>
+
+
+
+<ul><li> <tt>UNSET(<tt>document</tt>, <tt>attributename</tt>, ...) </tt>: removes the attributes <tt>attributename</tt> (can be one or many) from <tt>document</tt>. All other attributes will be preserved. Multiple attribute names can be specified by either passing multiple individual string argument names, or by passing a list of attribute names:RETURN UNSET(doc, '_id', '_key', [ 'foo', 'bar' ])</li>
+</ul>
+
+
+
+<ul><li> <tt>KEEP(<tt>document</tt>, <tt>attributename</tt>, ...) </tt>: keeps only the attributes <tt>attributename</tt> (can be one or many) from <tt>document</tt>. All other attributes will be removed from the result. Multiple attribute names can be specified by either passing multiple individual string argument names, or by passing a list of attribute names:RETURN KEEP(doc, 'firstname', 'name', 'likes')</li>
 </ul>
 
 

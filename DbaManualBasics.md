@@ -1,6 +1,6 @@
 # Administrating ArangoDB
 
-
+ prev | <a href="DbaManual">home</a> | <a href="HandlingIndexes">next</a> 
 
 
 <ul><li><a href="DbaManualBasics">Administrating ArangoDB</a>

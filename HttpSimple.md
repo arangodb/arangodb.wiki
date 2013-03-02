@@ -1,6 +1,6 @@
 # HTTP Interface for Simple Queries
 
-
+ <a href="HttpQuery">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpCollection">next</a> 
 
 
 <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a>
@@ -14,7 +14,9 @@
 <li><a href="HttpSimple#wiki-1HttpSimpleNear">PUT /_api/simple/near</a></li>
 <li><a href="HttpSimple#wiki-1HttpSimpleWithin">PUT /_api/simple/within</a></li>
 <li><a href="HttpSimple#wiki-1HttpSimpleFulltext">PUT /_api/simple/fulltext</a></li>
-<li><a href="HttpSimple#wiki-1HttpSimpleRemoveByExample">PUT /_api/simple/remove-by-example</a> </li>
+<li><a href="HttpSimple#wiki-1HttpSimpleRemoveByExample">PUT /_api/simple/remove-by-example</a></li>
+<li><a href="HttpSimple#wiki-1HttpSimpleReplaceByExample">PUT /_api/simple/replace-by-example</a></li>
+<li><a href="HttpSimple#wiki-1HttpSimpleUpdateByExample">PUT /_api/simple/update-by-example</a> </li>
 </ul>
 </li>
 </ul>
@@ -760,6 +762,11 @@ The call expects a JSON hash array as body with the following attributes:
 </ul>
 
 
+
+<ul><li><tt>limit</tt>: an optional value that determines how many documents to delete at most. If <tt>limit</tt> is specified but is less than the number of documents in the collection, it is undefined which of the documents will be deleted.</li>
+</ul>
+
+
 Returns the number of documents that were deleted
 
 
@@ -775,6 +782,121 @@ Returns the number of documents that were deleted
     {
       "code": 200,
       "deleted": 4,
+      "error": false
+    }
+ 
+
+<a name="1HttpSimpleReplaceByExample"></a>
+
+
+ <tt>PUT /_api/simple/replace-by-example</tt> - replaces documents by example
+
+ <tt>PUT /_api/simple/replace-by-example</tt>
+
+This will find all documents in the collection that match the specified example object, and replace the entire document body with the new value specified. Note that document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> etc. cannot be replaced.
+
+The call expects a JSON hash array as body with the following attributes:
+
+
+<ul><li><tt>collection</tt>: The name of the collection to replace within.</li>
+</ul>
+
+
+
+<ul><li><tt>example</tt>: An example object that all collection objects are compared against.</li>
+</ul>
+
+
+
+<ul><li><tt>newValue</tt>: The replacement document that will get inserted in place of the "old" documents.</li>
+</ul>
+
+
+
+<ul><li><tt>waitForSync</tt>: if set to true, then all removal operations will instantly be synchronised to disk. If this is not specified, then the collection's default sync behavior will be applied.</li>
+</ul>
+
+
+
+<ul><li><tt>limit</tt>: an optional value that determines how many documents to replace at most. If <tt>limit</tt> is specified but is less than the number of documents in the collection, it is undefined which of the documents will be replaced.</li>
+</ul>
+
+
+Returns the number of documents that were replaced
+
+
+
+
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/replace-by-example
+    { "collection" : "test", "example" : { "age" : 37, "likes" : "tennis" }, "newValue" : { "foo" : "bar" }, "limit" : 3 }
+    
+    HTTP/1.1 200 Ok
+    content-type: application/json
+    
+    {
+      "code": 200,
+      "replaced": 1,
+      "error": false
+    }
+ 
+
+<a name="1HttpSimpleUpdateByExample"></a>
+
+
+ <tt>PUT /_api/simple/update-by-example</tt> - updates documents by example
+
+ <tt>PUT /_api/simple/update-by-example</tt>
+
+This will find all documents in the collection that match the specified example object, and partially update the document body with the new value specified. Note that document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> etc. cannot be replaced.
+
+The call expects a JSON hash array as body with the following attributes:
+
+
+<ul><li><tt>collection</tt>: The name of the collection to update within.</li>
+</ul>
+
+
+
+<ul><li><tt>example</tt>: An example object that all collection objects are compared against.</li>
+</ul>
+
+
+
+<ul><li><tt>newValue</tt>: The update value that will get inserted in place of the "old" version of the found documents.</li>
+</ul>
+
+
+
+<ul><li><tt>keepNull</tt>: This parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <tt>data</tt> with <tt>null</tt> values will be removed from the updated document.</li>
+</ul>
+
+
+
+<ul><li><tt>waitForSync</tt>: if set to true, then all removal operations will instantly be synchronised to disk. If this is not specified, then the collection's default sync behavior will be applied.</li>
+</ul>
+
+
+
+<ul><li><tt>limit</tt>: an optional value that determines how many documents to update at most. If <tt>limit</tt> is specified but is less than the number of documents in the collection, it is undefined which of the documents will be updated.</li>
+</ul>
+
+
+Returns the number of documents that were updated
+
+
+
+
+
+    > curl --data @- -X PUT --dump - http://localhost:8529/_api/simple/update-by-example
+    { "collection" : "test", "example" : { "age" : 37, "likes" : "tennis" }, "newValue" : { "age" : null, "likes" : "foo" }, "keepNull" : false }
+    
+    HTTP/1.1 200 Ok
+    content-type: application/json
+    
+    {
+      "code": 200,
+      "updated": 1,
       "error": false
     }
  

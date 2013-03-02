@@ -1,6 +1,6 @@
 # Emergency Console
 
-
+ <a href="DbaManualDatafileDebugger">prev</a> | <a href="DbaManual">home</a> | next 
 
 
 <ul><li><a href="DbaManualEmergencyConsole">Emergency Console</a> </li>
@@ -12,7 +12,7 @@
 
 
 
-The following command starts a emergency console. See below for a list of frequently used options, see <a href="CommandLine">here</a> for a complete list.
+The following command starts a emergency console.
 
 Never start the emergency console for a database which also has a server attached to it. In general the ArangoDB shell is what you want.
 
@@ -27,6 +27,10 @@ Never start the emergency console for a database which also has a server attache
     
     arango> db.geo.count();
     703
- 
+
+
+The emergency console disables the HTTP interface of the server and opens a JavaScript console on standard output instead. This allows you to debug and examine collections and documents without interference from the outside. In most respects the emergency console behaves like the normal ArangoDB shell - but with exclusive access and no client/server communication.
+
+However, it is very likely that you never need the emergency console unless you are an ArangoDB developer. 
 
 

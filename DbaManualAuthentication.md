@@ -1,13 +1,23 @@
 # Authentication and Authorisation
 
+ <a href="IndexBitArray">prev</a> | <a href="DbaManual">home</a> | <a href="DbaManualDatafileDebugger">next</a> 
 
 
-
-<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationIntro">Authentication and Authorisation </a>
-<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationCommandLine">Command-Line Options for the Authentication and Authorisation </a></li>
+<ul><li><a href="DbaManualAuthentication">Authentication and Authorisation</a>
+<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationIntro">Authentication and Authorisation</a>
+<ul><li><a href="DbaManualAuthentication#wiki-1DbaManualAuthenticationCommandLine">Command-Line Options for the Authentication and Authorisation</a></li>
 </ul>
 </li>
-<li><a href="DbaManualAuthentication#wiki-1UserManagementIntro">Introduction to User Management </a> </li>
+<li><a href="DbaManualAuthentication#wiki-1UserManagementIntro">Introduction to User Management</a>
+<ul><li><a href="DbaManualAuthentication#wiki-1UserManagementSave">users.save</a></li>
+<li><a href="DbaManualAuthentication#wiki-1UserManagementDocument">users.document</a></li>
+<li><a href="DbaManualAuthentication#wiki-1UserManagementReplace">users.replace</a></li>
+<li><a href="DbaManualAuthentication#wiki-1UserManagementRemove">users.remove</a></li>
+<li><a href="DbaManualAuthentication#wiki-1UserManagementReload">users.reload</a> </li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 
 
@@ -15,25 +25,27 @@
 
 <a name="1DbaManualAuthenticationIntro"></a>
 
-## Authentication and Authorisation 
+## Authentication and Authorisation
 
 ArangoDB only provides a very simple authentication interface and no authorisation. We plan to add authorisation features in later releases, which will allow the administrator to restrict access to collections and queries to certain users, given them either read or write access.
 
-Currently, you can only secure the access to ArangoDB in an all-or-nothing fashion. The collection <tt>_users</tt> contains all user and the SHA256 of their passwords. A user can be active or inactive. A typical document of this collection is 
+Currently, you can only secure the access to ArangoDB in an all-or-nothing fashion. The collection <tt>_users</tt> contains all users and a salted SHA256 hash of their passwords. A user can be active or inactive. A typical document of this collection is
 
-    {
-      "_id" : "_users/1675886",
-      "_rev" : "2147452",
-      "_key" : "1675886"
-      "active" : true,
-      "user" : "admin",
-      "password" : "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918"
+
+
+    { 
+      "_id" : "_users/1917351", 
+      "_rev" : "1917351", 
+      "_key" : "1917351", 
+      "active" : true, 
+      "user" : "root", 
+      "password" : "$1$db3391b5$d8151b29935ef561748520a26af10116d4f0510c7c0db312eea21d8320e93840" 
     }
-
+ 
 
 <a name="1DbaManualAuthenticationCommandLine"></a>
 
-### Command-Line Options for the Authentication and Authorisation 
+### Command-Line Options for the Authentication and Authorisation
 
  <tt>--server.disable-authentication <tt>value</tt> </tt>
 
@@ -43,7 +55,7 @@ The default value is <tt>false</tt>.
 
 <a name="1UserManagementIntro"></a>
 
-## Introduction to User Management 
+## Introduction to User Management
 
 ArangoDB provides basic functionality to add, modify and remove database users programmatically. The following functionality is provided by the <tt>users</tt> module and can be used from inside arangosh and arangod.
 
@@ -52,72 +64,117 @@ Please note that this functionality is not available from within the web interfa
 <a name="1UserManagementSave"></a>
 
 
- <tt> <tt>users</tt>.save( <tt>username</tt>, <tt>passwd</tt>) </tt>
+ <tt>users.save(<tt>username</tt>, <tt>passwd</tt>, <tt>active</tt>, <tt>extra</tt>) </tt>
 
-This will create a new ArangoDB user. The username must be a string and contain only the letters a-z (lower or upper case), the digits 0-9, the dash or the underscore symbol.
+This will create a new ArangoDB user. The username must be specified and must not be empty.
 
 The password must be given as a string, too, but can be left empty if required.
 
+If the <tt>active</tt> attribute is not specified, it defaults to <tt>true</tt>. The <tt>extra</tt> attribute can be used to save custom data with the user.
+
 This method will fail if either the username or the passwords are not specified or given in a wrong format, or there already exists a user with the specified name.
 
-The new user account can only be used after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1JSF#wiki-reloadUsers">JSF_reloadUsers</a>).
+The new user account can only be used after the server is either restarted or the server authentication cache is <a href="DbaManualAuthentication#wiki-1UserManagementReload">reloaded</a>.
 
 Note: this function will not work from within the web interface
 
 
 
+<pre>arangosh&gt; require("users").save("my-user", "my-secret-password");
+arangosh&gt; require("users").reload();
+</pre> 
+
+<a name="1UserManagementDocument"></a>
 
 
-    arangosh> require("users").save("my-user", "my-secret-password");
-    arangosh> require("users").reload();
- 
+ <tt>users.document(<tt>username</tt>) </tt>
+
+Fetches an existing ArangoDB user from the database.
+
+This method will fail if the user cannot be found in the database.
+
+Note: this function will not work from within the web interface 
 
 <a name="1UserManagementReplace"></a>
 
 
- <tt> <tt>users</tt>.replace( <tt>username</tt>, <tt>passwd</tt>) </tt>
+ <tt>users.replace(<tt>username</tt>, <tt>passwd</tt>, <tt>active</tt>, <tt>extra</tt>) </tt>
 
-This will update an existing ArangoDB user with a new password.
+This will look up an existing ArangoDB user and replace its user data.
 
-The username must be a string and contain only the letters a-z (lower or upper case), the digits 0-9, the dash or the underscore symbol. The user must already exist in the database.
+The username must be specified, and a user with the specified name must already exist in the database.
 
 The password must be given as a string, too, but can be left empty if required.
 
+If the <tt>active</tt> attribute is not specified, it defaults to <tt>true</tt>. The <tt>extra</tt> attribute can be used to save custom data with the user.
+
 This method will fail if either the username or the passwords are not specified or given in a wrong format, or if the specified user cannot be found in the database.
 
-The update is effective only after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1JSF#wiki-reloadUsers">JSF_reloadUsers</a>).
+The replace is effective only after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1ga54586e9290e557208675f0d409a1ac99">JSF_reloadUsers</a>).
 
 Note: this function will not work from within the web interface
 
 
 
+<pre>arangosh&gt; require("users").replace("my-user", "my-changed-password");
+arangosh&gt; require("users").reload();
+</pre> 
+
+<a name="1UserManagementUpdate"></a>
 
 
-    arangosh> require("users").replace("my-user", "my-changed-password");
-    arangosh> require("users").reload();
- 
+ <tt> <tt>users</tt>.update( <tt>username</tt>, <tt>passwd</tt>, <tt>active</tt>, <tt>extra</tt>) </tt>
+
+This will update an existing ArangoDB user with a new password and other data.
+
+The username must be specified and the user must already exist in the database.
+
+The password must be given as a string, too, but can be left empty if required.
+
+If the <tt>active</tt> attribute is not specified, the current value saved for the user will not be changed. The same is true for the <tt>extra</tt> attribute.
+
+This method will fail if either the username or the passwords are not specified or given in a wrong format, or if the specified user cannot be found in the database.
+
+The update is effective only after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1ga54586e9290e557208675f0d409a1ac99">JSF_reloadUsers</a>).
+
+Note: this function will not work from within the web interface
+
+
+
+<pre>arangosh&gt; require("users").replace("my-user", "my-secret-password");
+arangosh&gt; require("users").reload();
+</pre> 
 
 <a name="1UserManagementRemove"></a>
 
 
- <tt> <tt>users</tt>.remove( <tt>username</tt>, <tt>passwd</tt>) </tt>
+ <tt>users.remove(<tt>username</tt>, <tt>passwd</tt>) </tt>
 
 Removes an existing ArangoDB user from the database.
 
-The username must be a string and contain only the letters a-z (lower or upper case), the digits 0-9, the dash or the underscore symbol. The user must already exist in the database.
+The username must be a string and the specified user must exist in the database.
 
 This method will fail if the user cannot be found in the database.
 
-The deletion is effective only after the server is either restarted or the server authentication cache is reloaded (see <a href="group#wiki-#wiki-ArangoShell#wiki-1JSF#wiki-reloadUsers">JSF_reloadUsers</a>).
+The deletion is effective only after the server is either restarted or the server authentication cache is <a href="DbaManualAuthentication#wiki-1UserManagementReload">reloaded</a>.
 
 Note: this function will not work from within the web interface
 
 
 
+<pre>arangosh&gt; require("users").remove("my-user");
+arangosh&gt; require("users").reload();
+</pre> 
+
+<a name="1UserManagementReload"></a>
 
 
-    arangosh> require("users").remove("my-user");
-    arangosh> require("users").reload();
- 
+ <tt>users.reload()</tt>
+
+Reloads the user authentication data on the server
+
+All user authentication data is loaded by the server once on startup only and is cached after that. When users get added or deleted, a cache flush is required, and this can be performed by called this method.
+
+Note: this function will not work from within the web interface 
 
 

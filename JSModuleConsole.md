@@ -1,9 +1,10 @@
 # Module "console"
 
+ <a href="JSModules">prev</a> | <a href="RefManual">home</a> | <a href="JSModuleFs">next</a> 
 
 
-
-<ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleIntro">Console Module </a>
+<ul><li><a href="JSModuleConsole">Module "console"</a>
+<ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleIntro">Console Module</a>
 <ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleDebug">console.debug</a></li>
 <li><a href="JSModuleConsole#wiki-1JSModuleConsoleError">console.error</a></li>
 <li><a href="JSModuleConsole#wiki-1JSModuleConsoleInfo">console.info</a></li>
@@ -13,13 +14,15 @@
 </ul>
 </li>
 </ul>
+</li>
+</ul>
 
 
  
 
 <a name="1JSModuleConsoleIntro"></a>
 
-## Console Module 
+## Console Module
 
 The implementation follows the CommonJS specification <a href="http://wiki.commonjs.org/wiki/Console">Console</a>.
 

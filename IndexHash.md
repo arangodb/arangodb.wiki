@@ -4,8 +4,8 @@
 
 
 <ul><li><a href="IndexHash">Hash Indexes</a>
-<ul><li><a href="IndexHash#wiki-1IndexHashIntro">Hash Indexes </a></li>
-<li><a href="IndexHash#wiki-1IndexHashShell">Accessing Hash Indexes from the Shell </a>
+<ul><li><a href="IndexHash#wiki-1IndexHashIntro">Introduction to Hash Indexes</a></li>
+<li><a href="IndexHash#wiki-1IndexHashShell">Accessing Hash Indexes from the Shell</a>
 <ul><li><a href="IndexHash#wiki-1IndexHashShellEnsureUniqueConstraint">collection.ensureUniqueConstraint</a></li>
 <li><a href="IndexHash#wiki-1IndexHashShellEnsureHashIndex">collection.ensureHashIndex</a> </li>
 </ul>
@@ -19,7 +19,7 @@
 
 <a name="1IndexHashIntro"></a>
 
-## Hash Indexes 
+## Introduction to Hash Indexes
 
 This is an introduction to ArangoDB's hash indexes.
 
@@ -27,7 +27,7 @@ It is possible to define a hash index on one or more attributes (or paths) of a 
 
 <a name="1IndexHashShell"></a>
 
-## Accessing Hash Indexes from the Shell 
+## Accessing Hash Indexes from the Shell
 
 <a name="1IndexHashShellEnsureUniqueConstraint"></a>
 

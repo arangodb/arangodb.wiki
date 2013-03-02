@@ -1,6 +1,6 @@
 # REST Interface for Documents
 
-
+ prev | <a href="ImplementorManual">home</a> | <a href="RestEdge">next</a> 
 
 
 <ul><li><a href="RestDocument">REST Interface for Documents</a>

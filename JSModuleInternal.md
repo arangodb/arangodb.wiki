@@ -1,8 +1,9 @@
 # Module "internal"
 
+ <a href="JSModuleActions">prev</a> | <a href="RefManual">home</a> | <a href="RefManualArangoErrors">next</a> 
 
 
-
+<ul><li><a href="JSModuleInternal">Module "internal"</a>
 <ul><li><a href="JSModuleInternal#wiki-1JSModuleInternalIntro">Internal Module </a>
 <ul><li><a href="JSModuleInternal#wiki-1JSModuleInternalExecute">internal.execute</a></li>
 <li><a href="JSModuleInternal#wiki-1JSModuleInternalLoad">internal.load</a></li>
@@ -16,6 +17,8 @@
 </ul>
 </li>
 </ul>
+</li>
+</ul>
 
 
  
@@ -24,7 +27,7 @@
 
 ## Internal Module 
 
-The following functions are used internally.
+The "internal" module implements functions required internally by arangodb. You should normally not need these functions unless you are extending ArangoDB itself.
 
 <a name="1JSModuleInternalExecute"></a>
 

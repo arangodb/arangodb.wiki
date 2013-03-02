@@ -4,8 +4,8 @@
 
 
 <ul><li><a href="IndexGeo">Geo Indexes</a>
-<ul><li><a href="IndexGeo#wiki-1IndexGeoIntro">Geo Indexes </a></li>
-<li><a href="IndexGeo#wiki-1IndexGeoShell">Accessing Geo Indexes from the Shell </a>
+<ul><li><a href="IndexGeo#wiki-1IndexGeoIntro">Introduction to Geo Indexes</a></li>
+<li><a href="IndexGeo#wiki-1IndexGeoShell">Accessing Geo Indexes from the Shell</a>
 <ul><li><a href="IndexGeo#wiki-1IndexGeoShellEnsureGeoIndex">collection.ensureGeoIndex</a></li>
 <li><a href="IndexGeo#wiki-1IndexGeoShellEnsureGeoConstraint">collection.ensureGeoConstraint</a></li>
 <li><a href="IndexGeo#wiki-1IndexGeoShellGeo">collection.geo</a></li>
@@ -22,7 +22,7 @@
 
 <a name="1IndexGeoIntro"></a>
 
-## Geo Indexes 
+## Introduction to Geo Indexes
 
 This is an introduction to ArangoDB's geo indexes.
 
@@ -34,7 +34,7 @@ A geo-spatial constraint makes the same assumptions, but documents not fulfillin
 
 <a name="1IndexGeoShell"></a>
 
-## Accessing Geo Indexes from the Shell 
+## Accessing Geo Indexes from the Shell
 
 <a name="1IndexGeoShellEnsureGeoIndex"></a>
 

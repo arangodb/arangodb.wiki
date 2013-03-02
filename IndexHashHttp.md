@@ -1,6 +1,6 @@
 # Accessing Hash Indexes via Http
 
-
+ <a href="IndexCapHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexSkiplistHttp">next</a> 
 
 
 <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a>

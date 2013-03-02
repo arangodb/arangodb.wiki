@@ -1,6 +1,30 @@
 # HTTP Interface for Graphs
 
-<a name="graph"></a>
+ <a href="IndexFulltextHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpImport">next</a> 
+
+
+<ul><li><a href="HttpGraph">HTTP Interface for Graphs</a>
+<ul><li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-graph">POST /_api/graph</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-graph">GET /_api/graph</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-DELETE#wiki-graph#wiki-graph">DELETE /_api/graph</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-vertex">POST /_api/graph/graph-name/vertex</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-vertex">GET /_api/graph/graph-name/vertex</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PUT#wiki-graph#wiki-vertex">PUT /_api/graph/graph-name/vertex</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PATCH#wiki-graph#wiki-vertex">PATCH /_api/graph/graph-name/vertex</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-DELETE#wiki-graph#wiki-vertex">DELETE /_api/graph/graph-name/vertex</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-vertices">POST /_api/graph/graph-name/vertices</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-edge">POST /_api/graph/graph-name/edge</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-edge">GET /_api/graph/graph-name/edge</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PUT#wiki-graph#wiki-edge">PUT /_api/graph/graph-name/edge</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-PATCH#wiki-graph#wiki-edge">PATCH /_api/graph/graph-name/edge</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-DELETE#wiki-graph#wiki-edge">DELETE /_api/graph/graph-name/edge</a></li>
+<li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-edges">POST /_api/graph/graph-name/edges</a> </li>
+</ul>
+</li>
+</ul>
+
+
+ <a name="graph"></a>
 
 
  <tt>POST /_api/graph</tt> - create graph
@@ -27,7 +51,7 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
     > curl --data @- -X POST --dump - http://localhost:8529/_api/graph
     {"_key" : "graph1", "vertices" : "v", "edges" : "e"}
     
-    HTTP/1.1 200 OK
+    HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
     
     {
@@ -39,7 +63,7 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
         "edges": "e"
       },
       "error": false,
-      "code": 200
+      "code": 201
     }
  
 
@@ -125,7 +149,7 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     > curl --data @- -X POST --dump - http://localhost:8529/_api/graph/graph1/vertex
     {"_key" : "v1", "optional1" : "val1", "optional2" : "val2"}
     
-    HTTP/1.1 200 OK
+    HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
     
     {
@@ -137,7 +161,7 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
         "optional2": "val2"
       },
       "error": false,
-      "code": 200
+      "code": 201
     }
  
 
@@ -212,6 +236,59 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
 <a name="vertex"></a>
 
 
+ <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex </tt> - update vertex
+
+ <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
+
+Partially updates the vertex properties.
+
+The call expects a JSON hash array as body with the properties to patch.
+
+Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>. Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+
+
+
+
+
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/graph/graph1/vertex/v1
+    {"optional2" : "vertexPatch2"}
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "vertex": {
+        "_id": "v/v1",
+        "_rev": "24332193",
+        "_key": "v1",
+        "optional1": "val2",
+        "optional2": "vertexPatch2"
+      },
+      "error": false,
+      "code": 200
+    }
+    
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/graph/graph1/vertex/v1?keepNull=false
+    {"optional2" : null}
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "vertex": {
+        "_id": "v/v1",
+        "_rev": "24332199",
+        "_key": "v1",
+        "optional1": "val2"
+      },
+      "error": false,
+      "code": 200
+    }
+ 
+
+<a name="vertex"></a>
+
+
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex </tt> - delete vertex
 
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
@@ -263,7 +340,7 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
     > curl --data @- -X POST --dump - http://localhost:8529/_api/graph/graph1/edge
     {"_key" : "edge1", "_from" : "vert2", "_to" : "vert1", "optional1" : "val1"}
     
-    HTTP/1.1 200 OK
+    HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
     
     {
@@ -277,7 +354,7 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
         "optional1": "val1"
       },
       "error": false,
-      "code": 200
+      "code": 201
     }
  
 
@@ -346,6 +423,45 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
         "_to": "v/vert1",
         "$label": null,
         "optional2": "val2"
+      },
+      "error": false,
+      "code": 200
+    }
+ 
+
+<a name="edge"></a>
+
+
+ <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge </tt> - update edge
+
+ <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge/ <tt>vertex-name</tt> </tt>
+
+Partially updates the edge properties.
+
+The call expects a JSON hash array as body with the properties to patch.
+
+Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>. Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+
+
+
+
+
+    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/graph/graph1/edge/edge1
+    {"optional3" : "val3"}
+    
+    HTTP/1.1 200 OK
+    content-type: application/json; charset=utf-8
+    
+    {
+      "edge": {
+        "_id": "e/edge1",
+        "_rev": "57595398",
+        "_key": "edge1",
+        "_from": "v/vert2",
+        "_to": "v/vert1",
+        "$label": null,
+        "optional2": "val2",
+        "optional3": "val3"
       },
       "error": false,
       "code": 200

@@ -1,11 +1,14 @@
 # Using jsUnity and node-jscoverage
 
+ <a href="JSModuleFs">prev</a> | <a href="RefManual">home</a> | <a href="JSModuleGraph">next</a> 
 
 
-
-<ul><li><a href="jsUnity#wiki-1jsUnityIntro">jsUnity </a></li>
-<li><a href="jsUnity#wiki-1jsUnityRunningTest">Running jsUnity Tests </a></li>
-<li><a href="jsUnity#wiki-1jsUnityRunningCoverage">Running jsUnity Tests with Coverage </a> </li>
+<ul><li><a href="jsUnity">Using jsUnity and node-jscoverage</a>
+<ul><li><a href="jsUnity#wiki-1jsUnityIntro">jsUnity</a></li>
+<li><a href="jsUnity#wiki-1jsUnityRunningTest">Running jsUnity Tests</a></li>
+<li><a href="jsUnity#wiki-1jsUnityRunningCoverage">Running jsUnity Tests with Coverage</a> </li>
+</ul>
+</li>
 </ul>
 
 
@@ -13,13 +16,13 @@
 
 <a name="1jsUnityIntro"></a>
 
-## jsUnity 
+## jsUnity
 
 The ArangoDB contains a wrapper for <a href="http://jsunity.com/">jsUnity</a>, a lightyweight universal JavAScript unit testing framework.
 
 <a name="1jsUnityRunningTest"></a>
 
-## Running jsUnity Tests 
+## Running jsUnity Tests
 
 Assume that you have a test file containing 
 
@@ -48,7 +51,7 @@ Then you can run the test suite using <tt>jsunity.runTest</tt>
 
 <a name="1jsUnityRunningCoverage"></a>
 
-## Running jsUnity Tests with Coverage 
+## Running jsUnity Tests with Coverage
 
 You can use the coverage tool <a href="https://github.com/visionmedia/node-jscoverage"><tt>node-jscoverage</tt></a>.
 

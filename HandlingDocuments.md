@@ -15,6 +15,8 @@
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsUpdate">collection.update</a></li>
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsRemove">collection.remove</a></li>
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsRemoveByExample">collection.removeByExample</a></li>
+<li><a href="HandlingDocuments#wiki-1HandlingDocumentsReplaceByExample">collection.replaceByExample</a></li>
+<li><a href="HandlingDocuments#wiki-1HandlingDocumentsUpdateByExample">collection.updateByExample</a></li>
 </ul>
 </li>
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsDatabaseMethods">Database Methods </a>
@@ -367,9 +369,55 @@ Removes all documents matching an example.
 
 The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
+ <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
+
+The optional <tt>limit</tt> parameter can be used to restrict the number of removals to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are removed.
+
 
 
 <pre>arangod&gt; db.content.removeByExample({ "domain": "de.celler" })
+</pre> 
+
+<a name="1HandlingDocumentsReplaceByExample"></a>
+
+
+ <tt> <tt>collection</tt>.replaceByExample( <tt>example</tt>, <tt>newValue</tt>) </tt>
+
+Replaces all documents matching an example with a new document body. The entire document body of each document matching the <tt>example</tt> will be replaced with <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> will not be replaced.
+
+ <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>waitForSync</tt>) </tt>
+
+The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+ <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
+
+The optional <tt>limit</tt> parameter can be used to restrict the number of replacements to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are replaced.
+
+
+
+<pre>arangod&gt; db.content.replaceByExample({ "domain": "de.celler" }, { "foo": "someValue }, false, 5)
+</pre> 
+
+<a name="1HandlingDocumentsUpdateByExample"></a>
+
+
+ <tt> <tt>collection</tt>.updateByExample( <tt>example</tt>, <tt>newValue</tt>) </tt>
+
+Partially updates all documents matching an example with a new document body. Specific attributes in the document body of each document matching the  <tt>example</tt> will be updated with the values from <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> cannot be updated.
+
+ <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>) </tt>
+
+The optional <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
+
+The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+ <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
+
+The optional <tt>limit</tt> parameter can be used to restrict the number of updates to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are updated.
+
+
+
+<pre>arangod&gt; db.content.updateByExample({ "domain": "de.celler" }, { "foo": "someValue, "domain": null }, false)
 </pre> 
 
 <a name="1HandlingDocumentsDatabaseMethods"></a>

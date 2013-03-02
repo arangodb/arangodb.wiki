@@ -1,4 +1,4 @@
-# ArangoDB's User Manual (1.3.alpha)
+# ArangoDB's User Manual (1.2.0)
 
  <a href="Upgrading11">prev</a> | <a href="Home">home</a> | <a href="DbaManual">next</a>
 
@@ -88,6 +88,8 @@
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsUpdate">collection.update</a></li>
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsRemove">collection.remove</a></li>
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsRemoveByExample">collection.removeByExample</a></li>
+<li><a href="HandlingDocuments#wiki-1HandlingDocumentsReplaceByExample">collection.replaceByExample</a></li>
+<li><a href="HandlingDocuments#wiki-1HandlingDocumentsUpdateByExample">collection.updateByExample</a></li>
 </ul>
 </li>
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsDatabaseMethods">Database Methods </a>
@@ -159,7 +161,9 @@
 </ul>
 </li>
 <li><a href="SimpleQueries#wiki-1SimpleQueriesModify">Modification Queries </a>
-<ul><li><a href="SimpleQueries#wiki-1SimpleQueryRemoveByExample">collection.removeByExample</a> </li>
+<ul><li><a href="SimpleQueries#wiki-1SimpleQueryRemoveByExample">collection.removeByExample</a></li>
+<li><a href="SimpleQueries#wiki-1SimpleQueryReplaceByExample">collection.replaceByExample</a></li>
+<li><a href="SimpleQueries#wiki-1SimpleQueryUpdateByExample">collection.updateByExample</a> </li>
 </ul>
 </li>
 </ul>
@@ -212,39 +216,40 @@
 
 
 <ul><li><a href="UserManualActions">ArangoDB's Actions</a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatches">Matching a URL </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsMatchesExact">Exact Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesPrefix">Prefix Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesParameterized">Parameterized Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesConstraint">Constraint Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesOptional">Optional Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesMethod">Method Restriction </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatching">More on Matching </a></li>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatches">Matching a URL</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsMatchesExact">Exact Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesPrefix">Prefix Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesParameterized">Parameterized Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesConstraint">Constraint Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesOptional">Optional Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesMethod">Method Restriction</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatching">More on Matching</a></li>
 </ul>
 </li>
-<li><a href="UserManualActions#wiki-1UserManualActionsHelloJson">A Hello World Example for JSON </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContent">Delivering Content </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsContentStatic">Static Content </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContentAction">A Simple Action </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContentController">Action Controller </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContentPrefix">Prefix Action Controller </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsFunctionAction">Function Action </a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsHelloJson">A Hello World Example for JSON</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContent">Delivering Content</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsContentStatic">Static Content</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContentAction">A Simple Action</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContentController">Action Controller</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContentPrefix">Prefix Action Controller</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsFunctionAction">Function Action</a></li>
 </ul>
 </li>
-<li><a href="UserManualActions#wiki-1UserManualActionsReqRes">Requests and Responses </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsModify">Modifying Request and Response </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsHandlers">Writing dynamic action handlers </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedRedirects">Redirects </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">Routing Bundles </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedMiddleware">Writing Middleware </a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsReqRes">Requests and Responses</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsModify">Modifying Request and Response</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsHandlers">Writing dynamic action handlers</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsCache">A Word about Caching</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedRedirects">Redirects</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">Routing Bundles</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedMiddleware">Writing Middleware</a></li>
 </ul>
 </li>
-<li><a href="UserManualActions#wiki-1UserManualActionsApplicationDeployment">Application Deployment </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsDeployingStaticPages">Deploying Static Pages </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsDeployingModules">Deploying Modules </a> </li>
+<li><a href="UserManualActions#wiki-1UserManualActionsApplicationDeployment">Application Deployment</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsDeployingStaticPages">Deploying Static Pages</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsDeployingModules">Deploying Modules</a> </li>
 </ul>
 </li>
 </ul>
@@ -277,6 +282,8 @@
 <li><a href="CommandLine#wiki-1CommandLineArangoSslCacheMode">server.ssl-cache</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoSslOptions">server.ssl-options</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoSslCipherList">server.ssl-cipher-list</a></li>
+<li><a href="CommandLine#wiki-1CommandLineArangoDisableAdminInterface">server.disable-admin-interface</a></li>
+<li><a href="CommandLine#wiki-1CommandLineArangoDisableStatistics">server.disable-statistics</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a></li>

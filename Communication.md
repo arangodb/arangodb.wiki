@@ -1,6 +1,18 @@
 # HTTP Handling in ArangoDB
 
-ArangoDB will always respond to client requests with HTTP 1.1. Clients should therefore support HTTP version 1.1.
+ <a href="HttpMisc">prev</a> | <a href="ImplementorManual">home</a> | <a href="NamingConventions">next</a> 
+
+
+<ul><li><a href="Communication">HTTP Handling in ArangoDB</a>
+<ul><li><a href="Communication#wiki-1CommunicationKeepAlive">Keep-Alive and Authentication </a></li>
+<li><a href="Communication#wiki-1CommunicationErrors">Error Handling </a></li>
+<li><a href="Communication#wiki-1CommunicationCors">Cross Origin Resource Sharing (CORS) requests </a> </li>
+</ul>
+</li>
+</ul>
+
+
+ ArangoDB will always respond to client requests with HTTP 1.1. Clients should therefore support HTTP version 1.1.
 
 <a name="1CommunicationKeepAlive"></a>
 

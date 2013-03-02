@@ -1,6 +1,6 @@
 # HTTP Interface for Miscellaneous functions
 
-
+ <a href="HttpUser">prev</a> | <a href="ImplementorManual">home</a> | <a href="Communication">next</a> 
 
 
 <ul><li><a href="HttpMisc">HTTP Interface for Miscellaneous functions</a>

@@ -1,6 +1,6 @@
 # Accessing Skip-List Indexes via Http
 
-
+ <a href="IndexHashHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexGeoHttp">next</a> 
 
 
 <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a>

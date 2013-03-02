@@ -127,17 +127,12 @@ Collection names can also be used to reference other documents when creating edg
 ### Additional graph functionality 
 
 
-<ul><li>Javascript graph API</li>
+<ul><li><a href="JSModuleGraph">Module "graph"</a></li>
 </ul>
 
 
 
-<ul><li>Javascript traversal functionality</li>
-</ul>
-
-
-
-<ul><li>REST graphi API /_api/graph</li>
+<ul><li><a href="HttpGraph">HTTP Interface for Graphs</a></li>
 </ul>
 
 
@@ -169,6 +164,16 @@ The following functions have been added in the ArangoDB Query Language (AQL) in 
 
 
 <ul><li><tt>ATTRIBUTES()</tt>: returns the names of all attributes of a document as a list</li>
+</ul>
+
+
+
+<ul><li><tt>KEEP()</tt>: keeps only the specified attributes of a document, and removes all others</li>
+</ul>
+
+
+
+<ul><li><tt>UNSET()</tt>: removes only the specified attributes from a document, and preserves all others</li>
 </ul>
 
 
@@ -326,7 +331,20 @@ The <tt>removeByExample</tt> method returns the number of documents removed:
     2
 
 
+The number of documents to remove can optionally be limited.
+
 The method is also available via the REST API (<a href="HttpSimple">HTTP Interface for Simple Queries</a>).
+
+### Replace / Update by Example
+
+
+
+
+ArangoDB 1.2 also provides "Replace by Example" and "Update by Example" methods that can be used to fully or partially update documents from a collection that match the specified example. This can be used to replace document values easily with a single operation.
+
+The <tt>replaceByExample</tt> and <tt>updateByExaple</tt> methods return the number of documents modified. Both operations can be limited to a specific number of documents if required.
+
+Both methods are also available via the REST API (<a href="HttpSimple">HTTP Interface for Simple Queries</a>).
 
 ### Collection revision id
 
@@ -419,6 +437,15 @@ The buffer size can be adjusted when invoking <tt>arangoimp</tt> by setting the 
     > arangoimp --file "input.json" --type json --max-upload-size 16777216 --collection myimport --create-collection true
 
 
+### Importing into edge collections
+
+
+
+
+ArangoDB 1.2 also allows to import documents into edge collections. Previous versions only supported importing documents into document collections.
+
+When importing data into edge collections, it is mandatory that all imported documents contain the <tt>_from</tt> and <tt>_to</tt> attributes containing valid references.
+
 ### Logging of import failures
 
 
@@ -435,6 +462,21 @@ ArangoDB 1.2 supplies additional information about the errors that occurred in t
 
 <tt>arangosh</tt> now uses colorised output by default, which makes all of its output more easy to grasp.
 
-Note that colorised output may not be supported on all platforms. 
+Note that colorised output may not be supported on all platforms.
+
+### Deactivatable statistics gathering
+
+
+
+
+ArangoDB normally includes functionality to automatically gather request and connection-related statistics. Gathering these statistics happens automatically in a background thread. Collecting statistics can be quite CPU-intensive, especially when multiple ArangoDB instances are run on the same physical host.
+
+Statistics features can be turned off at compile time using the <tt>--enable-figures=no</tt> configure option. However, this option affects compilation and thus was not available when using any of th precompiled packages.
+
+For those, ArangoDB 1.2 now provides a startup option <tt>--server.disable-statistics</tt> that allows turning off the statistics gathering for performance reasons even with an already compiled binary.
+
+Usage is: 
+
+    > arangod --server.disable-statistics true ...__~3__ 
 
 

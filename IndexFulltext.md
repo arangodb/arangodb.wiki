@@ -4,8 +4,8 @@
 
 
 <ul><li><a href="IndexFulltext">Fulltext indexes</a>
-<ul><li><a href="IndexFulltext#wiki-1IndexFulltextIntro">Fulltext Indexes </a></li>
-<li><a href="IndexFulltext#wiki-1IndexFulltextShell">Accessing Fulltext Indexes from the Shell </a>
+<ul><li><a href="IndexFulltext#wiki-1IndexFulltextIntro">Introduction to Fulltext Indexes</a></li>
+<li><a href="IndexFulltext#wiki-1IndexFulltextShell">Accessing Fulltext Indexes from the Shell</a>
 <ul><li><a href="IndexFulltext#wiki-1IndexFulltextShellEnsureFulltextIndex">collection.ensureFulltextIndex</a> </li>
 </ul>
 </li>
@@ -18,7 +18,7 @@
 
 <a name="1IndexFulltextIntro"></a>
 
-## Fulltext Indexes 
+## Introduction to Fulltext Indexes
 
 This is an introduction to ArangoDB's fulltext indexes.
 
@@ -26,7 +26,7 @@ It is possible to define a fulltext index on one textual attribute of a collecti
 
 <a name="1IndexFulltextShell"></a>
 
-## Accessing Fulltext Indexes from the Shell 
+## Accessing Fulltext Indexes from the Shell
 
 <a name="1IndexFulltextShellEnsureFulltextIndex"></a>
 

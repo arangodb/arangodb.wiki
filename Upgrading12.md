@@ -5,6 +5,7 @@
 
 <ul><li><a href="Upgrading12#wiki-1Upgrading12Introduction">Upgrading </a>
 <ul><li><a href="Upgrading12#wiki-1Upgrading12VersionCheck">Database Directory Version Check and Upgrade </a></li>
+<li><a href="Upgrading12#wiki-1UpgradingBinaryPackage">Upgrade a binary package </a></li>
 </ul>
 </li>
 <li><a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting</a></li>
@@ -30,6 +31,15 @@ In addition, a few of the existing APIs have changed in ArangoDB 1.2 to exploit 
 The following list contains changes in ArangoDB 1.2 that are not 100% downwards-compatible to ArangoDB 1.1 (and partly, to ArangoDB 1.0).
 
 Existing users of ArangoDB 1.1 should read the list carefully and make sure they have undertaken all necessary steps and precautions before upgrading from ArangoDB 1.1 to ArangoDB 1.2. Please also check <a href="Upgrading12#wiki-1Upgrading12Troubleshooting">Troubleshooting</a>.
+
+## 32 Bit Systems
+
+
+
+
+As the GCC uses a different padding for C structure under 32bit systems compared to 64bit systems, the 1.1 datafiles were not interchangeable. 1.2 fixes this problem.
+
+There is however one caveat: If you already installed 1.2.beta1 on a 32bit system, the upgrade will no longer worker. In this case you need to export the data first, upgrade ArangoDB, and import the data again. There is no problem, if you upgrade from 1.1 to 1.2.beta2.
 
 <a name="1Upgrading12VersionCheck"></a>
 
@@ -81,7 +91,44 @@ Upgrading from ArangoDB 1.1 to ArangoDB 1.2 will modify some header data inside 
 
 In case the upgrade did not produce any problems and ArangoDB works well for you after the upgrade, you may want to remove these backup files manually.
 
-All collection datafiles will be backed up in the original collection directories in the database directory. You can easily detect the backup files because they have a file ending of <tt>.old</tt>.
+All collection datafiles will be backed up in the original collection directories in the database directory. You can easily detect the backup files because they have a filename ending in <tt>.old</tt>.
+
+Please note that the upgrade behavior in 1.2 was slightly changed compared to 1.1:
+
+
+<ul><li>in 1.1, when starting <tt>arangod</tt> with <tt>--upgrade</tt>, the server performed the upgrade, and if the upgrade was successfully, continued to work in either daemon or console mode.</li>
+</ul>
+
+
+
+<ul><li>in 1.2, when started with the <tt>--upgrade</tt> option, the server will perfom the upgrade, and then exit with a status code indicating the result of the upgrade (0 = success, 1 = failure). To start the server regularly in either daemon or console mode, the <tt>--upgrade</tt> option must not be specified. This change was introduced to allow init.d scripts check the result of the upgrade procedure, even in case an upgrade was successful.</li>
+</ul>
+
+
+<a name="1UpgradingBinaryPackage"></a>
+
+### Upgrade a binary package 
+
+Linux:
+<ul><li>Upgrade ArangoDB by package manager (Example <tt>zypper update arangodb</tt>)</li>
+<li>check configuration file: <tt>/etc/arangodb/arangod.conf</tt></li>
+<li>Upgrade database files with <tt>/etc/init.d/arangodb upgrade</tt></li>
+</ul>
+
+
+Mac OS X binary package
+<ul><li>You can find the new Mac OS X packages here: <tt><a href="http://www.arangodb.org/repositories/MacOSX">http://www.arangodb.org/repositories/MacOSX</a></tt></li>
+<li>check configuration file: <tt>/etc/arangodb/arangod.conf</tt></li>
+<li>Upgrade database files `/usr/sbin/arangod --upgrade'</li>
+</ul>
+
+
+Mac OS X with homebrew
+<ul><li>Upgrade ArangoDB by `brew upgrade arangodb'</li>
+<li>check configuration file: <tt>/usr/local/Cellar/1.X.Y/etc/arangodb/arangod.conf</tt></li>
+<li>Upgrade database files <tt>/usr/local/sbin/arangod --upgrade</tt></li>
+</ul>
+
 
 <a name="1Upgrading12Troubleshooting"></a>
 
@@ -172,7 +219,7 @@ Please also refer to <a href="Upgrading11#wiki-1Upgrading11Troubleshooting">Trou
 
 
 
-ArangoDB 1.2 uses a modified format for the value returned in the <tt>_id</tt> attribute of a document. While ArangoDB 1.1 and earlier generated the <tt>_id</tt> value as a combination of collection name and server-generated document id, ArangoDB will return a combination of collection name and user-defined document key.
+ArangoDB 1.2 uses a modified format for the value returned in the <tt>_id</tt> attribute of a document. While ArangoDB 1.1 and earlier generated the <tt>_id</tt> value as a combination of server-generated collection id and document id, ArangoDB 1.2 will return a combination of collection name and user-defined document key.
 
 A document returned by ArangoDB 1.1 and earlier looked like this: 
 
@@ -265,7 +312,7 @@ This change affects the AQL query and cursor cursor management REST API (<a href
 
 Clients that are strictly typed may need to be adjusted to work with this change.
 
-## Index id returned as string
+## Index ids returned as strings
 
 
 
@@ -297,6 +344,8 @@ Clients that are strictly typed may need to be adjusted to work with this change
 
 
 When an unknown collection was used in an AQL query, ArangoDB 1.1 and before returned the error code <tt>1520</tt> (<tt>Unable to open collection</tt>). ArangoDB 1.2 will instead return the standard error code <tt>1203</tt> (<tt>Collection not found</tt>), which is also returned by other parts of ArangoDB in case a non-existing collection is accessed.
+
+When a collection was created with a name that was already in use for another collection, ArangoDB 1.1 returned an error code <tt>1207</tt> (<tt>Duplicate name</tt>) with an HTTP status code of <tt>400</tt> (<tt>Bad request</tt>). For this case, the HTTP status code has been changed to HTTP <tt>409</tt> (<tt>Conflict</tt>) in ArangoDB 1.2.
 
 # Changes in available global variables and functions
 
@@ -363,7 +412,11 @@ Since ArangoDb 1.1, all collections can be accessed using the <tt>db</tt> variab
 
 
 
-The parameter <tt>--reuse-ids</tt> for <tt>arangoimp</tt> was removed. This parameter was a workaround in ArangoDB 1.1 to re-import documents with a specific document id. This is not necessary in ArangoDB 1.2 as this version provides user-defined key values which can and should be used instead.
+The parameter <tt>--reuse-ids</tt> for <em>arangoimp</em> was removed. This parameter was a workaround in ArangoDB 1.1 to re-import documents with a specific document id. This is not necessary in ArangoDB 1.2 as this version provides user-defined key values which can and should be used instead.
+
+The separator parameter <tt>--separator</tt> for <em>arangoimp</em> was changed in 1.2 to allow exactly one separator character. In previous versions, separators longer than one character were supported.
+
+The parameter <tt>--eol</tt> for <em>arangoimp</em> was also removed in 1.2. Line endings are now detected automatically by <em>arangoimp</em> as long as the standard line endings CRLF (Windows) or LF (Unix) are used.
 
 ### arango-password
 

@@ -1,6 +1,6 @@
 # Accessing Cap Constraints via Http
 
-
+ <a href="HttpIndex">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexHashHttp">next</a> 
 
 
 <ul><li><a href="IndexCapHttp">Accessing Cap Constraints via Http</a>
@@ -17,7 +17,7 @@
 
  <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
 
-Creates a cap constraint (<a href="IndexCap#wiki-1IndexCapIntro">Cap Constraint </a>) for the collection <tt>collection-name</tt>, if it does not already exist. Expects an object containing the index details.
+Creates a cap constraint (<a href="IndexCap#wiki-1IndexCapIntro">Introduction to Cap Constraints</a>) for the collection <tt>collection-name</tt>, if it does not already exist. Expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"cap"</tt>.</li>

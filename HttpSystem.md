@@ -1,11 +1,13 @@
 # HTTP Interface for Administration and Monitoring
 
-
+ <a href="HttpBatch">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpUser">next</a> 
 
 
 <ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a>
 <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemRoutingReloads">POST /_admin/routing/reload</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemFlushServerModules">POST /_admin/modules/flush</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li>
 </ul>
@@ -128,6 +130,24 @@ The call returns an object with the following attributes:
 </ul>
 
 
+<a name="1HttpSystemFlushServerModules"></a>
+
+
+ <tt>POST /_admin/modules/flush</tt> - flushs the module cache
+
+ <tt>POST /_admin/modules/flush</tt>
+
+The call flushes the modules cache on the server. See <a href="JSModules#wiki-1JSModulesCache">Modules Cache</a> for details about this cache. 
+
+<a name="1HttpSystemRoutingReloads"></a>
+
+
+ <tt>POST /_admin/routing/reload</tt> - reloads the routing collection
+
+ <tt>POST /_admin/routing/reload</tt>
+
+The reloads the routing information from the collection <tt>routing</tt>. 
+
 <a name="1HttpSystemConnectionStatistics"></a>
 
 
@@ -171,16 +191,6 @@ The returned statistics objects contains information of the request figures.
 
 
 <ul><li><tt>totalLength</tt>: the number of available intervals.</li>
-</ul>
-
-
-
-<ul><li><tt>totalTime</tt>: the distribution of the total time.</li>
-</ul>
-
-
-
-<ul><li><tt>queueTime</tt>: the distribution of the queue time.</li>
 </ul>
 
 
@@ -330,6 +340,11 @@ A distribution contains the following fields:
 
 
 
+<ul><li><tt>min</tt>: a list describing the minimum of the values per time interval. This corresponds to the field <tt>start</tt>.</li>
+</ul>
+
+
+
 <ul><li><tt>max</tt>: a list describing the maximum of the values per time interval. This corresponds to the field <tt>start</tt>.</li>
 </ul>
 
@@ -365,6 +380,7 @@ A time-series:
         "cuts" : [0.01, 0.05, 0.1, 0.2, 0.5, 1],
         "count" : [1, 0],
         "mean" : [0.0, 0.0],
+        "min" : [0.0, "INF"],
         "max" : [0.0, "-INF"],
         "distribution" : [[1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]]
       },
@@ -373,6 +389,7 @@ A time-series:
         "cuts" : [0.01, 0.05, 0.1, 0.2, 0.5, 1],
         "count" : [0, 0],
         "mean" : [0.0, 0.0],
+        "min" : ["INF", "INF"],
         "max" : ["-INF", "-INF"],
         "distribution" : [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]]
       },
@@ -381,6 +398,7 @@ A time-series:
         "cuts" : [0.01, 0.05, 0.1, 0.2, 0.5, 1],
         "count" : [1, 0],
         "mean" : [0.0, 0.0],
+        "min" : [0.0, "INF"],
         "max" : [0.0, "-INF"],
         "distribution" : [[1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]]
       },
@@ -389,6 +407,7 @@ A time-series:
         "cuts" : [250, 1000, 2000, 5000, 10000],
         "count" : [1, 0],
         "mean" : [1045, 0.0],
+        "min" : [1045, "INF"],
         "max" : [1045, "-INF"],
         "distribution" : [[0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
       },
@@ -397,6 +416,7 @@ A time-series:
         "cuts" : [250, 1000, 2000, 5000, 10000],
         "count" : [1, 0],
         "mean" : [232, 0.0],
+        "min" : [232, "INF"],
         "max" : [232, "-INF"],
         "distribution" : [[1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
       }
@@ -419,6 +439,7 @@ The current figures:
         "cuts" : [0.01, 0.05, 0.1, 0.2, 0.5, 1],
         "count" : 38611,
         "mean" : 0.000051798710212115704,
+        "min" : 0.0000005564,
         "max" : 1,
         "distribution" : [38609, 0, 0, 0, 0, 0, 2]
       },
@@ -427,6 +448,7 @@ The current figures:
         "cuts" : [0.01, 0.05, 0.1, 0.2, 0.5, 1],
         "count" : 0,
         "mean" : 0.0,
+        "min" : "INF",
         "max" : "-INF",
         "distribution" : [0, 0, 0, 0, 0, 0, 0]
       },
@@ -435,6 +457,7 @@ The current figures:
         "cuts" : [0.01, 0.05, 0.1, 0.2, 0.5, 1],
         "count" : 38611,
         "mean" : 0.000025899355106057852,
+        "min" : 0.00000174684866,
         "max" : 1,
         "distribution" : [38610, 0, 0, 0, 0, 0, 1]
       },
@@ -443,6 +466,7 @@ The current figures:
         "cuts" : [250, 1000, 2000, 5000, 10000],
         "count" : 38611,
         "mean" : 204.18145088187304736,
+        "min" : 168,
         "max" : 6477,
         "distribution" : [38609, 1, 0, 0, 1, 0]
       },
@@ -451,6 +475,7 @@ The current figures:
         "cuts" : [250, 1000, 2000, 5000, 10000],
         "count" : 38611,
         "mean" : 131.0053352671518496208,
+        "min" : 120,
         "max" : 236,
         "distribution" : [38611, 0, 0, 0, 0, 0]
       }

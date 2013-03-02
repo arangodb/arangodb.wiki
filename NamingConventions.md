@@ -1,6 +1,18 @@
 # Naming Conventions in ArangoDB
 
-The following naming conventions should be followed by users when creating collections and documents in ArangoDB.
+ <a href="Communication">prev</a> | <a href="ImplementorManual">home</a> | <a href="ImplementorManualArangoErrors">next</a> 
+
+
+<ul><li><a href="NamingConventions">Naming Conventions in ArangoDB</a>
+<ul><li><a href="NamingConventions#wiki-1CollectionNames">Collection Names </a></li>
+<li><a href="NamingConventions#wiki-1DocumentKeys">Document Keys </a></li>
+<li><a href="NamingConventions#wiki-1AttributeNames">Attribute Names </a> </li>
+</ul>
+</li>
+</ul>
+
+
+ The following naming conventions should be followed by users when creating collections and documents in ArangoDB.
 
 <a name="1CollectionNames"></a>
 

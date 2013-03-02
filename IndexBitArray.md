@@ -1,11 +1,11 @@
 # BitArray Indexes
 
-
+ <a href="IndexSkiplist">prev</a> | <a href="DbaManual">home</a> | <a href="DbaManualAuthentication">next</a> 
 
 
 <ul><li><a href="IndexBitArray">BitArray Indexes</a>
-<ul><li><a href="IndexBitArray#wiki-1IndexBitArrayIntro">Introduction to Bit-Array Indexes </a></li>
-<li><a href="IndexBitArray#wiki-1IndexBitArrayShell">Accessing BitArray Indexes from the Shell </a>
+<ul><li><a href="IndexBitArray#wiki-1IndexBitArrayIntro">Introduction to Bit-Array Indexes</a></li>
+<li><a href="IndexBitArray#wiki-1IndexBitArrayShell">Accessing BitArray Indexes from the Shell</a>
 <ul><li><a href="IndexBitArray#wiki-1IndexBitArrayShellEnsureBitarray">collection.ensureBitarray</a> </li>
 </ul>
 </li>
@@ -18,13 +18,13 @@
 
 <a name="1IndexBitArrayIntro"></a>
 
-## Introduction to Bit-Array Indexes 
+## Introduction to Bit-Array Indexes
 
 It is possible to define a bit-array index on one or more attributes (or paths) of a documents.
 
 <a name="1IndexBitArrayShell"></a>
 
-### Accessing BitArray Indexes from the Shell 
+### Accessing BitArray Indexes from the Shell
 
 <a name="1IndexBitArrayShellEnsureBitarray"></a>
 

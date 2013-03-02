@@ -1,5 +1,7 @@
 # ArangoDB Importer
 
+ <a href="DbaManual">prev</a> | <a href="Home">home</a> | <a href="InstallManual">next</a>
+
 
 
 
@@ -15,6 +17,8 @@
  This manual describes the ArangoDB importer <em>arangoimp</em>, which can be used for bulk imports.
 
 The most convenient method to import a lot of data into ArangoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
+
+It is possible to import document keys with the documents using the <tt>_key</tt> attribute. When importing into an edge collection, it is mandatory that all imported documents have the <tt>_from</tt> and <tt>_to</tt> attributes, and that they contain valid references.
 
 Let's assume you want to import user records into an existing collection named "users" on the server.
 
@@ -33,22 +37,22 @@ Let's further assume the import at hand is encoded in JSON. We'll be using these
 
 To import these records, all you need to do is to put them into a file (with one line for each record to import) and run the following command: 
 
-    ./arangoimp \-\-file "data.json" \-\-type json \-\-collection "users"
+    ./arangoimp --file "data.json" --type json --collection "users"
 
 
-This will transfer the data to the server, import the records, and print a status summary. To show the intermediate progress during the import process, the option <tt>\-\-progress</tt> can be added. This option will show the percentage of the input file that has been sent to the server. This will only be useful for big import files. 
+This will transfer the data to the server, import the records, and print a status summary. To show the intermediate progress during the import process, the option <tt>--progress</tt> can be added. This option will show the percentage of the input file that has been sent to the server. This will only be useful for big import files. 
 
-    ./arangoimp \-\-file "data.json" \-\-type json \-\-collection "users" \-\-progress true
+    ./arangoimp --file "data.json" --type json --collection "users" --progress true
 
 
 By default, the endpoint <tt>tcp://127.0.0.1:8529</tt> will be used. If you want to specify a different endpoint, you can use the --server.endpoint option. You probably want to specify a database user and password as well. You can do so by using the options --server.username and --server.password. If you do not specify a password, you will be prompted for one. 
 
-    ./arangoimp \-\-server.endpoint tcp://127.0.0.1:8529 \-\-server.username root \-\-file "data.json" \-\-type json \-\-collection "users"
+    ./arangoimp --server.endpoint tcp://127.0.0.1:8529 --server.username root --file "data.json" --type json --collection "users"
 
 
-Note that the collection (<tt>users</tt> in this case) must already exist or the import will fail. If you want to create a new collection with the import data, you need to specify the --create-collection option. 
+Note that the collection (<tt>users</tt> in this case) must already exist or the import will fail. If you want to create a new collection with the import data, you need to specify the <tt>--create-collection</tt> option. Note that it is only possible to create a document collection using the <tt>--create-collection</tt> flag. 
 
-    ./arangoimp \-\-file "data.json" \-\-type json \-\-collection "users" \-\-create-collection true
+    ./arangoimp --file "data.json" --type json --collection "users" --create-collection true
 
 
 As the import file already contains the data in JSON format, attribute names and data types are fully preserved. As can be seen in the example data, there is no need for all data records to have the same attribute names or types. Records can be inhomogenous.
@@ -77,10 +81,10 @@ We'll be using the following import for the CSV import:
 
 The command line to execute the import then is: 
 
-    arangoimp \-\-file "data.csv" \-\-type csv \-\-collection "users"
+    arangoimp --file "data.csv" --type csv --collection "users"
 
 
-Note that the quote and separator characters can be adjusted via the  <tt>--quote </tt> and <tt>--separator </tt> arguments when invoking <em>arangoimp</em>. It is also possible to change the end-of-line character from the default value of <tt>\\\n</tt> to another value using the <tt>--eol </tt> argument.
+Note that the quote and separator characters can be adjusted via the <tt>--quote</tt> and <tt>--separator</tt> arguments when invoking <em>arangoimp</em>. The importer supports Windows (CRLF) and Unix (LF) line breaks.
 
 <a name="1ImpManualBasicsTsv"></a>
 
@@ -90,10 +94,10 @@ You may also import tab-separated values (TSV) from a file. This format is very 
 
 As with CSV, the first line in the TSV file must contain the attribute names, and all lines must have an identical number of values.
 
-If a different separator character or string should be used, it can be specified with the <tt>--separator </tt> argument. The end-of-line character can be adjusted using the <tt>--eol </tt> argument.
+If a different separator character or string should be used, it can be specified with the <tt>--separator</tt> argument.
 
 An example command line to execute the TSV import is: 
 
-    arangoimp \-\-file "data.tsv" \-\-type tsv \-\-collection "users" \-\-eol "\\r\\\n"__~3__ 
+    arangoimp --file "data.tsv" --type tsv --collection "users" __~3__ 
 
 

@@ -4,39 +4,40 @@
 
 
 <ul><li><a href="UserManualActions">ArangoDB's Actions</a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatches">Matching a URL </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsMatchesExact">Exact Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesPrefix">Prefix Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesParameterized">Parameterized Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesConstraint">Constraint Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesOptional">Optional Match </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatchesMethod">Method Restriction </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsMatching">More on Matching </a></li>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatches">Matching a URL</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsMatchesExact">Exact Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesPrefix">Prefix Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesParameterized">Parameterized Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesConstraint">Constraint Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesOptional">Optional Match</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatchesMethod">Method Restriction</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsMatching">More on Matching</a></li>
 </ul>
 </li>
-<li><a href="UserManualActions#wiki-1UserManualActionsHelloJson">A Hello World Example for JSON </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContent">Delivering Content </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsContentStatic">Static Content </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContentAction">A Simple Action </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContentController">Action Controller </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsContentPrefix">Prefix Action Controller </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsFunctionAction">Function Action </a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsHelloJson">A Hello World Example for JSON</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContent">Delivering Content</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsContentStatic">Static Content</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContentAction">A Simple Action</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContentController">Action Controller</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsContentPrefix">Prefix Action Controller</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsFunctionAction">Function Action</a></li>
 </ul>
 </li>
-<li><a href="UserManualActions#wiki-1UserManualActionsReqRes">Requests and Responses </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsModify">Modifying Request and Response </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsHandlers">Writing dynamic action handlers </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedRedirects">Redirects </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">Routing Bundles </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedMiddleware">Writing Middleware </a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsReqRes">Requests and Responses</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsModify">Modifying Request and Response</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsHandlers">Writing dynamic action handlers</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsCache">A Word about Caching</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsAdvanced">Advanced Usages</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsAdvancedRedirects">Redirects</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">Routing Bundles</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsAdvancedMiddleware">Writing Middleware</a></li>
 </ul>
 </li>
-<li><a href="UserManualActions#wiki-1UserManualActionsApplicationDeployment">Application Deployment </a>
-<ul><li><a href="UserManualActions#wiki-1UserManualActionsDeployingStaticPages">Deploying Static Pages </a></li>
-<li><a href="UserManualActions#wiki-1UserManualActionsDeployingModules">Deploying Modules </a> </li>
+<li><a href="UserManualActions#wiki-1UserManualActionsApplicationDeployment">Application Deployment</a>
+<ul><li><a href="UserManualActions#wiki-1UserManualActionsDeployingStaticPages">Deploying Static Pages</a></li>
+<li><a href="UserManualActions#wiki-1UserManualActionsDeployingModules">Deploying Modules</a> </li>
 </ul>
 </li>
 </ul>
@@ -44,11 +45,11 @@
 </ul>
 
 
- Please note, that user Actions in ArangoDB are still preliminary and details are subject to change.
+ 
 
 <a name="1UserManualActionsIntro"></a>
 
-## Introduction to User Actions 
+## Introduction to User Actions
 
 In some ways the communication layer of the ArangoDB server behaves like a Web server. Unlike a Web server, it normally responds to HTTP requests by delivering JSON objects. Remember, documents in the database are just JSON objects. So, most of the time the HTTP response will contain a JSON document from the database as body. You can extract the documents stored in the database using HTTP <tt>GET</tt>. You can store documents using HTTP <tt>POST</tt>.
 
@@ -70,7 +71,7 @@ Note that unlike node.js, ArangoDB is multi-threaded and there is no easy way to
 
 <a name="1UserManualActionsHelloWorld"></a>
 
-## A Hello World Example 
+## A Hello World Example
 
 The client API or browser sends a HTTP request to the ArangoDB server and the server returns a HTTP response to the client. A HTTP request consists of a method, normally <tt>GET</tt> or <tt>POST</tt> when using a browser, and a request path like <tt>/hello/world</tt>. For a real Web server there are a zillion of other thing to consider, we will ignore this for the moment. The HTTP response contains a content type, describing how to interpret the returned data, and the data itself.
 
@@ -110,13 +111,13 @@ You should see the <tt>Hello World</tt> in our browser.
 
 <a name="1UserManualActionsMatches"></a>
 
-## Matching a URL 
+## Matching a URL
 
 There are a lot of options for the <tt>url</tt> attribute. If you define different routing for the same path, then the following simple rule is applied in order to determine which match wins: If there are two matches, then the more specific wins. I. e, if there is a wildcard match and an exact match, the exact match is prefered. If there is a short and a long match, the longer match wins.
 
 <a name="1UserManualActionsMatchesExact"></a>
 
-### Exact Match 
+### Exact Match
 
 If the definition is 
 
@@ -136,7 +137,7 @@ The former definition (defining <tt>url</tt> as an object with a <tt>match</tt> 
 
 <a name="1UserManualActionsMatchesPrefix"></a>
 
-### Prefix Match 
+### Prefix Match
 
 If the definition is 
 
@@ -160,7 +161,7 @@ then the second route will be used for <tt>/hello/world/emil</tt> because it is 
 
 <a name="1UserManualActionsMatchesParameterized"></a>
 
-### Parameterized Match 
+### Parameterized Match
 
 A parameterized match is similar to a prefix match, but the parameters are also allowed inside the URL path.
 
@@ -173,7 +174,7 @@ then the URL must have three parts, the first part being <tt>hello</tt> and the 
 
 <a name="1UserManualActionsMatchesConstraint"></a>
 
-### Constraint Match 
+### Constraint Match
 
 A constraint match is similar to a parameterized match, but the parameters can carry constraints.
 
@@ -192,7 +193,7 @@ It is possible to use more then one constraint for the same URL part.
 
 <a name="1UserManualActionsMatchesOptional"></a>
 
-### Optional Match 
+### Optional Match
 
 An optional match is similar to a parameterized match, but the last parameter is optional.
 
@@ -214,7 +215,7 @@ then the URL <tt>/hello/world</tt> will be matched by the first route, because i
 
 <a name="1UserManualActionsMatchesMethod"></a>
 
-### Method Restriction 
+### Method Restriction
 
 You can restrict the match to specific HTTP methods.
 
@@ -232,7 +233,7 @@ Please note that if <tt>url</tt> is defined as a simple string, then only the HT
 
 <a name="1UserManualActionsMatching"></a>
 
-### More on Matching 
+### More on Matching
 
 Remember that the more specific match wins.
 
@@ -275,7 +276,7 @@ You can write the following document into the <tt>_routing</tt> collection to te
 
 <a name="1UserManualActionsHelloJson"></a>
 
-## A Hello World Example for JSON 
+## A Hello World Example for JSON
 
 If you change the example slightly, then a JSON object will be delivered. 
 
@@ -300,13 +301,13 @@ Depending on your browser and installed add-ons you will either see the JSON obj
 
 <a name="1UserManualActionsContent"></a>
 
-## Delivering Content 
+## Delivering Content
 
 There are a lot of different ways on how to deliver content. We have already seen the simplest one, where static content is delivered. The fun, however, starts when delivering dynamic content.
 
 <a name="1UserManualActionsContentStatic"></a>
 
-### Static Content 
+### Static Content
 
 You can specify a body and a content-type. 
 
@@ -324,7 +325,7 @@ If the content type is <tt>text/plain</tt> then you can use the short-cut
 
 <a name="1UserManualActionsContentAction"></a>
 
-## A Simple Action 
+## A Simple Action
 
 The simplest dynamic action is: 
 
@@ -389,7 +390,7 @@ and you request the path <tt>/hello/emil/jump</tt>, then the request object will
 
 <a name="1UserManualActionsContentController"></a>
 
-### Action Controller 
+### Action Controller
 
 As an alternative to the simple action, you can use controllers. A controller is a module, defines the function <tt>get</tt>, <tt>put</tt>, <tt>post</tt>, <tt>delete</tt>, <tt>head</tt>, <tt>patch</tt>. If a request of the corresponding type is matched, the function will be called.
 
@@ -402,7 +403,7 @@ For example
 
 <a name="1UserManualActionsContentPrefix"></a>
 
-### Prefix Action Controller 
+### Prefix Action Controller
 
 The controller is selected when the definition is read. There is a more flexible, but slower and maybe insecure variant, the prefix controller.
 
@@ -429,7 +430,7 @@ is a short-cut for a prefix controller definition.
 
 <a name="1UserManualActionsFunctionAction"></a>
 
-### Function Action 
+### Function Action
 
 You can also store a function directly in the routing table.
 
@@ -442,7 +443,7 @@ For example
 
 <a name="1UserManualActionsReqRes"></a>
 
-## Requests and Responses 
+## Requests and Responses
 
 The controller must define handler functions which take a request object and fill the response object.
 
@@ -520,7 +521,7 @@ You should now see the options in the result.
 
 <a name="1UserManualActionsModify"></a>
 
-## Modifying Request and Response 
+## Modifying Request and Response
 
 As we've seen in the previous examples, actions get called with the request and response objects (named <tt>req</tt> and <tt>res</tt> in the examples) passed as parameters to their handler functions.
 
@@ -560,7 +561,7 @@ When ArangoDB processes the response, it will base64-decode what's in <tt>res.bo
 
 <a name="1UserManualActionsHandlers"></a>
 
-## Writing dynamic action handlers 
+## Writing dynamic action handlers
 
 To write your own dynamic action handlers, you must put them into modules.
 
@@ -593,15 +594,58 @@ Now use the browser and access
 
 You will see that the module's do function has been executed.
 
+<a name="1UserManualActionsCache"></a>
+
+## A Word about Caching
+
+Sometimes it might seem that your change do not take effect. In this case the culprit could be one of the caches. With dynamic actions there are two caches involved:
+
+## The Routing Cache
+
+
+
+
+The routing cache stores the routing information computed from the <tt>_routing</tt> collection. Whenever you change this collection manually, you need to call 
+
+    arangosh> require("internal").reloadRouting()
+
+
+in order to rebuild the cache.
+
+## The Modules Cache
+
+
+
+
+If you use a dynamic action and this action is stored in module, then the module functions are also stored in a cache in order to avoid parsing the JavaScript code again and again.
+
+Whenever you change the <tt>modules</tt> collections manually, you need to call 
+
+    arangosh> require("internal").flushServerModules()
+
+
+in order to rebuild the cache.
+
+## Flush Order
+
+
+
+
+If you define a dynamic routing and the controller, then you need to flush the caches in a particular order. In order to build the routes, the module information must be known. Therefore, you need to flush the modules caches first. 
+
+    arangosh> require("internal").flushServerModules()
+    arangosh> require("internal").reloadRouting()
+
+
 <a name="1UserManualActionsAdvanced"></a>
 
-## Advanced Usages 
+## Advanced Usages
 
 For detailed information see the reference manual.
 
 <a name="1UserManualActionsAdvancedRedirects"></a>
 
-### Redirects 
+### Redirects
 
 Use the following for a permanent redirect: 
 
@@ -617,7 +661,7 @@ Use the following for a permanent redirect:
 
 <a name="1UserManualActionsAdvancedBundles"></a>
 
-### Routing Bundles 
+### Routing Bundles
 
 Instead of adding all routes for package separately, you can specify a bundle. 
 
@@ -649,7 +693,7 @@ will define the URL <tt>/test/url1</tt>, <tt>/test/url2</tt>, and <tt>/test/url3
 
 <a name="1UserManualActionsAdvancedMiddleware"></a>
 
-### Writing Middleware 
+### Writing Middleware
 
 Assume, you want to log every request. In this case you can easily define an action for the whole url-space <tt>/</tt>. This action simply logs the requests, calls the next in line, and logs the response. 
 
@@ -671,7 +715,7 @@ This function is available as <tt>org/arangodb/actions/logRequest</tt>. You need
 
 <a name="1UserManualActionsApplicationDeployment"></a>
 
-## Application Deployment 
+## Application Deployment
 
 Using single routes or <a href="UserManualActions#wiki-1UserManualActionsAdvancedBundles">bundles</a> can be become a bit messy in large applications. Therefore a deployment tool exists inside <em>arangosh</em> to simplify the task. This tool was inspired by the ArangoDB deployment tool <tt><a href="https://github.com/kaerus/arangodep">https://github.com/kaerus/arangodep</a></tt> written in node.js by kaerus.
 
@@ -728,7 +772,7 @@ Now check
 
 <a name="1UserManualActionsDeployingStaticPages"></a>
 
-### Deploying Static Pages 
+### Deploying Static Pages
 
 Most of the time, static html pages and JavaScript content will be delivered by your web-server. But sometimes it is convenient to deliver these directly from within ArangoDB. For example, to provide a small admin interface for you application.
 
@@ -766,7 +810,7 @@ Check the index file
 
 <a name="1UserManualActionsDeployingModules"></a>
 
-### Deploying Modules 
+### Deploying Modules
 
 In general deploying static pages is nice for demos and administrative front-ends; but most of the time you will deploy JavaScript functions which will compute JSON objects implementing a RESTful interface or something similar.
 
@@ -778,6 +822,8 @@ In order to deploy modules <em>not</em> belonging to a particular application us
     imported '/org/example/simple'
 
 
-This will upload all JavaScript files - which must end in <tt>.js</tt> - into the database. The first argument to <tt>uploadModules</tt> is a prefix used for the module path. 
+This will upload all JavaScript files - which must end in <tt>.js</tt> - into the database. The first argument to <tt>uploadModules</tt> is a prefix used for the module path.
+
+For more details check the modules chapter in the reference handbook. 
 
 

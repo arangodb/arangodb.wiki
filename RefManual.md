@@ -1,18 +1,68 @@
-# ArangoDB's Reference Manual (1.3.alpha)
+# ArangoDB's Reference Manual (1.2.0)
 
  <a href="ImplementorManual">prev</a> | <a href="Home">home</a> | next
 
 
-<ul><li><a href="JSModules#wiki-1JSModulesIntro">Javascript Modules </a>
-<ul><li><a href="JSModules#wiki-1JSModulesRequire">require</a> </li>
+<ul><li><a href="JSModules">JavaScript Modules</a>
+<ul><li><a href="JSModules#wiki-1JSModulesIntro">Introduction to Javascript Modules</a>
+<ul><li><a href="JSModules#wiki-1JSModulesRequire">require</a></li>
+</ul>
+</li>
+<li><a href="JSModules#wiki-1JSModulesPath">Modules Path versus Modules Collection</a>
+<ul><li><a href="JSModules#wiki-1JSModulesNormalization">Path Normalization</a></li>
+<li><a href="JSModules#wiki-1JSModulesCache">Modules Cache</a> </li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
 
 
 
-<ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphIntro">First Steps with Graphs </a></li>
-<li><a href="JSModuleGraph#wiki-1JSModuleGraphGraph">Graph Constructors and Methods </a>
+<ul><li><a href="JSModuleConsole">Module "console"</a>
+<ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleIntro">Console Module</a>
+<ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleDebug">console.debug</a></li>
+<li><a href="JSModuleConsole#wiki-1JSModuleConsoleError">console.error</a></li>
+<li><a href="JSModuleConsole#wiki-1JSModuleConsoleInfo">console.info</a></li>
+<li><a href="JSModuleConsole#wiki-1JSModuleConsoleLog">console.log</a></li>
+<li><a href="JSModuleConsole#wiki-1JSModuleConsoleWarn">console.warn</a></li>
+<li><a href="JSModuleConsole#wiki-1JSModuleConsoleGetline">console.getline</a> </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul><li><a href="JSModuleFs">Module "fs"</a>
+<ul><li><a href="JSModuleFs#wiki-1JSModuleFsIntro">File System Module</a>
+<ul><li><a href="JSModuleFs#wiki-1JSModuleFsExists">fs.exists</a></li>
+<li><a href="JSModuleFs#wiki-1JSModuleFsIsDirectory">fs.isDirectory</a></li>
+<li><a href="JSModuleFs#wiki-1JSModuleFsListTree">fs.listTree</a></li>
+<li><a href="JSModuleFs#wiki-1JSModuleFsMove">fs.move</a></li>
+<li><a href="JSModuleFs#wiki-1JSModuleFsRemove">fs.remove</a> </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul><li><a href="jsUnity">Using jsUnity and node-jscoverage</a>
+<ul><li><a href="jsUnity#wiki-1jsUnityIntro">jsUnity</a></li>
+<li><a href="jsUnity#wiki-1jsUnityRunningTest">Running jsUnity Tests</a></li>
+<li><a href="jsUnity#wiki-1jsUnityRunningCoverage">Running jsUnity Tests with Coverage</a> </li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul><li><a href="JSModuleGraph">Module "graph"</a>
+<ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphIntro">First Steps with Graphs</a></li>
+<li><a href="JSModuleGraph#wiki-1JSModuleGraphGraph">Graph Constructors and Methods</a>
 <ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddEdge">Graph.addEdge</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphAddVertex">Graph.addVertex</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphConstructor">Graph constructor</a></li>
@@ -24,7 +74,7 @@
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphGraphDrop">Graph.drop</a></li>
 </ul>
 </li>
-<li><a href="JSModuleGraph#wiki-1JSModuleGraphVertex">Vertex Methods </a>
+<li><a href="JSModuleGraph#wiki-1JSModuleGraphVertex">Vertex Methods</a>
 <ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddInEdge">Vertex.addInEdge</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexAddOutEdge">Vertex.addOutEdge</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexEdges">Vertex.edges</a></li>
@@ -38,7 +88,7 @@
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphVertexSetProperty">Vertex.setProperty</a></li>
 </ul>
 </li>
-<li><a href="JSModuleGraph#wiki-1JSModuleGraphEdge">Edge Methods </a>
+<li><a href="JSModuleGraph#wiki-1JSModuleGraphEdge">Edge Methods</a>
 <ul><li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetId">Edge.getId</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetInVertex">Edge.getInVertex</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetLabel">Edge.getLabel</a></li>
@@ -48,6 +98,8 @@
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeGetPropertyKeys">Edge.getPropertyKeys</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeProperties">Edge.properties</a></li>
 <li><a href="JSModuleGraph#wiki-1JSModuleGraphEdgeSetProperty">Edge.setProperty</a> </li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -77,31 +129,7 @@
 
 
 
-<ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleIntro">Console Module </a>
-<ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleDebug">console.debug</a></li>
-<li><a href="JSModuleConsole#wiki-1JSModuleConsoleError">console.error</a></li>
-<li><a href="JSModuleConsole#wiki-1JSModuleConsoleInfo">console.info</a></li>
-<li><a href="JSModuleConsole#wiki-1JSModuleConsoleLog">console.log</a></li>
-<li><a href="JSModuleConsole#wiki-1JSModuleConsoleWarn">console.warn</a></li>
-<li><a href="JSModuleConsole#wiki-1JSModuleConsoleGetline">console.getline</a> </li>
-</ul>
-</li>
-</ul>
-
-
-
-<ul><li><a href="JSModuleFs">Module "fs"</a>
-<ul><li><a href="JSModuleFs#wiki-1JSModuleFsExists">fs.exists</a></li>
-<li><a href="JSModuleFs#wiki-1JSModuleFsIsDirectory">fs.isDirectory</a></li>
-<li><a href="JSModuleFs#wiki-1JSModuleFsListTree">fs.listTree</a></li>
-<li><a href="JSModuleFs#wiki-1JSModuleFsMove">fs.move</a></li>
-<li><a href="JSModuleFs#wiki-1JSModuleFsRemove">fs.remove</a> </li>
-</ul>
-</li>
-</ul>
-
-
-
+<ul><li><a href="JSModuleInternal">Module "internal"</a>
 <ul><li><a href="JSModuleInternal#wiki-1JSModuleInternalIntro">Internal Module </a>
 <ul><li><a href="JSModuleInternal#wiki-1JSModuleInternalExecute">internal.execute</a></li>
 <li><a href="JSModuleInternal#wiki-1JSModuleInternalLoad">internal.load</a></li>
@@ -115,17 +143,12 @@
 </ul>
 </li>
 </ul>
-
-
-
-<ul><li><a href="ArangoErrors">Error codes and meanings</a> </li>
+</li>
 </ul>
 
 
 
-<ul><li><a href="jsUnity#wiki-1jsUnityIntro">jsUnity </a></li>
-<li><a href="jsUnity#wiki-1jsUnityRunningTest">Running jsUnity Tests </a></li>
-<li><a href="jsUnity#wiki-1jsUnityRunningCoverage">Running jsUnity Tests with Coverage </a> </li>
+<ul><li><a href="RefManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
 

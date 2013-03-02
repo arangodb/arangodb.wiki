@@ -27,6 +27,8 @@
 <li><a href="CommandLine#wiki-1CommandLineArangoSslCacheMode">server.ssl-cache</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoSslOptions">server.ssl-options</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoSslCipherList">server.ssl-cipher-list</a></li>
+<li><a href="CommandLine#wiki-1CommandLineArangoDisableAdminInterface">server.disable-admin-interface</a></li>
+<li><a href="CommandLine#wiki-1CommandLineArangoDisableStatistics">server.disable-statistics</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a></li>
@@ -431,6 +433,11 @@ Note: this option is only relevant if at least one SSL endpoint is used.
  <tt>--disable-admin-interface <tt>value</tt> </tt>
 
 If this option is specified and <tt>value</tt> is <tt>true</tt>, then the HTML administration interface at URL <tt><a href="http://server:port/">http://server:port/</a></tt> will be disabled and cannot used by any user at all.
+
+<a name="1CommandLineArangoDisableStatistics"></a>
+ <tt>--disable-statistics <tt>value</tt> </tt>
+
+If this option is <tt>value</tt> is <tt>true</tt>, then ArangoDB's statistics gathering is turned off. Statistics gathering causes constant CPU activity so using this option to turn it off might relieve heavy-loaded instances. Note: this option is only available when ArangoDB has not been compiled with the option <tt>--disable-figures</tt>.
 
 <a name="1CommandLineArangoDirectory"></a>
 

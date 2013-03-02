@@ -1,6 +1,6 @@
 # Accessing Fulltext Indexes via Http
 
-
+ <a href="IndexGeoHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpGraph">next</a> 
 
 
 <ul><li><a href="IndexFulltextHttp">Accessing Fulltext Indexes via Http</a>

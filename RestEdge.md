@@ -1,6 +1,6 @@
 # REST Interface for Edges
 
-
+ <a href="RestDocument">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpCursor">next</a> 
 
 
 <ul><li><a href="RestEdge">REST Interface for Edges</a>
