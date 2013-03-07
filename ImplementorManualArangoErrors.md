@@ -1,15 +1,11 @@
 # Error codes and meanings
 
  <a href="NamingConventions">prev</a> | <a href="ImplementorManual">home</a> | next 
-
-
 <ul><li><a href="ImplementorManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
 
- 
-
-The following errors might be raised when running ArangoDB:
+  The following errors might be raised when running ArangoDB:
 
 
 <ul><li>0: <tt>no error</tt> No error has occurred.</li>
@@ -127,6 +123,12 @@ The following errors might be raised when running ArangoDB:
 <li>1906: <tt>invalid edge</tt> Will be raised when an invalid edge id is passed to the server</li>
 <li>1907: <tt>could not create edge</tt> Will be raised when the edge could not be created</li>
 <li>1908: <tt>could not change edge</tt> Will be raised when the edge could not be changed</li>
+<li>1951: <tt>invalid session</tt> Will be raised when an invalid session id is passed to the server</li>
+<li>1952: <tt>could not create session</tt> Will be raised when the session could not be created</li>
+<li>1953: <tt>could not change session</tt> Will be raised when session data could not be changed</li>
+<li>1961: <tt>invalid form</tt> Will be raised when an invalid form id is passed to the server</li>
+<li>1962: <tt>could not create form</tt> Will be raised when the form could not be created</li>
+<li>1963: <tt>could not change form</tt> Will be raised when form data could not be changed</li>
 <li>2000: <tt>unknown client error</tt> This error should not happen.</li>
 <li>2001: <tt>could not connect to server</tt> Will be raised when the client could not connect to the server.</li>
 <li>2002: <tt>could not write to server</tt> Will be raised when the client could not write data.</li>
@@ -150,5 +152,7 @@ The following errors might be raised when running ArangoDB:
 <li>3417: <tt>bitarray index creation failure - one or more index attribute values are duplicated.</tt> Will be raised when an attempt to create an index with two or more index attribute values repeated. </li>
 </ul>
 
+
+ 
 
 

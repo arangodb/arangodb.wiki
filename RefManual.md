@@ -1,4 +1,4 @@
-# ArangoDB's Reference Manual (1.2.0)
+# ArangoDB's Reference Manual (1.3.devel)
 
  <a href="ImplementorManual">prev</a> | <a href="Home">home</a> | next
 
@@ -151,5 +151,7 @@
 <ul><li><a href="RefManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
+
+ 
 
 

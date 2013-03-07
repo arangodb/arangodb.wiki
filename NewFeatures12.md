@@ -1,8 +1,6 @@
 # New Features in ArangoDB 1.2
 
  prev | <a href="Home">home</a> | <a href="Upgrading12">next</a> 
-
-
 <ul><li><a href="NewFeatures12#wiki-1NewFeatures12Introduction">Features and Improvements </a>
 <ul><li><a href="NewFeatures12#wiki-1NewFeatures12UserDefinedKeys">User-defined document keys </a></li>
 <li><a href="NewFeatures12#wiki-1NewFeatures12CollectionNames">Usage of collection names instead of ids </a></li>
@@ -17,7 +15,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1NewFeatures12Introduction"></a>
 

@@ -1,13 +1,11 @@
 # HTTP Interface for Batch Requests
 
  <a href="HttpImport">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpSystem">next</a> 
-
-
 <ul><li><a href="HttpBatch">HTTP Interface for Batch Requests</a> </li>
 </ul>
 
 
- Clients normally send individual operations to ArangoDB in individual HTTP requests. This is straightforward and simple, but has the disadvantage that the network overhead can be significant if many small requests are issued in a row.
+  Clients normally send individual operations to ArangoDB in individual HTTP requests. This is straightforward and simple, but has the disadvantage that the network overhead can be significant if many small requests are issued in a row.
 
 To mititage this problem, ArangoDB offers a batch request API that clients can use to send multiple operations in one batch to ArangoDB. This method is especially useful when the client has to send many HTTP requests with a small body/payload and the individual request resulsts do not depend on each other.
 

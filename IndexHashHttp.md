@@ -1,8 +1,6 @@
 # Accessing Hash Indexes via Http
 
  <a href="IndexCapHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexSkiplistHttp">next</a> 
-
-
 <ul><li><a href="IndexHashHttp">Accessing Hash Indexes via Http</a>
 <ul><li><a href="IndexHashHttp#wiki-1IndexHashHttpEnsureHash">POST /_api/index</a></li>
 <li><a href="IndexHashHttp#wiki-1IndexHashHttpByExample">PUT /_api/simple/by-example</a></li>
@@ -12,16 +10,14 @@
 </ul>
 
 
- If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExample">/_api/simple/by-example</a> will use this index to execute a query-by-example.
+  If a suitable hash index exists, then <a href="HttpSimple#wiki-1HttpSimpleByExample">/_api/simple/by-example</a> will use this index to execute a query-by-example.
 
 <a name="1IndexHashHttpEnsureHash"></a>
-
-
  <tt>POST /_api/index</tt> - creates a hash index
 
  <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
 
-Creates a hash index for the collection <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
+Creates a hash index for the collection  <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"hash"</tt>.</li>
@@ -40,7 +36,7 @@ Creates a hash index for the collection <tt>collection-name</tt>, if it does not
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 If the collection already contains documents and you try to create a unique hash index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
 
@@ -94,9 +90,9 @@ Creating a hash index:
     }
  
 
+
+
 <a name="1IndexHashHttpByExample"></a>
-
-
  <tt>PUT /_api/simple/by-example</tt> - executes simple query "by-example"
 
  <tt>PUT /_api/simple/by-example</tt>
@@ -196,9 +192,9 @@ Matching an attribute within a sub-document:
     }
  
 
+
+
 <a name="1IndexHashHttpFirstExample"></a>
-
-
  <tt>PUT /_api/simple/first-example</tt> - executes simple query "first-example"
 
  <tt>PUT /_api/simple/first-example</tt>
@@ -254,6 +250,8 @@ If no document was found:
       "code": 404,
       "errorNum": 404
     }
+ 
+
  
 
 

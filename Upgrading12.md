@@ -1,8 +1,6 @@
 # Upgrading to ArangoDB 1.2
 
  <a href="NewFeatures12">prev</a> | <a href="Home">home</a> | <a href="NewFeatures11">next</a> 
-
-
 <ul><li><a href="Upgrading12#wiki-1Upgrading12Introduction">Upgrading </a>
 <ul><li><a href="Upgrading12#wiki-1Upgrading12VersionCheck">Database Directory Version Check and Upgrade </a></li>
 <li><a href="Upgrading12#wiki-1UpgradingBinaryPackage">Upgrade a binary package </a></li>
@@ -18,7 +16,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1Upgrading12Introduction"></a>
 

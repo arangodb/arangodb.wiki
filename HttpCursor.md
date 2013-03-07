@@ -1,8 +1,6 @@
 # HTTP Interface for AQL Query Cursors
 
  <a href="RestEdge">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpQuery">next</a> 
-
-
 <ul><li><a href="HttpCursor">HTTP Interface for AQL Query Cursors</a>
 <ul><li><a href="HttpCursor#wiki-1HttpCursorIntro">Database Cursors </a></li>
 <li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results </a>
@@ -22,7 +20,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpCursorIntro"></a>
 
@@ -199,8 +197,6 @@ Do not do this:
 ## Accessing Cursors via HTTP 
 
 <a name="1HttpCursorPost"></a>
-
-
  <tt>POST /_api/cursor</tt> - creates a cursor
 
  <tt>POST /_api/cursor</tt>
@@ -356,9 +352,9 @@ Bad queries:
     }
  
 
+
+
 <a name="1HttpCursorPostQuery"></a>
-
-
  <tt>POST /_api/query</tt> - parses a query
 
  <tt>POST /_api/query</tt>
@@ -410,9 +406,9 @@ Invalid query:
     }
  
 
+
+
 <a name="1HttpCursorPut"></a>
-
-
  <tt>PUT /_api/cursor</tt> - reads next batch from a cursor
 
  <tt>PUT /_api/cursor/<tt>cursor-identifier</tt> </tt>
@@ -420,7 +416,7 @@ Invalid query:
 If the cursor is still alive, returns an object with the following attributes.
 
 
-<ul><li><tt>id</tt>: the <tt>cursor-identifier</tt></li>
+<ul><li><tt>id</tt>: the  <tt>cursor-identifier</tt></li>
 <li><tt>result</tt>: a list of documents for the current batch</li>
 <li><tt>hasMore</tt>: <tt>false</tt> if this was the last batch</li>
 <li><tt>count</tt>: if present the total number of elements</li>
@@ -497,9 +493,9 @@ Unknown identifier
     }
  
 
+
+
 <a name="1HttpCursorDelete"></a>
-
-
  <tt>DELETE /_api/cursor</tt> - deletes a cursor
 
  <tt>DELETE /_api/cursor/<tt>cursor-identifier</tt> </tt>
@@ -528,6 +524,8 @@ Note: the server will also destroy abandoned cursors automatically after a certa
       "id": "8679702",
       "error": false
     }
+ 
+
  
 
 

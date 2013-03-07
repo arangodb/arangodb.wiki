@@ -1,8 +1,6 @@
 # ArangoDB's Query Language (AQL)
 
  <a href="SimpleQueries">prev</a> | <a href="UserManual">home</a> | <a href="AqlExamples">next</a> 
-
-
 <ul><li><a href="Aql">ArangoDB's Query Language (AQL)</a>
 <ul><li><a href="Aql#wiki-1AqlPurpose">Introduction </a></li>
 <li><a href="Aql#wiki-1AqlHowToUse">How to invoke AQL </a></li>
@@ -40,7 +38,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1AqlPurpose"></a>
 
@@ -743,7 +741,7 @@ As mentioned before, some of the operators expect their operands to have a certa
 In an AQL query, type casts are performed only upon request and not implicitly. This helps avoiding unexpected results. All type casts have to be performed by invoking a type cast function. AQL offers several type cast functions for this task. Each of the these functions takes an operand of any data type and returns a result value of type corresponding to the function name (e.g. <tt>TO_NUMBER()</tt> will return a number value):
 
 
-<ul><li> <tt>TO_BOOL(<tt>value</tt>) </tt>: takes an input <tt>value</tt> of any type and converts it into the appropriate boolean value as follows:
+<ul><li> <tt>TO_BOOL(<tt>value</tt>) </tt>: takes an input  <tt>value</tt> of any type and converts it into the appropriate boolean value as follows:
 <ul><li><tt>null</tt> is converted to <tt>false</tt>.</li>
 <li>Numbers are converted to <tt>true</tt> if they are unequal to 0, and to <tt>false</tt> otherwise.</li>
 <li>Strings are converted to <tt>true</tt> if they are non-empty, and to <tt>false</tt> otherwise.</li>
@@ -755,7 +753,7 @@ In an AQL query, type casts are performed only upon request and not implicitly. 
 
 
 
-<ul><li> <tt>TO_NUMBER(<tt>value</tt>) </tt>: takes an input <tt>value</tt> of any type and converts it into a numeric value as follows:
+<ul><li> <tt>TO_NUMBER(<tt>value</tt>) </tt>: takes an input  <tt>value</tt> of any type and converts it into a numeric value as follows:
 <ul><li><tt>null</tt>, <tt>false</tt>, lists, and documents are converted to the value <tt>0</tt>.</li>
 <li><tt>true</tt> is converted to <tt>1</tt>.</li>
 <li>Strings are converted to their numeric equivalent if the full string content is is a valid number, and to <tt>0</tt> otherwise.</li>
@@ -765,7 +763,7 @@ In an AQL query, type casts are performed only upon request and not implicitly. 
 
 
 
-<ul><li> <tt>TO_STRING(<tt>value</tt>) </tt>: takes an input <tt>value</tt> of any type and converts it into a string value as follows:
+<ul><li> <tt>TO_STRING(<tt>value</tt>) </tt>: takes an input  <tt>value</tt> of any type and converts it into a string value as follows:
 <ul><li><tt>null</tt> is converted to the string <tt>"null"</tt></li>
 <li><tt>false</tt> is converted to the string <tt>"false"</tt>, <tt>true</tt> to the string <tt>"true"</tt></li>
 <li>numbers, lists, and documents are converted to their string equivalents.</li>
@@ -775,7 +773,7 @@ In an AQL query, type casts are performed only upon request and not implicitly. 
 
 
 
-<ul><li> <tt>TO_LIST(<tt>value</tt>) </tt>: takes an input <tt>value</tt> of any type and converts it into a list value as follows:
+<ul><li> <tt>TO_LIST(<tt>value</tt>) </tt>: takes an input  <tt>value</tt> of any type and converts it into a list value as follows:
 <ul><li><tt>null</tt> is converted to an empty list</li>
 <li>Boolean values, numbers, and strings are converted to a list containing the original value as its single element</li>
 <li>Documents are converted to a list containing their attribute values as list elements</li>
@@ -793,32 +791,32 @@ AQL also offers functions to check the data type of a value at runtime. The foll
 The following type check functions are available:
 
 
-<ul><li> <tt>IS_NULL(<tt>value</tt>) </tt>: checks whether <tt>value</tt> is a <tt>null</tt> value</li>
+<ul><li> <tt>IS_NULL(<tt>value</tt>) </tt>: checks whether  <tt>value</tt> is a <tt>null</tt> value</li>
 </ul>
 
 
 
-<ul><li> <tt>IS_BOOL(<tt>value</tt>) </tt>: checks whether <tt>value</tt> is a boolean value</li>
+<ul><li> <tt>IS_BOOL(<tt>value</tt>) </tt>: checks whether  <tt>value</tt> is a boolean value</li>
 </ul>
 
 
 
-<ul><li> <tt>IS_NUMBER(<tt>value</tt>) </tt>: checks whether <tt>value</tt> is a numeric value</li>
+<ul><li> <tt>IS_NUMBER(<tt>value</tt>) </tt>: checks whether  <tt>value</tt> is a numeric value</li>
 </ul>
 
 
 
-<ul><li> <tt>IS_STRING(<tt>value</tt>) </tt>: checks whether <tt>value</tt> is a string value</li>
+<ul><li> <tt>IS_STRING(<tt>value</tt>) </tt>: checks whether  <tt>value</tt> is a string value</li>
 </ul>
 
 
 
-<ul><li> <tt>IS_LIST(<tt>value</tt>) </tt>: checks whether <tt>value</tt> is a list value</li>
+<ul><li> <tt>IS_LIST(<tt>value</tt>) </tt>: checks whether  <tt>value</tt> is a list value</li>
 </ul>
 
 
 
-<ul><li> <tt>IS_DOCUMENT(<tt>value</tt>) </tt>: checks whether <tt>value</tt> is a document value</li>
+<ul><li> <tt>IS_DOCUMENT(<tt>value</tt>) </tt>: checks whether  <tt>value</tt> is a document value</li>
 </ul>
 
 
@@ -829,42 +827,67 @@ The following type check functions are available:
 For string processing, AQL offers the following functions:
 
 
-<ul><li> <tt>CONCAT(<tt>value1</tt>, <tt>value2</tt>, ... <tt>valuen</tt>) </tt>: concatenate the strings passed as in <tt>value1</tt> to <tt>valuen</tt>. <tt>null</tt> values are ignored.</li>
+<ul><li> <tt>CONCAT(<tt>value1</tt>,  <tt>value2</tt>, ...  <tt>valuen</tt>) </tt>: concatenate the strings passed as in  <tt>value1</tt> to  <tt>valuen</tt>. <tt>null</tt> values are ignored.</li>
 </ul>
 
 
 
-<ul><li> <tt>CONCAT_SEPARATOR(<tt>separator</tt>, <tt>value1</tt>, <tt>value2</tt>, ... <tt>valuen</tt>) </tt>: concatenate the strings passed as arguments <tt>value1</tt> to <tt>valuen</tt> using the  <tt>separator</tt> string. <tt>null</tt> values are ignored.</li>
+<ul><li> <tt>CONCAT_SEPARATOR(<tt>separator</tt>,  <tt>value1</tt>,  <tt>value2</tt>, ...  <tt>valuen</tt>) </tt>: concatenate the strings passed as arguments  <tt>value1</tt> to  <tt>valuen</tt> using the  <tt>separator</tt> string. <tt>null</tt> values are ignored.</li>
 </ul>
 
 
 
-<ul><li> <tt>CHAR_LENGTH(<tt>value</tt>) </tt>: return the number of characters in <tt>value</tt></li>
+<ul><li> <tt>CHAR_LENGTH(<tt>value</tt>) </tt>: return the number of characters in  <tt>value</tt>. This is a synonym for  <tt>LENGTH(<tt>value</tt>) </tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>LOWER(<tt>value</tt>) </tt>: lower-case <tt>value</tt></li>
+<ul><li> <tt>LOWER(<tt>value</tt>) </tt>: lower-case  <tt>value</tt></li>
 </ul>
 
 
 
-<ul><li> <tt>UPPER(<tt>value</tt>) </tt>: upper-case <tt>value</tt></li>
+<ul><li> <tt>UPPER(<tt>value</tt>) </tt>: upper-case  <tt>value</tt></li>
 </ul>
 
 
 
-<ul><li> <tt>SUBSTRING(<tt>value</tt>, <tt>offset</tt>, <tt>length</tt>) </tt>: return a substring of <tt>value</tt>, starting at <tt>offset</tt> and with a maximum length of <tt>length</tt> characters. Offsets start at position 0.</li>
+<ul><li> <tt>SUBSTRING(<tt>value</tt>,  <tt>offset</tt>,  <tt>length</tt>) </tt>: return a substring of  <tt>value</tt>, starting at  <tt>offset</tt> and with a maximum length of  <tt>length</tt> characters. Offsets start at position 0.</li>
 </ul>
 
 
 
-<ul><li> <tt>CONTAINS(<tt>text</tt>, <tt>search</tt>, <tt>return-index</tt>) </tt>: checks whether the string  <tt>search</tt> is contained in the string <tt>text</tt>. By default, this function returns <tt>true</tt> if <tt>search</tt> is contained in <tt>text</tt>, and <tt>false</tt> otherwise. By passing <tt>true</tt> as the third function parameter <tt>return-index</tt>, the function will return the position of the first occurence of <tt>search</tt> within <tt>text</tt>, starting at offset 0, or <tt>\-1</tt> if <tt>search</tt> is not contained in <tt>text</tt>.The string matching performed by <tt>CONTAINS</tt> is case-sensitive.</li>
+<ul><li> <tt>LEFT(<tt>value</tt>,  <tt>LENGTH</tt>) </tt>: returns the  <tt>LENGTH</tt> leftmost characters of the string  <tt>VALUE</tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>LIKE(<tt>text</tt>, <tt>search</tt>, <tt>case-insensitive</tt>) </tt>: checks whether the pattern  <tt>search</tt> is contained in the string <tt>text</tt>, using wildcard matching. Returns <tt>true</tt> if the pattern is contained in <tt>text</tt>, and <tt>false</tt> otherwise. The <tt>pattern</tt> string can contain the wildcard characters <tt>%</tt> (meaning any sequence of characters) and <tt>_</tt> (any single character).The string matching performed by <tt>LIKE</tt> is case-sensitive by default, but by passing <tt>true</tt> as the third parameter, the matching will be case-insensitive.The value for <tt>search</tt> cannot be a variable or a document attribute. The actual value must be present at query parse time already.</li>
+<ul><li> <tt>RIGHT(<tt>value</tt>,  <tt>LENGTH</tt>) </tt>: returns the  <tt>LENGTH</tt> rightmost characters of the string  <tt>VALUE</tt>.</li>
+</ul>
+
+
+
+<ul><li> <tt>TRIM(<tt>value</tt>,  <tt>type</tt>) </tt>: returns the string  <tt>VALUE</tt> with whitespace stripped from the start and/or end. The optional  <tt>type</tt> parameter specifies from which parts of the string the whitespace is stripped:
+<ul><li> <tt>type</tt> 0 will strip whitespace from the start and end of the string</li>
+<li> <tt>type</tt> 1 will strip whitespace from the start of the string only</li>
+<li> <tt>type</tt> 2 will strip whitespace from the end of the string only</li>
+</ul>
+</li>
+</ul>
+
+
+
+<ul><li> <tt>REVERSE(<tt>value</tt>) </tt>: returns the reverse of the string  <tt>value</tt>.</li>
+</ul>
+
+
+
+<ul><li> <tt>CONTAINS(<tt>text</tt>,  <tt>search</tt>,  <tt>return-index</tt>) </tt>: checks whether the string  <tt>search</tt> is contained in the string  <tt>text</tt>. By default, this function returns <tt>true</tt> if  <tt>search</tt> is contained in  <tt>text</tt>, and <tt>false</tt> otherwise. By passing <tt>true</tt> as the third function parameter  <tt>return-index</tt>, the function will return the position of the first occurence of  <tt>search</tt> within  <tt>text</tt>, starting at offset 0, or <tt>\-1</tt> if  <tt>search</tt> is not contained in  <tt>text</tt>.The string matching performed by  <tt>CONTAINS</tt> is case-sensitive.</li>
+</ul>
+
+
+
+<ul><li> <tt>LIKE(<tt>text</tt>,  <tt>search</tt>,  <tt>case-insensitive</tt>) </tt>: checks whether the pattern  <tt>search</tt> is contained in the string  <tt>text</tt>, using wildcard matching. Returns <tt>true</tt> if the pattern is contained in  <tt>text</tt>, and <tt>false</tt> otherwise. The  <tt>pattern</tt> string can contain the wildcard characters <tt>%</tt> (meaning any sequence of characters) and <tt>_</tt> (any single character).The string matching performed by  <tt>LIKE</tt> is case-sensitive by default, but by passing <tt>true</tt> as the third parameter, the matching will be case-insensitive.The value for  <tt>search</tt> cannot be a variable or a document attribute. The actual value must be present at query parse time already.</li>
 </ul>
 
 
@@ -875,22 +898,27 @@ For string processing, AQL offers the following functions:
 AQL offers some numeric functions for calculations. The following functions are supported:
 
 
-<ul><li> <tt>FLOOR(<tt>value</tt>) </tt>: returns the integer closest but not greater to <tt>value</tt></li>
+<ul><li> <tt>FLOOR(<tt>value</tt>) </tt>: returns the integer closest but not greater to  <tt>value</tt></li>
 </ul>
 
 
 
-<ul><li> <tt>CEIL(<tt>value</tt>) </tt>: returns the integer closest but not less than <tt>value</tt></li>
+<ul><li> <tt>CEIL(<tt>value</tt>) </tt>: returns the integer closest but not less than  <tt>value</tt></li>
 </ul>
 
 
 
-<ul><li> <tt>ROUND(<tt>value</tt>) </tt>: returns the integer closest to <tt>value</tt></li>
+<ul><li> <tt>ROUND(<tt>value</tt>) </tt>: returns the integer closest to  <tt>value</tt></li>
 </ul>
 
 
 
-<ul><li> <tt>ABS(<tt>value</tt>) </tt>: returns the absolute part of <tt>value</tt></li>
+<ul><li> <tt>ABS(<tt>value</tt>) </tt>: returns the absolute part of  <tt>value</tt></li>
+</ul>
+
+
+
+<ul><li> <tt>SQRT(<tt>value</tt>) </tt>: returns the square root of  <tt>value</tt></li>
 </ul>
 
 
@@ -906,42 +934,62 @@ AQL offers some numeric functions for calculations. The following functions are 
 AQL supports the following functions to operate on list values:
 
 
-<ul><li> <tt>LENGTH(<tt>list</tt>) </tt>: returns the length (number of list elements) of <tt>list</tt>. If  <tt>list</tt> is a document, returns the number of attribute keys of the document, regardless of their values.</li>
+<ul><li> <tt>LENGTH(<tt>list</tt>) </tt>: returns the length (number of list elements) of  <tt>list</tt>. If  <tt>list</tt> is a document, returns the number of attribute keys of the document, regardless of their values.</li>
 </ul>
 
 
 
-<ul><li> <tt>MIN(<tt>list</tt>) </tt>: returns the smallest element of <tt>list</tt>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li>
+<ul><li> <tt>MIN(<tt>list</tt>) </tt>: returns the smallest element of  <tt>list</tt>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> values are contained in the list, the function will return <tt>null</tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>MAX(<tt>list</tt>) </tt>: returns the greatest element of <tt>list</tt>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li>
+<ul><li> <tt>MAX(<tt>list</tt>) </tt>: returns the greatest element of  <tt>list</tt>. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> values are contained in the list, the function will return <tt>null</tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>SUM(<tt>list</tt>) </tt>: returns the sum of values of the elements in <tt>list</tt>. This requires the elements in <tt>list</tt> to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> are contained in the list, the function will return <tt>null</tt>.</li>
+<ul><li> <tt>AVERAGE(<tt>list</tt>) </tt>: returns the average (arithmetic mean) of the values in  <tt>list</tt>. This requires the elements in  <tt>list</tt> to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> values are contained in the list, the function will return <tt>null</tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>REVERSE(<tt>list</tt>) </tt>: returns the elements in <tt>list</tt> in reversed order.</li>
+<ul><li> <tt>SUM(<tt>list</tt>) </tt>: returns the sum of the values in  <tt>list</tt>. This requires the elements in  <tt>list</tt> to be numbers. <tt>null</tt> values are ignored.</li>
 </ul>
 
 
 
-<ul><li> <tt>FIRST(<tt>list</tt>) </tt>: returns the first element in <tt>list</tt> or <tt>null</tt> if the list is empty.</li>
+<ul><li> <tt>MEDIAN(<tt>list</tt>) </tt>: returns the median value of the values in  <tt>list</tt>. This requires the elements in  <tt>list</tt> to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> values are contained in the list, the function will return <tt>null</tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>LAST(<tt>list</tt>) </tt>: returns the last element in <tt>list</tt> or <tt>null</tt> if the list is empty.</li>
+<ul><li> <tt>VARIANCE_POPULATION(<tt>list</tt>) </tt>: returns the population variance of the values in  <tt>list</tt>. This requires the elements in  <tt>list</tt> to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> values are contained in the list, the function will return <tt>null</tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>UNIQUE(<tt>list</tt>) </tt>: returns all unique elements in <tt>list</tt>. To determine uniqueness, the function will use the comparison order defined in <a href="Aql#wiki-1AqlTypeOrder">Type and value order </a>. Calling this function might return the unique elements in any order.</li>
+<ul><li> <tt>VARIANCE_SAMPLE(<tt>list</tt>) </tt>: returns the sample variance of the values in  <tt>list</tt>. This requires the elements in  <tt>list</tt> to be numbers. <tt>null</tt> values are ignored. If the list is empty or only <tt>null</tt> values are contained in the list, the function will return <tt>null</tt>.</li>
+</ul>
+
+
+
+<ul><li> <tt>REVERSE(<tt>list</tt>) </tt>: returns the elements in  <tt>list</tt> in reversed order.</li>
+</ul>
+
+
+
+<ul><li> <tt>FIRST(<tt>list</tt>) </tt>: returns the first element in  <tt>list</tt> or <tt>null</tt> if the list is empty.</li>
+</ul>
+
+
+
+<ul><li> <tt>LAST(<tt>list</tt>) </tt>: returns the last element in  <tt>list</tt> or <tt>null</tt> if the list is empty.</li>
+</ul>
+
+
+
+<ul><li> <tt>UNIQUE(<tt>list</tt>) </tt>: returns all unique elements in  <tt>list</tt>. To determine uniqueness, the function will use the comparison order defined in <a href="Aql#wiki-1AqlTypeOrder">Type and value order </a>. Calling this function might return the unique elements in any order.</li>
 </ul>
 
 
@@ -954,37 +1002,37 @@ Apart from these functions, AQL also offers several language constructs (e.g. <t
 AQL supports the following functions to operate on document values:
 
 
-<ul><li> <tt>MATCHES(<tt>document</tt>, <tt>examples</tt>, <tt>return-index</tt>) </tt>: compares the document  <tt>document</tt> against each example document provided in the list <tt>examples</tt>. If <tt>document</tt> matches one of the examples, <tt>true</tt> is returned, and if there is no match <tt>false</tt> will be returned. The default return value type can be changed by passing <tt>true</tt> as the third function parameter <tt>return-index</tt>. Setting this flag will return the index of the example that matched (starting at offset 0), or <tt>\-1</tt> if there was no match.The comparisons will be started with the first example. All attributes of the example will be compared against the attributes of <tt>document</tt>. If all attributes match, the comparison stops and the result is returned. If there is a mismatch, the function will continue the comparison with the next example until there are no more examples left.The <tt>examples</tt> must be a list of 1..n example documents, with any number of attributes each. Example usage:RETURN MATCHES({ "test" : 1 }, [ { "test" : 1, "foo" : "bar" }, { "foo" : 1 }, { "test : 1 } ], true)This will return <tt>2</tt>, because the third example matches, and because the <tt>return-index</tt> flag is set to <tt>true</tt>.</li>
+<ul><li> <tt>MATCHES(<tt>document</tt>,  <tt>examples</tt>,  <tt>return-index</tt>) </tt>: compares the document  <tt>document</tt> against each example document provided in the list  <tt>examples</tt>. If  <tt>document</tt> matches one of the examples, <tt>true</tt> is returned, and if there is no match <tt>false</tt> will be returned. The default return value type can be changed by passing <tt>true</tt> as the third function parameter  <tt>return-index</tt>. Setting this flag will return the index of the example that matched (starting at offset 0), or <tt>\-1</tt> if there was no match.The comparisons will be started with the first example. All attributes of the example will be compared against the attributes of  <tt>document</tt>. If all attributes match, the comparison stops and the result is returned. If there is a mismatch, the function will continue the comparison with the next example until there are no more examples left.The  <tt>examples</tt> must be a list of 1..n example documents, with any number of attributes each. Example usage:RETURN MATCHES({ "test" : 1 }, [ { "test" : 1, "foo" : "bar" }, { "foo" : 1 }, { "test : 1 } ], true)This will return <tt>2</tt>, because the third example matches, and because the <tt>return-index</tt> flag is set to <tt>true</tt>.</li>
 </ul>
 
 
 
-<ul><li> <tt>MERGE(<tt>document1</tt>, <tt>document2</tt>, ... <tt>documentn</tt>) </tt>: merges the documents in <tt>document1</tt> to <tt>documentn</tt> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one:RETURN MERGE( { "user1" : { "name" : "J" } }, { "user2" : { "name" : "T" } } ) [ { "user1" : { "name" : "J" }, "user2" : { "name" : "T" } } ]When merging documents with identical attribute names, the attribute values of the latter documents will be used in the end result:return MERGE( { "users" : { "name" : "J" } }, { "users" : { "name" : "T" } } ) [ { "users" : { "name" : "T" } } ]Please note that merging will only be done for top-level attributes. If you wish to merge sub-attributes, you should consider using <tt>MERGE_RECURSIVE</tt> instead.</li>
+<ul><li> <tt>MERGE(<tt>document1</tt>,  <tt>document2</tt>, ...  <tt>documentn</tt>) </tt>: merges the documents in  <tt>document1</tt> to  <tt>documentn</tt> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one:RETURN MERGE( { "user1" : { "name" : "J" } }, { "user2" : { "name" : "T" } } ) [ { "user1" : { "name" : "J" }, "user2" : { "name" : "T" } } ]When merging documents with identical attribute names, the attribute values of the latter documents will be used in the end result:return MERGE( { "users" : { "name" : "J" } }, { "users" : { "name" : "T" } } ) [ { "users" : { "name" : "T" } } ]Please note that merging will only be done for top-level attributes. If you wish to merge sub-attributes, you should consider using <tt>MERGE_RECURSIVE</tt> instead.</li>
 </ul>
 
 
 
-<ul><li> <tt>MERGE_RECURSIVE(<tt>document1</tt>, <tt>document2</tt>, ... <tt>documentn</tt>) </tt>: recursively merges the documents in <tt>document1</tt> to <tt>documentn</tt> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one:RETURN MERGE_RECURSIVE( { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA" } } }, { "user-1" : { "age" : 42, "livesIn" : { "state" : "CA" } } } ) [ { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA", "state" : "CA" }, "age" : 42 } } ]</li>
+<ul><li> <tt>MERGE_RECURSIVE(<tt>document1</tt>,  <tt>document2</tt>, ...  <tt>documentn</tt>) </tt>: recursively merges the documents in  <tt>document1</tt> to  <tt>documentn</tt> into a single document. If document attribute keys are ambiguous, the merged result will contain the values of the documents contained later in the argument list.For example, two documents with distinct attribute names can easily be merged into one:RETURN MERGE_RECURSIVE( { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA" } } }, { "user-1" : { "age" : 42, "livesIn" : { "state" : "CA" } } } ) [ { "user-1" : { "name" : "J", "livesIn" : { "city" : "LA", "state" : "CA" }, "age" : 42 } } ]</li>
 </ul>
 
 
 
-<ul><li> <tt>HAS(<tt>document</tt>, <tt>attributename</tt>) </tt>: returns <tt>true</tt> if <tt>document</tt> has an attribute named <tt>attributename</tt>, and <tt>false</tt> otherwise.</li>
+<ul><li> <tt>HAS(<tt>document</tt>,  <tt>attributename</tt>) </tt>: returns <tt>true</tt> if  <tt>document</tt> has an attribute named  <tt>attributename</tt>, and <tt>false</tt> otherwise.</li>
 </ul>
 
 
 
-<ul><li> <tt>ATTRIBUTES(<tt>document</tt>, <tt>removeInternal</tt>, <tt>sort</tt>) </tt>: returns the attribute names of the document <tt>document</tt> as a list. If <tt>removeInternal</tt> is set to <tt>true</tt>, then all internal attributes (such as <tt>_id</tt>, <tt>_key</tt> etc.) are removed from the result. If <tt>sort</tt> is set to <tt>true</tt>, then the attribute names in the result will be sorted. Otherwise they will be returned in any order.</li>
+<ul><li> <tt>ATTRIBUTES(<tt>document</tt>,  <tt>removeInternal</tt>,  <tt>sort</tt>) </tt>: returns the attribute names of the document  <tt>document</tt> as a list. If  <tt>removeInternal</tt> is set to <tt>true</tt>, then all internal attributes (such as <tt>_id</tt>, <tt>_key</tt> etc.) are removed from the result. If  <tt>sort</tt> is set to <tt>true</tt>, then the attribute names in the result will be sorted. Otherwise they will be returned in any order.</li>
 </ul>
 
 
 
-<ul><li> <tt>UNSET(<tt>document</tt>, <tt>attributename</tt>, ...) </tt>: removes the attributes <tt>attributename</tt> (can be one or many) from <tt>document</tt>. All other attributes will be preserved. Multiple attribute names can be specified by either passing multiple individual string argument names, or by passing a list of attribute names:RETURN UNSET(doc, '_id', '_key', [ 'foo', 'bar' ])</li>
+<ul><li> <tt>UNSET(<tt>document</tt>,  <tt>attributename</tt>, ...) </tt>: removes the attributes  <tt>attributename</tt> (can be one or many) from  <tt>document</tt>. All other attributes will be preserved. Multiple attribute names can be specified by either passing multiple individual string argument names, or by passing a list of attribute names:RETURN UNSET(doc, '_id', '_key', [ 'foo', 'bar' ])</li>
 </ul>
 
 
 
-<ul><li> <tt>KEEP(<tt>document</tt>, <tt>attributename</tt>, ...) </tt>: keeps only the attributes <tt>attributename</tt> (can be one or many) from <tt>document</tt>. All other attributes will be removed from the result. Multiple attribute names can be specified by either passing multiple individual string argument names, or by passing a list of attribute names:RETURN KEEP(doc, 'firstname', 'name', 'likes')</li>
+<ul><li> <tt>KEEP(<tt>document</tt>,  <tt>attributename</tt>, ...) </tt>: keeps only the attributes  <tt>attributename</tt> (can be one or many) from  <tt>document</tt>. All other attributes will be removed from the result. Multiple attribute names can be specified by either passing multiple individual string argument names, or by passing a list of attribute names:RETURN KEEP(doc, 'firstname', 'name', 'likes')</li>
 </ul>
 
 
@@ -995,16 +1043,16 @@ AQL supports the following functions to operate on document values:
 AQL offers the following functions to filter data based on geo indexes:
 
 
-<ul><li> <tt>NEAR(<tt>collection</tt>, <tt>latitude</tt>, <tt>longitude</tt>, <tt>limit</tt>, <tt>distancename</tt>) </tt>: returns at most <tt>limit</tt> documents from collection <tt>collection</tt> that are near  <tt>latitude</tt> and <tt>longitude</tt>. The result contains at <tt>limit</tt> documents, returned in any order. If more than <tt>limit</tt> documents qualify, it is undefined which of the qualifying documents are returned. Optionally, the distances between the specified coordinate ( <tt>latitude</tt> and <tt>longitude</tt>) and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the <tt>distancename</tt> argument. The result documents will contain the distance value in an attribute of that name.</li>
+<ul><li> <tt>NEAR(<tt>collection</tt>,  <tt>latitude</tt>,  <tt>longitude</tt>,  <tt>limit</tt>,  <tt>distancename</tt>) </tt>: returns at most  <tt>limit</tt> documents from collection  <tt>collection</tt> that are near  <tt>latitude</tt> and  <tt>longitude</tt>. The result contains at  <tt>limit</tt> documents, returned in any order. If more than  <tt>limit</tt> documents qualify, it is undefined which of the qualifying documents are returned. Optionally, the distances between the specified coordinate ( <tt>latitude</tt> and  <tt>longitude</tt>) and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the  <tt>distancename</tt> argument. The result documents will contain the distance value in an attribute of that name.</li>
 </ul>
 
 
 
-<ul><li> <tt>WITHIN(<tt>collection</tt>, <tt>latitude</tt>, <tt>longitude</tt>, <tt>radius</tt>, <tt>distancename</tt>) </tt>: returns all documents from collection <tt>collection</tt> that are within a radius of  <tt>radius</tt> around that specified coordinate ( <tt>latitude</tt> and <tt>longitude</tt>). The order in which the result documents are returned is undefined. Optionally, the distance between the coordinate and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the <tt>distancename</tt> argument. The result documents will contain the distance value in an attribute of that name.</li>
+<ul><li> <tt>WITHIN(<tt>collection</tt>,  <tt>latitude</tt>,  <tt>longitude</tt>,  <tt>radius</tt>,  <tt>distancename</tt>) </tt>: returns all documents from collection  <tt>collection</tt> that are within a radius of  <tt>radius</tt> around that specified coordinate ( <tt>latitude</tt> and  <tt>longitude</tt>). The order in which the result documents are returned is undefined. Optionally, the distance between the coordinate and the document coordinates can be returned as well. To make use of that, an attribute name for the distance result has to be specified in the  <tt>distancename</tt> argument. The result documents will contain the distance value in an attribute of that name.</li>
 </ul>
 
 
-Note: these functions require the collection <tt>collection</tt> to have at least one geo index. If no geo index can be found, calling this function will fail with an error.
+Note: these functions require the collection  <tt>collection</tt> to have at least one geo index. If no geo index can be found, calling this function will fail with an error.
 
 <a name="1AqlFunctionsFulltext"></a>
 
@@ -1013,7 +1061,7 @@ Note: these functions require the collection <tt>collection</tt> to have at leas
 AQL offers the following functions to filter data based on fulltext indexes:
 
 
-<ul><li> <tt>FULLTEXT(<tt>collection</tt>, <tt>attribute</tt>, <tt>query</tt>) </tt>: returns all documents from collection <tt>collection</tt> for which the attribute <tt>attribute</tt> matches the fulltext query <tt>query</tt>.  <tt>query</tt> is a comma-separated list of sought words (or prefixes of sought words). To distinguish between prefix searches and complete-match searches, each word can optionally be prefixed with either the <tt>prefix:</tt> or <tt>complete:</tt> qualifier. Different qualifiers can be mixed in the same query. Not specifying a qualifier for a search word will implicitly execute a complete-match search for the given word:
+<ul><li> <tt>FULLTEXT(<tt>collection</tt>,  <tt>attribute</tt>,  <tt>query</tt>) </tt>: returns all documents from collection  <tt>collection</tt> for which the attribute  <tt>attribute</tt> matches the fulltext query  <tt>query</tt>.  <tt>query</tt> is a comma-separated list of sought words (or prefixes of sought words). To distinguish between prefix searches and complete-match searches, each word can optionally be prefixed with either the <tt>prefix:</tt> or <tt>complete:</tt> qualifier. Different qualifiers can be mixed in the same query. Not specifying a qualifier for a search word will implicitly execute a complete-match search for the given word:
 <ul><li><tt>FULLTEXT(emails\, "body"\, "banana")</tt> will look for the word <tt>banana</tt> in the attribute <tt>body</tt> of the collection <tt>collection</tt>.</li>
 </ul>
 
@@ -1044,7 +1092,7 @@ No precedence of logical operators will be honored in a fulltext query. The quer
 </ul>
 
 
-Note: the <tt>FULLTEXT</tt> function requires the collection <tt>collection</tt> to have a fulltext index on <tt>attribute</tt>. If no fulltext index is available, this function will fail with an error.
+Note: the <tt>FULLTEXT</tt> function requires the collection  <tt>collection</tt> to have a fulltext index on <tt>attribute</tt>. If no fulltext index is available, this function will fail with an error.
 
 <a name="1AqlFunctionsGraph"></a>
 
@@ -1053,10 +1101,10 @@ Note: the <tt>FULLTEXT</tt> function requires the collection <tt>collection</tt>
 AQL has the following functions to traverse graphs:
 
 
-<ul><li> <tt>PATHS(<tt>vertexcollection</tt>, <tt>edgecollection</tt>, <tt>direction</tt>, <tt>followcycles</tt>) </tt>: returns a list of paths through the graph defined by the nodes in the collection  <tt>vertexcollection</tt> and edges in the collection <tt>edgecollection</tt>. For each vertex in <tt>vertexcollection</tt>, it will determine the paths through the graph depending on the value of <tt>direction</tt>:
+<ul><li> <tt>PATHS(<tt>vertexcollection</tt>,  <tt>edgecollection</tt>,  <tt>direction</tt>,  <tt>followcycles</tt>) </tt>: returns a list of paths through the graph defined by the nodes in the collection  <tt>vertexcollection</tt> and edges in the collection  <tt>edgecollection</tt>. For each vertex in  <tt>vertexcollection</tt>, it will determine the paths through the graph depending on the value of  <tt>direction</tt>:
 <ul><li><tt>"outbound"</tt>: follow all paths that start at the current vertex and lead to another vertex</li>
 <li><tt>"inbound"</tt>: follow all paths that lead from another vertex to the current vertex</li>
-<li><tt>"any"</tt>: combination of <tt>"outbound"</tt> and <tt>"inbound"</tt>. The default value for <tt>direction</tt> is <tt>"outbound"</tt>. If <tt>followcycles</tt> is true, cyclic paths will be followed as well. This is turned off by default.</li>
+<li><tt>"any"</tt>: combination of <tt>"outbound"</tt> and <tt>"inbound"</tt>. The default value for  <tt>direction</tt> is <tt>"outbound"</tt>. If  <tt>followcycles</tt> is true, cyclic paths will be followed as well. This is turned off by default.</li>
 </ul>
 The result of the function is a list of paths. Paths of length 0 will also be returned. Each path is a document consisting of the following attributes:
 <ul><li><tt>vertices</tt>: list of vertices visited along the path</li>
@@ -1078,12 +1126,12 @@ Example calls:
 
 
 
-<ul><li> <tt>TRAVERSAL(<tt>vertexcollection</tt>, <tt>edgecollection</tt>, <tt>startVertex</tt>, <tt>direction</tt>, <tt>options</tt>) </tt>: traverses the graph described by <tt>vertexcollection</tt> and <tt>edgecollection</tt>, starting at the vertex identified by id <tt>startVertex</tt>. Vertex connectivity is specified by the <tt>direction</tt> parameter:
+<ul><li> <tt>TRAVERSAL(<tt>vertexcollection</tt>,  <tt>edgecollection</tt>,  <tt>startVertex</tt>,  <tt>direction</tt>,  <tt>options</tt>) </tt>: traverses the graph described by  <tt>vertexcollection</tt> and  <tt>edgecollection</tt>, starting at the vertex identified by id  <tt>startVertex</tt>. Vertex connectivity is specified by the  <tt>direction</tt> parameter:
 <ul><li><tt>"outbound"</tt>: vertices are connected in <tt>_from</tt> to <tt>_to</tt> order</li>
 <li><tt>"inbound"</tt>: vertices are connected in <tt>_to</tt> to <tt>_from</tt> order</li>
 <li><tt>"any"</tt>: vertices are connected in both <tt>_to</tt> to <tt>_from</tt> and in <tt>_from</tt> to <tt>_to</tt> order</li>
 </ul>
-Additional options for the traversal can be provided via the <tt>options</tt> document:
+Additional options for the traversal can be provided via the  <tt>options</tt> document:
 <ul><li><tt>strategy</tt>: defines the traversal strategy. Possible values are <tt>depthfirst</tt> and <tt>breadthfirst</tt>. Defaults to <tt>depthfirst</tt></li>
 <li><tt>order</tt>: defines the traversal order: Possible values are <tt>preorder</tt> and <tt>postorder</tt>. Defaults to <tt>preorder</tt></li>
 <li><tt>itemOrder</tt>: Defines the level item order. Can be <tt>forward</tt> or <tt>backward</tt>. Defaults to <tt>forward</tt></li>
@@ -1134,7 +1182,7 @@ Example calls:
 
 
 
-<ul><li> <tt>TRAVERSAL_TREE(<tt>vertexcollection</tt>, <tt>edgecollection</tt>, <tt>startVertex</tt>, <tt>direction</tt>, <tt>connectName</tt>, <tt>options</tt>) </tt>: traverses the graph described by <tt>vertexcollection</tt> and <tt>edgecollection</tt>, starting at the vertex identified by id <tt>startVertex</tt> and creates a hierchical result. Vertex connectivity is establish by inserted an attribute which has the name specified via the <tt>connectName</tt> parameter. Connected vertices will be placed in this attribute as a list.The <tt>options</tt> are the same as for the <tt>TRAVERSAL</tt> function, except that the result will be set up in a way that resembles a depth-first, pre-order visitation result. Thus, the <tt>strategy</tt> and <tt>order</tt> attributes of the <tt>options</tt> attribute will be ignored.</li>
+<ul><li> <tt>TRAVERSAL_TREE(<tt>vertexcollection</tt>,  <tt>edgecollection</tt>,  <tt>startVertex</tt>,  <tt>direction</tt>,  <tt>connectName</tt>,  <tt>options</tt>) </tt>: traverses the graph described by  <tt>vertexcollection</tt> and  <tt>edgecollection</tt>, starting at the vertex identified by id  <tt>startVertex</tt> and creates a hierchical result. Vertex connectivity is establish by inserted an attribute which has the name specified via the  <tt>connectName</tt> parameter. Connected vertices will be placed in this attribute as a list.The  <tt>options</tt> are the same as for the <tt>TRAVERSAL</tt> function, except that the result will be set up in a way that resembles a depth-first, pre-order visitation result. Thus, the <tt>strategy</tt> and <tt>order</tt> attributes of the  <tt>options</tt> attribute will be ignored.</li>
 </ul>
 
 
@@ -1150,7 +1198,7 @@ When using one of AQL's graph functions please make sure that the graph does not
 If no bounds are set, a traversal might run into an endless loop in a cyclic graph or sub-graph, and even in a non-cyclic graph, traversing far into the graph might consume a lot of processing time and memory for the result set.
 
 
-<ul><li> <tt>EDGES(<tt>edgecollection</tt>, <tt>startvertex</tt>, <tt>direction</tt>) </tt>: return all edges connected to the vertex <tt>startvertex</tt> as a list. The possible values for direction are:
+<ul><li> <tt>EDGES(<tt>edgecollection</tt>,  <tt>startvertex</tt>,  <tt>direction</tt>) </tt>: return all edges connected to the vertex  <tt>startvertex</tt> as a list. The possible values for direction are:
 <ul><li><tt>outbound</tt>: return all outbound edges</li>
 <li><tt>inbound</tt>: return all inbound edges</li>
 <li><tt>any</tt>: return outbound and inbound edges</li>
@@ -1197,7 +1245,7 @@ Finally, AQL supports the following functions that do not belong to any of the o
 
 
 
-<ul><li> <tt>DOCUMENT(<tt>collection</tt>, <tt>id</tt>) </tt>: returns the document that id uniquely identified by the <tt>id</tt>. ArangoDB will try to find the document using the <tt>_id</tt> value of the document in the specified collection. If there is a mismatch between the <tt>collection</tt> passed and the collection specified in <tt>id</tt>, then no document will be returned. Additionally, if the  <tt>collection</tt> matches the collection value specified in <tt>id</tt> but the document cannot be found, no document will be returned. This function also allows <tt>id</tt> to be a list of ids. In this case, the function will return a list of all documents that could be found.</li>
+<ul><li> <tt>DOCUMENT(<tt>collection</tt>,  <tt>id</tt>) </tt>: returns the document that id uniquely identified by the  <tt>id</tt>. ArangoDB will try to find the document using the <tt>_id</tt> value of the document in the specified collection. If there is a mismatch between the  <tt>collection</tt> passed and the collection specified in  <tt>id</tt>, then no document will be returned. Additionally, if the  <tt>collection</tt> matches the collection value specified in  <tt>id</tt> but the document cannot be found, no document will be returned. This function also allows  <tt>id</tt> to be a list of ids. In this case, the function will return a list of all documents that could be found.</li>
 </ul>
 
 

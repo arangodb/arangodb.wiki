@@ -1,8 +1,6 @@
 # ArangoDB's Web-Interface
 
  <a href="UserManualArangosh">prev</a> | <a href="UserManual">home</a> | <a href="HandlingCollections">next</a> 
-
-
 <ul><li><a href="UserManualWebInterface">ArangoDB's Web-Interface</a>
 <ul><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceCollections">Collections Tab </a></li>
 <li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceQuery">Query Tab </a></li>
@@ -14,7 +12,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1UserManualWebInterfaceAccess"></a>
 

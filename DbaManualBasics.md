@@ -1,8 +1,6 @@
 # Administrating ArangoDB
 
  prev | <a href="DbaManual">home</a> | <a href="HandlingIndexes">next</a> 
-
-
 <ul><li><a href="DbaManualBasics">Administrating ArangoDB</a>
 <ul><li><a href="DbaManualBasics#wiki-1DbaManualBasicsDurability">Mostly Memory/Durability </a></li>
 <li><a href="DbaManualBasics#wiki-1DbaManualBasicsMvcc">AppendOnly/MVCC </a></li>
@@ -16,7 +14,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1DbaManualBasicsDurability"></a>
 
@@ -48,17 +46,21 @@ The system collects obsolete versions as garbage, recognizing them as forsaken. 
 
 There are certain default values, which you can store in the configuration file or supply on the command line.
 
- <tt>--database.maximal-journal-size <tt>size</tt> </tt>
+ <tt>--database.maximal-journal-size  <tt>size</tt> </tt>
 
 Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
 
 The default is <tt>32MB</tt>. 
 
- <tt>--database.force-sync-shapes <tt>boolean</tt> </tt>
+
+
+ <tt>--database.force-sync-shapes  <tt>boolean</tt> </tt>
 
 Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regards of the value of waitForSync.
 
 The default is <tt>true</tt>. 
+
+
 
 <a name="1DbaManualBasicsConfigCollection"></a>
 
@@ -87,7 +89,7 @@ Returns an object containing all collection properties.
 
  <tt> <tt>collection</tt>.properties( <tt>properties</tt>) </tt>
 
-Changes the collection properties. <tt>properties</tt> must be a object with one or more of the following attribute(s):
+Changes the collection properties.  <tt>properties</tt> must be a object with one or more of the following attribute(s):
 
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> creating a document will only return after the data was synced to disk.</li>
@@ -119,6 +121,8 @@ Change a property
 
     arango> db.examples.properties({ waitForSync : false })
     { "waitForSync" : false, "journalSize" : 33554432, "isVolatile" : false }
+ 
+
  
 
 

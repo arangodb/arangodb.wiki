@@ -1,8 +1,6 @@
 # Installing ArangoDB
 
  prev | <a href="InstallManual">home</a> | <a href="Compiling">next</a> 
-
-
 <ul><li><a href="Installing">Installing ArangoDB</a>
 <ul><li><a href="Installing#wiki-1InstallingLinux">Linux </a></li>
 <li><a href="Installing#wiki-1InstallingLinuxPackageManager">Using a Package Manager to install ArangoDB </a>
@@ -19,7 +17,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1InstallingLinux"></a>
 
@@ -107,7 +105,7 @@ You can find the Mac OS X packages here:
 
 ### Homebrew 
 
-If you are using<a href="http://mxcl.github.com/homebrew/">homebrew</a>, then you can install the ArangoDB using <tt>brew</tt> as follows: 
+If you are using <a href="http://mxcl.github.com/homebrew/">homebrew</a>, then you can install the ArangoDB using <tt>brew</tt> as follows: 
 
     brew install arangodb
 

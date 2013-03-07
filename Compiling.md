@@ -1,8 +1,6 @@
 # Compiling ArangoDB from scratch
 
  <a href="Installing">prev</a> | <a href="InstallManual">home</a> | next 
-
-
 <ul><li><a href="Compiling">Compiling ArangoDB from scratch</a>
 <ul><li><a href="Compiling#wiki-1CompilingIntro">Compiling ArangoDB</a></li>
 <li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a></li>
@@ -27,7 +25,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1CompilingIntro"></a>
 
@@ -300,8 +298,6 @@ The following configuration options exists:
 
 <tt>--disable-all-in-one-icu</tt> tells the build system to use the installed system version of ICU instead of compiling the supplied version from the 3rdParty directory in the make run.
 
-<tt>--enable-maintainer-mode</tt> tells the build system to use BISON and FLEX to regenerate the parser and scanner files. If disabled, the supplied files will be used so you cannot make changes to the parser and scanner files. You need at least BISON 2.4.1 and FLEX 2.5.35. This option also allows you to make changes to the error messages file, which is converted to js and C header files using Python. You will need Python 2 or 3 for this. Furthermore, this option enables additional test cases to be executed in a <tt>make unittests</tt> run. You also need to install the Boost test framework for this.
-
-<tt>--enable-arangob</tt> tells the build system to also build the arangob benchmark tool. The binary will be built in the bin subdirectory. 
+<tt>--enable-maintainer-mode</tt> tells the build system to use BISON and FLEX to regenerate the parser and scanner files. If disabled, the supplied files will be used so you cannot make changes to the parser and scanner files. You need at least BISON 2.4.1 and FLEX 2.5.35. This option also allows you to make changes to the error messages file, which is converted to js and C header files using Python. You will need Python 2 or 3 for this. Furthermore, this option enables additional test cases to be executed in a <tt>make unittests</tt> run. You also need to install the Boost test framework for this. 
 
 

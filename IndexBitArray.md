@@ -1,8 +1,6 @@
 # BitArray Indexes
 
  <a href="IndexSkiplist">prev</a> | <a href="DbaManual">home</a> | <a href="DbaManualAuthentication">next</a> 
-
-
 <ul><li><a href="IndexBitArray">BitArray Indexes</a>
 <ul><li><a href="IndexBitArray#wiki-1IndexBitArrayIntro">Introduction to Bit-Array Indexes</a></li>
 <li><a href="IndexBitArray#wiki-1IndexBitArrayShell">Accessing BitArray Indexes from the Shell</a>
@@ -14,7 +12,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1IndexBitArrayIntro"></a>
 
@@ -27,11 +25,9 @@ It is possible to define a bit-array index on one or more attributes (or paths) 
 ### Accessing BitArray Indexes from the Shell
 
 <a name="1IndexBitArrayShellEnsureBitarray"></a>
+ <tt> <tt>collection</tt>.ensureBitarray( <tt>field1</tt>,  <tt>value1</tt>,  <tt>field2</tt>,  <tt>value2</tt>, ...,  <tt>fieldn</tt>,  <tt>valuen</tt>) </tt>
 
-
- <tt> <tt>collection</tt>.ensureBitarray( <tt>field1</tt>, <tt>value1</tt>, <tt>field2</tt>, <tt>value2</tt>, ..., <tt>fieldn</tt>, <tt>valuen</tt>) </tt>
-
-Creates a bitarray index on documents using attributes as paths to the fields ( <tt>field1</tt>,..., <tt>fieldn</tt>). A value ( <tt>value1</tt>,..., <tt>valuen</tt>) consists of an array of possible values that the field can take. At least one field and one set of possible values must be given.
+Creates a bitarray index on documents using attributes as paths to the fields ( <tt>field1</tt>,...,  <tt>fieldn</tt>). A value ( <tt>value1</tt>,..., <tt>valuen</tt>) consists of an array of possible values that the field can take. At least one field and one set of possible values must be given.
 
 All documents, which do not have <em>all</em> of the attribute paths are ignored (that is, are not part of the bitarray index, they are however stored within the collection). A document which contains all of the attribute paths yet has one or more values which are <em>not</em> part of the defined range of values will be rejected and the document will not inserted within the collection. Note that, if a bitarray index is created subsequent to any documents inserted in the given collection, then the creation of the index will fail if one or more documents are rejected (due to attribute values being outside the designated range).
 
@@ -88,5 +84,7 @@ In the example below we create a bitarray index with two fields. Field <tt>x</tt
   "isNewlyCreated" : true
 }
 </pre> 
+
+ 
 
 

@@ -1,8 +1,6 @@
 # Module "internal"
 
  <a href="JSModuleActions">prev</a> | <a href="RefManual">home</a> | <a href="RefManualArangoErrors">next</a> 
-
-
 <ul><li><a href="JSModuleInternal">Module "internal"</a>
 <ul><li><a href="JSModuleInternal#wiki-1JSModuleInternalIntro">Internal Module </a>
 <ul><li><a href="JSModuleInternal#wiki-1JSModuleInternalExecute">internal.execute</a></li>
@@ -21,7 +19,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1JSModuleInternalIntro"></a>
 
@@ -30,27 +28,25 @@
 The "internal" module implements functions required internally by arangodb. You should normally not need these functions unless you are extending ArangoDB itself.
 
 <a name="1JSModuleInternalExecute"></a>
+ <tt>internal.execute(<tt>script</tt>,  <tt>sandbox</tt>,  <tt>filename</tt>) </tt>
+
+Executes the  <tt>script</tt> with the  <tt>sandbox</tt> as context. Global variables assigned inside the  <tt>script</tt>, will be visible in the  <tt>sandbox</tt> object after execution. The  <tt>filename</tt> is used for displaying error messages.
+
+If  <tt>sandbox</tt> is undefined, then  <tt>execute</tt> uses the current context. 
 
 
- <tt>internal.execute(<tt>script</tt>, <tt>sandbox</tt>, <tt>filename</tt>) </tt>
-
-Executes the <tt>script</tt> with the <tt>sandbox</tt> as context. Global variables assigned inside the <tt>script</tt>, will be visible in the <tt>sandbox</tt> object after execution. The <tt>filename</tt> is used for displaying error messages.
-
-If <tt>sandbox</tt> is undefined, then <tt>execute</tt> uses the current context. 
 
 <a name="1JSModuleInternalLoad"></a>
-
-
  <tt>internal.load(<tt>filename</tt>) </tt>
 
 Reads in a files and executes the contents in the current context. 
 
+
+
 <a name="1JSModuleInternalLog"></a>
+ <tt>internal.log(<tt>level</tt>,  <tt>message</tt>) </tt>
 
-
- <tt>internal.log(<tt>level</tt>, <tt>message</tt>) </tt>
-
-Logs the <tt>message</tt> at the given log <tt>level</tt>.
+Logs the  <tt>message</tt> at the given log  <tt>level</tt>.
 
 Valid log-level are:
 
@@ -64,9 +60,9 @@ Valid log-level are:
 </ul>
 
 
+
+
 <a name="1JSModuleInternalLogLevel"></a>
-
-
  <tt>internal.logLevel()</tt>
 
 Returns the current log-level as string.
@@ -97,10 +93,10 @@ Changes the current log-level. Valid log-level are:
     "debug"
  
 
+
+
 <a name="1JSModuleInternalOutput"></a>
-
-
- <tt>internal.output(<tt>string1</tt>, <tt>string2</tt>, <tt>string3</tt>, ...) </tt>
+ <tt>internal.output(<tt>string1</tt>,  <tt>string2</tt>,  <tt>string3</tt>, ...) </tt>
 
 Outputs the arguments to standard output.
 
@@ -110,9 +106,9 @@ Outputs the arguments to standard output.
     Hello World
  
 
+
+
 <a name="1JSModuleInternalProcessStat"></a>
-
-
  <tt>internal.processStat()</tt>
 
 Returns information about the current process:
@@ -164,23 +160,23 @@ Returns information about the current process:
       virtualSize : 55861248 }
  
 
+
+
 <a name="1JSModuleInternalRead"></a>
-
-
  <tt>internal.read(<tt>filename</tt>) </tt>
 
 Reads in a file and returns the content as string. 
 
+
+
 <a name="1JSModuleInternalSPrintF"></a>
+ <tt>internal.sprintf(<tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
+
+Formats the arguments according to the format string  <tt>format</tt>. 
 
 
- <tt>internal.sprintf(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
-
-Formats the arguments according to the format string <tt>format</tt>. 
 
 <a name="1JSModuleInternalTime"></a>
-
-
  <tt>internal.time()</tt>
 
 Returns the current time in seconds.
@@ -192,6 +188,8 @@ Returns the current time in seconds.
     
     arango> time();
     1320574901.318164
+ 
+
  
 
 

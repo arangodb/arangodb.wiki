@@ -1,8 +1,6 @@
 # HTTP Interface for Indexes
 
  <a href="HttpCollection">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexCapHttp">next</a> 
-
-
 <ul><li><a href="HttpIndex">HTTP Interface for Indexes</a>
 <ul><li><a href="HttpIndex#wiki-1HttpIndexIntro">Indexes</a></li>
 <li><a href="HttpIndex#wiki-1HttpIndexResource">Address of an Index </a></li>
@@ -18,7 +16,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpIndexIntro"></a>
 
@@ -28,17 +26,31 @@ This is an introduction to ArangoDB's Http interface for indexes in general. The
 
  <tt>Index</tt>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. 
 
+
+
  <tt>Index Handle</tt>: An index handle uniquely identifies an index in the database. It is a string and consists of a collection name and an index identifier separated by <tt>/</tt>. 
+
+
 
  <tt>Geo Index</tt>: A geo index is used to find places on the surface of the earth fast. 
 
+
+
  <tt>Hash Index</tt>: A hash index is used to find documents based on examples. 
+
+
 
  <tt>Edges Index</tt>: An edges index is automatically created for edge collections. It contains connections between vertex documents and is invoked when the connecting edges of a vertex are queried. There is no way to explicitly create or delete edge indexes. 
 
+
+
  <tt>Skiplist Index</tt>: A skiplist is used to find ranges of documents. 
 
+
+
  <tt>Fulltext Index</tt>: A fulltext index can be used to find words, or prefixes of words inside documents. A fulltext index can be set on one attribute only, and will index all words contained in documents that have a textual value in this attribute. Only words with a (specifyable) minimum length are indexed. Word tokenisation is done using the word boundary analysis provided by libicu, which is taking into account the selected language provided at server start. Words are indexed in their lower-cased form. The index supports complete match queries (full words) and prefix queries. 
+
+
 
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (<tt>POST</tt>, <tt>GET</tt>, <tt>PUT</tt>, <tt>DELETE</tt>).
 
@@ -61,8 +73,6 @@ For example: Assume that the index handle is <tt>demo/63563528</tt> then the URL
 ## Working with Indexes using HTTP 
 
 <a name="1HttpIndexRead"></a>
-
-
  <tt>GET /_api/index</tt> - reads an index
 
  <tt>GET /_api/index/<tt>index-handle</tt> </tt>
@@ -101,14 +111,14 @@ All other attributes are type-dependent.
     }
  
 
+
+
 <a name="1HttpIndexCreate"></a>
-
-
  <tt>POST /_api/index</tt> - creates an index
 
  <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
 
-Creates a new index in the collection <tt>collection-name</tt>. Expects an object containing the index details.
+Creates a new index in the collection  <tt>collection-name</tt>. Expects an object containing the index details.
 
 See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, <a href="IndexFulltextHttp">Accessing Fulltext Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details.
 
@@ -116,7 +126,7 @@ By default, non-unique indexes will be created. To change this, use the <tt>uniq
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -238,14 +248,14 @@ Creating a fulltext index:
     }
  
 
+
+
 <a name="1HttpIndexDelete"></a>
-
-
  <tt>DELETE /_api/index</tt> - deletes an index
 
  <tt>DELETE /_api/index/<tt>index-handle</tt> </tt>
 
-Deletes an index with <tt>index-handle</tt>.
+Deletes an index with  <tt>index-handle</tt>.
 
 
 
@@ -263,9 +273,9 @@ Deletes an index with <tt>index-handle</tt>.
     }
  
 
+
+
 <a name="1HttpIndexReadAll"></a>
-
-
  <tt>GET /_api/index</tt> - reads all indexes of a collection
 
  <tt>GET /_api/index?collection=<tt>collection-name</tt> </tt>
@@ -305,6 +315,8 @@ Return information about all indexes:
         }
       }
     }
+ 
+
  
 
 

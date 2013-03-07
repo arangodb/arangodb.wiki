@@ -1,4 +1,4 @@
-# ArangoDB for API Implementors (1.2.0)
+# ArangoDB for API Implementors (1.3.devel)
 
  <a href="InstallManual">prev</a> | <a href="Home">home</a> | <a href="RefManual">next</a>
 
@@ -227,11 +227,10 @@
 
 <ul><li><a href="HttpSystem">HTTP Interface for Administration and Monitoring</a>
 <ul><li><a href="HttpSystem#wiki-1HttpSystemLog">GET /_admin/log</a></li>
-<li><a href="HttpSystem#wiki-1HttpSystemStatus">GET /_admin/status</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemRoutingReloads">POST /_admin/routing/reload</a></li>
 <li><a href="HttpSystem#wiki-1HttpSystemFlushServerModules">POST /_admin/modules/flush</a></li>
-<li><a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">GET /_admin/connection-statistics</a></li>
-<li><a href="HttpSystem#wiki-1HttpSystemRequestStatistics">GET /_admin/request-statistics</a> </li>
+<li><a href="HttpSystem#wiki-1HttpSystemAdminStatistics">GET /_admin/statistics</a></li>
+<li><a href="HttpSystem#wiki-1HttpSystemAdminStatisticsDescription">GET /_admin/statistics-descriptions</a> </li>
 </ul>
 </li>
 </ul>
@@ -286,5 +285,7 @@
 <ul><li><a href="ImplementorManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
+
+ 
 
 

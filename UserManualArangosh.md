@@ -1,13 +1,11 @@
 # The Arango Shell
 
  <a href="FirstStepsArangoDB">prev</a> | <a href="UserManual">home</a> | <a href="UserManualWebInterface">next</a> 
-
-
 <ul><li><a href="UserManualArangosh">The Arango Shell</a> </li>
 </ul>
 
 
- 
+  
 
 <a name="1UserManualArangoshOutput"></a>
 
@@ -24,7 +22,7 @@ In general the Arango Shells prints its as output to standard output channel usi
 
  <tt>start_pretty_print()</tt>
 
-While the standard JSON stringifier is very concise it is hard to read. Calling the function <tt>start_pretty_print</tt> will enable the pretty printer which formats the output in a human readable way. 
+While the standard JSON stringifier is very concise it is hard to read. Calling the function  <tt>start_pretty_print</tt> will enable the pretty printer which formats the output in a human readable way. 
 
     arangosh> start_pretty_print();
     using pretty printing

@@ -1,8 +1,6 @@
 # HTTP Interface for Graphs
 
  <a href="IndexFulltextHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpImport">next</a> 
-
-
 <ul><li><a href="HttpGraph">HTTP Interface for Graphs</a>
 <ul><li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-graph">POST /_api/graph</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-graph">GET /_api/graph</a></li>
@@ -24,9 +22,7 @@
 </ul>
 
 
- <a name="graph"></a>
-
-
+  <a name="graph"></a>
  <tt>POST /_api/graph</tt> - create graph
 
  <tt>POST /_api/graph</tt>
@@ -67,9 +63,9 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
     }
  
 
+
+
 <a name="graph"></a>
-
-
  <tt>GET /_api/graph</tt> - get graph properties
 
  <tt>GET /_api/graph/<tt>graph-name</tt> </tt>
@@ -98,9 +94,9 @@ get graph by name
     }
  
 
+
+
 <a name="graph"></a>
-
-
  <tt>DELETE /_api/graph</tt> - delete graph
 
  <tt>DELETE /_api/graph/<tt>graph-name</tt> </tt>
@@ -123,9 +119,9 @@ Deletes graph, edges and vertices
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>POST /_api/graph/<tt>graph-name</tt>/vertex </tt> - create vertex
 
  <tt>POST /_api/graph/<tt>graph-name</tt>/vertex </tt>
@@ -165,9 +161,9 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>GET /_api/graph/<tt>graph-name</tt>/vertex </tt> - get vertex
 
  <tt>GET /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
@@ -198,9 +194,9 @@ get vertex properties by name
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex </tt> - update vertex
 
  <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
@@ -233,9 +229,9 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex </tt> - update vertex
 
  <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
@@ -286,9 +282,9 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex </tt> - delete vertex
 
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
@@ -311,9 +307,9 @@ Deletes vertex and all in and out edges of the vertex
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>POST /_api/graph/<tt>graph-name</tt>/edge </tt> - create edge
 
  <tt>POST /_api/graph/<tt>graph-name</tt>/edge </tt>
@@ -358,9 +354,9 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>GET /_api/graph/<tt>graph-name</tt>/edge </tt> - get edge
 
  <tt>GET /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
@@ -391,9 +387,9 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>PUT /_api/graph/<tt>graph-name</tt>/edge </tt> - update edge
 
  <tt>PUT /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
@@ -429,9 +425,9 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge </tt> - update edge
 
  <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge/ <tt>vertex-name</tt> </tt>
@@ -468,9 +464,9 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge </tt> - delete edge
 
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
@@ -493,12 +489,12 @@ Deletes an edge of the graph
     }
  
 
-<a name="vertices"></a>
 
 
 <a name="vertices"></a>
 
 
+<a name="vertices"></a>
  <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/ <tt>vertice-name</tt> </tt> - get vertices
 
  <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/ <tt>vertice-name</tt> </tt>
@@ -585,12 +581,12 @@ Select all vertices
     }
  
 
-<a name="edges"></a>
 
 
 <a name="edges"></a>
 
 
+<a name="edges"></a>
  <tt>POST /_api/graph/<tt>graph-name</tt>/edges/ <tt>vertex-name</tt> </tt> - get edges
 
  <tt>POST /_api/graph/<tt>graph-name</tt>/edges/ <tt>vertex-name</tt> </tt>
@@ -658,6 +654,8 @@ Select all edges
       "error": false,
       "code": 201
     }
+ 
+
  
 
 

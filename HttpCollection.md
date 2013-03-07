@@ -1,8 +1,6 @@
 # HTTP Interface for Collections
 
  <a href="HttpSimple">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpIndex">next</a> 
-
-
 <ul><li><a href="HttpCollection">HTTP Interface for Collections</a>
 <ul><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections </a></li>
 <li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection </a></li>
@@ -37,7 +35,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpCollectionIntro"></a>
 
@@ -47,13 +45,19 @@ This is an introduction to ArangoDB's Http interface for collections.
 
  <tt>Collection</tt>: A collection consists of documents. It is uniquely identified by the server via its collection identifier. It also has a unique name that clients should use to identify and access it. Collections have a type that is specified by the user when the collection is created. There currently are <em>document</em> and <em>edge</em> collections. The default type is <em>document</em>. 
 
+
+
  <tt>Collection Identifier</tt>: A collection identifier identifies a collection in a database. It is a string value and is unique within the database. Up to including ArangoDB 1.1, the collection identifier has been a client's primary means to access collections. Starting with ArangoDB 1.2, clients should instead use a collection's unique name to access a collection instead of its identifier.
 
 ArangoDB currently uses 64bit unsigned integer values to maintain collection ids internally. When returning collection ids to clients, ArangoDB will put them into a string to ensure the collection id is not clipped by clients that do not support big integers. Clients should treat the collection ids returned by ArangoDB as opaque strings when they store or use it locally.
 
 Note: collection ids have been returned as integers up to including ArangoDB 1.1 
 
+
+
  <tt>Collection Name</tt>: A collection name identifies a collection in a database. It is a string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name must consist of letters, digits and the characters <tt>_</tt> (underscore), <tt>-</tt> (dash), and <tt>:</tt> (colon). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
+
+
 
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (<tt>POST</tt>, <tt>GET</tt>, <tt>PUT</tt>, <tt>DELETE</tt>).
 
@@ -80,8 +84,6 @@ For example: Assume that the collection identifier is <tt>7254820</tt> and the c
 ### Creating and Deleting Collections 
 
 <a name="1HttpCollectionCreate"></a>
-
-
  <tt>POST /_api/collection</tt> - creates a collection
 
  <tt>POST /_api/collection</tt>
@@ -104,7 +106,7 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If <tt>true</tt>, create a system collection. In this case <tt>collection-name</tt> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li>
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If <tt>true</tt>, create a system collection. In this case  <tt>collection-name</tt> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li>
 </ul>
 
 
@@ -119,7 +121,7 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for <tt>type</tt> are valid:
+<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for  <tt>type</tt> are valid:
 <ul><li><tt>2</tt>: document collection</li>
 <li><tt>3</tt>: edges collection</li>
 </ul>
@@ -166,14 +168,14 @@ Creates an new collection with a given name. The request must contain an object 
     }
  
 
+
+
 <a name="1HttpCollectionDelete"></a>
-
-
  <tt>DELETE /_api/collection</tt> - deletes a collection
 
  <tt>DELETE /_api/collection/<tt>collection-name</tt> </tt>
 
-Deletes a collection identified by <tt>collection-name</tt>.
+Deletes a collection identified by  <tt>collection-name</tt>.
 
 If the collection was successfully deleted then, an object is returned with the following attributes:
 
@@ -187,7 +189,7 @@ If the collection was successfully deleted then, an object is returned with the 
 </ul>
 
 
-If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -223,9 +225,9 @@ Using a name:
     }
  
 
+
+
 <a name="1HttpCollectionTruncate"></a>
-
-
  <tt>PUT /_api/collection/.../truncate</tt> - truncates a collection
 
  <tt>PUT /_api/collection/<tt>collection-name</tt>/truncate </tt>
@@ -251,13 +253,13 @@ Removes all documents from the collection, but leaves the indexes intact.
     }
  
 
+
+
 <a name="1HttpCollectionReading"></a>
 
 ### Getting Information about a Collection 
 
 <a name="1HttpCollectionRead"></a>
-
-
  <tt>GET /_api/collection</tt> - reads a collection
 
  <tt>GET /_api/collection/<tt>collection-name</tt> </tt>
@@ -297,7 +299,7 @@ Every other status indicates a corrupted collection.
 </ul>
 
 
-If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
  <tt>GET /_api/collection/<tt>collection-name</tt>/properties </tt>
 
@@ -501,9 +503,9 @@ Using an identifier and requesting the figures of the collection:
     }
  
 
+
+
 <a name="1HttpCollectionReadAll"></a>
-
-
  <tt>GET /_api/collection</tt> - reads all collections
 
  <tt>GET /_api/collection</tt>
@@ -557,13 +559,13 @@ Return information about all collections:
     }
  
 
+
+
 <a name="1HttpCollectionChanging"></a>
 
 ### Modifying a Collection 
 
 <a name="1HttpCollectionLoad"></a>
-
-
  <tt>PUT /_api/collection/.../load</tt> - loads a collection
 
  <tt>PUT /_api/collection/<tt>collection-name</tt>/load </tt>
@@ -608,7 +610,7 @@ On success an object with the following attributes is returned:
 </ul>
 
 
-If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -630,9 +632,9 @@ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned
     }
  
 
+
+
 <a name="1HttpCollectionUnload"></a>
-
-
  <tt>PUT /_api/collection/.../unload</tt> - unloads a collection
 
  <tt>PUT /_api/collection/<tt>collection-name</tt>/unload </tt>
@@ -663,7 +665,7 @@ Removes a collection from memory. This call does not delete any documents. You c
 </ul>
 
 
-If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -684,9 +686,9 @@ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned
     }
  
 
+
+
 <a name="1HttpCollectionProperties"></a>
-
-
  <tt>PUT /_api/collection/.../properties</tt> - changes the properties of a collection
 
  <tt>PUT /_api/collection/<tt>collection-name</tt>/properties </tt>
@@ -764,9 +766,9 @@ Note: some other collection properties, such as <tt>type</tt> or <tt>isVolatile<
     }
  
 
+
+
 <a name="1HttpCollectionRename"></a>
-
-
  <tt>PUT /_api/collection/.../rename</tt> - renames a collection
 
  <tt>PUT /_api/collection/<tt>collection-name</tt>/rename </tt>
@@ -822,6 +824,8 @@ If returns an object with the attributes
       "type": 2,
       "error": false
     }
+ 
+
  
 
 

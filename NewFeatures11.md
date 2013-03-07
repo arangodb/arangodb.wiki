@@ -1,8 +1,6 @@
 # New Features in ArangoDB 1.1
 
  <a href="Upgrading12">prev</a> | <a href="Home">home</a> | <a href="Upgrading11">next</a> 
-
-
 <ul><li><a href="NewFeatures11#wiki-1NewFeatures11Introduction">Features and Improvements </a>
 <ul><li><a href="NewFeatures11#wiki-1NewFeatures11CollectionTypes">Collection Types </a></li>
 <li><a href="NewFeatures11#wiki-1NewFeatures11BatchRequests">Batch Requests </a></li>
@@ -19,7 +17,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1NewFeatures11Introduction"></a>
 
@@ -190,7 +188,7 @@ Both methods return the current figures and historical values. The historical fi
 
 The ArangoDB web interface is using these APIs to provide charts with the server connection statistics figures. It has a new tab "Statistics" for this purpose.
 
-For more information on the APIs, please refer to <a href="HttpSystem#wiki-1HttpSystemConnectionStatistics">HttpSystemConnectionStatistics</a> and <a href="HttpSystem#wiki-1HttpSystemRequestStatistics">HttpSystemRequestStatistics</a>.
+For more information on the APIs, please refer to <a href="http://www.arangodb.org/manuals/1.1/HttpSystem.html#HttpSystemConnectionStatistics">HttpSystemConnectionStatistics</a> and <a href="http://www.arangodb.org/manuals/1.1/HttpSystem.html#HttpSystemRequestStatistics">HttpSystemRequestStatistics</a>.
 
 <a name="1NewFeatures11Endpoints"></a>
 

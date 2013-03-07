@@ -1,8 +1,6 @@
 # ArangoDB's Actions
 
  <a href="AqlExamples">prev</a> | <a href="UserManual">home</a> | <a href="CommandLine">next</a> 
-
-
 <ul><li><a href="UserManualActions">ArangoDB's Actions</a>
 <ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a></li>
 <li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a></li>
@@ -45,7 +43,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1UserManualActionsIntro"></a>
 
@@ -438,7 +436,7 @@ For example
 
     arangosh> db._routing.save({ 
     ........>   url: "/hello/echo",
-    ........>   action: { function: "function(req,res) {res.statusCode=200; res.body='Hello'}" } });
+    ........>   action: { callback: "function(req,res) {res.statusCode=200; res.body='Hello'}" } });
 
 
 <a name="1UserManualActionsReqRes"></a>

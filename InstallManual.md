@@ -1,4 +1,4 @@
-# ArangoDB's Installation Manual (1.2.0)
+# ArangoDB's Installation Manual (1.3.devel)
 
  <a href="ImpManual">prev</a> | <a href="Home">home</a> | <a href="ImplementorManual">next</a>
 
@@ -43,5 +43,7 @@
 </li>
 </ul>
 
+
+ 
 
 

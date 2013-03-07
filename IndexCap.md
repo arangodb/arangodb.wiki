@@ -1,8 +1,6 @@
 # Cap Constraint
 
  <a href="HandlingIndexes">prev</a> | <a href="DbaManual">home</a> | <a href="IndexGeo">next</a> 
-
-
 <ul><li><a href="IndexCap">Cap Constraint</a>
 <ul><li><a href="IndexCap#wiki-1IndexCapIntro">Introduction to Cap Constraints</a></li>
 <li><a href="IndexCap#wiki-1IndexCapShell">Accessing Cap Constraints from the Shell</a>
@@ -14,7 +12,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1IndexCapIntro"></a>
 
@@ -29,11 +27,9 @@ It is possible to restrict the size of collections. If you add a document and th
 ## Accessing Cap Constraints from the Shell
 
 <a name="1IndexCapShellEnsureCapConstraint"></a>
-
-
  <tt> <tt>collection</tt>.ensureCapConstraint( <tt>size</tt>) </tt>
 
-Creates a size restriction aka cap for the collection of <tt>size</tt>. If the restriction is in place and the ( <tt>size</tt> plus one) document is added to the collection, then the least recently created or updated document is removed.
+Creates a size restriction aka cap for the collection of  <tt>size</tt>. If the restriction is in place and the ( <tt>size</tt> plus one) document is added to the collection, then the least recently created or updated document is removed.
 
 Note that at most one cap constraint is allowed per collection.
 
@@ -54,6 +50,8 @@ Restrict the number of document to at most 10 documents:
     
     arango> db.examples.count();
     10
+ 
+
  
 
 

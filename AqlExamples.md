@@ -1,13 +1,11 @@
 # AQL Examples
 
  <a href="Aql">prev</a> | <a href="UserManual">home</a> | <a href="UserManualActions">next</a> 
-
-
 <ul><li><a href="AqlExamples">AQL Examples</a> </li>
 </ul>
 
 
- 
+  
 
 <a name="1AqlExamplesSimple"></a>
 
