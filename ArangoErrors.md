@@ -66,6 +66,7 @@ The following errors might be raised when running ArangoDB:
 <li>1222: <tt>unexpected document key</tt> Will be raised when a user-defined document key is supplied for collections with auto key generation.</li>
 <li>1223: <tt>index needs resizing</tt> Will be raised when an index is full and should be resized to contain more data.</li>
 <li>1224: <tt>database directory not writable</tt> Will be raised when the database directory is not writable for the current user.</li>
+<li>1225: <tt>out of keys</tt> Will be raised when a key generator runs out of keys.</li>
 <li>1300: <tt>datafile full</tt> Will be raised when the datafile reaches its limit.</li>
 <li>1500: <tt>query killed</tt> Will be raised when a running query is killed by an explicit admin command.</li>
 <li>1501: <tt>%s</tt> Will be raised when query is parsed and is found to be syntactially invalid.</li>

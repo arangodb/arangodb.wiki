@@ -87,6 +87,17 @@ Returns an object containing all collection properties.
 </ul>
 
 
+
+<ul><li><tt>keyOptions</tt> (optional) additional options for key generation. This is a JSON array containing the following attributes (note: some of the attributes are optional):
+<ul><li><tt>type</tt>: the type of the key generator used for the collection.</li>
+<li><tt>allowUserKeys</tt>: if set to <tt>true</tt>, then it is allowed to supply own key values in the <tt>_key</tt> attribute of a document. If set to <tt>false</tt>, then the key generator will solely be responsible for generating keys and supplying own key values in the <tt>_key</tt> attribute of documents is considered an error.</li>
+<li><tt>increment</tt>: increment value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+<li><tt>offset</tt>: initial offset value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+</ul>
+</li>
+</ul>
+
+
  <tt> <tt>collection</tt>.properties( <tt>properties</tt>) </tt>
 
 Changes the collection properties.  <tt>properties</tt> must be a object with one or more of the following attribute(s):
@@ -103,7 +114,7 @@ Changes the collection properties.  <tt>properties</tt> must be a object with on
 
 Note that it is not possible to change the journal size after the journal or datafile has been created. Changing this parameter will only effect newly created journals. Also note that you cannot lower the journal size to less then size of the largest document already stored in the collection.
 
-Note: some other collection properties, such as <tt>type</tt> or <tt>isVolatile</tt> cannot be changed once the collection is created.
+Note: some other collection properties, such as <tt>type</tt>, <tt>isVolatile</tt>, or <tt>keyOptions</tt> cannot be changed once the collection is created.
 
 
 

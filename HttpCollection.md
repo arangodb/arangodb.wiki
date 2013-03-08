@@ -116,7 +116,13 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-<ul><li><tt>options</tt> (optional) Additional collection options</li>
+<ul><li><tt>keyOptions</tt> (optional) additional options for key generation. If specified, then <tt>keyOptions</tt> should be a JSON array containing the following attributes (note: some of them are optional):
+<ul><li><tt>type</tt>: specifies the type of the key generator. The currently available generators are <tt>traditional</tt> and <tt>autoincrement</tt>.</li>
+<li><tt>allowUserKeys</tt>: if set to <tt>true</tt>, then it is allowed to supply own key values in the <tt>_key</tt> attribute of a document. If set to <tt>false</tt>, then the key generator will solely be responsible for generating keys and supplying own key values in the <tt>_key</tt> attribute of documents is considered an error.</li>
+<li><tt>increment</tt>: increment value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+<li><tt>offset</tt>: initial offset value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+</ul>
+</li>
 </ul>
 
 

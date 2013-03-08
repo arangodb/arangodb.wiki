@@ -155,6 +155,17 @@ Returns an object containing all collection properties.
 </ul>
 
 
+
+<ul><li><tt>keyOptions</tt> (optional) additional options for key generation. This is a JSON array containing the following attributes (note: some of the attributes are optional):
+<ul><li><tt>type</tt>: the type of the key generator used for the collection.</li>
+<li><tt>allowUserKeys</tt>: if set to <tt>true</tt>, then it is allowed to supply own key values in the <tt>_key</tt> attribute of a document. If set to <tt>false</tt>, then the key generator will solely be responsible for generating keys and supplying own key values in the <tt>_key</tt> attribute of documents is considered an error.</li>
+<li><tt>increment</tt>: increment value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+<li><tt>offset</tt>: initial offset value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+</ul>
+</li>
+</ul>
+
+
  <tt> <tt>collection</tt>.properties( <tt>properties</tt>) </tt>
 
 Changes the collection properties.  <tt>properties</tt> must be a object with one or more of the following attribute(s):
@@ -171,7 +182,7 @@ Changes the collection properties.  <tt>properties</tt> must be a object with on
 
 Note that it is not possible to change the journal size after the journal or datafile has been created. Changing this parameter will only effect newly created journals. Also note that you cannot lower the journal size to less then size of the largest document already stored in the collection.
 
-Note: some other collection properties, such as <tt>type</tt> or <tt>isVolatile</tt> cannot be changed once the collection is created.
+Note: some other collection properties, such as <tt>type</tt>, <tt>isVolatile</tt>, or <tt>keyOptions</tt> cannot be changed once the collection is created.
 
 
 
@@ -365,6 +376,17 @@ The type of the collection is automatically determined by the object that  <tt>_
 
 
 <ul><li><tt>isVolatile</tt> (optional, default is <tt>false</tt>): If <tt>true</tt> then the collection data is kept in-memory only and not made persistent. Unloading the collection will cause the collection data to be discarded. Stopping or re-starting the server will also cause full loss of data in the collection. Setting this option will make the resulting collection be slightly faster than regular collections because ArangoDB does not enforce any synchronisation to disk and does not calculate any CRC checksums for datafiles (as there are no datafiles).</li>
+</ul>
+
+
+
+<ul><li><tt>keyOptions</tt> (optional) additional options for key generation. If specified, then <tt>keyOptions</tt> should be a JSON array containing the following attributes (note: some of them are optional):
+<ul><li><tt>type</tt>: specifies the type of the key generator. The currently available generators are <tt>traditional</tt> and <tt>autoincrement</tt>.</li>
+<li><tt>allowUserKeys</tt>: if set to <tt>true</tt>, then it is allowed to supply own key values in the <tt>_key</tt> attribute of a document. If set to <tt>false</tt>, then the key generator will solely be responsible for generating keys and supplying own key values in the <tt>_key</tt> attribute of documents is considered an error.</li>
+<li><tt>increment</tt>: increment value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+<li><tt>offset</tt>: initial offset value for <tt>autoincrement</tt> key generator. Not used for other key generator types.</li>
+</ul>
+</li>
 </ul>
 
 
