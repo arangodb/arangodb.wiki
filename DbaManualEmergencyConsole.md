@@ -1,11 +1,13 @@
 # Emergency Console
 
  <a href="DbaManualDatafileDebugger">prev</a> | <a href="DbaManual">home</a> | next 
+
+
 <ul><li><a href="DbaManualEmergencyConsole">Emergency Console</a> </li>
 </ul>
 
 
-  # In Case Of Disaster
+ # In Case Of Disaster
 
 
 

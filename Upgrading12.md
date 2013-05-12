@@ -1,6 +1,8 @@
 # Upgrading to ArangoDB 1.2
 
  <a href="NewFeatures12">prev</a> | <a href="Home">home</a> | <a href="NewFeatures11">next</a> 
+
+
 <ul><li><a href="Upgrading12#wiki-1Upgrading12Introduction">Upgrading </a>
 <ul><li><a href="Upgrading12#wiki-1Upgrading12VersionCheck">Database Directory Version Check and Upgrade </a></li>
 <li><a href="Upgrading12#wiki-1UpgradingBinaryPackage">Upgrade a binary package </a></li>
@@ -16,7 +18,7 @@
 </ul>
 
 
-  
+ 
 
 <a name="1Upgrading12Introduction"></a>
 
@@ -403,7 +405,7 @@ The file locations for readline console history files have been unified in Arang
 
 The global <tt>edges</tt> variable has been removed in <tt>arangosh</tt>. In ArangoDB 1.1 and before this variable could be used to create and access edge collections.
 
-Since ArangoDb 1.1, all collections can be accessed using the <tt>db</tt> variable, and there was no need to keep the <tt>edges</tt> variable any longer.
+Since ArangoDB 1.1, all collections can be accessed using the <tt>db</tt> variable, and there was no need to keep the <tt>edges</tt> variable any longer.
 
 ### arangoimp
 

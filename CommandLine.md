@@ -1,6 +1,8 @@
 # Command-Line Options
 
- <a href="UserManualActions">prev</a> | <a href="UserManual">home</a> | <a href="Glossary">next</a> 
+ <a href="Transactions">prev</a> | <a href="UserManual">home</a> | <a href="Glossary">next</a> 
+
+
 <ul><li><a href="CommandLine">Command-Line Options</a>
 <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options </a>
 <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a></li>
@@ -30,6 +32,7 @@
 <li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a></li>
+<li><a href="CommandLine#wiki-1CommandLineArangoForceSyncProperties">database.force-sync-properties</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoForceSyncShapes">database.force-sync-shapes</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-compacted</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoJsGcFrequency">javascript.gc-frequency</a></li>
@@ -77,31 +80,33 @@
 </ul>
 
 
-  
+ 
 
 <a name="1CommandLineGeneralOptions"></a>
 
 ## General Options 
 
 <a name="1CommandLineHelp"></a>
+
+
  <tt>--help </tt>
 
  <tt>-h </tt>
 
 Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
 
-
-
 <a name="1CommandLineVersion"></a>
+
+
  <tt>--version </tt>
 
  <tt>-v </tt>
 
 Prints the version of the server and exits. 
 
-
-
 <a name="1CommandLineUpgrade"></a>
+
+
  <tt>--upgrade </tt>
 
 Specifying this option will make the server perform a database upgrade at start. A database upgrade will first compare the version number stored in the file VERSION in the database directory with the current server version.
@@ -114,22 +119,22 @@ If the version number found in the database directory is lower than the version 
 
 Whether or not this option is specified, the server will always perform a version check on startup. Running the server with a non-matching version number in the VERSION file will make the server refuse to start. 
 
-
-
 <a name="1CommandLineConfiguration"></a>
- <tt>--configuration  <tt>filename</tt> </tt>
 
- <tt>-c  <tt>filename</tt> </tt>
+
+ <tt>--configuration <tt>filename</tt> </tt>
+
+ <tt>-c <tt>filename</tt> </tt>
 
 Specifies the name of the configuration file to use.
 
-If this command is not passed to the server, then by default, the server will attempt to first locate a file named <tt>~/SERVER/SERVER.conf</tt> in the user's home directory, where  <tt>SERVER</tt> is the name of the corresponding server.
+If this command is not passed to the server, then by default, the server will attempt to first locate a file named <tt>~/.arango/arangod.conf</tt> in the user's home directory.
 
-If no such file is found, the server will proceed to look for a file <tt>/etc/SERVER.conf</tt> in the system configuration directory. The default installation specifies the system configuration directory as /etc. Therefore, in case that no configuration file is found in the user's home directory, the server will proceed to look for a file named <tt>/etc/SERVER.conf</tt>.
+If no such file is found, the server will proceed to look for a file <tt>arangod.conf</tt> in the system configuration directory. The system configuration directory is platform-specific, and may be changed when compiling ArangoDB yourself. It may default to <tt>/etc</tt> or <tt>/usr/local/etc</tt>.
 
 Only command line options with a value should be set within the configuration file. Command line options which act as flags should be entered on the command line when starting the server.
 
-White space is ignored. Each option is specified on a separate line in the form
+Whitespace in the configuration file is ignored. Each option is specified on a separate line in the form
 
 
 
@@ -169,21 +174,19 @@ or
 
 when starting up the server. Note that, the word <tt>none</tt> is case-insensitive. 
 
-
-
 <a name="1CommandLineDaemon"></a>
  <tt>--daemon </tt>
 
 Runs the server as a daemon (as a background process). This parameter can only be set if the pid (process id) file is specified. That is, unless a value to the parameter pid-file is given, then the server will report an error and exit.
 
 <a name="1CommandLineDefaultLanguage"></a>
- <tt>--default-language  <tt>default-language</tt> </tt>
+
+
+ <tt>--default-language <tt>default-language</tt> </tt>
 
 The default language ist used for sorting and comparing strings. The language value is a two-letter language code (ISO-639) or it is composed by a two-letter language code with and a two letter country code (ISO-3166). Valid languages are "de", "en", "en_US" or "en_UK".
 
 The default default-language is set to be the system locale on that platform. 
-
-
 
 <a name="1CommandLineSupervisor"></a>
  <tt>--supervisor </tt>
@@ -211,38 +214,40 @@ When the database process terminates unexpectedly, the supervisor process will s
 
 
 <a name="1CommandLineUid"></a>
- <tt>--uid  <tt>uid</tt> </tt>
+
+
+ <tt>--uid <tt>uid</tt> </tt>
 
 The name (identity) of the user the server will run as. If this parameter is not specified, the server will not attempt to change its UID, so that the UID used by the server will be the same as the UID of the user who started the server. If this parameter is specified, then the server will change its UID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files). This is useful when the server must be started with raised privileges (in certain environments) but security considerations require that these privileges be dropped once the server has started work.
 
 Observe that this parameter cannot be used to bypass operating system security. In general, this parameter (and its corresponding relative gid) can lower privileges but not raise them. 
 
-
-
 <a name="1CommandLineGid"></a>
- <tt>--gid  <tt>gid</tt> </tt>
+
+
+ <tt>--gid <tt>gid</tt> </tt>
 
 The name (identity) of the group the server will run as. If this parameter is not specified, then the server will not attempt to change its GID, so that the GID the server runs as will be the primary group of the user who started the server. If this parameter is specified, then the server will change its GID after opening ports and reading configuration files, but before accepting connections or opening other files (such as recovery files).
 
 This parameter is related to the parameter uid. 
 
-
-
 <a name="1CommandLinePidFile"></a>
- <tt>--pid-file  <tt>filename</tt> </tt>
+
+
+ <tt>--pid-file <tt>filename</tt> </tt>
 
 The name of the process ID file to use when running the server as a daemon. This parameter must be specified if either the flag <tt>daemon</tt> or <tt>supervisor</tt> is set. 
-
-
 
 <a name="1CommandLineArangod"></a>
 
 ## Command-Line Options for arangod 
 
 <a name="1CommandLineArangoEndpoint"></a>
- <tt>--server.endpoint  <tt>endpoint</tt> </tt>
 
-Specifies an  <tt>endpoint</tt> for HTTP requests by clients. Endpoints have the following pattern:
+
+ <tt>--server.endpoint <tt>endpoint</tt> </tt>
+
+Specifies an <tt>endpoint</tt> for HTTP requests by clients. Endpoints have the following pattern:
 <ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li>
 <li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li>
 <li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li>
@@ -267,30 +272,30 @@ If a TCP/IP endpoint is specified without a port number, then the default port (
 
 Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile option. 
 
-
-
 <a name="1CommandLineArangoDisableAuthentication"></a>
- <tt>--server.disable-authentication  <tt>value</tt> </tt>
 
-Setting  <tt>value</tt> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+
+ <tt>--server.disable-authentication <tt>value</tt> </tt>
+
+Setting <tt>value</tt> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
 The default value is <tt>false</tt>. 
 
-
-
 <a name="1CommandLineArangoKeepAliveTimeout"></a>
+
+
  <tt>--server.keep-alive-timeout </tt>
 
 Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
 
-
-
 <a name="1CommandLineArangoKeyFile"></a>
- <tt>--server.keyfile  <tt>filename</tt> </tt>
+
+
+ <tt>--server.keyfile <tt>filename</tt> </tt>
 
 If SSL encryption is used, this option must be used to specify the filename of the server private key. The file must be PEM formatted and contain both the certificate and the server's private key.
 
-The file specified by  <tt>filename</tt> should have the following structure:
+The file specified by <tt>filename</tt> should have the following structure:
 
 
 
@@ -333,21 +338,21 @@ For further information please check the manuals of the tools you use to create 
 
 Note: the --server.keyfile option must be set if the server is started with at least one SSL endpoint. 
 
-
-
 <a name="1CommandLineArangoCaFile"></a>
- <tt>--server.cafile  <tt>filename</tt> </tt>
+
+
+ <tt>--server.cafile <tt>filename</tt> </tt>
 
 This option can be used to specify a file with CA certificates that are sent to the client whenever the server requests a client certificate. If the file is specified, The server will only accept client requests with certificates issued by these CAs. Do not specify this option if you want clients to be able to connect without specific certificates.
 
-The certificates in  <tt>filename</tt> must be PEM formatted.
+The certificates in <tt>filename</tt> must be PEM formatted.
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
-
-
 <a name="1CommandLineArangoSslProtocol"></a>
- <tt>--server.ssl-protocol  <tt>value</tt> </tt>
+
+
+ <tt>--server.ssl-protocol <tt>value</tt> </tt>
 
 Use this option to specify the default encryption protocol to be used. The following variants are available:
 <ul><li>1: SSLv2</li>
@@ -357,14 +362,14 @@ Use this option to specify the default encryption protocol to be used. The follo
 </ul>
 
 
-The default  <tt>value</tt> is 4 (i.e. TLSv1).
+The default <tt>value</tt> is 4 (i.e. TLSv1).
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
-
-
 <a name="1CommandLineArangoSslCacheMode"></a>
- <tt>--server.ssl-cache  <tt>value</tt> </tt>
+
+
+ <tt>--server.ssl-cache <tt>value</tt> </tt>
 
 Set to true if SSL session caching should be used.
 
@@ -372,10 +377,10 @@ Set to true if SSL session caching should be used.
 
 Note: this option is only relevant if at least one SSL endpoint is used, and only if the client supports sending the session id. 
 
-
-
 <a name="1CommandLineArangoSslOptions"></a>
- <tt>--server.ssl-options  <tt>value</tt> </tt>
+
+
+ <tt>--server.ssl-options <tt>value</tt> </tt>
 
 This option can be used to set various SSL-related options. Individual option values must be combined using bitwise OR.
 
@@ -398,14 +403,14 @@ A description of the options can be found online in the OpenSSL documentation at
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
-
-
 <a name="1CommandLineArangoSslCipherList"></a>
- <tt>--server.ssl-cipher-list  <tt>cipher-list</tt> </tt>
+
+
+ <tt>--server.ssl-cipher-list <tt>cipher-list</tt> </tt>
 
 This option can be used to restrict the server to certain SSL ciphers only, and to define the relative usage preference of SSL ciphers.
 
-The format of  <tt>cipher-list</tt> is documented in the OpenSSL documentation.
+The format of <tt>cipher-list</tt> is documented in the OpenSSL documentation.
 
 To check which ciphers are available on your platform, you may use the following shell command:
 
@@ -421,24 +426,24 @@ To check which ciphers are available on your platform, you may use the following
     ...
 
 
-The default value for  <tt>cipher-list</tt> is "ALL".
+The default value for <tt>cipher-list</tt> is "ALL".
 
 Note: this option is only relevant if at least one SSL endpoint is used. 
 
-
-
 <a name="1CommandLineArangoDisableAdminInterface"></a>
- <tt>--disable-admin-interface  <tt>value</tt> </tt>
+ <tt>--disable-admin-interface <tt>value</tt> </tt>
 
-If this option is specified and  <tt>value</tt> is <tt>true</tt>, then the HTML administration interface at URL <tt><a href="http://server:port/">http://server:port/</a></tt> will be disabled and cannot used by any user at all.
+If this option is specified and <tt>value</tt> is <tt>true</tt>, then the HTML administration interface at URL <tt><a href="http://server:port/">http://server:port/</a></tt> will be disabled and cannot used by any user at all.
 
 <a name="1CommandLineArangoDisableStatistics"></a>
- <tt>--disable-statistics  <tt>value</tt> </tt>
+ <tt>--disable-statistics <tt>value</tt> </tt>
 
-If this option is  <tt>value</tt> is <tt>true</tt>, then ArangoDB's statistics gathering is turned off. Statistics gathering causes constant CPU activity so using this option to turn it off might relieve heavy-loaded instances. Note: this option is only available when ArangoDB has not been compiled with the option <tt>--disable-figures</tt>.
+If this option is <tt>value</tt> is <tt>true</tt>, then ArangoDB's statistics gathering is turned off. Statistics gathering causes constant CPU activity so using this option to turn it off might relieve heavy-loaded instances. Note: this option is only available when ArangoDB has not been compiled with the option <tt>--disable-figures</tt>.
 
 <a name="1CommandLineArangoDirectory"></a>
- <tt>--database.directory  <tt>directory</tt> </tt>
+
+
+ <tt>--database.directory <tt>directory</tt> </tt>
 
 The directory containing the collections and datafiles. Defaults to <tt>/var/lib/arango</tt>. When specifying the database directory, please make sure the directory is actually writable by the arangod process.
 
@@ -455,60 +460,71 @@ When using the command line version, you can simply supply the database director
     > ./arangod --server.endpoint tcp://127.0.0.1:8529 --database.directory /tmp/vocbase
  
 
-
-
 <a name="1CommandLineArangoMaximalJournalSize"></a>
- <tt>--database.maximal-journal-size  <tt>size</tt> </tt>
+
+
+ <tt>--database.maximal-journal-size <tt>size</tt> </tt>
 
 Maximal size of journal in bytes. Can be overwritten when creating a new collection. Note that this also limits the maximal size of a single document.
 
 The default is <tt>32MB</tt>. 
 
-
-
 <a name="1CommandLineArangoWaitForSync"></a>
- <tt>--database.wait-for-sync  <tt>boolean</tt> </tt>
+
+
+ <tt>--database.wait-for-sync <tt>boolean</tt> </tt>
 
 Default wait-for-sync value. Can be overwritten when creating a new collection.
 
 The default is <tt>false</tt>. 
 
+<a name="1CommandLineArangoForceSyncProperties"></a>
 
 
-<a name="1CommandLineArangoForceSyncShapes"></a>
- <tt>--database.force-sync-shapes  <tt>boolean</tt> </tt>
+ <tt>--database.force-sync-properties <tt>boolean</tt> </tt>
 
-Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regards of the value of waitForSync.
+Force syncing of collection properties to disk after creating a collection or updating its properties.
+
+If turned off, syncing will still happen for collection that have a waitForSync value of <tt>true</tt>. If turned on, syncing of properties will always happen, regardless of the value of waitForSync.
 
 The default is <tt>true</tt>. 
 
+<a name="1CommandLineArangoForceSyncShapes"></a>
 
+
+ <tt>--database.force-sync-shapes <tt>boolean</tt> </tt>
+
+Force syncing of shape data to disk when writing shape information. If turned off, syncing will still happen for shapes of collections that have a waitForSync value of <tt>true</tt>. If turned on, syncing of shape data will always happen, regardless of the value of waitForSync.
+
+The default is <tt>true</tt>. 
 
 <a name="1CommandLineArangoRemoveOnDrop"></a>
- <tt>--database.remove-on-drop  <tt>flag</tt> </tt>
+
+
+ <tt>--database.remove-on-drop <tt>flag</tt> </tt>
 
 If <tt>true</tt> and you drop a collection, then they directory and all associated datafiles will be removed from disk. If <tt>false</tt>, then they collection directory will be renamed to <tt>deleted-...</tt>, but remains on hard disk. To restore such a dropped collection, you can rename the directory back to <tt>collection-...</tt>, but you must also edit the file <tt>parameter.json</tt> inside the directory.
 
 The default is <tt>true</tt>. 
 
-
-
 <a name="1CommandLineArangoJsGcFrequency"></a>
- <tt>--javascript.gc-frequency  <tt>frequency</tt> </tt>
+
+
+ <tt>--javascript.gc-frequency <tt>frequency</tt> </tt>
 
 Specifies the frequency (in seconds) for the automatic garbage collection of JavaScript objects. This setting is useful to have the garbage collection still work in periods with no or little numbers of requests. 
 
-
-
 <a name="1CommandLineArangoJsGcInterval"></a>
- <tt>--javascript.gc-interval  <tt>interval</tt> </tt>
+
+
+ <tt>--javascript.gc-interval <tt>interval</tt> </tt>
 
 Specifies the interval (approximately in number of requests) that the garbage collection for JavaScript objects will be run in each thread. 
 
-
-
 <a name="1CommandLineArangoJsV8Options"></a>
- <tt>--javascript.v8-options  <tt>options</tt> </tt>
+
+
+ <tt>--javascript.v8-options <tt>options</tt> </tt>
 
 Optional arguments to pass to the V8 Javascript engine. The V8 engine will run with default settings unless explicit options are specified using this option. The options passed will be forwarded to the V8 engine which will parse them on its own. Passing invalid options may result in an error being printed on stderr and the option being ignored.
 
@@ -527,18 +543,18 @@ Names and features or usable options depend on the version of V8 being used, and
 ## Command-Line Options for Communication 
 
 <a name="1CommandLineSchedulerThreads"></a>
- <tt>--scheduler.threads  <tt>arg</tt> </tt>
+
+
+ <tt>--scheduler.threads <tt>arg</tt> </tt>
 
 An integer argument which sets the number of threads to use in the IO scheduler. The default is 1. 
 
-
-
 <a name="1CommandLineSchedulerBackend"></a>
- <tt>--scheduler.backend  <tt>arg</tt> </tt>
+
+
+ <tt>--scheduler.backend <tt>arg</tt> </tt>
 
 The I/O method used by the event handler. The default (if this option is not specified) is to try all recommended backends. This is platform specific. See libev for further details and the meaning of select, poll and epoll. 
-
-
 
 <a name="1CommandLineSchedulerShowIoBackends"></a>
  <tt>--show-io-backends </tt>
@@ -556,18 +572,20 @@ There are two different kinds of logs. Human-readable logs and machine-readable 
 ### General Logging Options 
 
 <a name="1CommandLineLoggingLogFile"></a>
- <tt>--log.file  <tt>filename</tt> </tt>
 
-This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that if the file named by  <tt>filename</tt> does not exist, it will be created. If the file cannot be created (e.g. due to missing file privileges), the server will refuse to start. If the specified file already exists, output is appended to that file.
+
+ <tt>--log.file <tt>filename</tt> </tt>
+
+This option allows the user to specify the name of a file to which information is logged. By default, if no log file is specified, the standard output is used. Note that if the file named by <tt>filename</tt> does not exist, it will be created. If the file cannot be created (e.g. due to missing file privileges), the server will refuse to start. If the specified file already exists, output is appended to that file.
 
 Use <tt>+</tt> to log to standard error. Use <tt>-</tt> to log to standard output. Use <tt>""</tt> to disable logging to file. 
 
-
-
 <a name="1CommandLineLoggingLogSeverity"></a>
- <tt>--log.severity  <tt>severity</tt> </tt>
 
-This parameter provides a set of standard log severities which can be used. The currently accepted  <tt>severities</tt> are:
+
+ <tt>--log.severity <tt>severity</tt> </tt>
+
+This parameter provides a set of standard log severities which can be used. The currently accepted <tt>severities</tt> are:
 
 
 <ul><li>exception</li>
@@ -582,27 +600,27 @@ This parameter provides a set of standard log severities which can be used. The 
 
 The default is all. 
 
-
-
 <a name="1CommandLineLoggingLogSyslog"></a>
- <tt>--log.syslog  <tt>arg</tt> </tt>
-
-If this option is set, then in addition to output being directed to the standard output (or to a specified file, in the case that the command line log.file option was set), log output is also sent to the system logging facility. The  <tt>arg</tt> is the system log facility to use. See syslog for further details.
-
-The value of  <tt>arg</tt> depends on your syslog configuration. In general it will be <tt>user</tt>. Fatal messages are mapped to <tt>crit</tt>, so if  <tt>arg</tt> is <tt>user</tt>, these messages will be logged as <tt>user.crit</tt>. Error messages are mapped to <tt>err</tt>. Warnings are mapped to <tt>warn</tt>. Info messages are mapped to <tt>notice</tt>. Debug messages are mapped to <tt>info</tt>. Trace messages are mapped to <tt>debug</tt>. 
 
 
+ <tt>--log.syslog <tt>arg</tt> </tt>
+
+If this option is set, then in addition to output being directed to the standard output (or to a specified file, in the case that the command line log.file option was set), log output is also sent to the system logging facility. The <tt>arg</tt> is the system log facility to use. See syslog for further details.
+
+The value of <tt>arg</tt> depends on your syslog configuration. In general it will be <tt>user</tt>. Fatal messages are mapped to <tt>crit</tt>, so if <tt>arg</tt> is <tt>user</tt>, these messages will be logged as <tt>user.crit</tt>. Error messages are mapped to <tt>err</tt>. Warnings are mapped to <tt>warn</tt>. Info messages are mapped to <tt>notice</tt>. Debug messages are mapped to <tt>info</tt>. Trace messages are mapped to <tt>debug</tt>. 
 
 <a name="1CommandLineLoggingHuman"></a>
 
 ### Human Readable Logging 
 
 <a name="1CommandLineLoggingLogLevel"></a>
- <tt>--log.level  <tt>level</tt> </tt>
 
- <tt>--log  <tt>level</tt> </tt>
 
-Allows the user to choose the level of information which is logged by the server. The argument  <tt>level</tt> is specified as a string and can be one of the values listed below. Note that, fatal errors, that is, errors which cause the server to terminate, are always logged irrespective of the log level assigned by the user. The variant <tt>log.level</tt> can be used in configuration files, the variant <tt>log</tt> for command line options.
+ <tt>--log.level <tt>level</tt> </tt>
+
+ <tt>--log <tt>level</tt> </tt>
+
+Allows the user to choose the level of information which is logged by the server. The argument <tt>level</tt> is specified as a string and can be one of the values listed below. Note that, fatal errors, that is, errors which cause the server to terminate, are always logged irrespective of the log level assigned by the user. The variant <tt>log.level</tt> can be used in configuration files, the variant <tt>log</tt> for command line options.
 
 
 <ul><li>fatal: Logs errors which cause the server to terminate.</li>
@@ -666,23 +684,23 @@ For example,
 
 Note that, setting the log level to trace will also result in all errors, warnings, status information, and debug information to be logged as well. 
 
-
-
 <a name="1CommandLineLoggingLogLineNumber"></a>
+
+
  <tt>--log.line-number </tt>
 
 Normally, if an human readable fatal, error, warning or info message is logged, no information about the file and line number is provided. The file and line number is only logged for debug and trace message. This option can be use to always log these pieces of information. 
 
-
-
 <a name="1CommandLineLoggingLogPrefix"></a>
- <tt>--log.prefix  <tt>prefix</tt> </tt>
+
+
+ <tt>--log.prefix <tt>prefix</tt> </tt>
 
 This option is used specify an prefix to logged text. 
 
-
-
 <a name="1CommandLineLoggingLogThread"></a>
+
+
  <tt>--log.thread </tt>
 
 Whenever log output is generated, the process ID is written as part of the log information. Setting this option appends the thread id of the calling thread to the process id. For example,
@@ -695,35 +713,35 @@ when no thread is logged and
 
 when this command line option is set. 
 
-
-
 <a name="1CommandLineLoggingLogFilter"></a>
- <tt>--log.filter  <tt>arg</tt> </tt>
-
-For debug and trace messages, only log those messages occurring in the file  <tt>arg</tt>. 
 
 
+ <tt>--log.filter <tt>arg</tt> </tt>
+
+For debug and trace messages, only log those messages originated from the C source file <tt>arg</tt>. The argument can be used multiple times. 
 
 <a name="1CommandLineLoggingMachine"></a>
 
 ### Machine Readable Logging 
 
 <a name="1CommandLineLoggingLogApplication"></a>
- <tt>--log.application  <tt>name</tt> </tt>
-
-Specifies the  <tt>name</tt> of the application which should be logged if this item of information is to be logged. 
 
 
+ <tt>--log.application <tt>name</tt> </tt>
+
+Specifies the <tt>name</tt> of the application which should be logged if this item of information is to be logged. 
 
 <a name="1CommandLineLoggingLogFacility"></a>
- <tt>--log.facility  <tt>name</tt> </tt>
+
+
+ <tt>--log.facility <tt>name</tt> </tt>
 
 Specifies the name of the server instance which should be logged if this item of information is to be logged. 
 
-
-
 <a name="1CommandLineLoggingLogFormat"></a>
- <tt>--log.format  <tt>format</tt> </tt>
+
+
+ <tt>--log.format <tt>format</tt> </tt>
 
 If the log output is machine (or machine readable), then this parameter allows you to configure the format of the output. The following placeholders are available:
 
@@ -756,30 +774,26 @@ The default format is
 
 <tt>%Z;1;%S;%C;%H;%p-%t;%F;%A;%f;%m;%K;%f:%l;%x;%P;%u;%V;%U;%E</tt> 
 
- 
-
-
-
 <a name="1CommandLineLoggingLogHostName"></a>
- <tt>--log.hostname  <tt>name</tt> </tt>
-
-Specifies the  <tt>name</tt> of the operating environment (the "hostname") which should be logged if this item of information is to be logged. Note that there is no default hostname. 
 
 
+ <tt>--log.hostname <tt>name</tt> </tt>
+
+Specifies the <tt>name</tt> of the operating environment (the "hostname") which should be logged if this item of information is to be logged. Note that there is no default hostname. 
 
 <a name="1CommandLineRandom"></a>
 
 ## Command-Line Options for Random Numbers 
 
 <a name="1CommandLineRandomGenerator"></a>
- <tt>--random.generator  <tt>arg</tt> </tt>
+
+
+ <tt>--random.generator <tt>arg</tt> </tt>
 
 The argument is an integer (1,2,3 or 4) which sets the manner in which random numbers are generated. The default method (3) is to use the a non-blocking random (or pseudorandom) number generator supplied by the operating system. Specifying an argument of 2, uses a blocking random (or pseudorandom) number generator. Specifying an argument 1 sets a pseudorandom number generator using an implication of the Mersenne Twister MT19937 algorithm. Algorithm 4 is a combination of the blocking random number generator and the Mersenne Twister.
 
  <tt>--random.no-seed </tt>
 
 By default, the random generator is seeded. Setting this option causes the random number generator not to be seeded. (Seeding the random number generator only occurs if the generator is set to Mersenne, refer to random.generator for details.) 
-
- 
 
 

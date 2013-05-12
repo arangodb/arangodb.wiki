@@ -1,6 +1,8 @@
 # HTTP Handling in ArangoDB
 
  <a href="HttpMisc">prev</a> | <a href="ImplementorManual">home</a> | <a href="NamingConventions">next</a> 
+
+
 <ul><li><a href="Communication">HTTP Handling in ArangoDB</a>
 <ul><li><a href="Communication#wiki-1CommunicationKeepAlive">Keep-Alive and Authentication </a></li>
 <li><a href="Communication#wiki-1CommunicationErrors">Error Handling </a></li>
@@ -10,7 +12,7 @@
 </ul>
 
 
-  ArangoDB will always respond to client requests with HTTP 1.1. Clients should therefore support HTTP version 1.1.
+ ArangoDB will always respond to client requests with HTTP 1.1. Clients should therefore support HTTP version 1.1.
 
 <a name="1CommunicationKeepAlive"></a>
 

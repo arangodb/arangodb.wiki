@@ -1,6 +1,8 @@
 # HTTP Interface for Graphs
 
- <a href="IndexFulltextHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpImport">next</a> 
+ <a href="HttpTransactions">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpImport">next</a> 
+
+
 <ul><li><a href="HttpGraph">HTTP Interface for Graphs</a>
 <ul><li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-graph">POST /_api/graph</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-graph">GET /_api/graph</a></li>
@@ -22,23 +24,28 @@
 </ul>
 
 
-  <a name="graph"></a>
+ <a name="graph"></a>
+
+
  <tt>POST /_api/graph</tt> - create graph
 
- <tt>POST /_api/graph</tt>
-
-Creates a new graph.
-
-The call expects a JSON hash array as body with the following attributes:
 
 
-<ul><li><tt>_key</tt>: The name of the new graph.</li>
-<li><tt>vertices</tt>: The name of the vertices collection.</li>
-<li><tt>edges</tt>: The name of the egde collection.</li>
-</ul>
+waitForSync (boolean,optional) Wait until document has been sync to disk.
 
+graph (json,required) The call expects a JSON hash array as body with the following attributes: <tt>_key</tt>: The name of the new graph. <tt>vertices</tt>: The name of the vertices collection. <tt>edges</tt>: The name of the egde collection.
+
+ Creates a new graph.
 
 Returns an object with an attribute <tt>graph</tt> containing a list of all graph properties.
+
+
+
+ is returned if the graph was created sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the graph was created sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
+
+ is returned if it failed. The response body contains an error document in this case.
 
 
 
@@ -49,6 +56,7 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
+    etag: 11767958
     
     {
       "graph": {
@@ -63,14 +71,36 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
     }
  
 
-
-
 <a name="graph"></a>
+
+
  <tt>GET /_api/graph</tt> - get graph properties
 
- <tt>GET /_api/graph/<tt>graph-name</tt> </tt>
 
-Returns an object with an attribute <tt>graph</tt> containing a list of all graph properties. 
+
+rev (string,optional) Revision of a graph
+
+
+
+If-None-Match (string,optional) If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+
+If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+
+
+Returns an object with an attribute <tt>graph</tt> containing a list of all graph properties.
+
+
+
+ is returned if the graph was found
+
+ is returned if the graph was not found. The response body contains an error document in this case.
+
+ "If-None-Match" header is given and the current graph has not a different version
+
+ "If-Match" header or <tt>rev</tt> is given and the current graph has a different version
+
+
 
 get graph by name
 
@@ -80,6 +110,7 @@ get graph by name
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 11767958
     
     {
       "graph": {
@@ -94,14 +125,30 @@ get graph by name
     }
  
 
-
-
 <a name="graph"></a>
+
+
  <tt>DELETE /_api/graph</tt> - delete graph
 
- <tt>DELETE /_api/graph/<tt>graph-name</tt> </tt>
 
-Deletes graph, edges and vertices
+
+waitForSync (boolean,optional) Wait until document has been sync to disk.
+
+rev (string,optional) Revision of a graph
+
+
+
+If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Deletes graph, edges and vertices
+
+
+
+ is returned if the graph was deleted
+
+ is returned if the graph was not found. The response body contains an error document in this case.
+
+ "If-Match" header or <tt>rev</tt> is given and the current graph has a different version
 
 
 
@@ -119,24 +166,34 @@ Deletes graph, edges and vertices
     }
  
 
-
-
 <a name="vertex"></a>
- <tt>POST /_api/graph/<tt>graph-name</tt>/vertex </tt> - create vertex
-
- <tt>POST /_api/graph/<tt>graph-name</tt>/vertex </tt>
-
-Creates a vertex in a graph.
-
-The call expects a JSON hash array as body with the vertex properties:
 
 
+ <tt>POST /_api/graph/<tt>graph-name</tt>/vertex</tt> - create vertex
+
+
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until document has been sync to disk.
+
+vertex (json,required) The call expects a JSON hash array as body with the vertex properties:
 <ul><li><tt>_key</tt>: The name of the vertex (optional).</li>
 <li>further optional attributes.</li>
 </ul>
 
 
+ Creates a vertex in a graph.
+
 Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+
+
+
+ is returned if the graph was created sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the graph was created sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
 
 
 
@@ -147,6 +204,7 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
+    etag: 24332177
     
     {
       "vertex": {
@@ -161,14 +219,36 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     }
  
 
-
-
 <a name="vertex"></a>
- <tt>GET /_api/graph/<tt>graph-name</tt>/vertex </tt> - get vertex
 
- <tt>GET /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
 
-Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+ <tt>GET /_api/graph/<tt>graph-name</tt>/vertex</tt> - get vertex
+
+
+
+graph-name (string,required) The name of the graph
+
+
+
+rev (string,optional) Revision of a vertex
+
+
+
+If-None-Match (string,optional) If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+
+If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+
+
+
+ is returned if the graph was found
+
+ "If-Match" header is given and the current graph has not a different version
+
+ is returned if the graph or vertex was not found. The response body contains an error document in this case.
+
+ "If-None-Match" header or <tt>rev</tt> is given and the current graph has a different version
 
 
 
@@ -180,6 +260,7 @@ get vertex properties by name
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 24332177
     
     {
       "vertex": {
@@ -194,18 +275,40 @@ get vertex properties by name
     }
  
 
-
-
 <a name="vertex"></a>
- <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex </tt> - update vertex
 
- <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
 
-Replaces the vertex properties.
+ <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex</tt> - update vertex
 
-The call expects a JSON hash array as body with the new vertex properties.
+
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until vertex has been sync to disk.
+
+rev (string,optional) Revision of a vertex
+
+vertex (json,required) The call expects a JSON hash array as body with the new vertex properties.
+
+
+
+if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is updated, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Replaces the vertex properties.
 
 Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+
+
+
+ is returned if the vertex was updated sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the vertex was updated sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
+
+ is returned if the graph or the vertex was not found. The response body contains an error document in this case.
+
+ "If-Match" header or <tt>rev</tt> is given and the current vertex has a different version
 
 
 
@@ -216,6 +319,7 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 24332190
     
     {
       "vertex": {
@@ -229,18 +333,42 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     }
  
 
-
-
 <a name="vertex"></a>
- <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex </tt> - update vertex
 
- <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
 
-Partially updates the vertex properties.
+ <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex</tt> - update vertex
 
-The call expects a JSON hash array as body with the properties to patch.
+
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until vertex has been sync to disk.
+
+rev (string,optional) Revision of a vertex
+
+keepNull (boolean,optional) Modify the behavior of the patch command to remove any attribute
+
+graph (json,required) The call expects a JSON hash array as body with the properties to patch.
+
+
+
+if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is updated, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Partially updates the vertex properties.
 
 Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>. Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+
+
+
+ is returned if the vertex was updated sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the vertex was updated sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
+
+ is returned if the graph or the vertex was not found. The response body contains an error document in this case.
+
+ "If-Match" header or <tt>rev</tt> is given and the current vertex has a different version
 
 
 
@@ -251,6 +379,7 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 24332193
     
     {
       "vertex": {
@@ -269,6 +398,7 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 24332199
     
     {
       "vertex": {
@@ -282,14 +412,34 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     }
  
 
-
-
 <a name="vertex"></a>
- <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex </tt> - delete vertex
 
- <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex/ <tt>vertex-name</tt> </tt>
 
-Deletes vertex and all in and out edges of the vertex
+ <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex</tt> - delete vertex
+
+
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until document has been sync to disk.
+
+rev (string,optional) Revision of a vertex
+
+
+
+If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Deletes vertex and all in and out edges of the vertex
+
+
+
+ is returned if the vertex was deleted
+
+ is returned if the graph or the vertex was not found. The response body contains an error document in this case.
+
+ "If-Match" header or <tt>rev</tt> is given and the current vertex has a different version
 
 
 
@@ -307,14 +457,22 @@ Deletes vertex and all in and out edges of the vertex
     }
  
 
-
-
 <a name="edge"></a>
- <tt>POST /_api/graph/<tt>graph-name</tt>/edge </tt> - create edge
 
- <tt>POST /_api/graph/<tt>graph-name</tt>/edge </tt>
 
-Creates an edge in a graph.
+ <tt>POST /_api/graph/<tt>graph-name</tt>/edge</tt> - create edge
+
+
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until edge has been sync to disk.
+
+edge (json,required) The call expects a JSON hash array as body with the edge properties:
+
+ Creates an edge in a graph.
 
 The call expects a JSON hash array as body with the edge properties:
 
@@ -331,6 +489,12 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
 
 
 
+ is returned if the edge was created sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the edge was created sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
+
+
+
 
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/graph/graph1/edge
@@ -338,6 +502,7 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
+    etag: 57595366
     
     {
       "edge": {
@@ -354,14 +519,36 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
     }
  
 
-
-
 <a name="edge"></a>
- <tt>GET /_api/graph/<tt>graph-name</tt>/edge </tt> - get edge
 
- <tt>GET /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
 
-Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+ <tt>GET /_api/graph/<tt>graph-name</tt>/edge</tt> - get edge
+
+
+
+graph-name (string,required) The name of the graph
+
+
+
+rev (string,optional) Revision of an edge
+
+
+
+if-none-match (string,optional) If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+
+if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+
+
+
+ is returned if the edge was found
+
+ "If-Match" header is given and the current edge has not a different version
+
+ is returned if the graph or edge was not found. The response body contains an error document in this case.
+
+ "If-None-Match" header or <tt>rev</tt> is given and the current edge has a different version
 
 
 
@@ -371,6 +558,7 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 57595366
     
     {
       "edge": {
@@ -387,18 +575,42 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     }
  
 
-
-
 <a name="edge"></a>
- <tt>PUT /_api/graph/<tt>graph-name</tt>/edge </tt> - update edge
 
- <tt>PUT /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
 
-Replaces the optional edge properties.
+ <tt>PUT /_api/graph/<tt>graph-name</tt>/edge</tt> - update edge
+
+
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until edge has been sync to disk.
+
+rev (string,optional) Revision of an edge
+
+edge (json,required) The call expects a JSON hash array as body with the new edge properties.
+
+
+
+if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Replaces the optional edge properties.
 
 The call expects a JSON hash array as body with the new edge properties.
 
 Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+
+
+
+ is returned if the edge was updated sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the edge was updated sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
+
+ is returned if the graph or the edge was not found. The response body contains an error document in this case.
+
+ "If-Match" header or <tt>rev</tt> is given and the current edge has a different version
 
 
 
@@ -409,6 +621,7 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 57595391
     
     {
       "edge": {
@@ -425,18 +638,44 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     }
  
 
-
-
 <a name="edge"></a>
- <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge </tt> - update edge
 
- <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge/ <tt>vertex-name</tt> </tt>
 
-Partially updates the edge properties.
+ <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge</tt> - update edge
 
-The call expects a JSON hash array as body with the properties to patch.
 
-Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>. Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until edge has been sync to disk.
+
+rev (string,optional) Revision of an edge
+
+keepNull (boolean,optional) Modify the behavior of the patch command to remove any attribute
+
+edge-properties (json,required) The call expects a JSON hash array as body with the properties to patch.
+
+
+
+if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Partially updates the edge properties.
+
+Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>.
+
+Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+
+
+
+ is returned if the edge was updated sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the edge was updated sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
+
+ is returned if the graph or the edge was not found. The response body contains an error document in this case.
+
+ "If-Match" header or <tt>rev</tt> is given and the current edge has a different version
 
 
 
@@ -447,6 +686,7 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: 57595398
     
     {
       "edge": {
@@ -464,14 +704,36 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     }
  
 
-
-
 <a name="edge"></a>
- <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge </tt> - delete edge
 
- <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge/ <tt>edge-name</tt> </tt>
 
-Deletes an edge of the graph
+ <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge</tt> - delete edge
+
+
+
+graph-name (string,required) The name of the graph
+
+
+
+waitForSync (boolean,optional) Wait until edge has been sync to disk.
+
+rev (string,optional) Revision of an edge
+
+
+
+if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+ Deletes an edge of the graph
+
+
+
+ is returned if the edge was deletd sucessfully and <tt>waitForSync</tt> was <tt>true</tt>.
+
+ is returned if the edge was deleted sucessfully and <tt>waitForSync</tt> was <tt>false</tt>.
+
+ is returned if the graph or the edge was not found. The response body contains an error document in this case.
+
+ "If-Match" header or <tt>rev</tt> is given and the current edge has a different version
 
 
 
@@ -489,17 +751,21 @@ Deletes an edge of the graph
     }
  
 
-
-
 <a name="vertices"></a>
 
 
 <a name="vertices"></a>
- <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/ <tt>vertice-name</tt> </tt> - get vertices
 
- <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/ <tt>vertice-name</tt> </tt>
 
-Returns a cursor.
+ <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/<tt>vertice-name</tt></tt> - get vertices
+
+
+
+graph-name (string,required) The name of the graph
+
+graph (json,required) The call expects a JSON hash array as body to filter the result:
+
+ Returns a cursor.
 
 The call expects a JSON hash array as body to filter the result:
 
@@ -527,12 +793,16 @@ The attributes of a property filter
 
 
 
+ is returned if the cursor was created
+
+
+
 Select all vertices
 
 
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/grap/graph1/vertices/id2
-    {"batchSize" : 100 }
+    {"batchSize" : 100, "filter" : { "direction" : "any" }}
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
@@ -558,9 +828,33 @@ Select all vertices
       "error": false,
       "code": 201
     }
-    
+
+
+Select vertices by direction and property filter
+
+
+
     > curl --data @- -X POST --dump - http://localhost:8529/_api/grap/graph1/vertices/id2
-    {"batchSize" : 100, "filter" : { "direction" : "out" } }
+    {
+      "batchSize" : 100, 
+      limit : 10, 
+      count : true, 
+      "filter" : { 
+        "direction" : "out", 
+        "properties" : [
+          {
+            "key" : "optional1",
+            "value" : "val1",
+            "compare" : "=="
+          },
+          {
+            "key" : "optional2",
+            "value" : 2,
+            "compare" : "=="
+          }
+        ]
+      }
+    }
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
@@ -577,19 +871,28 @@ Select all vertices
       ],
       "hasMore": false,
       "error": false,
+      "count" : 1,
       "code": 201
     }
  
 
-
-
 <a name="edges"></a>
 
 
 <a name="edges"></a>
- <tt>POST /_api/graph/<tt>graph-name</tt>/edges/ <tt>vertex-name</tt> </tt> - get edges
 
- <tt>POST /_api/graph/<tt>graph-name</tt>/edges/ <tt>vertex-name</tt> </tt>
+
+ <tt>POST /_api/graph/<tt>graph-name</tt>/edges/<tt>vertex-name</tt></tt> - get edges
+
+
+
+graph-name (string,required) The name of the graph
+
+vertex-name (string,required) The name of the vertex
+
+edge-properties (json,required) The call expects a JSON hash array as body to filter the result:
+
+
 
 Returns a cursor.
 
@@ -619,12 +922,16 @@ The attributes of a property filter
 
 
 
+ is returned if the cursor was created
+
+
+
 Select all edges
 
 
 
     > curl --data @- -X POST --dump - http://localhost:8529/_api/graph/graph1/edges/id2
-    {"batchSize" : 100}
+    {"batchSize" : 100, "filter" : { "direction" : "any" }}
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
@@ -654,8 +961,6 @@ Select all edges
       "error": false,
       "code": 201
     }
- 
-
  
 
 

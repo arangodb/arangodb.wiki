@@ -1,6 +1,8 @@
 # ArangoDB's Actions
 
- <a href="AqlExamples">prev</a> | <a href="UserManual">home</a> | <a href="CommandLine">next</a> 
+ <a href="AqlExamples">prev</a> | <a href="UserManual">home</a> | <a href="Transactions">next</a> 
+
+
 <ul><li><a href="UserManualActions">ArangoDB's Actions</a>
 <ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a></li>
 <li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a></li>
@@ -43,7 +45,7 @@
 </ul>
 
 
-  
+ 
 
 <a name="1UserManualActionsIntro"></a>
 
@@ -462,7 +464,7 @@ Install it as
 
     arangosh> db._routing.save({ 
     ........>   url: "/echo",
-    ........>   action: { controller: "org/arangodb/actions", do: "echoRequest" } });
+    ........>   action: { do: "org/arangodb/actions/echoRequest" } });
 
 
 Reload the routing and check 
@@ -500,8 +502,7 @@ You may also pass options to the called function:
     arangosh> db._routing.save({ 
     ........>   url: "/echo",
     ........>   action: {
-    ........>     controller: "org/arangodb/actions",
-    ........>     do: "echoRequest",
+    ........>     do: "org/arangodb/actions/echoRequest",
     ........>     options: { "Hello": "World" } } });
 
 
@@ -650,8 +651,7 @@ Use the following for a permanent redirect:
     arangosh> db._routing.save({ 
     ........>   url: "/",
     ........>   action: {
-    ........>     controller: "org/arangodb/actions",
-    ........>     do: "redirectRequest", 
+    ........>     do: "org/arangodb/actions/redirectRequest", 
     ........>     options: { 
     ........>       permanently: true,
     ........>       destination: "http://somewhere.else/" } } });
@@ -706,7 +706,7 @@ This function is available as <tt>org/arangodb/actions/logRequest</tt>. You need
 
     arangosh> db._routing.save({ 
     ........>   middleware: [
-    ........>     { url: { match: "/*" }, action: { controller: "org/arangodb/actions", do: "logRequest" } }
+    ........>     { url: { match: "/*" }, action: { do: "org/arangodb/actions/logRequest" } }
     ........>   ]
     ........> });
 

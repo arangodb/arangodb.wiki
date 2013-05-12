@@ -1,6 +1,6 @@
 # ArangoDB's User Manual (1.3.devel)
 
- <a href="Upgrading11">prev</a> | <a href="Home">home</a> | <a href="DbaManual">next</a>
+ <a href="Upgrading13">prev</a> | <a href="Home">home</a> | <a href="DbaManual">next</a>
 
 
 <ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a>
@@ -210,6 +210,15 @@
 
 
 
+<ul><li><a href="ExtendingAql">Extending AQL with User Functions</a>
+<ul><li><a href="ExtendingAql#wiki-1ExtendingAqlConventions">Conventions </a></li>
+<li><a href="ExtendingAql#wiki-1ExtendingAqlHowTo">Registering and Unregistering User Functions </a> </li>
+</ul>
+</li>
+</ul>
+
+
+
 <ul><li><a href="AqlExamples">AQL Examples</a> </li>
 </ul>
 
@@ -258,6 +267,20 @@
 
 
 
+<ul><li><a href="Transactions">Transactions</a>
+<ul><li><a href="Transactions#wiki-1TransactionsIntroduction">Introduction </a></li>
+<li><a href="Transactions#wiki-1TransactionsInvocation">Transaction invocation </a></li>
+<li><a href="Transactions#wiki-1TransactionsParameters">Passing parameters to transactions </a></li>
+<li><a href="Transactions#wiki-1TransactionsDisallowedOperations">Disallowed operations </a></li>
+<li><a href="Transactions#wiki-1TransactionsLocking">Locking and isolation </a></li>
+<li><a href="Transactions#wiki-1TransactionsDurability">Durability </a></li>
+<li><a href="Transactions#wiki-1TransactionsLimitations">Limitations </a> </li>
+</ul>
+</li>
+</ul>
+
+
+
 <ul><li><a href="CommandLine">Command-Line Options</a>
 <ul><li><a href="CommandLine#wiki-1CommandLineGeneralOptions">General Options </a>
 <ul><li><a href="CommandLine#wiki-1CommandLineHelp">help</a></li>
@@ -287,6 +310,7 @@
 <li><a href="CommandLine#wiki-1CommandLineArangoDirectory">database.directory</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoMaximalJournalSize">database.maximal-journal-size</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoWaitForSync">database.wait-for-sync</a></li>
+<li><a href="CommandLine#wiki-1CommandLineArangoForceSyncProperties">database.force-sync-properties</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoForceSyncShapes">database.force-sync-shapes</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoRemoveOnDrop">database.remove-on-compacted</a></li>
 <li><a href="CommandLine#wiki-1CommandLineArangoJsGcFrequency">javascript.gc-frequency</a></li>
@@ -338,7 +362,5 @@
 <ul><li><a href="Glossary#wiki-1GlossaryIntro">Glossary </a> </li>
 </ul>
 
-
- 
 
 

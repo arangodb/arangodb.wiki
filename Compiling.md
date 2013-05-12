@@ -1,6 +1,8 @@
 # Compiling ArangoDB from scratch
 
  <a href="Installing">prev</a> | <a href="InstallManual">home</a> | next 
+
+
 <ul><li><a href="Compiling">Compiling ArangoDB from scratch</a>
 <ul><li><a href="Compiling#wiki-1CompilingIntro">Compiling ArangoDB</a></li>
 <li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a></li>
@@ -25,7 +27,7 @@
 </ul>
 
 
-  
+ 
 
 <a name="1CompilingIntro"></a>
 

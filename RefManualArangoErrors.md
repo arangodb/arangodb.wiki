@@ -1,11 +1,15 @@
 # Error codes and meanings
 
- <a href="JSModuleInternal">prev</a> | <a href="RefManual">home</a> | next 
+ <a href="jsUnity">prev</a> | <a href="RefManual">home</a> | next 
+
+
 <ul><li><a href="RefManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
 
-  The following errors might be raised when running ArangoDB:
+ 
+
+The following errors might be raised when running ArangoDB:
 
 
 <ul><li>0: <tt>no error</tt> No error has occurred.</li>
@@ -22,6 +26,11 @@
 <li>11: <tt>forbidden</tt> Will be raised when you are missing permission for the operation.</li>
 <li>12: <tt>out of memory in mmap</tt> Will be raised when there is a memory shortage.</li>
 <li>13: <tt>csv is corrupt</tt> Will be raised when encountering a corrupt csv line.</li>
+<li>14: <tt>file not found</tt> Will be raised when a file is not found.</li>
+<li>15: <tt>cannot write file</tt> Will be raised when a file cannot be written.</li>
+<li>16: <tt>cannot overwrite file</tt> Will be raised when an attempt is made to overwrite an existing file.</li>
+<li>17: <tt>type error</tt> Will be raised when a type error is unencountered.</li>
+<li>18: <tt>lock timeout</tt> Will be raised when there's a timeout waiting for a lock.</li>
 <li>400: <tt>bad parameter</tt> Will be raised when the HTTP request does not fulfill the requirements.</li>
 <li>403: <tt>forbidden</tt> Will be raised when the operation is forbidden.</li>
 <li>404: <tt>not found</tt> Will be raised when an URI is unknown.</li>
@@ -33,7 +42,7 @@
 <li>1001: <tt>illegal shaper</tt> Internal error that will be raised when the shaper encountered a porblem.</li>
 <li>1002: <tt>datafile sealed</tt> Internal error that will be raised when trying to write to a datafile.</li>
 <li>1003: <tt>unknown type</tt> Internal error that will be raised when an unknown collection type is encountered.</li>
-<li>1004: <tt>ready only</tt> Internal error that will be raised when trying to write to a read-only datafile or collection.</li>
+<li>1004: <tt>read only</tt> Internal error that will be raised when trying to write to a read-only datafile or collection.</li>
 <li>1005: <tt>duplicate identifier</tt> Internal error that will be raised when a identifier duplicate is detected.</li>
 <li>1006: <tt>datafile unreadable</tt> Internal error that will be raised when the datafile is unreadable.</li>
 <li>1100: <tt>corrupted datafile</tt> Will be raised when a corruption is detected in a datafile.</li>
@@ -72,6 +81,8 @@
 <li>1223: <tt>index needs resizing</tt> Will be raised when an index is full and should be resized to contain more data.</li>
 <li>1224: <tt>database directory not writable</tt> Will be raised when the database directory is not writable for the current user.</li>
 <li>1225: <tt>out of keys</tt> Will be raised when a key generator runs out of keys.</li>
+<li>1226: <tt>missing document key</tt> Will be raised when a document key is missing.</li>
+<li>1227: <tt>invalid document type</tt> Will be raised when there is an attempt to create a document with an invalid type.</li>
 <li>1300: <tt>datafile full</tt> Will be raised when the datafile reaches its limit.</li>
 <li>1500: <tt>query killed</tt> Will be raised when a running query is killed by an explicit admin command.</li>
 <li>1501: <tt>%s</tt> Will be raised when query is parsed and is found to be syntactially invalid.</li>
@@ -84,8 +95,8 @@
 <li>1521: <tt>unable to read-lock collection %s</tt> Will be raised when a read lock on the collection cannot be acquired.</li>
 <li>1522: <tt>too many collections</tt> Will be raised when the number of collections in a query is beyond the allowed value.</li>
 <li>1530: <tt>document attribute '%s' is assigned multiple times</tt> Will be raised when a document attribute is re-assigned.</li>
-<li>1540: <tt>usage of unknown function '%s'</tt> Will be raised when an undefined function is called.</li>
-<li>1541: <tt>invalid number of arguments for function '%s'</tt> Will be raised when the number of arguments used in a function call does not match the expected number of arguments for the function.</li>
+<li>1540: <tt>usage of unknown function '%s()'</tt> Will be raised when an undefined function is called.</li>
+<li>1541: <tt>invalid number of arguments for function '%s()'</tt> Will be raised when the number of arguments used in a function call does not match the expected number of arguments for the function.</li>
 <li>1542: <tt>invalid argument type used in call to function '%s()'</tt> Will be raised when the type of an argument used in a function call does not match the expected argument type.</li>
 <li>1543: <tt>invalid regex argument value used in call to function '%s()'</tt> Will be raised when an invalid regex argument value is used in a call to a function that expects a regex.</li>
 <li>1550: <tt>invalid structure of bind parameters</tt> Will be raised when the structure of bind parameters passed has an unexpected format.</li>
@@ -99,16 +110,22 @@
 <li>1569: <tt>FAIL(%s) called</tt> Will be raised when the function FAIL() is called from inside a query.</li>
 <li>1570: <tt>no suitable geo index found for geo restriction on '%s'</tt> Will be raised when a geo restriction was specified but no suitable geo index is found to resolve it.</li>
 <li>1571: <tt>no suitable fulltext index found for fulltext query on '%s'</tt> Will be raised when a fulltext query is performed on a collection without a suitable fulltext index.</li>
+<li>1580: <tt>invalid user function name</tt> Will be raised when a user function with an invalid name is registered.</li>
+<li>1581: <tt>invalid user function code</tt> Will be raised when a user function is registered with invalid code.</li>
+<li>1582: <tt>user function '%s()' not found</tt> Will be raised when a user function is accessed but not found.</li>
 <li>1600: <tt>cursor not found</tt> Will be raised when a cursor is requested via its id but a cursor with that id cannot be found.</li>
-<li>1650: <tt>transaction definition is incomplete</tt> Will be raised when the transaction definition is incomplete (e.g. lacks collections to use).</li>
-<li>1651: <tt>invalid transaction state</tt> Will be raised when an operation is requested on a transaction that has an incompatible state.</li>
-<li>1652: <tt>nested transactions detected</tt> Will be raised when transactions are nested.</li>
-<li>1653: <tt>internal transaction error</tt> Will be raised when a wrong usage of transactions is detected. this is an internal error and indicates a bug in ArangoDB.</li>
-<li>1654: <tt>unregistered collection used in transaction</tt> Will be raised when a collection is used in the middle of a transaction but was not registered at transaction start.</li>
+<li>1650: <tt>internal transaction error</tt> Will be raised when a wrong usage of transactions is detected. this is an internal error and indicates a bug in ArangoDB.</li>
+<li>1651: <tt>nested transactions detected</tt> Will be raised when transactions are nested.</li>
+<li>1652: <tt>unregistered collection used in transaction</tt> Will be raised when a collection is used in the middle of a transaction but was not registered at transaction start.</li>
+<li>1653: <tt>disallowed operation inside transaction</tt> Will be raised when a disallowed operation is carried out in a transaction.</li>
 <li>1700: <tt>invalid user name</tt> Will be raised when an invalid user name is used</li>
 <li>1701: <tt>invalid password</tt> Will be raised when an invalid password is used</li>
 <li>1702: <tt>duplicate user</tt> Will be raised when a user name already exists</li>
 <li>1703: <tt>user not found</tt> Will be raised when a user name is updated that does not exist</li>
+<li>1750: <tt>application not found</tt> Will be raised when an application is not found or not present in the specified version.</li>
+<li>1751: <tt>invalid application name</tt> Will be raised when an invalid application name is specified.</li>
+<li>1752: <tt>invalid mount</tt> Will be raised when an invalid mount is specified.</li>
+<li>1753: <tt>application download failed</tt> Will be raised when an application download from the central repository failed.</li>
 <li>1800: <tt>invalid key declaration</tt> Will be raised when an invalid key specification is passed to the server</li>
 <li>1801: <tt>key already exists</tt> Will be raised when a key is to be created that already exists</li>
 <li>1802: <tt>key not found</tt> Will be raised when the specified key is not found</li>
@@ -137,23 +154,27 @@
 <li>3100: <tt>priority queue insert failure</tt> Will be raised when an attempt to insert a document into a priority queue index fails for some reason.</li>
 <li>3110: <tt>priority queue remove failure</tt> Will be raised when an attempt to remove a document from a priority queue index fails for some reason.</li>
 <li>3111: <tt>priority queue remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a priority queue index fails when document can not be located within the index.</li>
-<li>3312: <tt>(non-unique) hash index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique hash index fails due to the fact that document is duplicated within that index.</li>
-<li>3313: <tt>(non-unique) skiplist index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique skiplist index fails due to the fact that document is duplicated within that index.</li>
+<li>3112: <tt>(non-unique) hash index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique hash index fails due to the fact that document is duplicated within that index.</li>
+<li>3113: <tt>(non-unique) skiplist index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique skiplist index fails due to the fact that document is duplicated within that index.</li>
 <li>3200: <tt>hash index insertion warning - attribute missing in document</tt> Will be raised when an attempt to insert a document into a hash index is caused by the document not having one or more attributes which are required by the hash index.</li>
 <li>3202: <tt>hash index update warning - attribute missing in revised document</tt> Will be raised when an attempt to update a document results in the revised document not having one or more attributes which are required by the hash index.</li>
 <li>3211: <tt>hash index remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a hash index fails when document can not be located within that index.</li>
 <li>3300: <tt>skiplist index insertion warning - attribute missing in document</tt> Will be raised when an attempt to insert a document into a skiplist index is caused by in the document not having one or more attributes which are required by the skiplist index.</li>
 <li>3302: <tt>skiplist index update warning - attribute missing in revised document</tt> Will be raised when an attempt to update a document results in the revised document not having one or more attributes which are required by the skiplist index.</li>
+<li>3304: <tt>skiplist index insertion warning - CAS failure while attempting to insert document</tt> Will be raised when an attempt to insert a document into a skiplist index fails due to repeated CAS failures/clashes.</li>
 <li>3311: <tt>skiplist index remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a skiplist index fails when document can not be located within that index.</li>
+<li>3313: <tt>skiplist index remove warning - CAS failure while attempting to remove document</tt> Will be raised when an attempt to remove a document into a skiplist index fails due to repeated CAS failures/clashes.</li>
 <li>3400: <tt>bitarray index insertion warning - attribute missing in document</tt> Will be raised when an attempt to insert a document into a bitarray index is caused by in the document not having one or more attributes which are required by the bitarray index.</li>
 <li>3402: <tt>bitarray index update warning - attribute missing in revised document</tt> Will be raised when an attempt to update a document results in the revised document not having one or more attributes which are required by the bitarray index.</li>
 <li>3411: <tt>bitarray index remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a bitarray index fails when document can not be located within that index.</li>
 <li>3413: <tt>bitarray index insert failure - document attribute value unsupported in index</tt> Will be raised when an attempt to insert a document into a bitarray index fails due to the fact that one or more values for an index attribute is not supported within that index.</li>
 <li>3415: <tt>bitarray index creation failure - one or more index attributes are duplicated.</tt> Will be raised when an attempt to create an index with two or more index attributes repeated.</li>
-<li>3417: <tt>bitarray index creation failure - one or more index attribute values are duplicated.</tt> Will be raised when an attempt to create an index with two or more index attribute values repeated. </li>
+<li>3417: <tt>bitarray index creation failure - one or more index attribute values are duplicated.</tt> Will be raised when an attempt to create an index with two or more index attribute values repeated.</li>
+<li>10000: <tt>element not inserted into structure, because key already exists</tt> Will be returned if the element was not insert because the key already exists.</li>
+<li>10001: <tt>element not inserted into structure, because it already exists</tt> Will be returned if the element was not insert because it already exists.</li>
+<li>10002: <tt>key not found in structure</tt> Will be returned if the key was not found in the structure.</li>
+<li>10003: <tt>element not found in structure</tt> Will be returned if the element was not found in the structure. </li>
 </ul>
 
-
- 
 
 

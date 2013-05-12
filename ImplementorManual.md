@@ -69,6 +69,19 @@
 
 
 
+<ul><li><a href="HttpAqlFunctions">HTTP Interface for AQL User Functions Management</a>
+<ul><li><a href="HttpAqlFunctions#wiki-1HttpAqlFunctionsIntro">AQL User Functions Management </a>
+<ul><li><a href="HttpAqlFunctions#wiki-1HttpAqlFunctionsSave">POST /_api/aqlfunction</a></li>
+<li><a href="HttpAqlFunctions#wiki-1HttpAqlFunctionsRemove">DELETE /_api/aqlfunction/functionname</a></li>
+<li><a href="HttpAqlFunctions#wiki-1HttpAqlFunctionsList">GET /_api/aqlfunction</a> </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
 <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a>
 <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries </a></li>
 <li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP </a>
@@ -188,6 +201,18 @@
 
 
 
+<ul><li><a href="HttpTransactions">HTTP Interface for Transactions</a>
+<ul><li><a href="HttpTransactions#wiki-1HttpTransactionsIntro">Transactions </a></li>
+<li><a href="HttpTransactions#wiki-1HttpTransactionsHttp">Executing Transactions via HTTP </a>
+<ul><li><a href="HttpTransactions#wiki-1HttpTransactionsPost">POST /_api/transactions</a> </li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
 <ul><li><a href="HttpGraph">HTTP Interface for Graphs</a>
 <ul><li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-graph">POST /_api/graph</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-graph">GET /_api/graph</a></li>
@@ -285,7 +310,5 @@
 <ul><li><a href="ImplementorManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
-
- 
 
 

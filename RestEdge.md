@@ -1,6 +1,8 @@
 # REST Interface for Edges
 
  <a href="RestDocument">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpCursor">next</a> 
+
+
 <ul><li><a href="RestEdge">REST Interface for Edges</a>
 <ul><li><a href="RestEdge#wiki-1RestEdgeIntro">Documents, Identifiers, Handles </a></li>
 <li><a href="RestEdge#wiki-1RestEdgeResource">Address and ETag of an Edge </a></li>
@@ -18,7 +20,7 @@
 </ul>
 
 
-  This is an introduction to ArangoDB's REST interface for edges.
+ This is an introduction to ArangoDB's REST interface for edges.
 
 ArangoDB offers also some graph functionality. A graph consists of nodes, edges and properties. ArangoDB stores the information how the nodes relate to each other aside from the properties.
 
@@ -39,8 +41,6 @@ Example:
  <tt>Edge</tt>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_key</tt>, <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge.
 
 The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved. 
-
-
 
 <a name="1RestEdgeResource"></a>
 
@@ -73,11 +73,13 @@ For example: Assume that the document handle, which is stored in the <tt>_id</tt
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeCreate"></a>
+
+
  <tt>POST /_api/edge</tt> - creates an edge
 
- <tt>POST /_api/edge?collection=<tt>collection-name</tt>&from= <tt>from-handle</tt>&to= <tt>to-handle</tt> </tt>
+ <tt>POST /_api/edge?collection=<tt>collection-name</tt>&from=<tt>from-handle</tt>&to=<tt>to-handle</tt></tt>
 
-Creates a new edge in the collection identified by  <tt>collection-name</tt>. A JSON representation of the edge document must be passed as the body of the POST request. This JSON object may contain the edge's document key in the <tt>_key</tt> attribute if needed. The document handle of the start point must be passed in  <tt>from-handle</tt>. The document handle of the end point must be passed in  <tt>to-handle</tt>.
+Creates a new edge in the collection identified by <tt>collection-name</tt>. A JSON representation of the edge document must be passed as the body of the POST request. This JSON object may contain the edge's document key in the <tt>_key</tt> attribute if needed. The document handle of the start point must be passed in <tt>from-handle</tt>. The document handle of the end point must be passed in <tt>to-handle</tt>.
 
 <tt>from-handle</tt> and <tt>to-handle</tt> are immutable once the edge has been created.
 
@@ -122,8 +124,6 @@ Read an edge:
     }
  
 
-
-
 <a name="1RestEdgeUpdate"></a>
  <tt>PUT /_api/edge</tt> - updates an edge
 
@@ -146,19 +146,21 @@ See <a href="RestDocument">REST Interface for Documents</a> for details.
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 
 <a name="1RestEdgeEdges"></a>
- <tt>GET /_api/edges</tt> - reads in- or outbound edges
 
- <tt>GET /_api/edges/<tt>collection-identifier</tt>?vertex= <tt>vertex-handle</tt>&direction=any </tt>
 
-Returns the list of edges starting or ending in the vertex identified by  <tt>vertex-handle</tt>.
+ <tt>GET /_api/edges/{collection-id}</tt> - reads in- or outbound edges
 
- <tt>GET /_api/edges/<tt>collection-identifier</tt>?vertex= <tt>vertex-handle</tt>&direction=in </tt>
 
-Returns the list of edges ending in the vertex identified by  <tt>vertex-handle</tt>.
 
- <tt>GET /_api/edges/<tt>collection-identifier</tt>?vertex= <tt>vertex-handle</tt>&direction=out </tt>
+collection-id (string,required) The id of the collection.
 
-Returns the list of edges starting in the vertex identified by  <tt>vertex-handle</tt>.
+
+
+vertex (string,required) The id of the start vertex.
+
+direction (string,optional) Selects <tt>in</tt> or <tt>out</tt> direction for edges. If not set, any edges are returned.
+
+ Returns the list of edges starting or ending in the vertex identified by <tt>vertex-handle</tt>.
 
 
 
@@ -251,8 +253,6 @@ Out edges
       "code": 200,
       "error": false
     }
- 
-
  
 
 

@@ -1,6 +1,8 @@
 # Accessing Skip-List Indexes via Http
 
  <a href="IndexHashHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexGeoHttp">next</a> 
+
+
 <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a>
 <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a></li>
 <li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">PUT /_api/simple/range</a> </li>
@@ -9,14 +11,16 @@
 </ul>
 
 
-  If a suitable skip-list index exists, then <a href="HttpSimple#wiki-1HttpSimpleRange">/_api/simple/range</a> will use this index to execute a range query.
+ If a suitable skip-list index exists, then <a href="HttpSimple#wiki-1HttpSimpleRange">/_api/simple/range</a> will use this index to execute a range query.
 
 <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
+
+
  <tt>POST /_api/index</tt> - creates a hash index
 
- <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
+ <tt>POST /_api/index?collection=<tt>collection-name</tt></tt>
 
-Creates a skip-list index for the collection  <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
+Creates a skip-list index for the collection <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"skiplist"</tt>.</li>
@@ -35,7 +39,7 @@ Creates a skip-list index for the collection  <tt>collection-name</tt>, if it do
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 If the collection already contains documents and you try to create a unique skip-list index in such a way that there are documents violating the uniqueness, then a <tt>HTTP 400</tt> is returned.
 
@@ -65,9 +69,9 @@ Creating a skiplist:
     }
  
 
-
-
 <a name="1IndexSkiplistHttpRange"></a>
+
+
  <tt>PUT /_api/simple/range</tt> - executes simple range query
 
  <tt>PUT /_api/simple/range</tt>
@@ -133,8 +137,6 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
       "hasMore": false,
       "error": false
     }
- 
-
  
 
 

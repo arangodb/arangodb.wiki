@@ -3,6 +3,8 @@
  <a href="DbaManual">prev</a> | <a href="Home">home</a> | <a href="InstallManual">next</a>
 
 
+
+
 <ul><li><a href="ImpManualBasics">ArangoDB Importer</a>
 <ul><li><a href="ImpManualBasics#wiki-1ImpManualBasicsJson">Importing JSON-encoded Data </a></li>
 <li><a href="ImpManualBasics#wiki-1ImpManualBasicsCsv">Importing CSV Data </a></li>
@@ -12,7 +14,7 @@
 </ul>
 
 
-  This manual describes the ArangoDB importer <em>arangoimp</em>, which can be used for bulk imports.
+ This manual describes the ArangoDB importer <em>arangoimp</em>, which can be used for bulk imports.
 
 The most convenient method to import a lot of data into ArangoDB is to use the <tt>arangoimp</tt> command-line tool. It allows you to import data records from a file into an existing database collection.
 

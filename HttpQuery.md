@@ -1,6 +1,8 @@
 # HTTP Interface for AQL Queries
 
- <a href="HttpCursor">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpSimple">next</a> 
+ <a href="HttpCursor">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpAqlFunctions">next</a> 
+
+
 <ul><li><a href="HttpQuery">HTTP Interface for AQL Queries</a>
 <ul><li><a href="HttpQuery#wiki-1HttpExplainPost">POST /_api/explain</a></li>
 <li><a href="HttpQuery#wiki-1HttpQueryPost">POST /_api/query</a> </li>
@@ -9,11 +11,13 @@
 </ul>
 
 
-  ArangoDB has an Http interface to syntactically validate AQL queries. Furthermore, it offers an Http interface to retrieve the execution plan for any valid AQL query.
+ ArangoDB has an Http interface to syntactically validate AQL queries. Furthermore, it offers an Http interface to retrieve the execution plan for any valid AQL query.
 
 Both functionalities do not actually execute the supplied AQL query, but only inspect it and return meta information about it.
 
 <a name="1HttpExplainPost"></a>
+
+
  <tt>POST /_api/explain</tt> - explains a query
 
  <tt>POST /_api/explain</tt>
@@ -154,9 +158,9 @@ The top-level statements will appear in the result in the same order in which th
 
 Please note that the structure of the explain result data might change in future versions of ArangoDB without further notice and without maintaining backwards compatibility. 
 
-
-
 <a name="1HttpQueryPost"></a>
+
+
  <tt>POST /_api/query</tt> - parses a query
 
  <tt>POST /_api/query</tt>
@@ -206,8 +210,6 @@ Invalid query:
       "error": true,
       "code": 400
     }
- 
-
  
 
 

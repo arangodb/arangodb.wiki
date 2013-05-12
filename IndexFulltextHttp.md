@@ -1,6 +1,8 @@
 # Accessing Fulltext Indexes via Http
 
- <a href="IndexGeoHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpGraph">next</a> 
+ <a href="IndexGeoHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpTransactions">next</a> 
+
+
 <ul><li><a href="IndexFulltextHttp">Accessing Fulltext Indexes via Http</a>
 <ul><li><a href="IndexFulltextHttp#wiki-1IndexFulltextHttpEnsureFulltextIndex">POST /_api/index</a></li>
 <li><a href="IndexFulltextHttp#wiki-1IndexFulltextHttpFulltext">PUT /_api/simple/fulltext</a> </li>
@@ -9,14 +11,16 @@
 </ul>
 
 
-  If a fulltext index exists, then <a href="HttpSimple#wiki-1HttpSimpleFulltext">/_api/simple/fulltext</a> will use this index to execute the specified fulltext query.
+ If a fulltext index exists, then <a href="HttpSimple#wiki-1HttpSimpleFulltext">/_api/simple/fulltext</a> will use this index to execute the specified fulltext query.
 
 <a name="1IndexFulltextHttpEnsureFulltextIndex"></a>
+
+
  <tt>POST /_api/index</tt> - creates a fulltext index
 
- <tt>POST /_api/index?collection=<tt>collection-name</tt> </tt>
+ <tt>POST /_api/index?collection=<tt>collection-name</tt></tt>
 
-Creates a fulltext index for the collection  <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
+Creates a fulltext index for the collection <tt>collection-name</tt>, if it does not already exist. The call expects an object containing the index details.
 
 
 <ul><li><tt>type</tt>: must be equal to <tt>"fulltext"</tt>.</li>
@@ -35,7 +39,7 @@ Creates a fulltext index for the collection  <tt>collection-name</tt>, if it doe
 
 If the index does not already exist and could be created, then a <tt>HTTP 201</tt> is returned. If the index already exists, then a <tt>HTTP 200</tt> is returned.
 
-If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -61,16 +65,16 @@ Creating a fulltext index:
     }
  
 
-
-
 <a name="1IndexFulltextHttpFulltext"></a>
+
+
  <tt>PUT /_api/simple/fulltext</tt> - executes simple query "fulltext"
 
  <tt>PUT /_api/simple/fulltext</tt>
 
-This will find all documents from the collection that match the fulltext query specified in  <tt>query</tt>.
+This will find all documents from the collection that match the fulltext query specified in <tt>query</tt>.
 
-In order to use the  <tt>fulltext</tt> operator, a fulltext index must be defined for the collection and the specified attribute.
+In order to use the <tt>fulltext</tt> operator, a fulltext index must be defined for the collection and the specified attribute.
 
 The call expects a JSON hash array as body with the following attributes:
 
@@ -135,8 +139,6 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
       "count": 2,
       "error": false
     }
- 
-
  
 
 

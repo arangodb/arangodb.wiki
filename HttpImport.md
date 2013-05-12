@@ -1,6 +1,8 @@
 # HTTP Interface for bulk imports
 
  <a href="HttpGraph">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpBatch">next</a> 
+
+
 <ul><li><a href="HttpImport">HTTP Interface for bulk imports</a>
 <ul><li><a href="HttpImport#wiki-1HttpImportSelfContained">Importing self-contained documents </a></li>
 <li><a href="HttpImport#wiki-1HttpImportHeaderData">Importing headers and values </a></li>
@@ -10,7 +12,7 @@
 </ul>
 
 
-  ArangoDB provides an HTTP interface to import multiple documents at once into a collection. This is known as a bulk import.
+ ArangoDB provides an HTTP interface to import multiple documents at once into a collection. This is known as a bulk import.
 
 The data uploaded must be provided in JSON format. There are two mechanisms to import the data:
 <ul><li>self-contained documents: in this case, each document contains all attribute names and values. Attribute names may be completely different among the documents uploaded</li>

@@ -1,6 +1,8 @@
 # First Steps with ArangoDB
 
  prev | <a href="UserManual">home</a> | <a href="UserManualArangosh">next</a> 
+
+
 <ul><li><a href="FirstStepsArangoDB">First Steps with ArangoDB</a>
 <ul><li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBIntro">What is ArangoDB? </a></li>
 <li><a href="FirstStepsArangoDB#wiki-1FirstStepsArangoDBServerStart">Getting Familiar with ArangoDB </a></li>
@@ -24,7 +26,7 @@
 </ul>
 
 
-  
+ 
 
 <a name="1FirstStepsArangoDBIntro"></a>
 
@@ -180,7 +182,7 @@ If the ArangoDB server does not start or if you cannot connect to it using <tt>a
 
 
 
-<ul><li>check the configuration: the server looks for a coniguration file named <tt>arangod.conf</tt> on startup. The contents of this file will be used as a base configuration that can optionally be overridden with command-line configuration parameters. You should check the config file for the most relevant parameters, such as:
+<ul><li>check the configuration: the server looks for a configuration file named <tt>arangod.conf</tt> on startup. The contents of this file will be used as a base configuration that can optionally be overridden with command-line configuration parameters. You should check the config file for the most relevant parameters, such as:
 <ul><li><tt>server.endpoint</tt>: what IP address and port to bind to,</li>
 <li><tt>log</tt> parameters: if and where to log</li>
 <li><tt>database.directory</tt>: path the database files are stored in</li>
@@ -396,7 +398,7 @@ The following command-line options are frequently used. For a full list of optio
 
  <tt> <tt>database-directory</tt> </tt>
 
-Uses the  <tt>database-directory</tt> as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLine#wiki-1CommandLineArangod">here</a>.
+Uses the <tt>database-directory</tt> as base directory. There is an alternative version available for use in configuration files, see <a href="CommandLine#wiki-1CommandLineArangod">here</a>.
 
  <tt>--help </tt>
 
@@ -404,15 +406,13 @@ Uses the  <tt>database-directory</tt> as base directory. There is an alternative
 
 Prints a list of the most common options available and then exits. In order to see all options use <tt>--help-all</tt>. 
 
+ <tt>--log <tt>level</tt> </tt>
 
+Allows the user to choose the level of information which is logged by the server. The <tt>level</tt> is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
 
- <tt>--log  <tt>level</tt> </tt>
+ <tt>--server.endpoint <tt>endpoint</tt> </tt>
 
-Allows the user to choose the level of information which is logged by the server. The  <tt>level</tt> is specified as a string and can be one of the following values: fatal, error, warning, info, debug, trace. For more information see <a href="CommandLine#wiki-1CommandLineLogging">here</a>.
-
- <tt>--server.endpoint  <tt>endpoint</tt> </tt>
-
-Specifies an  <tt>endpoint</tt> for HTTP requests by clients. Endpoints have the following pattern:
+Specifies an <tt>endpoint</tt> for HTTP requests by clients. Endpoints have the following pattern:
 <ul><li>tcp://ipv4-address:port - TCP/IP endpoint, using IPv4</li>
 <li>tcp://[ipv6-address]:port - TCP/IP endpoint, using IPv6</li>
 <li>ssl://ipv4-address:port - TCP/IP endpoint, using IPv4, SSL encryption</li>
@@ -437,21 +437,15 @@ If a TCP/IP endpoint is specified without a port number, then the default port (
 
 Note that if you are using SSL-encrypted endpoints, you must also supply the path to a server certificate using the --server.keyfile option. 
 
+ <tt>--server.disable-authentication <tt>value</tt> </tt>
 
-
- <tt>--server.disable-authentication  <tt>value</tt> </tt>
-
-Setting  <tt>value</tt> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
+Setting <tt>value</tt> to true will turn off authentication on the server side so all clients can execute any action without authorisation and privilege checks.
 
 The default value is <tt>false</tt>. 
-
-
 
  <tt>--server.keep-alive-timeout </tt>
 
 Allows to specify the timeout for HTTP keep-alive connections. The timeout value must be specified in seconds. Idle keep-alive connections will be closed by the server automatically when the timeout is reached. A keep-alive-timeout value 0 will disable the keep alive feature entirely. 
-
-
 
  <tt>--daemon </tt>
 

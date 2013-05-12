@@ -1,6 +1,8 @@
 # Simple Queries
 
  <a href="HandlingEdges">prev</a> | <a href="UserManual">home</a> | <a href="Aql">next</a> 
+
+
 <ul><li><a href="SimpleQueries">Simple Queries</a>
 <ul><li><a href="SimpleQueries#wiki-1SimpleQueriesQueries">Queries </a>
 <ul><li><a href="SimpleQueries#wiki-1SimpleQueryAll">collection.all</a></li>
@@ -48,7 +50,7 @@
 </ul>
 
 
-  
+ 
 
 <a name="1SimpleQueriesQueries"></a>
 
@@ -56,20 +58,22 @@
 
 Simple queries can be used if the query condition is straight forward, i.e., a document reference, all documents, a query-by-example, or a simple geo query. In a simple query you can specify exactly one collection and one query criteria. In the following sections we describe the JavaScript shell interface for simple queries, which you can use within the ArangoDB shell and within actions and transactions. For other languages see the corresponding language API documentation.
 
-If a query returns a cursor, then you can use  <tt>hasNext</tt> and  <tt>next</tt> to iterate over the result set or  <tt>toArray</tt> to convert it to an array.
+If a query returns a cursor, then you can use <tt>hasNext</tt> and <tt>next</tt> to iterate over the result set or <tt>toArray</tt> to convert it to an array.
 
 If the number of query results is expected to be big, it is possible to limit the amount of documents transferred between the server and the client to a specific value. This value is called <tt>batchSize</tt>. The <tt>batchSize</tt> can optionally be set before or when a simple query is executed. If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
 
-The initial <tt>batchSize</tt> value can be set using the  <tt>setBatchSize</tt> method that is available for each type of simple query, or when the simple query is executed using its  <tt>execute</tt> method. If no <tt>batchSize</tt> value is specified, the server will pick a reasonable default value.
+The initial <tt>batchSize</tt> value can be set using the <tt>setBatchSize</tt> method that is available for each type of simple query, or when the simple query is executed using its <tt>execute</tt> method. If no <tt>batchSize</tt> value is specified, the server will pick a reasonable default value.
 
 <a name="1SimpleQueryAll"></a>
+
+
  <tt>all()</tt>
 
-Selects all documents of a collection and returns a cursor. You can use  <tt>toArray</tt>,  <tt>next</tt>, or  <tt>hasNext</tt> to access the result. The result can be limited using the  <tt>skip</tt> and  <tt>limit</tt> operator.
+Selects all documents of a collection and returns a cursor. You can use  <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
 
 
-Use  <tt>toArray</tt> to get all documents at once:
+Use <tt>toArray</tt> to get all documents at once:
 
 
 
@@ -81,7 +85,7 @@ Use  <tt>toArray</tt> to get all documents at once:
       { _id : 159896:1929368, _rev : "1929368", doc : 5 } ]
 
 
-Use  <tt>next</tt> to loop over all documents:
+Use <tt>next</tt> to loop over all documents:
 
 
 
@@ -94,14 +98,14 @@ Use  <tt>next</tt> to loop over all documents:
     { _id : 159896:1929368, _rev : "1929368", doc : 5 }
  
 
-
-
 <a name="1SimpleQueryByExample"></a>
+
+
  <tt> <tt>collection</tt>.byExample( <tt>example</tt>) </tt>
 
 Selects all documents of a collection that match the specified example and returns a cursor.
 
-You can use  <tt>toArray</tt>,  <tt>next</tt>, or  <tt>hasNext</tt> to access the result. The result can be limited using the  <tt>skip</tt> and  <tt>limit</tt> operator.
+You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
 An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute. If you use
 
@@ -129,13 +133,13 @@ then you will find all documents, which contain a sub-document in <tt>a</tt> tha
 
 will match.
 
- <tt> <tt>collection</tt>.byExample( <tt>path1</tt>,  <tt>value1</tt>, ...) </tt>
+ <tt> <tt>collection</tt>.byExample( <tt>path1</tt>, <tt>value1</tt>, ...) </tt>
 
 As alternative you can supply a list of paths and values.
 
 
 
-Use  <tt>toArray</tt> to get all documents at once:
+Use <tt>toArray</tt> to get all documents at once:
 
 
 
@@ -155,7 +159,7 @@ Use  <tt>toArray</tt> to get all documents at once:
     [ { "id" : 535, "name" : "Peter", "_id" : "553063885/554636749" } ]
 
 
-Use  <tt>next</tt> to loop over all documents:
+Use <tt>next</tt> to loop over all documents:
 
 
 
@@ -165,14 +169,14 @@ Use  <tt>next</tt> to loop over all documents:
     { "id" : 535, "name" : "Peter", "_id" : "553063885/554636749" }
  
 
-
-
 <a name="1SimpleQueryFirstExample"></a>
+
+
  <tt> <tt>collection</tt>.firstExample( <tt>example</tt>) </tt>
 
 Returns the a document of a collection that match the specified example or <tt>null</tt>. The example must be specified as paths and values. See  <tt>byExample</tt> for details.
 
- <tt> <tt>collection</tt>.firstExample( <tt>path1</tt>,  <tt>value1</tt>, ...) </tt>
+ <tt> <tt>collection</tt>.firstExample( <tt>path1</tt>, <tt>value1</tt>, ...) </tt>
 
 As alternative you can supply a list of paths and values.
 
@@ -184,14 +188,14 @@ As alternative you can supply a list of paths and values.
     { "_id" : "100225/83049373", "_rev" : "83049373", "name" : 1237 }
  
 
-
-
 <a name="1SimpleQueryAny"></a>
- <tt> <tt>collection</tt>.range( <tt>attribute</tt>,  <tt>left</tt>,  <tt>right</tt>) </tt>
 
-Selects all documents of a collection such that the  <tt>attribute</tt> is greater or equal than  <tt>left</tt> and strictly less than  <tt>right</tt>.
 
-You can use  <tt>toArray</tt>,  <tt>next</tt>, or  <tt>hasNext</tt> to access the result. The result can be limited using the  <tt>skip</tt> and  <tt>limit</tt> operator.
+ <tt> <tt>collection</tt>.range( <tt>attribute</tt>, <tt>left</tt>, <tt>right</tt>) </tt>
+
+Selects all documents of a collection such that the <tt>attribute</tt> is greater or equal than <tt>left</tt> and strictly less than <tt>right</tt>.
+
+You can use <tt>toArray</tt>, <tt>next</tt>, or <tt>hasNext</tt> to access the result. The result can be limited using the <tt>skip</tt> and <tt>limit</tt> operator.
 
 An attribute name of the form <tt>a.b</tt> is interpreted as attribute path, not as attribute.
 
@@ -199,7 +203,7 @@ For range queries it is required that a skiplist index is present for the querie
 
 
 
-Use  <tt>toArray</tt> to get all documents at once:
+Use <tt>toArray</tt> to get all documents at once:
 
 
 
@@ -211,12 +215,12 @@ Use  <tt>toArray</tt> to get all documents at once:
     ]
  
 
-
-
 <a name="1SimpleQueryRange"></a>
+
+
  <tt> <tt>collection</tt>.any() </tt>
 
-The  <tt>any</tt> method returns a random document from the collection. It returns <tt>null</tt> if the collection is empty.
+The <tt>any</tt> method returns a random document from the collection. It returns <tt>null</tt> if the collection is empty.
 
 
 
@@ -224,9 +228,9 @@ The  <tt>any</tt> method returns a random document from the collection. It retur
 { "_id" : "example/222716379559", "_rev" : "222716379559", "Hello" : "World" }
 </pre> 
 
-
-
 <a name="1SimpleQueryCollectionCount"></a>
+
+
  <tt> <tt>collection</tt>.count() </tt>
 
 Returns the number of living documents in the collection.
@@ -239,14 +243,12 @@ Returns the number of living documents in the collection.
     10001
  
 
-
-
 <a name="1SimpleQueryToArray"></a>
+
+
  <tt> <tt>collection</tt>.toArray() </tt>
 
 Converts the collection into an array of documents. Never use this call in a production environment. 
-
-
 
 <a name="1SimpleQueriesGeoQueries"></a>
 
@@ -254,34 +256,36 @@ Converts the collection into an array of documents. Never use this call in a pro
 
 The ArangoDB allows to select documents based on geographic coordinates. In order for this to work, a geo-spatial index must be defined. This index will use a very elaborate algorithm to lookup neighbors that is a magnitude faster than a simple R* index.
 
-In general a geo coordinate is a pair of latitude and longitude. This can either be a list with two elements like <tt>[-10\, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10\, lat: +30</tt>}. In order to find all documents within a given radius around a coordinate use the  <tt>within</tt> operator. In order to find all documents near a given document use the  <tt>near</tt> operator.
+In general a geo coordinate is a pair of latitude and longitude. This can either be a list with two elements like <tt>[-10\, +30]</tt> (latitude first, followed by longitude) or an object like <tt>{lon: -10\, lat: +30</tt>}. In order to find all documents within a given radius around a coordinate use the <tt>within</tt> operator. In order to find all documents near a given document use the <tt>near</tt> operator.
 
-It is possible to define more than one geo-spatial index per collection. In this case you must give a hint using the  <tt>geo</tt> operator which of indexes should be used in a query.
+It is possible to define more than one geo-spatial index per collection. In this case you must give a hint using the <tt>geo</tt> operator which of indexes should be used in a query.
 
 <a name="1SimpleQueryNear"></a>
- <tt> <tt>collection</tt>.near( <tt>latitude</tt>,  <tt>longitude</tt>) </tt>
-
-The default will find at most 100 documents near the coordinate ( <tt>latitude</tt>,  <tt>longitude</tt>). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the  <tt>limit</tt> operator.
-
-In order to use the  <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  <tt>geo</tt> operator to select a particular index.
-
- <tt>near</tt> does not support negative skips. However, you can still use  <tt>limit</tt> followed to  <tt>skip</tt>.
 
 
- <tt> <tt>collection</tt>.near( <tt>latitude</tt>,  <tt>longitude</tt>).limit( <tt>limit</tt>) </tt>
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>) </tt>
 
-Limits the result to  <tt>limit</tt> documents instead of the default 100.
+The default will find at most 100 documents near the coordinate ( <tt>latitude</tt>, <tt>longitude</tt>). The returned list is sorted according to the distance, with the nearest document coming first. If there are near documents of equal distance, documents are chosen randomly from this set until the limit is reached. It is possible to change the limit using the  <tt>limit</tt> operator.
 
-Unlike with multiple explicit limits,  <tt>limit</tt> will raise the implicit default limit imposed by  <tt>within</tt>.
+In order to use the <tt>near</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
+
+ <tt>near</tt> does not support negative skips. However, you can still use  <tt>limit</tt> followed to <tt>skip</tt>.
 
 
- <tt> <tt>collection</tt>.near( <tt>latitude</tt>,  <tt>longitude</tt>).distance() </tt>
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>).limit( <tt>limit</tt>) </tt>
+
+Limits the result to <tt>limit</tt> documents instead of the default 100.
+
+Unlike with multiple explicit limits, <tt>limit</tt> will raise the implicit default limit imposed by <tt>within</tt>.
+
+
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>).distance() </tt>
 
 This will add an attribute <tt>distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
- <tt> <tt>collection</tt>.near( <tt>latitude</tt>,  <tt>longitude</tt>).distance( <tt>name</tt>) </tt>
+ <tt> <tt>collection</tt>.near( <tt>latitude</tt>, <tt>longitude</tt>).distance( <tt>name</tt>) </tt>
 
-This will add an attribute  <tt>name</tt> to all documents returned, which contains the distance between the given point and the document in meter.
+This will add an attribute <tt>name</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -294,7 +298,7 @@ To get the nearst two locations:
       { _id : 131840:22348544, _rev : "22348544", name : Name/-10/0, loc : [ -10, 0 ] } ]
 
 
-If you need the distance as well, then you can use the  <tt>distance</tt> operator:
+If you need the distance as well, then you can use the <tt>distance</tt> operator:
 
 
 
@@ -303,22 +307,22 @@ If you need the distance as well, then you can use the  <tt>distance</tt> operat
       { _id : 131840:22348544, _rev : "22348544", distance : 1111949.3, name : Name/-10/0, loc : [ -10, 0 ] } ]
  
 
-
-
 <a name="1SimpleQueryWithin"></a>
- <tt> <tt>collection</tt>.within( <tt>latitude</tt>,  <tt>longitude</tt>,  <tt>radius</tt>) </tt>
 
-This will find all documents with in a given radius around the coordinate ( <tt>latitude</tt>,  <tt>longitude</tt>). The returned list is sorted by distance.
 
-In order to use the  <tt>within</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the  <tt>geo</tt> operator to select a particular index.
+ <tt> <tt>collection</tt>.within( <tt>latitude</tt>, <tt>longitude</tt>, <tt>radius</tt>) </tt>
 
- <tt> <tt>collection</tt>.within( <tt>latitude</tt>,  <tt>longitude</tt>,  <tt>radius</tt>).distance() </tt>
+This will find all documents with in a given radius around the coordinate ( <tt>latitude</tt>, <tt>longitude</tt>). The returned list is sorted by distance.
+
+In order to use the <tt>within</tt> operator, a geo index must be defined for the collection. This index also defines which attribute holds the coordinates for the document. If you have more then one geo-spatial index, you can use the <tt>geo</tt> operator to select a particular index.
+
+ <tt> <tt>collection</tt>.within( <tt>latitude</tt>, <tt>longitude</tt>, <tt>radius</tt>).distance() </tt>
 
 This will add an attribute <tt>_distance</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
- <tt> <tt>collection</tt>.within( <tt>latitude</tt>,  <tt>longitude</tt>,  <tt>radius</tt>).distance( <tt>name</tt>) </tt>
+ <tt> <tt>collection</tt>.within( <tt>latitude</tt>, <tt>longitude</tt>, <tt>radius</tt>).distance( <tt>name</tt>) </tt>
 
-This will add an attribute  <tt>name</tt> to all documents returned, which contains the distance between the given point and the document in meter.
+This will add an attribute <tt>name</tt> to all documents returned, which contains the distance between the given point and the document in meter.
 
 
 
@@ -338,20 +342,20 @@ To find all documents within a radius of 2000 km use:
       { _id : 131840:27132672, _rev : "27132672", distance : 1568520.6, name : Name/10/-10, loc : [ 10, -10 ] } ]
  
 
-
-
 <a name="1SimpleQueryGeo"></a>
+
+
  <tt> <tt>collection</tt>.geo( <tt>location</tt>) </tt>
 
-The next  <tt>near</tt> or  <tt>within</tt> operator will use the specific geo-spatial index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
 
  <tt> <tt>collection</tt>.geo( <tt>location</tt>, <tt>true</tt>) </tt>
 
-The next  <tt>near</tt> or  <tt>within</tt> operator will use the specific geo-spatial index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
 
- <tt> <tt>collection</tt>.geo( <tt>latitude</tt>,  <tt>longitude</tt>) </tt>
+ <tt> <tt>collection</tt>.geo( <tt>latitude</tt>, <tt>longitude</tt>) </tt>
 
-The next  <tt>near</tt> or  <tt>within</tt> operator will use the specific geo-spatial index.
+The next <tt>near</tt> or <tt>within</tt> operator will use the specific geo-spatial index.
 
 
 
@@ -390,8 +394,6 @@ Assume you have a location stored as list in the attribute <tt>home</tt> and a d
       { _id : 48834092:74720812, _rev : "74720812", name : Name/0/180, home : [ 0, 180 ], work : [ 0, -180 ] } ]
  
 
-
-
 <a name="1SimpleQueriesFulltext"></a>
 
 ## Fulltext queries 
@@ -401,11 +403,13 @@ ArangoDB allows to run queries on text contained in document attributes. To use 
 When a fulltext index exists, it can be queried using a fulltext query.
 
 <a name="1SimpleQueryFulltext"></a>
- <tt> <tt>collection</tt>.fulltext( <tt>attribute</tt>,  <tt>query</tt>) </tt>
+
+
+ <tt> <tt>collection</tt>.fulltext( <tt>attribute</tt>, <tt>query</tt>) </tt>
 
 This will find the documents from the collection's fulltext index that match the search query.
 
-In order to use the  <tt>fulltext</tt> operator, a fulltext index must be defined for the collection, for the specified attribute. If multiple fulltext indexes are defined for the collection and attribute, the most capable one will be selected.
+In order to use the <tt>fulltext</tt> operator, a fulltext index must be defined for the collection, for the specified attribute. If multiple fulltext indexes are defined for the collection and attribute, the most capable one will be selected.
 
 
 
@@ -417,8 +421,6 @@ To find all documents which contain the terms <tt>foo</tt> and <tt>bar</tt>:
     [ { "_id" : "emails/1721603", "_rev" : "1721603", "text" : "this document contains a word" },  
       { "_id" : "emails/1783231", "_rev" : "1783231", "text" : "this document also contains a word" } ] 
  
-
-
 
 Fulltext query syntax:
 
@@ -464,16 +466,18 @@ Especially no Word normalisation, stemming, or similarity analysises will be per
 
 ## Pagination 
 
-If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 or so documents. Or maybe the next 10 documents for the second page. In this case, you can the  <tt>skip</tt> and  <tt>limit</tt> operators. These operators work like LIMIT in MySQL.
+If, for example, you display the result of a user search, then you are in general not interested in the completed result set, but only the first 10 or so documents. Or maybe the next 10 documents for the second page. In this case, you can the <tt>skip</tt> and <tt>limit</tt> operators. These operators work like LIMIT in MySQL.
 
- <tt>skip</tt> used together with  <tt>limit</tt> can be used to implement pagination. The  <tt>skip</tt> operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use <tt>skip(n * 10).limit(10)</tt> to access the 10 documents on the n.th page. This result should be sorted, so that the pagination works in a predicable way.
+ <tt>skip</tt> used together with <tt>limit</tt> can be used to implement pagination. The <tt>skip</tt> operator skips over the first n documents. So, in order to create result pages with 10 result documents per page, you can use <tt>skip(n * 10).limit(10)</tt> to access the 10 documents on the n.th page. This result should be sorted, so that the pagination works in a predicable way.
 
 <a name="1SimpleQueryLimit"></a>
+
+
  <tt> <tt>query</tt>.limit( <tt>number</tt>) </tt>
 
-Limits a result to the first  <tt>number</tt> documents. Specifying a limit of <tt>0</tt> returns no documents at all. If you do not need a limit, just do not add the limit operator. The limit must be non-negative.
+Limits a result to the first <tt>number</tt> documents. Specifying a limit of <tt>0</tt> returns no documents at all. If you do not need a limit, just do not add the limit operator. The limit must be non-negative.
 
-In general the input to  <tt>limit</tt> should be sorted. Otherwise it will be unclear which documents are used in the result set.
+In general the input to <tt>limit</tt> should be sorted. Otherwise it will be unclear which documents are used in the result set.
 
 
 
@@ -491,14 +495,14 @@ In general the input to  <tt>limit</tt> should be sorted. Otherwise it will be u
       { _id : 159896:1732760, _rev : "1732760", doc : 2 } ]
  
 
-
-
 <a name="1SimpleQuerySkip"></a>
+
+
  <tt> <tt>query</tt>.skip( <tt>number</tt>) </tt>
 
-Skips the first  <tt>number</tt> documents. If  <tt>number</tt> is positive, then skip the number of documents. If  <tt>number</tt> is negative, then the total amount N of documents must be known and the results starts at position (N +  <tt>number</tt>).
+Skips the first <tt>number</tt> documents. If <tt>number</tt> is positive, then skip the number of documents. If <tt>number</tt> is negative, then the total amount N of documents must be known and the results starts at position (N +  <tt>number</tt>).
 
-In general the input to  <tt>limit</tt> should be sorted. Otherwise it will be unclear which documents are used in the result set.
+In general the input to <tt>limit</tt> should be sorted. Otherwise it will be unclear which documents are used in the result set.
 
 
 
@@ -516,16 +520,16 @@ In general the input to  <tt>limit</tt> should be sorted. Otherwise it will be u
       { _id : 159896:1929368, _rev : "1929368", doc : 5 } ]
  
 
-
-
 <a name="1SimpleQueriesCursor"></a>
 
 ## Sequential Access and Cursors 
 
 <a name="1SimpleQueryHasNext"></a>
+
+
  <tt> <tt>cursor</tt>.hasNext() </tt>
 
-The  <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor still has documents. In this case the next document can be accessed using the  <tt>next</tt> operator, which will advance the cursor.
+The <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor still has documents. In this case the next document can be accessed using the  <tt>next</tt> operator, which will advance the cursor.
 
 
 
@@ -540,12 +544,12 @@ The  <tt>hasNext</tt> operator returns <tt>true</tt>, then the cursor still has 
     { _id : 159896:1929368, _rev : "1929368", doc : 5 }
  
 
-
-
 <a name="1SimpleQueryNext"></a>
+
+
  <tt> <tt>cursor</tt>.next() </tt>
 
-If the  <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying cursor of the simple query still has documents. In this case the next document can be accessed using the  <tt>next</tt> operator, which will advance the underlying cursor. If you use  <tt>next</tt> on an exhausted cursor, then <tt>undefined</tt> is returned.
+If the <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying cursor of the simple query still has documents. In this case the next document can be accessed using the <tt>next</tt> operator, which will advance the underlying cursor. If you use <tt>next</tt> on an exhausted cursor, then <tt>undefined</tt> is returned.
 
 
 
@@ -555,55 +559,55 @@ If the  <tt>hasNext</tt> operator returns <tt>true</tt>, then the underlying cur
     { _id : 159896:1798296, _rev : "1798296", doc : 3 }
  
 
-
-
 <a name="1SimpleQuerySetBatchSize"></a>
+
+
  <tt> <tt>cursor</tt>.setBatchSize( <tt>number</tt>) </tt>
 
 Sets the batch size for queries. The batch size determines how many results are at most transferred from the server to the client in one chunk. 
 
-
-
 <a name="1SimpleQueryGetBatchSize"></a>
+
+
  <tt> <tt>cursor</tt>.getBatchSize() </tt>
 
 Returns the batch size for queries. If the returned value is undefined, the server will determine a sensible batch size for any following requests. 
 
-
-
 <a name="1SimpleQueryExecute"></a>
+
+
  <tt> <tt>query</tt>.execute( <tt>batchSize</tt>) </tt>
 
-Executes a simple query. If the optional  <tt>batchSize</tt> value is specified, the server will return at most  <tt>batchSize</tt> values in one roundtrip. The  <tt>batchSize</tt> cannot be adjusted after the query is first executed.
+Executes a simple query. If the optional <tt>batchSize</tt> value is specified, the server will return at most <tt>batchSize</tt> values in one roundtrip. The <tt>batchSize</tt> cannot be adjusted after the query is first executed.
 
 Note that there is no need to explicitly call the execute method if another means of fetching the query results is chosen. The following two approaches lead to the same result: <pre>result = db.users.all().toArray();
 q = db.users.all(); q.execute(); result = [ ]; while (q.hasNext()) { result.push(q.next()); }
 </pre>
 
-The following two alternatives both use a  <tt>batchSize</tt> and return the same result: <pre>q = db.users.all(); q.setBatchSize(20); q.execute(); while (q.hasNext()) { print(q.next()); }
+The following two alternatives both use a <tt>batchSize</tt> and return the same result: <pre>q = db.users.all(); q.setBatchSize(20); q.execute(); while (q.hasNext()) { print(q.next()); }
 q = db.users.all(); q.execute(20); while (q.hasNext()) { print(q.next()); }
 </pre> 
 
-
-
 <a name="1SimpleQueryDispose"></a>
+
+
  <tt> <tt>cursor</tt>.dispose() </tt>
 
-If you are no longer interested in any further results, you should call  <tt>dispose</tt> in order to free any resources associated with the cursor. After calling  <tt>dispose</tt> you can no longer access the cursor. 
-
-
+If you are no longer interested in any further results, you should call  <tt>dispose</tt> in order to free any resources associated with the cursor. After calling <tt>dispose</tt> you can no longer access the cursor. 
 
 <a name="1SimpleQueryCount"></a>
+
+
  <tt> <tt>cursor</tt>.count() </tt>
 
-The  <tt>count</tt> operator counts the number of document in the result set and returns that number. The  <tt>count</tt> operator ignores any limits and returns the total number of documents found.
+The <tt>count</tt> operator counts the number of document in the result set and returns that number. The <tt>count</tt> operator ignores any limits and returns the total number of documents found.
 
 Not all simple queries support counting. In this case <tt>null</tt> is returned.
 
 
  <tt> <tt>cursor</tt>.count(<tt>true</tt>) </tt>
 
-If the result set was limited by the  <tt>limit</tt> operator or documents were skiped using the  <tt>skip</tt> operator, the  <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying  <tt>limit</tt> and  <tt>skip</tt>.
+If the result set was limited by the <tt>limit</tt> operator or documents were skiped using the <tt>skip</tt> operator, the <tt>count</tt> operator with argument <tt>true</tt> will use the number of elements in the final result set - after applying <tt>limit</tt> and <tt>skip</tt>.
 
 Not all simple queries support counting. In this case <tt>null</tt> is returned.
 
@@ -626,8 +630,6 @@ Counting any limit or skip:
     2
  
 
-
-
 <a name="1SimpleQueriesModify"></a>
 
 ## Modification Queries 
@@ -639,65 +641,65 @@ These method should be used with caution as they are intended to remove or modif
 All methods can optionally be restricted to a specific number of operations. However, if a limit is specific but is less than the number of matches, it will be undefined which of the matching documents will get removed/modified.
 
 <a name="1SimpleQueryRemoveByExample"></a>
+
+
  <tt> <tt>collection</tt>.removeByExample( <tt>example</tt>) </tt>
 
 Removes all documents matching an example.
 
- <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>,  <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>, <tt>waitForSync</tt>) </tt>
 
-The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
- <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>,  <tt>waitForSync</tt>,  <tt>limit</tt>) </tt>
+ <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
 
-The optional  <tt>limit</tt> parameter can be used to restrict the number of removals to the specified value. If  <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are removed.
+The optional <tt>limit</tt> parameter can be used to restrict the number of removals to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are removed.
 
 
 
 <pre>arangod&gt; db.content.removeByExample({ "domain": "de.celler" })
 </pre> 
 
-
-
 <a name="1SimpleQueryReplaceByExample"></a>
- <tt> <tt>collection</tt>.replaceByExample( <tt>example</tt>,  <tt>newValue</tt>) </tt>
 
-Replaces all documents matching an example with a new document body. The entire document body of each document matching the  <tt>example</tt> will be replaced with  <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> will not be replaced.
 
- <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.replaceByExample( <tt>example</tt>, <tt>newValue</tt>) </tt>
 
-The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+Replaces all documents matching an example with a new document body. The entire document body of each document matching the <tt>example</tt> will be replaced with <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> will not be replaced.
 
- <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>waitForSync</tt>,  <tt>limit</tt>) </tt>
+ <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>waitForSync</tt>) </tt>
 
-The optional  <tt>limit</tt> parameter can be used to restrict the number of replacements to the specified value. If  <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are replaced.
+The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+ <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
+
+The optional <tt>limit</tt> parameter can be used to restrict the number of replacements to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are replaced.
 
 
 
 <pre>arangod&gt; db.content.replaceByExample({ "domain": "de.celler" }, { "foo": "someValue }, false, 5)
 </pre> 
 
-
-
 <a name="1SimpleQueryUpdateByExample"></a>
- <tt> <tt>collection</tt>.updateByExample( <tt>example</tt>,  <tt>newValue</tt>) </tt>
 
-Partially updates all documents matching an example with a new document body. Specific attributes in the document body of each document matching the  <tt>example</tt> will be updated with the values from  <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> cannot be updated.
 
- <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>keepNull</tt>,  <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.updateByExample( <tt>example</tt>, <tt>newValue</tt>) </tt>
 
-The optional  <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the  <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in  <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
+Partially updates all documents matching an example with a new document body. Specific attributes in the document body of each document matching the  <tt>example</tt> will be updated with the values from <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> cannot be updated.
 
-The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+ <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>) </tt>
 
- <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>keepNull</tt>,  <tt>waitForSync</tt>,  <tt>limit</tt>) </tt>
+The optional <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
 
-The optional  <tt>limit</tt> parameter can be used to restrict the number of updates to the specified value. If  <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are updated.
+The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+ <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
+
+The optional <tt>limit</tt> parameter can be used to restrict the number of updates to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are updated.
 
 
 
 <pre>arangod&gt; db.content.updateByExample({ "domain": "de.celler" }, { "foo": "someValue, "domain": null }, false)
 </pre> 
-
- 
 
 

@@ -12,23 +12,17 @@ The ArangoDB package consists of a server, a separate shell, which allows you to
 
 Please contact <a href="wiki/http://www.arangodb.org/connect">us</a> if you have any questions.
 
-<a name="1ArangoDBUpgrading12"></a>
+<a name="1ArangoDBUpgrading13"></a>
 
-## Upgrading to ArangoDB 1.2 
+## Upgrading to ArangoDB 1.3 
 
 
-<ul><li><a href="wiki/NewFeatures12">New Features in ArangoDB 1.2</a></li>
-<li><a href="wiki/Upgrading12">Upgrading to ArangoDB 1.2</a></li>
+<ul><li><a href="wiki/NewFeatures13">New Features in ArangoDB 1.3</a></li>
+<li><a href="wiki/Upgrading13">Upgrading to ArangoDB 1.3</a></li>
 </ul>
 
 
-Older Releases:
-
-
-<ul><li><a href="wiki/NewFeatures11">New Features in ArangoDB 1.1</a></li>
-<li><a href="wiki/Upgrading11">Upgrading to ArangoDB 1.1</a></li>
-</ul>
-
+See <a href="wiki/Upgrading">Upgrading ArangoDB</a> from older releases.
 
 <a name="1ArangoDBUserManual"></a>
 

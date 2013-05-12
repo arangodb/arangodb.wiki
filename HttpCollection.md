@@ -1,6 +1,8 @@
 # HTTP Interface for Collections
 
  <a href="HttpSimple">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpIndex">next</a> 
+
+
 <ul><li><a href="HttpCollection">HTTP Interface for Collections</a>
 <ul><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections </a></li>
 <li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection </a></li>
@@ -35,7 +37,7 @@
 </ul>
 
 
-  
+ 
 
 <a name="1HttpCollectionIntro"></a>
 
@@ -45,19 +47,26 @@ This is an introduction to ArangoDB's Http interface for collections.
 
  <tt>Collection</tt>: A collection consists of documents. It is uniquely identified by the server via its collection identifier. It also has a unique name that clients should use to identify and access it. Collections have a type that is specified by the user when the collection is created. There currently are <em>document</em> and <em>edge</em> collections. The default type is <em>document</em>. 
 
-
-
  <tt>Collection Identifier</tt>: A collection identifier identifies a collection in a database. It is a string value and is unique within the database. Up to including ArangoDB 1.1, the collection identifier has been a client's primary means to access collections. Starting with ArangoDB 1.2, clients should instead use a collection's unique name to access a collection instead of its identifier.
 
 ArangoDB currently uses 64bit unsigned integer values to maintain collection ids internally. When returning collection ids to clients, ArangoDB will put them into a string to ensure the collection id is not clipped by clients that do not support big integers. Clients should treat the collection ids returned by ArangoDB as opaque strings when they store or use it locally.
 
 Note: collection ids have been returned as integers up to including ArangoDB 1.1 
 
-
-
  <tt>Collection Name</tt>: A collection name identifies a collection in a database. It is a string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name must consist of letters, digits and the characters <tt>_</tt> (underscore), <tt>-</tt> (dash), and <tt>:</tt> (colon). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
 
+ <tt>Key Generator</tt>: ArangoDB allows using key generators for each collection. Key generators have the purpose of auto-generating values for the <tt>_key</tt> attribute of a document if none was specified by the user.
 
+By default, ArangoDB will use the <tt>traditional</tt> key generator. The <tt>traditional</tt> key generator will auto-generate key values that are strings with ever-increasing numbers. The increment values it uses are non-deterministic.
+
+Contrary, the <tt>autoincrement</tt> key generator will auto-generate deterministic key values. Both the start value and the increment value can be defined when the collection is created. The default start value is 0 and the default increment is 1, meaning the key values it will create by default are: 
+
+    1, 2, 3, 4, 5, ...
+
+
+When creating a collection with the <tt>autoincrement</tt> key generator and an <tt>increment</tt> of <tt>5</tt>, the generated keys would be: 
+
+    1, 6, 11, 16, 21, ...__~3__ 
 
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (<tt>POST</tt>, <tt>GET</tt>, <tt>PUT</tt>, <tt>DELETE</tt>).
 
@@ -84,11 +93,11 @@ For example: Assume that the collection identifier is <tt>7254820</tt> and the c
 ### Creating and Deleting Collections 
 
 <a name="1HttpCollectionCreate"></a>
+
+
  <tt>POST /_api/collection</tt> - creates a collection
 
- <tt>POST /_api/collection</tt>
-
-Creates an new collection with a given name. The request must contain an object with the following attributes.
+ Creates an new collection with a given name. The request must contain an object with the following attributes.
 
 
 <ul><li><tt>name</tt>: The name of the collection.</li>
@@ -96,7 +105,7 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-<ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.</li>
+<ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of a document.</li>
 </ul>
 
 
@@ -106,7 +115,7 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If <tt>true</tt>, create a system collection. In this case  <tt>collection-name</tt> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li>
+<ul><li><tt>isSystem</tt> (optional, default is <tt>false</tt>): If <tt>true</tt>, create a system collection. In this case <tt>collection-name</tt> should start with an underscore. End users should normally create non-system collections only. API implementors may be required to create system collections in very special occasions, but normally a regular collection will do.</li>
 </ul>
 
 
@@ -127,7 +136,7 @@ Creates an new collection with a given name. The request must contain an object 
 
 
 
-<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for  <tt>type</tt> are valid:
+<ul><li><tt>type</tt> (optional, default is <tt>2</tt>): the type of the collection to create. The following values for <tt>type</tt> are valid:
 <ul><li><tt>2</tt>: document collection</li>
 <li><tt>3</tt>: edges collection</li>
 </ul>
@@ -172,16 +181,39 @@ Creates an new collection with a given name. The request must contain an object 
       "type": 3,
       "error": false
     }
+
+
+
+
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/collection
+    { "name" : "users", "keyOptions" : { "type" : "autoincrement", "increment" : 5, "allowUserKeys" : true } }
+    
+    HTTP/1.1 200 OK
+    location: /_api/collection/users
+    content-type: application/json; charset=utf-8
+    
+    {
+      "name" : "users", 
+      "waitForSync" : false,
+      "isVolatile" : false,
+      "isSystem" : false,
+      "status" : 3,
+      "type" : 2,
+      "error" : false,
+      "code": 200
+    }
  
 
-
-
 <a name="1HttpCollectionDelete"></a>
- <tt>DELETE /_api/collection</tt> - deletes a collection
 
- <tt>DELETE /_api/collection/<tt>collection-name</tt> </tt>
 
-Deletes a collection identified by  <tt>collection-name</tt>.
+ <tt>DELETE /_api/collection/{collection-name}</tt> - deletes a collection
+
+
+
+collection-name (string,required)
+
+ Deletes a collection identified by <tt>collection-name</tt>.
 
 If the collection was successfully deleted then, an object is returned with the following attributes:
 
@@ -195,7 +227,11 @@ If the collection was successfully deleted then, an object is returned with the 
 </ul>
 
 
-If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+
+ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned.
+
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -231,14 +267,16 @@ Using a name:
     }
  
 
-
-
 <a name="1HttpCollectionTruncate"></a>
- <tt>PUT /_api/collection/.../truncate</tt> - truncates a collection
 
- <tt>PUT /_api/collection/<tt>collection-name</tt>/truncate </tt>
 
-Removes all documents from the collection, but leaves the indexes intact.
+ <tt>PUT /_api/collection/{collection-name}/truncate</tt> - truncates a collection
+
+
+
+collection-name (string,required)
+
+ Removes all documents from the collection, but leaves the indexes intact.
 
 
 
@@ -259,143 +297,20 @@ Removes all documents from the collection, but leaves the indexes intact.
     }
  
 
-
-
 <a name="1HttpCollectionReading"></a>
 
 ### Getting Information about a Collection 
 
 <a name="1HttpCollectionRead"></a>
- <tt>GET /_api/collection</tt> - reads a collection
 
- <tt>GET /_api/collection/<tt>collection-name</tt> </tt>
 
-The result is an object describing the collection with the following attributes:
+ <tt>GET /_api/collection/{collection-name}/revision</tt> -  reads a collection with revision id 
 
 
-<ul><li><tt>id</tt>: The identifier of the collection.</li>
-</ul>
 
+collection-name (string,required)
 
-
-<ul><li><tt>name</tt>: The name of the collection.</li>
-</ul>
-
-
-
-<ul><li><tt>status</tt>: The status of the collection as number.
-<ul><li>1: new born collection</li>
-<li>2: unloaded</li>
-<li>3: loaded</li>
-<li>4: in the process of being unloaded</li>
-<li>5: deleted</li>
-</ul>
-</li>
-</ul>
-
-
-Every other status indicates a corrupted collection.
-
-
-<ul><li><tt>type</tt>: The type of the collection as number.
-<ul><li>2: document collection (normal case)</li>
-<li>3: edges collection</li>
-</ul>
-</li>
-</ul>
-
-
-If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
-
- <tt>GET /_api/collection/<tt>collection-name</tt>/properties </tt>
-
-In addition to the above, the result will always contain the <tt>waitForSync</tt>, <tt>journalSize</tt>, and <tt>isVolatile</tt> properties. This is achieved by forcing a load of the underlying collection.
-
-
-<ul><li><tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.</li>
-</ul>
-
-
-
-<ul><li><tt>journalSize</tt>: The maximal size of a journal / datafile.</li>
-</ul>
-
-
-
-<ul><li><tt>isVolatile</tt>: If <tt>true</tt> then the collection data will be kept in memory only and ArangoDB will not write or sync the data to disk.</li>
-</ul>
-
-
- <tt>GET /_api/collection/<tt>collection-name</tt>/count </tt>
-
-In addition to the above, the result also contains the number of documents. Note that this will always load the collection into memory.
-
-
-<ul><li><tt>count</tt>: The number of documents inside the collection.</li>
-</ul>
-
-
- <tt>GET /_api/collection/<tt>collection-name</tt>/figures </tt>
-
-In addition to the above, the result also contains the number of documents and additional statistical information about the collection. Note that this will always load the collection into memory.
-
-
-<ul><li><tt>count</tt>: The number of documents inside the collection.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.alive.count</tt>: The number of living documents.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.alive.size</tt>: The total size in bytes used by all living documents.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.dead.count</tt>: The number of dead documents.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.dead.size</tt>: The total size in bytes used by all dead documents.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.dead.deletion</tt>: The total number of deletion markers.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.datafiles.count</tt>: The number of active datafiles.</li>
-<li><tt>figures.datafiles.fileSize</tt>: The total filesize of datafiles.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.journals.count</tt>: The number of journal files.</li>
-<li><tt>figures.journals.fileSize</tt>: The total filesize of journal files.</li>
-</ul>
-
-
-
-<ul><li><tt>figures.shapes.count</tt>: The total number of shapes used in the collection (this includes shapes that are not in use anymore)</li>
-</ul>
-
-
-
-<ul><li><tt>journalSize</tt>: The maximal size of the journal in bytes.</li>
-</ul>
-
-
-Note: the filesizes of shapes and compactor files are not reported.
-
- <tt>GET /_api/collection/<tt>collection-name</tt>/revision </tt>
-
-In addition to the above, the result will also contain the collection's revision id. The revision id is a server-generated string that clients can use to check whether data in a collection has changed since the last revision check.
+ In addition to the above, the result will also contain the collection's revision id. The revision id is a server-generated string that clients can use to check whether data in a collection has changed since the last revision check.
 
 
 <ul><li><tt>revision</tt>: The collection revision id as a string.</li>
@@ -404,119 +319,20 @@ In addition to the above, the result will also contain the collection's revision
 
 
 
-Using an identifier:
+ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned.
 
-
-
-    > curl -X GET --dump - http://localhost:8529/_api/collection/73482
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "name": "UnitTestsCollectionBasics",
-      "code": 200,
-      "id": 73482,
-      "status": 3,
-      "type": 2,
-      "error": false
-    }
-
-
-Using a name:
-
-
-
-    > curl -X GET --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "name": "UnitTestsCollectionBasics",
-      "code": 200,
-      "id": 73482,
-      "status": 3,
-      "type": 2,
-      "error": false
-    }
-
-
-Using an identifier and requesting the number of documents:
-
-
-
-    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/count
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "name": "UnitTestsCollectionBasics",
-      "code": 200,
-      "waitForSync": true,
-      "isVolatile": false,
-      "id": 73482,
-      "journalSize": 33554432,
-      "count": 0,
-      "status": 3,
-      "type": 2,
-      "error": false
-    }
-
-
-Using an identifier and requesting the figures of the collection:
-
-
-
-    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/figures
-    
-    HTTP/1.1 200 OK
-    content-type: application/json
-    
-    {
-      "name": "UnitTestsCollectionBasics",
-      "code": 200,
-      "figures": {
-        "datafiles": {
-          "count": 0,
-          "fileSize": 0
-        },
-        "journals": {
-          "count": 0,
-          "fileSize": 33554432 
-        },
-        "alive": {
-          "size": 0,
-          "count": 0
-        },
-        "dead": {
-          "size": 2384,
-          "count": 149
-        },
-        "shapes": {
-          "count": 59
-        },
-      },
-      "waitForSync": true,
-      "isVolatile": false,
-      "id": 73482,
-      "journalSize": 134217728,
-      "count": 0,
-      "status": 3,
-      "type": 2,
-      "error": false
-    }
- 
-
-
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned. 
 
 <a name="1HttpCollectionReadAll"></a>
+
+
  <tt>GET /_api/collection</tt> - reads all collections
 
- <tt>GET /_api/collection</tt>
 
-Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
+
+excludeSystem (boolean,optional)
+
+ Returns an object with an attribute <tt>collections</tt> containing a list of all collection descriptions. The same information is also available in the <tt>names</tt> as hash map with the collection names as keys.
 
 By providing the optional URL parameter <tt>excludeSystem</tt> with a value of <tt>true</tt>, all system collections will be excluded from the response.
 
@@ -565,18 +381,20 @@ Return information about all collections:
     }
  
 
-
-
 <a name="1HttpCollectionChanging"></a>
 
 ### Modifying a Collection 
 
 <a name="1HttpCollectionLoad"></a>
- <tt>PUT /_api/collection/.../load</tt> - loads a collection
 
- <tt>PUT /_api/collection/<tt>collection-name</tt>/load </tt>
 
-Loads a collection into memory. Returns the collection on success.
+ <tt>PUT /_api/collection/{collection-name}/load</tt> - loads a collection
+
+
+
+collection-name (string,required)
+
+ Loads a collection into memory. Returns the collection on success.
 
 The request might optionally contain the following attribute:
 
@@ -616,7 +434,11 @@ On success an object with the following attributes is returned:
 </ul>
 
 
-If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+
+ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned.
+
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -638,14 +460,16 @@ If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returne
     }
  
 
-
-
 <a name="1HttpCollectionUnload"></a>
- <tt>PUT /_api/collection/.../unload</tt> - unloads a collection
 
- <tt>PUT /_api/collection/<tt>collection-name</tt>/unload </tt>
 
-Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following attributes is returned:
+ <tt>PUT /_api/collection/{collection-name}/unload</tt> - unloads a collection
+
+
+
+collection-name (string,required)
+
+ Removes a collection from memory. This call does not delete any documents. You can use the collection afterwards; in which case it will be loaded into memory, again. On success an object with the following attributes is returned:
 
 
 <ul><li><tt>id</tt>: The identifier of the collection.</li>
@@ -671,7 +495,11 @@ Removes a collection from memory. This call does not delete any documents. You c
 </ul>
 
 
-If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned. If the  <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+
+ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned.
+
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
 
 
 
@@ -692,14 +520,16 @@ If the  <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returne
     }
  
 
-
-
 <a name="1HttpCollectionProperties"></a>
- <tt>PUT /_api/collection/.../properties</tt> - changes the properties of a collection
 
- <tt>PUT /_api/collection/<tt>collection-name</tt>/properties </tt>
 
-Changes the properties of a collection. Expects an object with the attribute(s)
+ <tt>PUT /_api/collection/{collection-name}/properties</tt> - changes the properties of a collection
+
+
+
+collection-name (string,required)
+
+ Changes the properties of a collection. Expects an object with the attribute(s)
 
 
 <ul><li><tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.</li>
@@ -772,14 +602,16 @@ Note: some other collection properties, such as <tt>type</tt> or <tt>isVolatile<
     }
  
 
-
-
 <a name="1HttpCollectionRename"></a>
- <tt>PUT /_api/collection/.../rename</tt> - renames a collection
 
- <tt>PUT /_api/collection/<tt>collection-name</tt>/rename </tt>
 
-Renames a collection. Expects an object with the attribute(s)
+ <tt>PUT /_api/collection/{collection-name}/rename</tt> - renames a collection
+
+
+
+collection-name (string,required)
+
+ Renames a collection. Expects an object with the attribute(s)
 
 
 <ul><li><tt>name</tt>: The new name.</li>
@@ -830,8 +662,6 @@ If returns an object with the attributes
       "type": 2,
       "error": false
     }
- 
-
  
 
 
