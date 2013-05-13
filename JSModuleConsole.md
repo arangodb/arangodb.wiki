@@ -1,8 +1,6 @@
 # Module "console"
 
  <a href="JSModules">prev</a> | <a href="RefManual">home</a> | <a href="JSModuleFs">next</a> 
-
-
 <ul><li><a href="JSModuleConsole">Module "console"</a>
 <ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleIntro">Console Module</a>
 <ul><li><a href="JSModuleConsole#wiki-1JSModuleConsoleAssert">console.assert</a></li>
@@ -25,7 +23,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1JSModuleConsoleIntro"></a>
 
@@ -37,7 +35,7 @@ The implementation follows the CommonJS specification <a href="http://wiki.commo
 
 ### console.assert
 
- <tt>console.assert(<tt>expression</tt>, <tt>format</tt>, <tt>argument1</tt>, ...) </tt>
+ <tt>console.assert(<tt>expression</tt>,  <tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
 
 Tests that an expression is <tt>true</tt>. If not, logs a message and throws an exception.
 
@@ -45,11 +43,11 @@ Tests that an expression is <tt>true</tt>. If not, logs a message and throws an 
 
 ### console.debug
 
- <tt>console.debug(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
+ <tt>console.debug(<tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to <tt>format</tt> and logs the result as debug message.
+Formats the arguments according to  <tt>format</tt> and logs the result as debug message.
 
-String substitution patterns, which can be used in <tt>format</tt>.
+String substitution patterns, which can be used in  <tt>format</tt>.
 
 
 <ul><li><tt>%s</tt> string</li>
@@ -71,9 +69,9 @@ Logs a static / interactive listing of all properties of the object.
 
 ### console.error
 
- <tt>console.error(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
+ <tt>console.error(<tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to <tt>format</tt> and logs the result as error message.
+Formats the arguments according to  <tt>format</tt> and logs the result as error message.
 
 <a name="1JSModuleConsoleGetline"></a>
 
@@ -87,9 +85,9 @@ Reads in a line from the console and returns it as string.
 
 ### console.group
 
- <tt>console.group(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
+ <tt>console.group(<tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to <tt>format</tt> and logs the result as log message. Opens a nested block to indent all future messages sent. Call <tt>groupEnd</tt> to close the block. Representation of block is up to the platform, it can be an interactive block or just a set of indented sub messages.
+Formats the arguments according to  <tt>format</tt> and logs the result as log message. Opens a nested block to indent all future messages sent. Call  <tt>groupEnd</tt> to close the block. Representation of block is up to the platform, it can be an interactive block or just a set of indented sub messages.
 
 <a name="1JSModuleConsoleGroupEnd"></a>
 
@@ -97,23 +95,23 @@ Formats the arguments according to <tt>format</tt> and logs the result as log me
 
  <tt>console.groupEnd()</tt>
 
-Closes the most recently opened block created by a call to <tt>group</tt>.
+Closes the most recently opened block created by a call to  <tt>group</tt>.
 
 <a name="1JSModuleConsoleInfo"></a>
 
 ### console.info
 
- <tt>console.info(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
+ <tt>console.info(<tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to <tt>format</tt> and logs the result as info message.
+Formats the arguments according to  <tt>format</tt> and logs the result as info message.
 
 <a name="1JSModuleConsoleLog"></a>
 
 ### console.log
 
- <tt>console.log(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
+ <tt>console.log(<tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to <tt>format</tt> and logs the result as log message.
+Formats the arguments according to  <tt>format</tt> and logs the result as log message.
 
 <a name="1JSModuleConsoleTime"></a>
 
@@ -121,7 +119,7 @@ Formats the arguments according to <tt>format</tt> and logs the result as log me
 
  <tt>console.time(<tt>name</tt>) </tt>
 
-Creates a new timer under the given name. Call <tt>timeEnd</tt> with the same name to stop the timer and log the time elapsed.
+Creates a new timer under the given name. Call  <tt>timeEnd</tt> with the same name to stop the timer and log the time elapsed.
 
 <a name="1JSModuleConsoleTimeEnd"></a>
 
@@ -129,7 +127,7 @@ Creates a new timer under the given name. Call <tt>timeEnd</tt> with the same na
 
  <tt>console.timeEnd(<tt>name</tt>) </tt>
 
-Stops a timer created by a call to <tt>time</tt> and logs the time elapsed.
+Stops a timer created by a call to  <tt>time</tt> and logs the time elapsed.
 
 <a name="1JSModuleConsoleTrace"></a>
 
@@ -143,8 +141,8 @@ Logs a static stack trace of JavaScript execution at the point where it is calle
 
 ### console.warn
 
- <tt>console.warn(<tt>format</tt>, <tt>argument1</tt>, ...) </tt>
+ <tt>console.warn(<tt>format</tt>,  <tt>argument1</tt>, ...) </tt>
 
-Formats the arguments according to <tt>format</tt> and logs the result as warn message. 
+Formats the arguments according to  <tt>format</tt> and logs the result as warn message. 
 
 

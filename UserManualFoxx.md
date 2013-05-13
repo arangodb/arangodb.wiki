@@ -15,9 +15,9 @@ So given you want to build an application that sends a plain-text response "Work
 
 First, create a directory <tt>my_app</tt> and save a file called <tt>app.js</tt> in this directory. Write the following content to this file: 
 
-    var Foxx = require("org/arangodb/foxx");
+    Foxx = require("org/arangodb/foxx");
     
-    var app = new Foxx.Application();
+    app = new Foxx.Application();
     
     app.get("/wiese", function(req, res) {
       res.set("Content-Type", "text/plain");
@@ -30,29 +30,18 @@ First, create a directory <tt>my_app</tt> and save a file called <tt>app.js</tt>
 This is your application. Now we need to mount it to the path <tt>/my</tt>. In order to achieve that, we create a file called <tt>manifest.json</tt> in our <tt>my_app</tt> directory with the following content: 
 
     {
-      "name": "my_app",
-      "version": "0.0.1",
       "apps": {
-        "/": "app.js"
+        "/my": "app.js"
       }
     }
 
 
-You <b>must</b> specify a name and a version number for your application, otherwise it won't be loaded into ArangoDB.
-
 Now your application is done. Start ArangoDB as follows: 
 
-    $ arangod --javascript.dev-app-path my_app /tmp/fancy_db
+    arangod --javascript.dev-app-path my_app /tmp/fancy_db
 
 
-To include it to the list of apps running on your ArangoDB instance, start the ArangoDB shell and add your new application: 
-
-    $ arangosh
-    arangosh> aal = require('org/arangodb/aal');
-    arangosh> aal.installDevApp('my_app', '/my');
-
-
-Now point your browser to <tt><a href="http://localhost:8529/my/wiese">http://localhost:8529/my/wiese</a></tt> and you should see "Worked!". After this short overview, let's get into the details.
+Now point your browser to <tt>/my/wiese</tt> and you should see "Worked!". After this short overview, let's get into the details.
 
 ## Details on Foxx.Application
 
@@ -78,12 +67,16 @@ This creates a new Application. It takes two optional arguments as displayed abo
 });
 </pre> 
 
+
+
 #### Foxx.Application::start
 
 
 
 
 Sometimes it is a good idea to actually start the application you wrote. If this precious moment has arrived, you should use this function. You have to provide the start function with the <tt>applicationContext</tt> variable. 
+
+
 
 #### Foxx.Application::requires
 
@@ -146,6 +139,8 @@ If you do not redefine it, all requests that go to the root of your application 
 
 This handles requests from the HTTP verb <tt>head</tt>. As with all other requests you can give an option as the third argument, or leave it blank. You have to give a function as the last argument however. It will get a request and response object as its arguments 
 
+
+
 #### Foxx.Application::get
 
 
@@ -159,6 +154,8 @@ This handles requests from the HTTP verb <tt>get</tt>. See above for the argumen
   // Take this request and deal with it!
 });
 </pre> 
+
+
 
 #### Foxx.Application::post
 
@@ -174,6 +171,8 @@ This handles requests from the HTTP verb <tt>post</tt>. See above for the argume
 });
 </pre> 
 
+
+
 #### Foxx.Application::put
 
 
@@ -188,6 +187,8 @@ This handles requests from the HTTP verb <tt>put</tt>. See above for the argumen
 });
 </pre> 
 
+
+
 #### Foxx.Application::patch
 
 
@@ -201,6 +202,8 @@ This handles requests from the HTTP verb <tt>patch</tt>. See above for the argum
   // Take this request and deal with it!
 });
 </pre> 
+
+
 
 #### Foxx.Application::delete
 
@@ -219,6 +222,8 @@ app.del('/gaense/stall', function (req, res) {
   // Take this request and deal with it!
 });
 </pre> 
+
+
 
 ### Documenting and Constraining the Routes
 
@@ -254,6 +259,8 @@ You can also provide a description of this parameter.
 });
 </pre> 
 
+
+
 #### Describing a queryParam
 
 
@@ -281,12 +288,16 @@ You can also provide a description of this parameter, if it is required and if y
 });
 </pre> 
 
+
+
 #### Documenting the nickname of a route
 
 
 
 
 Set the nickname for this route in the documentation 
+
+
 
 #### Documenting the summary of a route
 
@@ -295,6 +306,8 @@ Set the nickname for this route in the documentation
 
 Set the summary for this route in the documentation Can't be longer than 60 characters 
 
+
+
 #### Documenting the notes of a route
 
 
@@ -302,12 +315,16 @@ Set the summary for this route in the documentation Can't be longer than 60 char
 
 Set the notes for this route in the documentation 
 
+
+
 #### Documenting the error response of a route
 
 
 
 
 Document the error response for a given error code with a reason for the occurrence. 
+
+
 
 ### Before and After Hooks
 
@@ -330,6 +347,8 @@ The before function takes a path on which it should watch and a function that it
 });
 </pre> 
 
+
+
 #### Foxx.Application::after
 
 
@@ -345,6 +364,8 @@ An example:
   //Do some crazy response logging
 });
 </pre> 
+
+
 
 ### More functionality
 
@@ -367,6 +388,8 @@ Then you can just call this function in your template's JavaScript blocks.
 });
 </pre> 
 
+
+
 #### Foxx.Application::accepts
 
 
@@ -378,6 +401,8 @@ Shortform for using the FormatMiddleware More information about the FormatMiddle
 
 <pre>app.accepts(["json"], "json");
 </pre> 
+
+
 
 ## The Request and Response Objects
 
@@ -415,6 +440,8 @@ This is the complete path as supplied by the user as a String.
 
 Get the body of the request 
 
+
+
 #### request.params
 
 
@@ -426,6 +453,8 @@ Get the parameters of the request. This process is two-fold:
 <ol><li>If you have defined an URL like <tt>/test/:id</tt> and the user requested <tt>/test/1</tt>, the call <tt>params("id")</tt> will return <tt>1</tt>.</li>
 <li>If you have defined an URL like <tt>/test</tt> and the user gives a query component, the query parameters will also be returned. So for example if the user requested <tt>/test?a=2</tt>, the call <tt>params("a")</tt> will return <tt>2</tt>. </li>
 </ol>
+
+
 
 
 ### The <tt>response</tt> object
@@ -454,6 +483,8 @@ Set the status code of your response, for example:
 <pre>response.status(404);
 </pre> 
 
+
+
 #### request.set
 
 
@@ -474,6 +505,8 @@ response.set({
 });
 </pre> 
 
+
+
 #### request.json
 
 
@@ -486,6 +519,8 @@ Set the content type to JSON and the body to the JSON encoded object you provide
 <pre>response.json({'born': 'December 12, 1915'});
 </pre> 
 
+
+
 #### request.render
 
 
@@ -495,7 +530,7 @@ If you initialize your Application with a <tt>templateCollection</tt>, you're in
 
     {
       path: "high/way",
-      content: "hello <%= username %>",
+      content: "hallo <%= username %>",
       contentType: "text/plain",
       templateLanguage: "underscore"
     }
@@ -513,6 +548,8 @@ In addition to the attributes you provided, you also have access to all your vie
 
 <pre>response.render("high/way", {username: 'Application'})
 </pre> 
+
+
 
 ## Foxx.Model
 
@@ -536,6 +573,8 @@ A Foxx Model can be initialized with an object of attributes and their values.
 
 Extend the Model prototype to add or overwrite methods. 
 
+
+
 #### new Foxx.Model
 
 
@@ -549,6 +588,8 @@ If you initialize a model, you can give it initial data as an object.
   a: 1
 });
 </pre> 
+
+
 
 #### Foxx.Model::get
 
@@ -564,6 +605,8 @@ Get the value of an attribute
 instance.get("a");
 </pre> 
 
+
+
 #### Foxx.Model::set
 
 
@@ -577,6 +620,8 @@ Set the value of an attribute
 
 instance.set("a", 2);
 </pre> 
+
+
 
 #### Foxx.Model::has
 
@@ -593,6 +638,8 @@ instance.has("a"); //=&gt; true
 instance.has("b"); //=&gt; false
 </pre> 
 
+
+
 #### Foxx.Model::attributes
 
 
@@ -606,6 +653,8 @@ The attributes property is the internal hash containing the model's state.
 
 
 Return a copy of the model which can be saved into ArangoDB (or send to the client). 
+
+
 
 ## Foxx.Repository
 
@@ -631,6 +680,8 @@ Create a new instance of Repository A Foxx Repository is always initialized with
 
 <pre>instance = new Repository(prefix, collection, modelPrototype);
 </pre> 
+
+
 
 #### Foxx.Repository::collection
 

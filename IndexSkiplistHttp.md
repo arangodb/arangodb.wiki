@@ -1,8 +1,6 @@
 # Accessing Skip-List Indexes via Http
 
  <a href="IndexHashHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexGeoHttp">next</a> 
-
-
 <ul><li><a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a>
 <ul><li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpEnsureSkiplist">POST /_api/index</a></li>
 <li><a href="IndexSkiplistHttp#wiki-1IndexSkiplistHttpRange">PUT /_api/simple/range</a> </li>
@@ -11,11 +9,9 @@
 </ul>
 
 
- If a suitable skip-list index exists, then <a href="HttpSimple#wiki-1HttpSimpleRange">/_api/simple/range</a> will use this index to execute a range query.
+  If a suitable skip-list index exists, then <a href="HttpSimple#wiki-1HttpSimpleRange">/_api/simple/range</a> will use this index to execute a range query.
 
 <a name="1IndexSkiplistHttpEnsureSkiplist"></a>
-
-
  <tt>POST /_api/index</tt> - creates a hash index
 
  <tt>POST /_api/index?collection=<tt>collection-name</tt></tt>
@@ -69,9 +65,9 @@ Creating a skiplist:
     }
  
 
+
+
 <a name="1IndexSkiplistHttpRange"></a>
-
-
  <tt>PUT /_api/simple/range</tt> - executes simple range query
 
  <tt>PUT /_api/simple/range</tt>
@@ -137,6 +133,8 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
       "hasMore": false,
       "error": false
     }
+ 
+
  
 
 

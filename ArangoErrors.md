@@ -33,7 +33,7 @@ The following errors might be raised when running ArangoDB:
 <li>1001: <tt>illegal shaper</tt> Internal error that will be raised when the shaper encountered a porblem.</li>
 <li>1002: <tt>datafile sealed</tt> Internal error that will be raised when trying to write to a datafile.</li>
 <li>1003: <tt>unknown type</tt> Internal error that will be raised when an unknown collection type is encountered.</li>
-<li>1004: <tt>read only</tt> Internal error that will be raised when trying to write to a read-only datafile or collection.</li>
+<li>1004: <tt>ready only</tt> Internal error that will be raised when trying to write to a read-only datafile or collection.</li>
 <li>1005: <tt>duplicate identifier</tt> Internal error that will be raised when a identifier duplicate is detected.</li>
 <li>1006: <tt>datafile unreadable</tt> Internal error that will be raised when the datafile is unreadable.</li>
 <li>1100: <tt>corrupted datafile</tt> Will be raised when a corruption is detected in a datafile.</li>
@@ -145,16 +145,14 @@ The following errors might be raised when running ArangoDB:
 <li>3100: <tt>priority queue insert failure</tt> Will be raised when an attempt to insert a document into a priority queue index fails for some reason.</li>
 <li>3110: <tt>priority queue remove failure</tt> Will be raised when an attempt to remove a document from a priority queue index fails for some reason.</li>
 <li>3111: <tt>priority queue remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a priority queue index fails when document can not be located within the index.</li>
-<li>3112: <tt>(non-unique) hash index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique hash index fails due to the fact that document is duplicated within that index.</li>
-<li>3113: <tt>(non-unique) skiplist index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique skiplist index fails due to the fact that document is duplicated within that index.</li>
+<li>3312: <tt>(non-unique) hash index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique hash index fails due to the fact that document is duplicated within that index.</li>
+<li>3313: <tt>(non-unique) skiplist index insert failure - document duplicated in index</tt> Will be raised when an attempt to insert a document into a non-unique skiplist index fails due to the fact that document is duplicated within that index.</li>
 <li>3200: <tt>hash index insertion warning - attribute missing in document</tt> Will be raised when an attempt to insert a document into a hash index is caused by the document not having one or more attributes which are required by the hash index.</li>
 <li>3202: <tt>hash index update warning - attribute missing in revised document</tt> Will be raised when an attempt to update a document results in the revised document not having one or more attributes which are required by the hash index.</li>
 <li>3211: <tt>hash index remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a hash index fails when document can not be located within that index.</li>
 <li>3300: <tt>skiplist index insertion warning - attribute missing in document</tt> Will be raised when an attempt to insert a document into a skiplist index is caused by in the document not having one or more attributes which are required by the skiplist index.</li>
 <li>3302: <tt>skiplist index update warning - attribute missing in revised document</tt> Will be raised when an attempt to update a document results in the revised document not having one or more attributes which are required by the skiplist index.</li>
-<li>3304: <tt>skiplist index insertion warning - CAS failure while attempting to insert document</tt> Will be raised when an attempt to insert a document into a skiplist index fails due to repeated CAS failures/clashes.</li>
 <li>3311: <tt>skiplist index remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a skiplist index fails when document can not be located within that index.</li>
-<li>3313: <tt>skiplist index remove warning - CAS failure while attempting to remove document</tt> Will be raised when an attempt to remove a document into a skiplist index fails due to repeated CAS failures/clashes.</li>
 <li>3400: <tt>bitarray index insertion warning - attribute missing in document</tt> Will be raised when an attempt to insert a document into a bitarray index is caused by in the document not having one or more attributes which are required by the bitarray index.</li>
 <li>3402: <tt>bitarray index update warning - attribute missing in revised document</tt> Will be raised when an attempt to update a document results in the revised document not having one or more attributes which are required by the bitarray index.</li>
 <li>3411: <tt>bitarray index remove failure - item missing in index</tt> Will be raised when an attempt to remove a document from a bitarray index fails when document can not be located within that index.</li>

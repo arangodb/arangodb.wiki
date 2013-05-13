@@ -1,8 +1,6 @@
 # Handling Documents
 
  <a href="HandlingCollections">prev</a> | <a href="UserManual">home</a> | <a href="HandlingEdges">next</a> 
-
-
 <ul><li><a href="HandlingDocuments">Handling Documents</a>
 <ul><li><a href="HandlingDocuments#wiki-1HandlingDocumentsIntro">Documents, Identifiers, Handles </a></li>
 <li><a href="HandlingDocuments#wiki-1HandlingDocumentsResource">Address and ETag of a Document </a>
@@ -35,7 +33,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HandlingDocumentsIntro"></a>
 
@@ -45,13 +43,33 @@ This is an introduction to ArangoDB's interface for documents and how handle doc
 
  <tt>Document</tt>: Documents in ArangoDB are JSON objects. These objects can be nested (to any depth) and may contains lists. Each document is uniquely identified by its document handle. 
 
+
+
 For example:
 
 
 
+    { 
+      "firstName" : "Hugo", 
+      "lastName" : "Schlonz", 
+      "address" : { 
+        "city" : "Hier", 
+        "street" : "Strasse 1" 
+      }, 
+      "hobbies" : [ 
+        "swimming", 
+        "biking", 
+        "programming" 
+      ], 
+      "_id" : "demo/schlonz", 
+      "_rev" : "14041511", 
+      "_key" : "schlonz" 
+    }
  All documents contain special attributes: the document handle in <tt>_id</tt>, the document's unique key in <tt>_key</tt> and and the etag aka document revision in <tt>_rev</tt>. The value of the <tt>_key</tt> attribute can be specified by the user when creating a document. <tt>_id</tt> and <tt>_key</tt> values are immutable once the document has been created. The <tt>_rev</tt> value is maintained by ArangoDB autonomously.
 
  <tt>Document Handle</tt>: A document handle uniquely identifies a document in the database. It is a string and consists of a collection name and a document key separated by <tt>/</tt>. 
+
+
 
  <tt>Document Revision</tt>: As ArangoDB supports MVCC, documents can exist in more than one revision. The document revision is the MVCC token used to identify a particular revision of a document. It is a string value currently containing an integer number and is unique within the list of document revisions for a single document. Document revisions can be used to conditionally update, replace or delete documents in the database. In order to find a particular revision of a document, you need the document handle and the document revision.
 
@@ -59,7 +77,11 @@ ArangoDB currently uses 64bit unsigned integer values to maintain document revis
 
 Note: revision ids have been returned as integers up to including ArangoDB 1.1 
 
+
+
  <tt>Document Etag</tt>: The document revision enclosed in double quotes. The revision is returned by several HTTP API methods in the <tt>Etag</tt> HTTP header. 
+
+
 
 <a name="1HandlingDocumentsResource"></a>
 
@@ -69,12 +91,12 @@ All documents in ArangoDB have a document handle. This handle uniquely defines a
 
 db. <tt>collection</tt>.documet( <tt>document-handle</tt>)
 
-For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>demo/362549</tt> and the document lives in a collection named <tt>demo</tt>, then that document can be accessed as: 
+For example: Assume that the document handle, which is stored in the <tt>_id</tt> field of the document, is <tt>demo/362549</tt> and the document lives in a collection named  <tt>demo</tt>, then that document can be accessed as: 
 
     db.demo.document("demo/362549736")
 
 
-Because the document handle is unique within the database, you can leave out the <tt>collection</tt> and use the shortcut: 
+Because the document handle is unique within the database, you can leave out the  <tt>collection</tt> and use the shortcut: 
 
     db._document("demo/362549736")
 
@@ -90,11 +112,9 @@ Each document also has a document revision or etag with is returned in the <tt>_
 ### Collection Methods 
 
 <a name="1HandlingDocumentsRead"></a>
-
-
  <tt> <tt>collection</tt>.document( <tt>document</tt>) </tt>
 
-The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document-handle and <tt>_rev</tt> the revision of the document.
+The  <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document-handle and <tt>_rev</tt> the revision of the document.
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
@@ -102,7 +122,7 @@ An error is also thrown if the document does not exist.
 
  <tt> <tt>collection</tt>.document( <tt>document-handle</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -130,12 +150,12 @@ JavaScript exception in file '(arango)' at 1,12:
 !           ^
 </pre> 
 
+
+
 <a name="1HandlingDocumentsAny"></a>
-
-
  <tt> <tt>collection</tt>.any() </tt>
 
-The <tt>any</tt> method returns a random document from the collection. It returns <tt>null</tt> if the collection is empty.
+The  <tt>any</tt> method returns a random document from the collection. It returns <tt>null</tt> if the collection is empty.
 
 
 
@@ -143,18 +163,18 @@ The <tt>any</tt> method returns a random document from the collection. It return
 { "_id" : "example/222716379559", "_rev" : "222716379559", "Hello" : "World" }
 </pre> 
 
+
+
 <a name="1HandlingDocumentsCreate"></a>
-
-
  <tt> <tt>collection</tt>.save( <tt>data</tt>) </tt>
 
-Creates a new document in the <tt>collection</tt> from the given <tt>data</tt>. The  <tt>data</tt> must be a hash array. It must not contain attributes starting with <tt>_</tt>.
+Creates a new document in the  <tt>collection</tt> from the given  <tt>data</tt>. The  <tt>data</tt> must be a hash array. It must not contain attributes starting with <tt>_</tt>.
 
 The method returns a document with the attributes <tt>_id</tt> and <tt>_rev</tt>. The attribute <tt>_id</tt> contains the document handle of the newly created document, the attribute <tt>_rev</tt> contains the document revision.
 
- <tt> <tt>collection</tt>.save( <tt>data</tt>, <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.save( <tt>data</tt>,  <tt>waitForSync</tt>) </tt>
 
-Creates a new document in the <tt>collection</tt> from the given <tt>data</tt> as above. The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+Creates a new document in the  <tt>collection</tt> from the given  <tt>data</tt> as above. The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 
 
@@ -167,28 +187,28 @@ Creates a new document in the <tt>collection</tt> from the given <tt>data</tt> a
     { "_id" : "1432124/3179437", "_rev" : "3179437" }
  
 
+
+
 <a name="1HandlingDocumentsReplace"></a>
+ <tt> <tt>collection</tt>.replace( <tt>document</tt>,  <tt>data</tt>) </tt>
 
-
- <tt> <tt>collection</tt>.replace( <tt>document</tt>, <tt>data</tt>) </tt>
-
-Replaces an existing <tt>document</tt>. The <tt>document</tt> must be a document in the current collection. This document is then replaced with the  <tt>data</tt> given as second argument.
+Replaces an existing  <tt>document</tt>. The  <tt>document</tt> must be a document in the current collection. This document is then replaced with the  <tt>data</tt> given as second argument.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
- <tt> <tt>collection</tt>.replace( <tt>document</tt>, <tt>data</tt>, true) </tt>
+ <tt> <tt>collection</tt>.replace( <tt>document</tt>,  <tt>data</tt>, true) </tt>
 
 As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- <tt> <tt>collection</tt>.replace( <tt>document</tt>, <tt>data</tt>, true, <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.replace( <tt>document</tt>,  <tt>data</tt>, true,  <tt>waitForSync</tt>) </tt>
 
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
- <tt> <tt>collection</tt>.replace( <tt>document-handle</tt>, <tt>data</tt>) </tt>
+ <tt> <tt>collection</tt>.replace( <tt>document-handle</tt>,  <tt>data</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -216,26 +236,26 @@ Use a document handle:
     { "_id" : "1432124/3903044", "_rev" : "4099652", "_oldRev" : 4034116 }
  
 
+
+
 <a name="1HandlingDocumentsUpdate"></a>
+ <tt> <tt>collection</tt>.update( <tt>document</tt>,  <tt>data</tt>,  <tt>overwrite</tt>,  <tt>keepNull</tt>,  <tt>waitForSync</tt>) </tt>
 
+Updates an existing  <tt>document</tt>. The  <tt>document</tt> must be a document in the current collection. This document is then patched with the  <tt>data</tt> given as second argument. The optional  <tt>overwrite</tt> parameter can be used to control the behavior in case of version conflicts (see below). The optional  <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the  <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in  <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
 
- <tt> <tt>collection</tt>.update( <tt>document</tt>, <tt>data</tt>, <tt>overwrite</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>) </tt>
-
-Updates an existing <tt>document</tt>. The <tt>document</tt> must be a document in the current collection. This document is then patched with the  <tt>data</tt> given as second argument. The optional <tt>overwrite</tt> parameter can be used to control the behavior in case of version conflicts (see below). The optional <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
-
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
- <tt> <tt>collection</tt>.update( <tt>document</tt>, <tt>data</tt>, true) </tt>
+ <tt> <tt>collection</tt>.update( <tt>document</tt>,  <tt>data</tt>, true) </tt>
 
 As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- <tt> <tt>collection</tt>.update( <tt>document-handle</tt>, <tt>data</tt>) </tt>
+ <tt> <tt>collection</tt>.update( <tt>document-handle</tt>,  <tt>data</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -308,9 +328,9 @@ Patching array values:
     { a : { two : 2, three : 3, four : 4 }, _id : "17170323/20774803", _rev : "21364627" }
  
 
+
+
 <a name="1HandlingDocumentsRemove"></a>
-
-
  <tt> <tt>collection</tt>.remove( <tt>document</tt>) </tt>
 
 Removes a document. If there is revision mismatch, then an error is thrown.
@@ -319,13 +339,13 @@ Removes a document. If there is revision mismatch, then an error is thrown.
 
 Removes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
 
- <tt> <tt>collection</tt>.remove( <tt>document</tt>, true, <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.remove( <tt>document</tt>, true,  <tt>waitForSync</tt>) </tt>
 
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
- <tt> <tt>collection</tt>.remove( <tt>document-handle</tt>, <tt>data</tt>) </tt>
+ <tt> <tt>collection</tt>.remove( <tt>document-handle</tt>,  <tt>data</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -361,84 +381,84 @@ JavaScript exception in file '(arango)' at 1,12: [ArangoError 1202: document not
 !           ^
 </pre> 
 
+
+
 <a name="1HandlingDocumentsRemoveByExample"></a>
-
-
  <tt> <tt>collection</tt>.removeByExample( <tt>example</tt>) </tt>
 
 Removes all documents matching an example.
 
- <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>, <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>,  <tt>waitForSync</tt>) </tt>
 
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
- <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
+ <tt> <tt>collection</tt>.removeByExample( <tt>document</tt>,  <tt>waitForSync</tt>,  <tt>limit</tt>) </tt>
 
-The optional <tt>limit</tt> parameter can be used to restrict the number of removals to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are removed.
+The optional  <tt>limit</tt> parameter can be used to restrict the number of removals to the specified value. If  <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are removed.
 
 
 
 <pre>arangod&gt; db.content.removeByExample({ "domain": "de.celler" })
 </pre> 
 
+
+
 <a name="1HandlingDocumentsReplaceByExample"></a>
+ <tt> <tt>collection</tt>.replaceByExample( <tt>example</tt>,  <tt>newValue</tt>) </tt>
 
+Replaces all documents matching an example with a new document body. The entire document body of each document matching the  <tt>example</tt> will be replaced with  <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> will not be replaced.
 
- <tt> <tt>collection</tt>.replaceByExample( <tt>example</tt>, <tt>newValue</tt>) </tt>
+ <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>waitForSync</tt>) </tt>
 
-Replaces all documents matching an example with a new document body. The entire document body of each document matching the <tt>example</tt> will be replaced with <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> will not be replaced.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
- <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>waitForSync</tt>) </tt>
+ <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>waitForSync</tt>,  <tt>limit</tt>) </tt>
 
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
-
- <tt> <tt>collection</tt>.replaceByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
-
-The optional <tt>limit</tt> parameter can be used to restrict the number of replacements to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are replaced.
+The optional  <tt>limit</tt> parameter can be used to restrict the number of replacements to the specified value. If  <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are replaced.
 
 
 
 <pre>arangod&gt; db.content.replaceByExample({ "domain": "de.celler" }, { "foo": "someValue }, false, 5)
 </pre> 
 
+
+
 <a name="1HandlingDocumentsUpdateByExample"></a>
+ <tt> <tt>collection</tt>.updateByExample( <tt>example</tt>,  <tt>newValue</tt>) </tt>
 
+Partially updates all documents matching an example with a new document body. Specific attributes in the document body of each document matching the  <tt>example</tt> will be updated with the values from  <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> cannot be updated.
 
- <tt> <tt>collection</tt>.updateByExample( <tt>example</tt>, <tt>newValue</tt>) </tt>
+ <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>keepNull</tt>,  <tt>waitForSync</tt>) </tt>
 
-Partially updates all documents matching an example with a new document body. Specific attributes in the document body of each document matching the  <tt>example</tt> will be updated with the values from <tt>newValue</tt>. The document meta-attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, <tt>_to</tt> cannot be updated.
+The optional  <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the  <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in  <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
 
- <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>) </tt>
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
-The optional <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
+ <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>,  <tt>newValue</tt>,  <tt>keepNull</tt>,  <tt>waitForSync</tt>,  <tt>limit</tt>) </tt>
 
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
-
- <tt> <tt>collection</tt>.updateByExample( <tt>document</tt>, <tt>newValue</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>, <tt>limit</tt>) </tt>
-
-The optional <tt>limit</tt> parameter can be used to restrict the number of updates to the specified value. If <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are updated.
+The optional  <tt>limit</tt> parameter can be used to restrict the number of updates to the specified value. If  <tt>limit</tt> is specified but less than the number of documents in the collection, it is undefined which documents are updated.
 
 
 
 <pre>arangod&gt; db.content.updateByExample({ "domain": "de.celler" }, { "foo": "someValue, "domain": null }, false)
 </pre> 
 
+
+
 <a name="1HandlingDocumentsDatabaseMethods"></a>
 
 ### Database Methods 
 
 <a name="1HandlingDocumentsDbRead"></a>
-
-
  <tt> <tt>db</tt>._document( <tt>document</tt>) </tt>
 
-The <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document handle and <tt>_rev</tt> the revision of the document.
+The  <tt>document</tt> method finds a document given it's identifier. It returns the document. Note that the returned document contains two pseudo-attributes, namely <tt>_id</tt> and <tt>_rev</tt>. <tt>_id</tt> contains the document handle and <tt>_rev</tt> the revision of the document.
 
 An error is thrown if there <tt>_rev</tt> does not longer match the current revision of the document.
 
  <tt> <tt>db</tt>._document( <tt>document-handle</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -450,26 +470,26 @@ Returns the document:
     { "_id" : "1432124/3053939", "_rev" : "3053939", "Hello" : "World" }
  
 
+
+
 <a name="1HandlingDocumentsDbReplace"></a>
-
-
- <tt> <tt>db</tt>._replace( <tt>document</tt>, <tt>data</tt>) </tt>
+ <tt> <tt>db</tt>._replace( <tt>document</tt>,  <tt>data</tt>) </tt>
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
- <tt> <tt>db</tt>._replace( <tt>document</tt>, <tt>data</tt>, true) </tt>
+ <tt> <tt>db</tt>._replace( <tt>document</tt>,  <tt>data</tt>, true) </tt>
 
 As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- <tt> <tt>db</tt>._replace( <tt>document</tt>, <tt>data</tt>, true, <tt>waitForSync</tt>) </tt>
+ <tt> <tt>db</tt>._replace( <tt>document</tt>,  <tt>data</tt>, true,  <tt>waitForSync</tt>) </tt>
 
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document replacement operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
- <tt> <tt>db</tt>._replace( <tt>document-handle</tt>, <tt>data</tt>) </tt>
+ <tt> <tt>db</tt>._replace( <tt>document-handle</tt>,  <tt>data</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -489,26 +509,26 @@ Create and replace a document:
     { "_id" : "116308/1717678", "_rev" : "1848750", "_oldRev" : 1783214 }
  
 
+
+
 <a name="1HandlingDocumentsDbUpdate"></a>
+ <tt> <tt>db</tt>._update( <tt>document</tt>,  <tt>data</tt>,  <tt>overwrite</tt>,  <tt>keepNull</tt>,  <tt>waitForSync</tt>) </tt>
 
+Updates an existing  <tt>document</tt>. The  <tt>document</tt> must be a document in the current collection. This document is then patched with the  <tt>data</tt> given as second argument. The optional  <tt>overwrite</tt> parameter can be used to control the behavior in case of version conflicts (see below). The optional  <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the  <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in  <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
 
- <tt> <tt>db</tt>._update( <tt>document</tt>, <tt>data</tt>, <tt>overwrite</tt>, <tt>keepNull</tt>, <tt>waitForSync</tt>) </tt>
-
-Updates an existing <tt>document</tt>. The <tt>document</tt> must be a document in the current collection. This document is then patched with the  <tt>data</tt> given as second argument. The optional <tt>overwrite</tt> parameter can be used to control the behavior in case of version conflicts (see below). The optional <tt>keepNull</tt> parameter can be used to modify the behavior when handling <tt>null</tt> values. Normally, <tt>null</tt> values are stored in the database. By setting the <tt>keepNull</tt> parameter to <tt>false</tt>, this behavior can be changed so that all attributes in <tt>data</tt> with <tt>null</tt> values will be removed from the target document.
-
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 The method returns a document with the attributes <tt>_id</tt>, <tt>_rev</tt> and <tt>_oldRev</tt>. The attribute <tt>_id</tt> contains the document handle of the updated document, the attribute <tt>_rev</tt> contains the document revision of the updated document, the attribute <tt>_oldRev</tt> contains the revision of the old (now replaced) document.
 
 If there is a conflict, i. e. if the revision of the <tt>document</tt> does not match the revision in the collection, then an error is thrown.
 
- <tt> <tt>db</tt>._update( <tt>document</tt>, <tt>data</tt>, true) </tt>
+ <tt> <tt>db</tt>._update( <tt>document</tt>,  <tt>data</tt>, true) </tt>
 
 As before, but in case of a conflict, the conflict is ignored and the old document is overwritten.
 
- <tt> <tt>db</tt>._update( <tt>document-handle</tt>, <tt>data</tt>) </tt>
+ <tt> <tt>db</tt>._update( <tt>document-handle</tt>,  <tt>data</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -528,9 +548,9 @@ Create and update a document:
     { error : false, _id : "17170323/19660691", _rev : "19857299" }
  
 
+
+
 <a name="1HandlingDocumentsDbRemove"></a>
-
-
  <tt> <tt>db</tt>._remove( <tt>document</tt>) </tt>
 
 Removes a document. If there is revision mismatch, then an error is thrown.
@@ -539,13 +559,13 @@ Removes a document. If there is revision mismatch, then an error is thrown.
 
 Removes a document. If there is revision mismatch, then mismatch is ignored and document is deleted. The function returns <tt>true</tt> if the document existed and was deleted. It returns <tt>false</tt>, if the document was already deleted.
 
- <tt> <tt>db</tt>._remove( <tt>document</tt>, true, <tt>waitForSync</tt>) </tt>
+ <tt> <tt>db</tt>._remove( <tt>document</tt>, true,  <tt>waitForSync</tt>) </tt>
 
-The optional <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
- <tt> <tt>db</tt>._remove( <tt>document-handle</tt>, <tt>data</tt>) </tt>
+ <tt> <tt>db</tt>._remove( <tt>document-handle</tt>,  <tt>data</tt>) </tt>
 
-As before. Instead of document a <tt>document-handle</tt> can be passed as first argument.
+As before. Instead of document a  <tt>document-handle</tt> can be passed as first argument.
 
 
 
@@ -580,5 +600,7 @@ JavaScript exception in file '(arango)' at 1,4: [ArangoError 1202: document not 
 !db._document(a1);
 !   ^
 </pre> 
+
+ 
 
 

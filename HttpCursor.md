@@ -1,8 +1,6 @@
 # HTTP Interface for AQL Query Cursors
 
  <a href="RestEdge">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpQuery">next</a> 
-
-
 <ul><li><a href="HttpCursor">HTTP Interface for AQL Query Cursors</a>
 <ul><li><a href="HttpCursor#wiki-1HttpCursorIntro">Database Cursors </a></li>
 <li><a href="HttpCursor#wiki-1HttpCursorResults">Retrieving query results </a>
@@ -22,7 +20,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpCursorIntro"></a>
 
@@ -199,19 +197,11 @@ Do not do this:
 ## Accessing Cursors via HTTP 
 
 <a name="1HttpCursorPost"></a>
-
-
  <tt>POST /_api/cursor</tt> - creates a cursor
 
-query (json,required) The following attributes can be used inside the JSON object:
-<ul><li><tt>query</tt>: contains the query string to be executed (mandatory)</li>
-<li><tt>count</tt>: boolean flag that indicates whether the number of documents found should be returned as "count" attribute in the result set (optional). Calculating the "count" attribute might have a performance penalty for some queries so this option is turned off by default.</li>
-<li><tt>batchSize</tt>: maximum number of result documents to be transferred from the server to the client in one roundtrip (optional). If this attribute is not set, a server-controlled default value will be used.</li>
-<li><tt>bindVars</tt>: key/value list of bind parameters (optional).</li>
-</ul>
+ <tt>POST /_api/cursor</tt>
 
-
- The query details include the query string plus optional query options and bind parameters. These values need to be passed in a JSON representation in the body of the POST request.
+The query details include the query string plus optional query options and bind parameters. These values need to be passed in a JSON representation in the body of the POST request.
 
 The following attributes can be used inside the JSON object:
 
@@ -299,35 +289,72 @@ A list of query errors can be found <a href="ArangoErrors">Error codes and meani
 
 
 
- is returned if the result set can be created by the server.
-
- is returned if the JSON representation is malformed or the query specification is missing from the request.
-
-
-
 Executes a query and extract the result in a single go:
 
 
 
- Executes a query and extract part of the result:
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
+    { "query" : "FOR u IN users LIMIT 2 RETURN u", "count" : true, "batchSize" : 2 }
+    
+    HTTP/1.1 201 Created
+    content-type: application/json
+    
+    {
+      "hasMore": false,
+      "error": false,
+      "result": [
+        {
+          "n": 0,
+          "_rev": "21030455",
+          "_id": "19588663/21030455"
+        },
+        {
+          "n": 1,
+          "_rev": "21030455",
+          "_id": "19588663/21030455"
+        }
+      ],
+      "code": 201,
+      "count": 2
+    }
+
+
+Bad queries:
 
 
 
- Bad queries:
+    > curl -X POST --dump - http://localhost:8529/_api/cursor
+    
+    HTTP/1.1 400 Bad Request
+    content-type: application/json
+    
+    {
+      "errorNum": 1503,
+      "code": 400,
+      "error": true,
+      "errorMessage": "query specification invalid"
+    }
 
-Missing body:
 
 
 
- Unknown collection:
-
-
-
+    > curl --data @- -X POST --dump - http://localhost:8529/_api/cursor
+    { "query" : "FOR u IN unknowncollection LIMIT 2 RETURN u.n", "count" : true, "bindVars" : {}, "batchSize" : 2 }
+    
+    HTTP/1.1 400 Bad Request
+    content-type: application/json
+    
+    {
+      "code": 400,
+      "error": true,
+      "errorMessage": "unable to open collection '%s': unable to open collection 'unknowncollection'",
+      "errorNum": 1510
+    }
  
 
+
+
 <a name="1HttpCursorPostQuery"></a>
-
-
  <tt>POST /_api/query</tt> - parses a query
 
  <tt>POST /_api/query</tt>
@@ -379,16 +406,12 @@ Invalid query:
     }
  
 
+
+
 <a name="1HttpCursorPut"></a>
+ <tt>PUT /_api/cursor</tt> - reads next batch from a cursor
 
-
- <tt>PUT /_api/cursor/<tt>cursor-identifier</tt></tt> - reads next batch from a cursor
-
-
-
-cursor-identifer (string,required) The name of the cursor
-
-
+ <tt>PUT /_api/cursor/<tt>cursor-identifier</tt></tt>
 
 If the cursor is still alive, returns an object with the following attributes.
 
@@ -402,11 +425,7 @@ If the cursor is still alive, returns an object with the following attributes.
 
 Note that even if <tt>hasMore</tt> returns <tt>true</tt>, the next call might still return no documents. If, however, <tt>hasMore</tt> is <tt>false</tt>, then the cursor is exhausted. Once the <tt>hasMore</tt> attribute has a value of <tt>false</tt>, the client can stop.
 
-
-
- The server will respond with <tt>HTTP 200</tt> in case of success.
-
- If the cursor identifier is ommitted or somehow invalid, the server will respond with <tt>HTTP 404</tt>.
+The server will respond with <tt>HTTP 200</tt> in case of success. If the cursor identifier is ommitted or somehow invalid, the server will respond with <tt>HTTP 404</tt>.
 
 
 
@@ -474,26 +493,22 @@ Unknown identifier
     }
  
 
+
+
 <a name="1HttpCursorDelete"></a>
+ <tt>DELETE /_api/cursor</tt> - deletes a cursor
 
+ <tt>DELETE /_api/cursor/<tt>cursor-identifier</tt></tt>
 
- <tt>DELETE /_api/cursor/<tt>cursor-identifier</tt></tt> - deletes a cursor
-
-
-
-cursor-identifer (string,required) The name of the cursor
-
- Deletes the cursor and frees the resources associated with it.
+Deletes the cursor and frees the resources associated with it.
 
 The cursor will automatically be destroyed on the server when the client has retrieved all documents from it. The client can also explicitly destroy the cursor at any earlier time using an HTTP DELETE request. The cursor id must be included as part of the URL.
 
+In case the server is aware of the cursor, it will respond with <tt>HTTP 202</tt>. Otherwise, it will respond with <tt>404</tt>.
+
+Cursors that have been explicitly destroyed must not be used afterwards. If a cursor is used after it has been destroyed, the server will respond with <tt>HTTP 404</tt> as well.
+
 Note: the server will also destroy abandoned cursors automatically after a certain server-controlled timeout to avoid resource leakage.
-
-
-
- is returned if the server is aware of the cursor.
-
- is returned if the server is not aware of the cursor. It is also returned if a cursor is used after it has been destroyed.
 
 
 
@@ -509,6 +524,8 @@ Note: the server will also destroy abandoned cursors automatically after a certa
       "id": "8679702",
       "error": false
     }
+ 
+
  
 
 

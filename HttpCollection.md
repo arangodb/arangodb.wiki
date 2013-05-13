@@ -1,8 +1,6 @@
 # HTTP Interface for Collections
 
  <a href="HttpSimple">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpIndex">next</a> 
-
-
 <ul><li><a href="HttpCollection">HTTP Interface for Collections</a>
 <ul><li><a href="HttpCollection#wiki-1HttpCollectionIntro">Collections </a></li>
 <li><a href="HttpCollection#wiki-1HttpCollectionResource">Address of a Collection </a></li>
@@ -37,7 +35,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpCollectionIntro"></a>
 
@@ -47,13 +45,19 @@ This is an introduction to ArangoDB's Http interface for collections.
 
  <tt>Collection</tt>: A collection consists of documents. It is uniquely identified by the server via its collection identifier. It also has a unique name that clients should use to identify and access it. Collections have a type that is specified by the user when the collection is created. There currently are <em>document</em> and <em>edge</em> collections. The default type is <em>document</em>. 
 
+
+
  <tt>Collection Identifier</tt>: A collection identifier identifies a collection in a database. It is a string value and is unique within the database. Up to including ArangoDB 1.1, the collection identifier has been a client's primary means to access collections. Starting with ArangoDB 1.2, clients should instead use a collection's unique name to access a collection instead of its identifier.
 
 ArangoDB currently uses 64bit unsigned integer values to maintain collection ids internally. When returning collection ids to clients, ArangoDB will put them into a string to ensure the collection id is not clipped by clients that do not support big integers. Clients should treat the collection ids returned by ArangoDB as opaque strings when they store or use it locally.
 
 Note: collection ids have been returned as integers up to including ArangoDB 1.1 
 
+
+
  <tt>Collection Name</tt>: A collection name identifies a collection in a database. It is a string and is unique within the database. Unlike the collection identifier it is supplied by the creator of the collection. The collection name must consist of letters, digits and the characters <tt>_</tt> (underscore), <tt>-</tt> (dash), and <tt>:</tt> (colon). Please refer to <a href="NamingConventions">Naming Conventions in ArangoDB</a> for more information on valid collection names. 
+
+
 
  <tt>Key Generator</tt>: ArangoDB allows using key generators for each collection. Key generators have the purpose of auto-generating values for the <tt>_key</tt> attribute of a document if none was specified by the user.
 
@@ -67,6 +71,8 @@ Contrary, the <tt>autoincrement</tt> key generator will auto-generate determinis
 When creating a collection with the <tt>autoincrement</tt> key generator and an <tt>increment</tt> of <tt>5</tt>, the generated keys would be: 
 
     1, 6, 11, 16, 21, ...__~3__ 
+
+
 
 The basic operations (create, read, update, delete) for documents are mapped to the standard HTTP methods (<tt>POST</tt>, <tt>GET</tt>, <tt>PUT</tt>, <tt>DELETE</tt>).
 
@@ -93,8 +99,6 @@ For example: Assume that the collection identifier is <tt>7254820</tt> and the c
 ### Creating and Deleting Collections 
 
 <a name="1HttpCollectionCreate"></a>
-
-
  <tt>POST /_api/collection</tt> - creates a collection
 
  Creates an new collection with a given name. The request must contain an object with the following attributes.
@@ -105,7 +109,7 @@ For example: Assume that the collection identifier is <tt>7254820</tt> and the c
 
 
 
-<ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of a document.</li>
+<ul><li><tt>waitForSync</tt> (optional, default: false): If <tt>true</tt> then the data is synchronised to disk before returning from a create or update of an document.</li>
 </ul>
 
 
@@ -204,9 +208,9 @@ For example: Assume that the collection identifier is <tt>7254820</tt> and the c
     }
  
 
+
+
 <a name="1HttpCollectionDelete"></a>
-
-
  <tt>DELETE /_api/collection/{collection-name}</tt> - deletes a collection
 
 
@@ -267,9 +271,9 @@ Using a name:
     }
  
 
+
+
 <a name="1HttpCollectionTruncate"></a>
-
-
  <tt>PUT /_api/collection/{collection-name}/truncate</tt> - truncates a collection
 
 
@@ -297,13 +301,13 @@ collection-name (string,required)
     }
  
 
+
+
 <a name="1HttpCollectionReading"></a>
 
 ### Getting Information about a Collection 
 
 <a name="1HttpCollectionRead"></a>
-
-
  <tt>GET /_api/collection/{collection-name}/revision</tt> -  reads a collection with revision id 
 
 
@@ -323,9 +327,9 @@ collection-name (string,required)
 
  If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned. 
 
+
+
 <a name="1HttpCollectionReadAll"></a>
-
-
  <tt>GET /_api/collection</tt> - reads all collections
 
 
@@ -381,13 +385,13 @@ Return information about all collections:
     }
  
 
+
+
 <a name="1HttpCollectionChanging"></a>
 
 ### Modifying a Collection 
 
 <a name="1HttpCollectionLoad"></a>
-
-
  <tt>PUT /_api/collection/{collection-name}/load</tt> - loads a collection
 
 
@@ -460,9 +464,9 @@ On success an object with the following attributes is returned:
     }
  
 
+
+
 <a name="1HttpCollectionUnload"></a>
-
-
  <tt>PUT /_api/collection/{collection-name}/unload</tt> - unloads a collection
 
 
@@ -520,9 +524,9 @@ collection-name (string,required)
     }
  
 
+
+
 <a name="1HttpCollectionProperties"></a>
-
-
  <tt>PUT /_api/collection/{collection-name}/properties</tt> - changes the properties of a collection
 
 
@@ -602,9 +606,9 @@ Note: some other collection properties, such as <tt>type</tt> or <tt>isVolatile<
     }
  
 
+
+
 <a name="1HttpCollectionRename"></a>
-
-
  <tt>PUT /_api/collection/{collection-name}/rename</tt> - renames a collection
 
 
@@ -662,6 +666,8 @@ If returns an object with the attributes
       "type": 2,
       "error": false
     }
+ 
+
  
 
 

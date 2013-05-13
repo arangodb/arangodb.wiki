@@ -1,8 +1,6 @@
 # HTTP Interface for Simple Queries
 
  <a href="HttpAqlFunctions">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpCollection">next</a> 
-
-
 <ul><li><a href="HttpSimple">HTTP Interface for Simple Queries</a>
 <ul><li><a href="HttpSimple#wiki-1HttpSimpleIntro">Simple Queries </a></li>
 <li><a href="HttpSimple#wiki-1HttpSimpleHttp">Working with Simples Queries using HTTP </a>
@@ -24,7 +22,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpSimpleIntro"></a>
 
@@ -43,8 +41,6 @@ To limit the amount of results to be transferred in one batch, simple queries su
 If the server has more documents than should be returned in a single batch, the server will set the <tt>hasMore</tt> attribute in the result. It will also return the id of the server-side cursor in the <tt>id</tt> attribute in the result. This id can be used with the cursor API to fetch any outstanding results from the server and dispose the server-side cursor afterwards.
 
 <a name="1HttpSimpleAll"></a>
-
-
  <tt>PUT /_api/simple/all</tt> - executes simple query "all"
 
  <tt>PUT /_api/simple/all</tt>
@@ -131,9 +127,9 @@ Using a <tt>batchSize</tt> value
     }
  
 
+
+
 <a name="1HttpSimpleByExample"></a>
-
-
  <tt>PUT /_api/simple/by-example</tt> - executes simple query "by-example"
 
  <tt>PUT /_api/simple/by-example</tt>
@@ -233,9 +229,9 @@ Matching an attribute within a sub-document:
     }
  
 
+
+
 <a name="1HttpSimpleFirstExample"></a>
-
-
  <tt>PUT /_api/simple/first-example</tt> - executes simple query "first-example"
 
  <tt>PUT /_api/simple/first-example</tt>
@@ -293,9 +289,9 @@ If no document was found:
     }
  
 
+
+
 <a name="1HttpSimpleAny"></a>
-
-
  <tt>PUT /_api/simple/any</tt> - executes simple query "any"
 
  <tt>PUT /_api/simple/any</tt>
@@ -329,9 +325,9 @@ content-length: 114
 }
 </pre> 
 
+
+
 <a name="1HttpSimpleRange"></a>
-
-
  <tt>PUT /_api/simple/range</tt> - executes simple range query
 
  <tt>PUT /_api/simple/range</tt>
@@ -399,9 +395,9 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
     }
  
 
+
+
 <a name="1HttpSimpleNear"></a>
-
-
  <tt>PUT /_api/simple/near</tt> - executes simple query "near"
 
  <tt>PUT /_api/simple/near</tt>
@@ -513,9 +509,9 @@ With distance:
     }
  
 
+
+
 <a name="1HttpSimpleWithin"></a>
-
-
  <tt>PUT /_api/simple/within</tt> - executes simple query "within"
 
  <tt>PUT /_api/simple/within</tt>
@@ -660,9 +656,9 @@ With distance:
     }
  
 
+
+
 <a name="1HttpSimpleFulltext"></a>
-
-
  <tt>PUT /_api/simple/fulltext</tt> - executes simple query "fulltext"
 
  <tt>PUT /_api/simple/fulltext</tt>
@@ -736,9 +732,9 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
     }
  
 
+
+
 <a name="1HttpSimpleRemoveByExample"></a>
-
-
  <tt>PUT /_api/simple/remove-by-example</tt> - removes documents by example
 
  <tt>PUT /_api/simple/remove-by-example</tt>
@@ -786,9 +782,9 @@ Returns the number of documents that were deleted
     }
  
 
+
+
 <a name="1HttpSimpleReplaceByExample"></a>
-
-
  <tt>PUT /_api/simple/replace-by-example</tt> - replaces documents by example
 
  <tt>PUT /_api/simple/replace-by-example</tt>
@@ -841,9 +837,9 @@ Returns the number of documents that were replaced
     }
  
 
+
+
 <a name="1HttpSimpleUpdateByExample"></a>
-
-
  <tt>PUT /_api/simple/update-by-example</tt> - updates documents by example
 
  <tt>PUT /_api/simple/update-by-example</tt>
@@ -899,6 +895,8 @@ Returns the number of documents that were updated
       "updated": 1,
       "error": false
     }
+ 
+
  
 
 

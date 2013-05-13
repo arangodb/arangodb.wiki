@@ -1,8 +1,6 @@
 # New Features in ArangoDB 1.1
 
  <a href="Upgrading12">prev</a> | <a href="Home">home</a> | <a href="Upgrading11">next</a> 
-
-
 <ul><li><a href="NewFeatures11#wiki-1NewFeatures11Introduction">Features and Improvements </a>
 <ul><li><a href="NewFeatures11#wiki-1NewFeatures11CollectionTypes">Collection Types </a></li>
 <li><a href="NewFeatures11#wiki-1NewFeatures11BatchRequests">Batch Requests </a></li>
@@ -19,7 +17,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1NewFeatures11Introduction"></a>
 

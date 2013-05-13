@@ -1,8 +1,6 @@
 # HTTP Interface for Transactions
 
  <a href="IndexFulltextHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpGraph">next</a> 
-
-
 <ul><li><a href="HttpTransactions">HTTP Interface for Transactions</a>
 <ul><li><a href="HttpTransactions#wiki-1HttpTransactionsIntro">Transactions </a></li>
 <li><a href="HttpTransactions#wiki-1HttpTransactionsHttp">Executing Transactions via HTTP </a>
@@ -14,7 +12,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpTransactionsIntro"></a>
 
@@ -31,8 +29,6 @@ For a more detailed description of how transactions work in ArangoDB please refe
 ## Executing Transactions via HTTP 
 
 <a name="1HttpTransactionsPost"></a>
-
-
  <tt>POST /_api/transaction</tt> - executes a transaction
 
  <tt>POST /_api/transaction</tt>
@@ -167,6 +163,8 @@ Aborting a transaction by throwing an exception:
     content-type: application/json; charset=utf-8
     
     { "error" : true, "code" : 500, "errorNum" : 500, "errorMessage" : "doh!" }
+ 
+
  
 
 

@@ -1,8 +1,6 @@
 # JavaScript Modules
 
  prev | <a href="RefManual">home</a> | <a href="JSModuleConsole">next</a> 
-
-
 <ul><li><a href="JSModules">JavaScript Modules</a>
 <ul><li><a href="JSModules#wiki-1JSModulesIntro">Introduction to Javascript Modules</a>
 <ul><li><a href="JSModules#wiki-1JSModulesCommonJS">CommonJS Modules</a></li>
@@ -22,13 +20,13 @@
 </ul>
 
 
- 
+  
 
 <a name="1JSModulesIntro"></a>
 
 ## Introduction to Javascript Modules
 
-The ArangoDB uses a <a href="http://wiki.commonjs.org/wiki">CommonJS</a> compatible module and package concept. You can use the function <tt>require</tt> in order to load a module or package. It returns the exported variables and functions of the module or package.
+The ArangoDB uses a <a href="http://wiki.commonjs.org/wiki">CommonJS</a> compatible module and package concept. You can use the function  <tt>require</tt> in order to load a module or package. It returns the exported variables and functions of the module or package.
 
 <a name="1JSModulesCommonJS"></a>
 
@@ -114,7 +112,7 @@ The following <a href="https://npmjs.org/">node packages</a> are preinstalled.
 </ul>
 
 
-You can use the command-line option <tt>startup.package-path</tt> to specify the location of the node packages.
+You can use the command-line option  <tt>startup.package-path</tt> to specify the location of the node packages.
 
 <a name="1JSModulesRequire"></a>
 
@@ -122,7 +120,7 @@ You can use the command-line option <tt>startup.package-path</tt> to specify the
 
  <tt>require(<tt>path</tt>) </tt>
 
- <tt>require</tt> checks if the module or package specified by <tt>path</tt> has already been loaded. If not, the content of the file is executed in a new context. Within the context you can use the global variable <tt>exports</tt> in order to export variables and functions. This variable is returned by  <tt>require</tt>.
+ <tt>require</tt> checks if the module or package specified by  <tt>path</tt> has already been loaded. If not, the content of the file is executed in a new context. Within the context you can use the global variable <tt>exports</tt> in order to export variables and functions. This variable is returned by  <tt>require</tt>.
 
 Assume that your module file is <tt>test1.js</tt> and contains 
 
@@ -133,7 +131,7 @@ Assume that your module file is <tt>test1.js</tt> and contains
     exports.const1 = 1;
 
 
-Then you can use <tt>require</tt> to load the file and access the exports. 
+Then you can use  <tt>require</tt> to load the file and access the exports. 
 
     unix> ./arangod --console /tmp/vocbase
     arangod> var test1 = require("test1");
@@ -151,7 +149,7 @@ Then you can use <tt>require</tt> to load the file and access the exports.
 
 ## Modules Path versus Modules Collection
 
-ArangoDB comes with predefined modules defined in the file-system under the path specified by <tt>startup.modules-path</tt>. In a standard installation this point to the system share directory. Even if you are an administrator of ArangoDB you might not have write permissions to this location. On the other hand, in order to deploy some extension for ArangoDB, you might need to install additional JavaScript modules. This would require you to become root and copy the files into the share directory. In order to easy the deployment of extensions, ArangoDB uses a second mechanism to look up JavaScript modules.
+ArangoDB comes with predefined modules defined in the file-system under the path specified by  <tt>startup.modules-path</tt>. In a standard installation this point to the system share directory. Even if you are an administrator of ArangoDB you might not have write permissions to this location. On the other hand, in order to deploy some extension for ArangoDB, you might need to install additional JavaScript modules. This would require you to become root and copy the files into the share directory. In order to easy the deployment of extensions, ArangoDB uses a second mechanism to look up JavaScript modules.
 
 JavaScript modules can either be stored in the filesystem as regular file or in the database collection <tt>_modules</tt>.
 
@@ -160,7 +158,7 @@ Given the directory paths
     /usr/share/arangodb/A;/usr/share/arangodb/B
 
 
-for <tt>startup.modules-path</tt>. If you execute 
+for  <tt>startup.modules-path</tt>. If you execute 
 
     require("com/example/extension")
 

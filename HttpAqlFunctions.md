@@ -1,8 +1,6 @@
 # HTTP Interface for AQL User Functions Management
 
  <a href="HttpQuery">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpSimple">next</a> 
-
-
 <ul><li><a href="HttpAqlFunctions">HTTP Interface for AQL User Functions Management</a>
 <ul><li><a href="HttpAqlFunctions#wiki-1HttpAqlFunctionsIntro">AQL User Functions Management </a>
 <ul><li><a href="HttpAqlFunctions#wiki-1HttpAqlFunctionsSave">POST /_api/aqlfunction</a></li>
@@ -15,7 +13,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpAqlFunctionsIntro"></a>
 
@@ -30,8 +28,6 @@ The Http interface provides an API for adding, deleting, and listing previously 
 All user functions managed through this interface will be stored in the system collection <tt>_aqlfunctions</tt>. Documents in this collection should not be accessed directly, but only via the dedicated interfaces.
 
 <a name="1HttpAqlFunctionsSave"></a>
-
-
  <tt>POST /_api/aqlfunction</tt> - creates or replaces an AQL user function
 
  <tt>POST /_api/aqlfunction</tt>
@@ -102,9 +98,9 @@ The body of the response will contain a JSON object with additional error detail
     }
  
 
+
+
 <a name="1HttpAqlFunctionsRemove"></a>
-
-
  <tt>DELETE /_api/aqlfunction</tt> - remove an existing AQL user function
 
  <tt>DELETE /_api/aqlfunction/<tt>name</tt></tt>
@@ -157,9 +153,9 @@ The body of the response will contain a JSON object with additional error detail
 </ul>
 
 
+
+
 <a name="1HttpAqlFunctionsList"></a>
-
-
  <tt>GET /_api/aqlfunction</tt> - returns registered AQL user functions
 
  <tt>GET /_api/aqlfunction</tt>
@@ -181,5 +177,7 @@ The call will return a JSON list with all user functions found. Each user functi
 <ul><li><tt>code</tt>: A string representation of the function body </li>
 </ul>
 
+
+ 
 
 

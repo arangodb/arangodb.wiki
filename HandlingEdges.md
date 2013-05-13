@@ -1,8 +1,6 @@
 # Handling Edges
 
  <a href="HandlingDocuments">prev</a> | <a href="UserManual">home</a> | <a href="SimpleQueries">next</a> 
-
-
 <ul><li><a href="HandlingEdges">Handling Edges</a>
 <ul><li><a href="HandlingEdges#wiki-1HandlingEdgesIntro">Edges, Identifiers, Handles </a></li>
 <li><a href="HandlingEdges#wiki-1HandlingEdgesShell">Working with Edges </a>
@@ -17,7 +15,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HandlingEdgesIntro"></a>
 
@@ -29,7 +27,11 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
 The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved. 
 
+
+
  <tt>Edge Collection</tt>: Edge collections are special collection that store edge documents. Edge documents are connection documents that reference other documents. The type of a collection must be specified when a collection is created and cannot be changed afterwards. 
+
+
 
 <a name="1HandlingEdgesShell"></a>
 
@@ -39,15 +41,13 @@ The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved.
 
 
 <a name="1HandlingEdgesEdges"></a>
-
-
  <tt> <tt>edge-collection</tt>.edges( <tt>vertex</tt>) </tt>
 
-The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) <tt>vertex</tt>.
+The  <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound)  <tt>vertex</tt>.
 
  <tt> <tt>edge-collection</tt>.edges( <tt>vertices</tt>) </tt>
 
-The <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from <tt>vertices</tt>, which must a list of documents or document handles.
+The  <tt>edges</tt> operator finds all edges starting from (outbound) or ending in (inbound) a document from  <tt>vertices</tt>, which must a list of documents or document handles.
 
 
 
@@ -65,16 +65,16 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) or ending i
     ]
  
 
+
+
 <a name="1HandlingEdgesInEdges"></a>
-
-
  <tt> <tt>edge-collection</tt>.inEdges( <tt>vertex</tt>) </tt>
 
-The <tt>edges</tt> operator finds all edges ending in (inbound) <tt>vertex</tt>.
+The  <tt>edges</tt> operator finds all edges ending in (inbound)  <tt>vertex</tt>.
 
  <tt> <tt>edge-collection</tt>.inEdges( <tt>vertices</tt>) </tt>
 
-The <tt>edges</tt> operator finds all edges ending in (inbound) a document from  <tt>vertices</tt>, which must a list of documents or document handles.
+The  <tt>edges</tt> operator finds all edges ending in (inbound) a document from  <tt>vertices</tt>, which must a list of documents or document handles.
 
 
 
@@ -95,16 +95,16 @@ The <tt>edges</tt> operator finds all edges ending in (inbound) a document from 
     ]
  
 
+
+
 <a name="1HandlingEdgesOutEdges"></a>
-
-
  <tt> <tt>edge-collection</tt>.outEdges( <tt>vertex</tt>) </tt>
 
-The <tt>edges</tt> operator finds all edges starting from (outbound)  <tt>vertices</tt>.
+The  <tt>edges</tt> operator finds all edges starting from (outbound)  <tt>vertices</tt>.
 
  <tt> <tt>edge-collection</tt>.outEdges( <tt>vertices</tt>) </tt>
 
-The <tt>edges</tt> operator finds all edges starting from (outbound) a document from <tt>vertices</tt>, which must a list of documents or document handles.
+The  <tt>edges</tt> operator finds all edges starting from (outbound) a document from  <tt>vertices</tt>, which must a list of documents or document handles.
 
 
 
@@ -123,6 +123,8 @@ The <tt>edges</tt> operator finds all edges starting from (outbound) a document 
     ]
     arango> db.relation.outEdges("86294/1593622");
     [ ]
+ 
+
  
 
 

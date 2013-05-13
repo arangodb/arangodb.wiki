@@ -1,4 +1,4 @@
-# ArangoDB's DBA Manual (1.3.devel)
+# ArangoDB's DBA Manual (1.3.0)
 
  <a href="UserManual">prev</a> | <a href="Home">home</a> | <a href="ImpManual">next</a>
 
@@ -145,5 +145,7 @@
 <ul><li><a href="DbaManualEmergencyConsole">Emergency Console</a> </li>
 </ul>
 
+
+ 
 
 

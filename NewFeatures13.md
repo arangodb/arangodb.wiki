@@ -1,8 +1,6 @@
 # New Features in ArangoDB 1.3
 
  prev | <a href="Home">home</a> | <a href="Upgrading13">next</a> 
-
-
 <ul><li><a href="NewFeatures13#wiki-1NewFeatures13Introduction">Features and Improvements </a>
 <ul><li><a href="NewFeatures13#wiki-1NewFeatures13Datafile">Changes to the Datafile Structure</a></li>
 <li><a href="NewFeatures13#wiki-1NewFeatures13Foxx">Rapid API Development with FOXX</a></li>
@@ -17,7 +15,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1NewFeatures13Introduction"></a>
 

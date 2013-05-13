@@ -1,8 +1,6 @@
 # Extending AQL with User Functions
 
  <a href="Aql">prev</a> | <a href="UserManual">home</a> | <a href="AqlExamples">next</a> 
-
-
 <ul><li><a href="ExtendingAql">Extending AQL with User Functions</a>
 <ul><li><a href="ExtendingAql#wiki-1ExtendingAqlConventions">Conventions </a></li>
 <li><a href="ExtendingAql#wiki-1ExtendingAqlHowTo">Registering and Unregistering User Functions </a> </li>
@@ -11,7 +9,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1ExtendingAqlConventions"></a>
 
@@ -55,11 +53,11 @@ AQL user functions can be registered using the <tt>aqlfunctions</tt> object as f
 
 To register a function, the fully qualified function name plus the function code must be specified.
 
- <tt>aqlfunctions.register(<tt>name</tt>, <tt>code</tt>) </tt>
+ <tt>aqlfunctions.register(<tt>name</tt>,  <tt>code</tt>) </tt>
 
-Registers an AQL user function, identified by a fully qualified function name. The function code in <tt>code</tt> must be specified as a Javascript function or a string representation of a Javascript function.
+Registers an AQL user function, identified by a fully qualified function name. The function code in  <tt>code</tt> must be specified as a Javascript function or a string representation of a Javascript function.
 
-If a function identified by <tt>name</tt> already exists, the previous function definition will be updated.
+If a function identified by  <tt>name</tt> already exists, the previous function definition will be updated.
 
 
 
@@ -68,6 +66,8 @@ If a function identified by <tt>name</tt> already exists, the previous function 
                     return celsius * 1.8 + 32; 
                   });
 </pre> 
+
+
 
 It is possible to unregister a single user function, or a whole group of user functions (identified by their namespace) in one go:
 
@@ -82,6 +82,8 @@ Trying to unregister a function that does not exist will result in an exception.
 <pre>arangosh&gt; require("org/arangodb/aql/functions").unregister("myfunctions:temperature:celsiustofahrenheit");
 </pre> 
 
+
+
  <tt>aqlfunctions.unregisterGroup(<tt>prefix</tt>) </tt>
 
 Unregisters a group of AQL user function, identified by a common function group prefix.
@@ -94,6 +96,8 @@ This will return the number of functions unregistered.
 
 arangosh&gt; require("org/arangodb/aql/functions").unregisterGroup("myfunctions");
 </pre> 
+
+
 
 To get an overview of which functions are currently registered, the <tt>toArray</tt> function can be used:
 
@@ -121,5 +125,7 @@ To list all available user functions in the <tt>myfunctions:temperature</tt> nam
 
 <pre>arangosh&gt; require("org/arangodb/aql/functions").toArray("myfunctions:temperature");
 </pre> 
+
+ 
 
 

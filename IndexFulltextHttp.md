@@ -1,8 +1,6 @@
 # Accessing Fulltext Indexes via Http
 
  <a href="IndexGeoHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpTransactions">next</a> 
-
-
 <ul><li><a href="IndexFulltextHttp">Accessing Fulltext Indexes via Http</a>
 <ul><li><a href="IndexFulltextHttp#wiki-1IndexFulltextHttpEnsureFulltextIndex">POST /_api/index</a></li>
 <li><a href="IndexFulltextHttp#wiki-1IndexFulltextHttpFulltext">PUT /_api/simple/fulltext</a> </li>
@@ -11,11 +9,9 @@
 </ul>
 
 
- If a fulltext index exists, then <a href="HttpSimple#wiki-1HttpSimpleFulltext">/_api/simple/fulltext</a> will use this index to execute the specified fulltext query.
+  If a fulltext index exists, then <a href="HttpSimple#wiki-1HttpSimpleFulltext">/_api/simple/fulltext</a> will use this index to execute the specified fulltext query.
 
 <a name="1IndexFulltextHttpEnsureFulltextIndex"></a>
-
-
  <tt>POST /_api/index</tt> - creates a fulltext index
 
  <tt>POST /_api/index?collection=<tt>collection-name</tt></tt>
@@ -65,9 +61,9 @@ Creating a fulltext index:
     }
  
 
+
+
 <a name="1IndexFulltextHttpFulltext"></a>
-
-
  <tt>PUT /_api/simple/fulltext</tt> - executes simple query "fulltext"
 
  <tt>PUT /_api/simple/fulltext</tt>
@@ -139,6 +135,8 @@ Returns a cursor containing the result, see <a href="HttpCursor">HTTP Interface 
       "count": 2,
       "error": false
     }
+ 
+
  
 
 

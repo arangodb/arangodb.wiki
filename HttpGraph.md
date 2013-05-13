@@ -1,8 +1,6 @@
 # HTTP Interface for Graphs
 
  <a href="HttpTransactions">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpImport">next</a> 
-
-
 <ul><li><a href="HttpGraph">HTTP Interface for Graphs</a>
 <ul><li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-POST#wiki-graph#wiki-graph">POST /_api/graph</a></li>
 <li><a href="HttpGraph#wiki-1A#wiki-JSF#wiki-GET#wiki-graph#wiki-graph">GET /_api/graph</a></li>
@@ -24,18 +22,23 @@
 </ul>
 
 
- <a name="graph"></a>
-
-
+  <a name="graph"></a>
  <tt>POST /_api/graph</tt> - create graph
 
 
 
 waitForSync (boolean,optional) Wait until document has been sync to disk.
 
-graph (json,required) The call expects a JSON hash array as body with the following attributes: <tt>_key</tt>: The name of the new graph. <tt>vertices</tt>: The name of the vertices collection. <tt>edges</tt>: The name of the egde collection.
-
  Creates a new graph.
+
+The call expects a JSON hash array as body with the following attributes:
+
+
+<ul><li><tt>_key</tt>: The name of the new graph.</li>
+<li><tt>vertices</tt>: The name of the vertices collection.</li>
+<li><tt>edges</tt>: The name of the egde collection.</li>
+</ul>
+
 
 Returns an object with an attribute <tt>graph</tt> containing a list of all graph properties.
 
@@ -71,9 +74,9 @@ Returns an object with an attribute <tt>graph</tt> containing a list of all grap
     }
  
 
+
+
 <a name="graph"></a>
-
-
  <tt>GET /_api/graph</tt> - get graph properties
 
 
@@ -82,13 +85,11 @@ rev (string,optional) Revision of a graph
 
 
 
-If-None-Match (string,optional) If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
-
-If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
-
-
 Returns an object with an attribute <tt>graph</tt> containing a list of all graph properties.
+
+If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 
 
@@ -125,9 +126,9 @@ get graph by name
     }
  
 
+
+
 <a name="graph"></a>
-
-
  <tt>DELETE /_api/graph</tt> - delete graph
 
 
@@ -136,11 +137,9 @@ waitForSync (boolean,optional) Wait until document has been sync to disk.
 
 rev (string,optional) Revision of a graph
 
-
-
-If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Deletes graph, edges and vertices
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is deleted, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 
 
@@ -166,26 +165,24 @@ If-Match (string,optional) If the "If-Match" header is given, then it must conta
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>POST /_api/graph/<tt>graph-name</tt>/vertex</tt> - create vertex
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
 waitForSync (boolean,optional) Wait until document has been sync to disk.
 
-vertex (json,required) The call expects a JSON hash array as body with the vertex properties:
+ Creates a vertex in a graph.
+
+The call expects a JSON hash array as body with the vertex properties:
+
+
 <ul><li><tt>_key</tt>: The name of the vertex (optional).</li>
 <li>further optional attributes.</li>
 </ul>
 
-
- Creates a vertex in a graph.
 
 Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
 
@@ -219,26 +216,20 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>GET /_api/graph/<tt>graph-name</tt>/vertex</tt> - get vertex
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
 rev (string,optional) Revision of a vertex
 
-
-
-If-None-Match (string,optional) If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
-
-If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+
+If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 
 
@@ -275,14 +266,10 @@ get vertex properties by name
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>PUT /_api/graph/<tt>graph-name</tt>/vertex</tt> - update vertex
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
@@ -290,15 +277,13 @@ waitForSync (boolean,optional) Wait until vertex has been sync to disk.
 
 rev (string,optional) Revision of a vertex
 
-vertex (json,required) The call expects a JSON hash array as body with the new vertex properties.
-
-
-
-if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is updated, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Replaces the vertex properties.
 
+The call expects a JSON hash array as body with the new vertex properties.
+
 Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is updated, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 
 
@@ -333,14 +318,10 @@ Returns an object with an attribute <tt>vertex</tt> containing a list of all ver
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>PATCH /_api/graph/<tt>graph-name</tt>/vertex</tt> - update vertex
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
@@ -350,15 +331,13 @@ rev (string,optional) Revision of a vertex
 
 keepNull (boolean,optional) Modify the behavior of the patch command to remove any attribute
 
-graph (json,required) The call expects a JSON hash array as body with the properties to patch.
-
-
-
-if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is updated, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Partially updates the vertex properties.
 
-Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>. Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
+The call expects a JSON hash array as body with the properties to patch.
+
+Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>. If the "If-Match" header is given, then it must contain exactly one etag. The document is updated, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
+
+Returns an object with an attribute <tt>vertex</tt> containing a list of all vertex properties.
 
 
 
@@ -412,14 +391,10 @@ Setting an attribute value to <tt>null</tt> in the patch document will cause a v
     }
  
 
+
+
 <a name="vertex"></a>
-
-
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/vertex</tt> - delete vertex
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
@@ -427,11 +402,9 @@ waitForSync (boolean,optional) Wait until document has been sync to disk.
 
 rev (string,optional) Revision of a vertex
 
-
-
-If-Match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Deletes vertex and all in and out edges of the vertex
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is deleted, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 
 
@@ -457,20 +430,14 @@ If-Match (string,optional) If the "If-Match" header is given, then it must conta
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>POST /_api/graph/<tt>graph-name</tt>/edge</tt> - create edge
 
 
 
-graph-name (string,required) The name of the graph
-
-
-
 waitForSync (boolean,optional) Wait until edge has been sync to disk.
-
-edge (json,required) The call expects a JSON hash array as body with the edge properties:
 
  Creates an edge in a graph.
 
@@ -519,26 +486,20 @@ Returns an object with an attribute <tt>edge</tt> containing the list of all edg
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>GET /_api/graph/<tt>graph-name</tt>/edge</tt> - get edge
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
 rev (string,optional) Revision of an edge
 
-
-
-if-none-match (string,optional) If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
-
-if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+
+If the "If-None-Match" header is given, then it must contain exactly one etag. The document is returned, if it has a different revision than the given etag. Otherwise a <tt>HTTP 304</tt> is returned.
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 
 
@@ -575,14 +536,10 @@ if-match (string,optional) If the "If-Match" header is given, then it must conta
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>PUT /_api/graph/<tt>graph-name</tt>/edge</tt> - update edge
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
@@ -590,15 +547,11 @@ waitForSync (boolean,optional) Wait until edge has been sync to disk.
 
 rev (string,optional) Revision of an edge
 
-edge (json,required) The call expects a JSON hash array as body with the new edge properties.
-
-
-
-if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Replaces the optional edge properties.
 
 The call expects a JSON hash array as body with the new edge properties.
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
 
@@ -638,14 +591,10 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>PATCH /_api/graph/<tt>graph-name</tt>/edge</tt> - update edge
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
@@ -655,17 +604,13 @@ rev (string,optional) Revision of an edge
 
 keepNull (boolean,optional) Modify the behavior of the patch command to remove any attribute
 
-edge-properties (json,required) The call expects a JSON hash array as body with the properties to patch.
-
-
-
-if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Partially updates the edge properties.
+
+The call expects a JSON hash array as body with the properties to patch.
 
 Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>.
 
-Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
+If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL. Returns an object with an attribute <tt>edge</tt> containing a list of all edge properties.
 
 
 
@@ -704,14 +649,10 @@ Returns an object with an attribute <tt>edge</tt> containing a list of all edge 
     }
  
 
+
+
 <a name="edge"></a>
-
-
  <tt>DELETE /_api/graph/<tt>graph-name</tt>/edge</tt> - delete edge
-
-
-
-graph-name (string,required) The name of the graph
 
 
 
@@ -719,11 +660,9 @@ waitForSync (boolean,optional) Wait until edge has been sync to disk.
 
 rev (string,optional) Revision of an edge
 
-
-
-if-match (string,optional) If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
-
  Deletes an edge of the graph
+
+If the "If-Match" header is given, then it must contain exactly one etag. The document is returned, if it has the same revision ad the given etag. Otherwise a <tt>HTTP 412</tt> is returned. As an alternative you can supply the etag in an attribute <tt>rev</tt> in the URL.
 
 
 
@@ -751,19 +690,13 @@ if-match (string,optional) If the "If-Match" header is given, then it must conta
     }
  
 
-<a name="vertices"></a>
 
 
 <a name="vertices"></a>
 
 
+<a name="vertices"></a>
  <tt>POST /_api/graph/<tt>graph-name</tt>/vertices/<tt>vertice-name</tt></tt> - get vertices
-
-
-
-graph-name (string,required) The name of the graph
-
-graph (json,required) The call expects a JSON hash array as body to filter the result:
 
  Returns a cursor.
 
@@ -876,23 +809,15 @@ Select vertices by direction and property filter
     }
  
 
-<a name="edges"></a>
 
 
 <a name="edges"></a>
 
 
+<a name="edges"></a>
  <tt>POST /_api/graph/<tt>graph-name</tt>/edges/<tt>vertex-name</tt></tt> - get edges
 
-
-
-graph-name (string,required) The name of the graph
-
-vertex-name (string,required) The name of the vertex
-
-edge-properties (json,required) The call expects a JSON hash array as body to filter the result:
-
-
+ <tt>POST /_api/graph/<tt>graph-name</tt>/edges/<tt>vertex-name</tt></tt>
 
 Returns a cursor.
 
@@ -961,6 +886,8 @@ Select all edges
       "error": false,
       "code": 201
     }
+ 
+
  
 
 

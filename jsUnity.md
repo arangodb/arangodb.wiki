@@ -1,8 +1,6 @@
 # Using jsUnity and node-jscoverage
 
  <a href="JSModuleActions">prev</a> | <a href="RefManual">home</a> | <a href="RefManualArangoErrors">next</a> 
-
-
 <ul><li><a href="jsUnity">Using jsUnity and node-jscoverage</a>
 <ul><li><a href="jsUnity#wiki-1jsUnityIntro">jsUnity</a></li>
 <li><a href="jsUnity#wiki-1jsUnityRunningTest">Running jsUnity Tests</a></li>
@@ -12,7 +10,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1jsUnityIntro"></a>
 
@@ -38,7 +36,7 @@ Assume that you have a test file containing
     return jsunity.done();
 
 
-Then you can run the test suite using <tt>jsunity.runTest</tt> 
+Then you can run the test suite using  <tt>jsunity.runTest</tt> 
 
     unix> ju.runTest("test.js");
     2012-01-28T19:10:23Z [10671] INFO Running aqlTestSuite
@@ -60,6 +58,6 @@ Assume that your file live in a directory called <tt>lib</tt>. Use
     node-jscoverage lib lib-cov
 
 
-to create a copy of the JavaScript files with coverage information. Start the ArangoDB with these files and use <tt>jsunity.runCoverage</tt> instead of  <tt>jsunity.runTest</tt>. 
+to create a copy of the JavaScript files with coverage information. Start the ArangoDB with these files and use  <tt>jsunity.runCoverage</tt> instead of  <tt>jsunity.runTest</tt>. 
 
 

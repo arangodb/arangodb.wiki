@@ -1,4 +1,4 @@
-# ArangoDB's User Manual (1.3.devel)
+# ArangoDB's User Manual (1.3.0)
 
  <a href="Upgrading13">prev</a> | <a href="Home">home</a> | <a href="DbaManual">next</a>
 
@@ -362,5 +362,7 @@
 <ul><li><a href="Glossary#wiki-1GlossaryIntro">Glossary </a> </li>
 </ul>
 
+
+ 
 
 

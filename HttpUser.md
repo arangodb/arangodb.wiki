@@ -1,8 +1,6 @@
 # HTTP Interface for User Management
 
  <a href="HttpSystem">prev</a> | <a href="ImplementorManual">home</a> | <a href="HttpMisc">next</a> 
-
-
 <ul><li><a href="HttpUser">HTTP Interface for User Management</a>
 <ul><li><a href="HttpUser#wiki-1HttpUserIntro">User Management </a>
 <ul><li><a href="HttpUser#wiki-1HttpUserSave">POST /_api/user</a></li>
@@ -17,7 +15,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1HttpUserIntro"></a>
 
@@ -32,8 +30,6 @@ This specialised interface intentionally does not provide all functionality that
 Operations on users may become more restricted than regular document operations, and extra privilege and security security checks may be introduced in the future for this interface.
 
 <a name="1HttpUserSave"></a>
-
-
  <tt>POST /_api/user</tt> - creates user
 
  <tt>POST /_api/user</tt>
@@ -98,9 +94,9 @@ The body of the response will contain a JSON object with additional error detail
 </ul>
 
 
+
+
 <a name="1HttpUserReplace"></a>
-
-
  <tt>PUT /_api/user</tt> - replaces user
 
  <tt>PUT /_api/user/<tt>username</tt></tt>
@@ -162,9 +158,9 @@ The body of the response will contain a JSON object with additional error detail
 </ul>
 
 
+
+
 <a name="1HttpUserUpdate"></a>
-
-
  <tt>PATCH /_api/user</tt> - updates user
 
  <tt>PATCH /_api/user/<tt>username</tt></tt>
@@ -226,9 +222,9 @@ The body of the response will contain a JSON object with additional error detail
 </ul>
 
 
+
+
 <a name="1HttpUserRemove"></a>
-
-
  <tt>DELETE /_api/user</tt> - removes a user
 
  <tt>DELETE /_api/user/<tt>username</tt></tt>
@@ -273,9 +269,9 @@ The body of the response will contain a JSON object with additional error detail
 </ul>
 
 
+
+
 <a name="1HttpUserDocument"></a>
-
-
  <tt>GET /_api/user</tt> - fetches a user
 
  <tt>GET /_api/user/<tt>username</tt></tt>
@@ -298,5 +294,7 @@ The call will return a JSON document with at least the following attributes on s
 <ul><li><tt>extra</tt>: an optional JSON object with arbitrary extra data about the user. </li>
 </ul>
 
+
+ 
 
 

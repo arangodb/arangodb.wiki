@@ -1,8 +1,6 @@
 # Skip-Lists
 
  <a href="IndexHash">prev</a> | <a href="DbaManual">home</a> | <a href="IndexBitArray">next</a> 
-
-
 <ul><li><a href="IndexSkiplist">Skip-Lists</a>
 <ul><li><a href="IndexSkiplist#wiki-1IndexSkiplistIntro">Introduction to Skiplist Indexes</a></li>
 <li><a href="IndexSkiplist#wiki-1IndexSkiplistShell">Accessing Skip-List Indexes from the Shell</a>
@@ -15,7 +13,7 @@
 </ul>
 
 
- 
+  
 
 <a name="1IndexSkiplistIntro"></a>
 
@@ -30,9 +28,7 @@ It is possible to define a skip-list index on one or more attributes (or paths) 
 ## Accessing Skip-List Indexes from the Shell
 
 <a name="1IndexSkiplistShellEnsureUniqueSkiplist"></a>
-
-
- <tt>ensureUniqueSkiplist(<tt>field1</tt>, <tt>field2</tt>, ..., <tt>fieldn</tt>) </tt>
+ <tt>ensureUniqueSkiplist(<tt>field1</tt>,  <tt>field2</tt>, ...,  <tt>fieldn</tt>) </tt>
 
 Creates a skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
 
@@ -76,10 +72,10 @@ In case that the index was successfully created, the index identifier is returne
         at (arango):1:8
  
 
+
+
 <a name="1IndexSkiplistShellEnsureSkiplist"></a>
-
-
- <tt>ensureSkiplist(<tt>field1</tt>, <tt>field2</tt>, ..., <tt>fieldn</tt>) </tt>
+ <tt>ensureSkiplist(<tt>field1</tt>,  <tt>field2</tt>, ...,  <tt>fieldn</tt>) </tt>
 
 Creates a multi skiplist index on all documents using attributes as paths to the fields. At least one attribute must be given. All documents, which do not have the attribute path or with ore or more values that are not suitable, are ignored.
 
@@ -100,6 +96,8 @@ In case that the index was successfully created, the index identifier is returne
     { "_id" : "41349252/43053188", "_rev" : "43053188" }
     arangod> db.names.save({ "first" : "Tom" });
     { "_id" : "41349252/43118724", "_rev" : "43118724" }
+ 
+
  
 
 

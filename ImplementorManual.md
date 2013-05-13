@@ -1,4 +1,4 @@
-# ArangoDB for API Implementors (1.3.devel)
+# ArangoDB for API Implementors (1.3.0)
 
  <a href="InstallManual">prev</a> | <a href="Home">home</a> | <a href="RefManual">next</a>
 
@@ -310,5 +310,7 @@
 <ul><li><a href="ImplementorManualArangoErrors">Error codes and meanings</a> </li>
 </ul>
 
+
+ 
 
 

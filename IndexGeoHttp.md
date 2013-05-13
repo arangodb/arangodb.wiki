@@ -1,8 +1,6 @@
 # Accessing Geo Indexes via Http
 
  <a href="IndexSkiplistHttp">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexFulltextHttp">next</a> 
-
-
 <ul><li><a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>
 <ul><li><a href="IndexGeoHttp#wiki-1IndexGeoHttpEnsureGeo">POST /_api/index</a></li>
 <li><a href="IndexGeoHttp#wiki-1IndexGeoHttpNear">PUT /_api/simple/near</a></li>
@@ -12,9 +10,7 @@
 </ul>
 
 
- <a name="1IndexGeoHttpEnsureGeo"></a>
-
-
+  <a name="1IndexGeoHttpEnsureGeo"></a>
  <tt>POST /_api/index</tt> - creates a geo-spatial index
 
  <tt>POST /_api/index?collection=<tt>collection-name</tt></tt>
@@ -102,9 +98,9 @@ Creating a geo index with latitude and longitude attributes:
     }
  
 
+
+
 <a name="1IndexGeoHttpNear"></a>
-
-
  <tt>PUT /_api/simple/near</tt> - executes simple query "near"
 
  <tt>PUT /_api/simple/near</tt>
@@ -216,9 +212,9 @@ With distance:
     }
  
 
+
+
 <a name="1IndexGeoHttpWithin"></a>
-
-
  <tt>PUT /_api/simple/within</tt> - executes simple query "within"
 
  <tt>PUT /_api/simple/within</tt>
@@ -361,6 +357,8 @@ With distance:
       "count": 5,
       "error": false
     }
+ 
+
  
 
 

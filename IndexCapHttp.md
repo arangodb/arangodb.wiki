@@ -1,8 +1,6 @@
 # Accessing Cap Constraints via Http
 
  <a href="HttpIndex">prev</a> | <a href="ImplementorManual">home</a> | <a href="IndexHashHttp">next</a> 
-
-
 <ul><li><a href="IndexCapHttp">Accessing Cap Constraints via Http</a>
 <ul><li><a href="IndexCapHttp#wiki-1IndexCapHttpEnsureCapConstraint">POST /_api/index</a> </li>
 </ul>
@@ -10,9 +8,7 @@
 </ul>
 
 
- <a name="1IndexCapHttpEnsureCapConstraint"></a>
-
-
+  <a name="1IndexCapHttpEnsureCapConstraint"></a>
  <tt>POST /_api/index</tt> - creates a cap constraint
 
  <tt>POST /_api/index?collection=<tt>collection-name</tt></tt>
@@ -55,6 +51,8 @@ Creating a cap collection
       "isNewlyCreated": true,
       "error": false
     }
+ 
+
  
 
 
