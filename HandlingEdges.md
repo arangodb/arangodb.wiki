@@ -25,6 +25,11 @@ This is an introduction to ArangoDB's interface for edges and how handle edges f
 
  <tt>Edge</tt>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_key</tt>, <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge.
 
+<tt>_from</tt> and <tt>_to</tt> contain document handles, e.g.: 
+
+    { "_from" : "myvertices/doc1", "_to" : "myvertices/doc2", ... } 
+
+
 The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved. 
 
 
@@ -38,6 +43,28 @@ The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved.
 ## Working with Edges 
 
 <a name="1HandlingEdgesCreate"></a>
+ <tt> <tt>edge-collection</tt>.save( <tt>from</tt>,  <tt>to</tt>,  <tt>document</tt>) </tt>
+
+Saves a new edge and returns the document-handle.  <tt>from</tt> and  <tt>to</tt> must be documents or document references.
+
+ <tt> <tt>edge-collection</tt>.save( <tt>from</tt>,  <tt>to</tt>,  <tt>document</tt>,  <tt>waitForSync</tt>) </tt>
+
+The optional  <tt>waitForSync</tt> parameter can be used to force synchronisation of the document creation operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the  <tt>waitForSync</tt> parameter can be used to force synchronisation of just specific operations. To use this, set the  <tt>waitForSync</tt> parameter to <tt>true</tt>. If the  <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The  <tt>waitForSync</tt> parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+
+
+
+
+
+    arango> v1 = db.vertex.save({ name : "vertex 1" });
+    { "_id" : "86294/1528086", "_rev" : "1528086" }
+    arango> v2 = db.vertex.save({ name : "vertex 2" });
+    { "_id" : "86294/1593622", "_rev" : "1593622" }
+    arango> e1 = db.relation.save(v1, v2, { label : "knows" });
+    { "_id" : "1659158/3100950", "_rev" : "3100950" }
+    arango> db._document(e1);
+    { "_id" : "1659158/3100950", "_rev" : "3100950", "_from" : "86294/1528086", "_to" : "86294/1593622", "label" : "knows" }
+ 
+
 
 
 <a name="1HandlingEdgesEdges"></a>

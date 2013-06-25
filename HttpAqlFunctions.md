@@ -44,6 +44,11 @@ The following data need to be passed in a JSON representation in the body of the
 </ul>
 
 
+
+<ul><li><tt>isDeterministic</tt>: an optional boolean value to indicate that the function results are fully deterministic (function return value solely depends on the input value and return value is the same for repeated calls with same input). The <tt>isDeterministic</tt> attribute is currently not used but may be used later for optimisations.</li>
+</ul>
+
+
 If the function can be registered by the server, the server will respond with <tt>HTTP 201</tt>. If the function already existed and was replaced by the call, the server will respond with <tt>HTTP 200</tt>.
 
 In case of success, the returned JSON object has the following properties:

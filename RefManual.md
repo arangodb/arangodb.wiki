@@ -1,4 +1,4 @@
-# ArangoDB's Reference Manual (1.3.0)
+# ArangoDB's Reference Manual (1.3.2)
 
  <a href="ImplementorManual">prev</a> | <a href="Home">home</a> | <a href="NewFeatures12">next</a>
 

@@ -30,7 +30,7 @@ The following errors might be raised when running ArangoDB:
 <li>600: <tt>invalid JSON object</tt> Will be raised when a string representation of a JSON object is corrupt.</li>
 <li>601: <tt>superfluous URL suffices</tt> Will be raised when the URL contains superfluous suffices.</li>
 <li>1000: <tt>illegal state</tt> Internal error that will be raised when the datafile is not in the required state.</li>
-<li>1001: <tt>illegal shaper</tt> Internal error that will be raised when the shaper encountered a porblem.</li>
+<li>1001: <tt>could not shape document</tt> Internal error that will be raised when the shaper encountered a problem.</li>
 <li>1002: <tt>datafile sealed</tt> Internal error that will be raised when trying to write to a datafile.</li>
 <li>1003: <tt>unknown type</tt> Internal error that will be raised when an unknown collection type is encountered.</li>
 <li>1004: <tt>ready only</tt> Internal error that will be raised when trying to write to a read-only datafile or collection.</li>

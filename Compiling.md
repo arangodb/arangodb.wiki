@@ -2,8 +2,11 @@
 
  <a href="Installing">prev</a> | <a href="InstallManual">home</a> | next 
 <ul><li><a href="Compiling">Compiling ArangoDB from scratch</a>
-<ul><li><a href="Compiling#wiki-1CompilingIntro">Compiling ArangoDB</a></li>
-<li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a></li>
+<ul><li><a href="Compiling#wiki-1CompilingIntro">Compiling ArangoDB</a>
+<ul><li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a></li>
+<li><a href="Compiling#wiki-1CompilingRHEL">Red Hat Enterprise Linux</a></li>
+</ul>
+</li>
 <li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a>
 <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a></li>
 <li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a></li>
@@ -59,7 +62,38 @@ The devel version requires a complete development environment, while the all-in-
     amazon> make install
 
 
-For detailed instructions the following section.
+For detailed instructions see the following section.
+
+<a name="1CompilingRHEL"></a>
+
+### Red Hat Enterprise Linux
+
+We provide packages for the latest version of RHEL. If you need to run ArangoDB on an older version, please follow the instructions:
+
+
+<ul><li>install the source from GITHUB or <a href="http://www.arangodb.org/download">http://www.arangodb.org/download</a></li>
+<li>install at least Pythin 2.7.4 from <a href="http://www.python.org/ftp/python/2.7.4/Python-2.7.4.tar.bz2">http://www.python.org/ftp/python/2.7.4/Python-2.7.4.tar.bz2</a></li>
+</ul>
+
+
+Compile Python - this is needed in order to compile V8. 
+
+    rhel> bzip2 -d Python-2.7.4.tar.bz2 && tar xf Python-2.7.4.tar 
+    rhel> cd Python-2.7.4
+    rhel> ./configure
+    rhel> make
+    rhel> sudo make install
+
+
+Compile ArangoDB 
+
+    rhel> cd ArangoDB
+    rhel> ./configure --enable-all-in-one-v8 --enable-all-in-one-icu --enable-all-in-one-libev LDFLAGS=-lncurses
+    rhel> make
+    rhel> sudo make install
+
+
+For detailed instructions see the following section.
 
 <a name="1CompilingAIO"></a>
 

@@ -1,4 +1,4 @@
-# ArangoDB for API Implementors (1.3.0)
+# ArangoDB for API Implementors (1.3.2)
 
  <a href="InstallManual">prev</a> | <a href="Home">home</a> | <a href="RefManual">next</a>
 

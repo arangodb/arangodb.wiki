@@ -21,7 +21,7 @@
 
 This is an introduction to ArangoDB's hash indexes.
 
-It is possible to define a hash index on one or more attributes (or paths) of a documents. This hash is then used in queries to locate documents in O(1) operations. If the hash is unique, then no two documents are allowed to have the same set of attribute values.
+It is possible to define a hash index on one or more attributes (or paths) of a document. This hash index is then used in queries to locate documents in O(1) operations. If the hash is unique, then no two documents are allowed to have the same set of attribute values.
 
 <a name="1IndexHashShell"></a>
 
@@ -34,7 +34,7 @@ Creates a unique hash index on all documents using  <tt>field1</tt>,  <tt>field2
 
 When a unique constraint is in effect for a collection, then all documents which contain the given attributes must differ in the attribute values. Creating a new document or updating a document will fail, if the uniqueness is violated. If any attribute value is null for a document, this document is ignored by the index.
 
-Note that non-existing attribute paths in a document are treat as if the value were <tt>null</tt>.
+Note that non-existing attribute paths in a document are treated as if the value were <tt>null</tt>.
 
 In case that the index was successfully created, the index identifier is returned.
 
@@ -67,9 +67,9 @@ In case that the index was successfully created, the index identifier is returne
 <a name="1IndexHashShellEnsureHashIndex"></a>
  <tt>ensureHashIndex(<tt>field1</tt>,  <tt>field2</tt>, ...,  <tt>fieldn</tt>) </tt>
 
-Creates a unique hash index on all documents using  <tt>field1</tt>,  <tt>field2</tt>, ... as attribute paths. At least one attribute path must be given.
+Creates a non-unique hash index on all documents using  <tt>field1</tt>,  <tt>field2</tt>, ... as attribute paths. At least one attribute path must be given.
 
-Note that non-existing attribute paths in a document are treat as if the value were <tt>null</tt>.
+Note that non-existing attribute paths in a document are treated as if the value were <tt>null</tt>.
 
 In case that the index was successfully created, the index identifier is returned.
 

@@ -1,4 +1,4 @@
-# ArangoDB's User Manual (1.3.0)
+# ArangoDB's User Manual (1.3.2)
 
  <a href="Upgrading13">prev</a> | <a href="Home">home</a> | <a href="DbaManual">next</a>
 
@@ -34,10 +34,9 @@
 
 <ul><li><a href="UserManualWebInterface">ArangoDB's Web-Interface</a>
 <ul><li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceCollections">Collections Tab </a></li>
-<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceQuery">Query Tab </a></li>
-<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceShell">Shell Tab </a></li>
-<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceLogs">Logs Tab </a></li>
-<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceStatistics">Statistics Tab </a> </li>
+<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceQuery">AQL Editor Tab </a></li>
+<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceShell">JS Shell Tab </a></li>
+<li><a href="UserManualWebInterface#wiki-1UserManualWebInterfaceLogs">Logs Tab </a> </li>
 </ul>
 </li>
 </ul>

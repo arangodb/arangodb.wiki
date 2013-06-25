@@ -1,4 +1,4 @@
-# ArangoDB (1.3.0)
+# ArangoDB (1.3.2)
 
  
 Please note: This is the current DEVELOPMENT version of the manual.  The stable
@@ -29,9 +29,9 @@ See <a href="wiki/Upgrading">Upgrading ArangoDB</a> from older releases.
 ## ArangoDB's User Manuals 
 
 
-<ul><li><a href="wiki/UserManual">ArangoDB's User Manual (1.3.0)</a></li>
-<li><a href="wiki/DbaManual">ArangoDB's DBA Manual (1.3.0)</a></li>
-<li><a href="wiki/ImpManual">ArangoDB's Importer Manual (1.3.0)</a></li>
+<ul><li><a href="wiki/UserManual">ArangoDB's User Manual (1.3.2)</a></li>
+<li><a href="wiki/DbaManual">ArangoDB's DBA Manual (1.3.2)</a></li>
+<li><a href="wiki/ImpManual">ArangoDB's Importer Manual (1.3.2)</a></li>
 <li>also see the <a href="wiki/Glossary">Glossary</a></li>
 </ul>
 
@@ -41,7 +41,7 @@ See <a href="wiki/Upgrading">Upgrading ArangoDB</a> from older releases.
 ## ArangoDB's Administrator Manuals 
 
 
-<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual (1.3.0)</a> </li>
+<ul><li><a href="wiki/InstallManual">ArangoDB's Installation Manual (1.3.2)</a> </li>
 </ul>
 
 
@@ -50,8 +50,8 @@ See <a href="wiki/Upgrading">Upgrading ArangoDB</a> from older releases.
 ## ArangoDB's Developer Manuals 
 
 
-<ul><li><a href="wiki/ImplementorManual">ArangoDB for API Implementors (1.3.0)</a></li>
-<li><a href="wiki/RefManual">ArangoDB's Reference Manual (1.3.0)</a> </li>
+<ul><li><a href="wiki/ImplementorManual">ArangoDB for API Implementors (1.3.2)</a></li>
+<li><a href="wiki/RefManual">ArangoDB's Reference Manual (1.3.2)</a> </li>
 </ul>
 
 

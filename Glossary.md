@@ -59,6 +59,11 @@ Note: revision ids have been returned as integers up to including ArangoDB 1.1
 
  <tt>Edge</tt>: Edges in ArangoDB are special documents. In addition to the internal attributes <tt>_key</tt>, <tt>_id</tt> and <tt>_rev</tt>, they have two attributes <tt>_from</tt> and <tt>_to</tt>, which contain document handles, namely the start-point and the end-point of the edge.
 
+<tt>_from</tt> and <tt>_to</tt> contain document handles, e.g.: 
+
+    { "_from" : "myvertices/doc1", "_to" : "myvertices/doc2", ... } 
+
+
 The values of <tt>_from</tt> and <tt>_to</tt> are immutable once saved. 
 
 

@@ -104,7 +104,7 @@ The ArangoDB database package comes with the following programs:
 
 <ul><li><em>arangod</em>: The ArangoDB database daemon. This server program is intended to run as daemon process and to server the various clients connection to the server via TCP / HTTP. See <a href="FirstStepsArangoDB#wiki-1FirstStepsServerStartStop">Details about the ArangoDB Server </a>.</li>
 <li><em>arangosh</em>: The ArangoDB shell. A client that implements a read-eval-print loop (REPL) and provides functions to access and administrate the ArangoDB server. See <a href="FirstStepsArangoDB#wiki-1FirstStepsShellStartStop">Details about the ArangoDB Shell </a>.</li>
-<li><em>arangoimp</em>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB's Importer Manual (1.3.0)</a></li>
+<li><em>arangoimp</em>: A bulk importer for the ArangoDB server. See <a href="ImpManual">ArangoDB's Importer Manual (1.3.2)</a></li>
 </ul>
 
 

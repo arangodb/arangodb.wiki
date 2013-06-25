@@ -53,11 +53,13 @@ AQL user functions can be registered using the <tt>aqlfunctions</tt> object as f
 
 To register a function, the fully qualified function name plus the function code must be specified.
 
- <tt>aqlfunctions.register(<tt>name</tt>,  <tt>code</tt>) </tt>
+ <tt>aqlfunctions.register(<tt>name</tt>,  <tt>code</tt>,  <tt>isDeterministic</tt>) </tt>
 
 Registers an AQL user function, identified by a fully qualified function name. The function code in  <tt>code</tt> must be specified as a Javascript function or a string representation of a Javascript function.
 
 If a function identified by  <tt>name</tt> already exists, the previous function definition will be updated.
+
+The  <tt>isDeterministic</tt> attribute can be used to specify whether the function results are fully deterministic (i.e. depend solely on the input and are the same for repeated calls with the same input values). It is not used at the moment but may be used for optimisations later.
 
 
 

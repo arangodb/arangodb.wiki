@@ -1,4 +1,4 @@
-# ArangoDB's Installation Manual (1.3.0)
+# ArangoDB's Installation Manual (1.3.2)
 
  <a href="ImpManual">prev</a> | <a href="Home">home</a> | <a href="ImplementorManual">next</a>
 
@@ -21,8 +21,11 @@
 
 
 <ul><li><a href="Compiling">Compiling ArangoDB from scratch</a>
-<ul><li><a href="Compiling#wiki-1CompilingIntro">Compiling ArangoDB</a></li>
-<li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a></li>
+<ul><li><a href="Compiling#wiki-1CompilingIntro">Compiling ArangoDB</a>
+<ul><li><a href="Compiling#wiki-1CompilingAmazonMicroInstance">Amazon Micro Instance</a></li>
+<li><a href="Compiling#wiki-1CompilingRHEL">Red Hat Enterprise Linux</a></li>
+</ul>
+</li>
 <li><a href="Compiling#wiki-1CompilingAIO">All-In-One Version</a>
 <ul><li><a href="Compiling#wiki-1CompilingAIOPrerequisites">Basic System Requirements</a></li>
 <li><a href="Compiling#wiki-1DownloadSourceAIO">Download the Source</a></li>

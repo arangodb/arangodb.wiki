@@ -176,7 +176,7 @@ If the second parameter is omitted or set to <tt>false</tt>, the collection-leve
 
 ### Server Statistics 
 
-ArangoDB 1.1 allows querying the server status via the administration front-end (see <a href="UserManualWebInterface#wiki-1UserManualWebInterfaceStatistics">Statistics Tab </a>) or via REST API methods.
+ArangoDB 1.1 allows querying the server status via the administration front-end or via REST API methods.
 
 The following methods are available:
 <ul><li><tt>GET /_admin/connection-statistics</tt>: provides connection statistics</li>

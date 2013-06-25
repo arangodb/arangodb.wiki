@@ -1,4 +1,4 @@
-# ArangoDB's Importer Manual (1.3.0)
+# ArangoDB's Importer Manual (1.3.2)
 
  <a href="DbaManual">prev</a> | <a href="Home">home</a> | <a href="InstallManual">next</a>
 
