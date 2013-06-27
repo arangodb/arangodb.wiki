@@ -1,6 +1,11 @@
 # Foxx
 
-# Foxx: Build APIs and simple web applications in ArangoDB
+ <a href="UserManualActions">prev</a> | <a href="UserManual">home</a> | <a href="Transactions">next</a> 
+<ul><li><a href="UserManualFoxx">Foxx</a> </li>
+</ul>
+
+
+  # Foxx: Build APIs and simple web applications in ArangoDB
 
 
 

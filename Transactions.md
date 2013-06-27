@@ -1,6 +1,6 @@
 # Transactions
 
- <a href="UserManualActions">prev</a> | <a href="UserManual">home</a> | <a href="CommandLine">next</a> 
+ <a href="UserManualFoxx">prev</a> | <a href="UserManual">home</a> | <a href="CommandLine">next</a> 
 <ul><li><a href="Transactions">Transactions</a>
 <ul><li><a href="Transactions#wiki-1TransactionsIntroduction">Introduction </a></li>
 <li><a href="Transactions#wiki-1TransactionsInvocation">Transaction invocation </a></li>

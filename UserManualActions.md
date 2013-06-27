@@ -1,6 +1,6 @@
 # ArangoDB's Actions
 
- <a href="AqlExamples">prev</a> | <a href="UserManual">home</a> | <a href="Transactions">next</a> 
+ <a href="AqlExamples">prev</a> | <a href="UserManual">home</a> | <a href="UserManualFoxx">next</a> 
 <ul><li><a href="UserManualActions">ArangoDB's Actions</a>
 <ul><li><a href="UserManualActions#wiki-1UserManualActionsIntro">Introduction to User Actions</a></li>
 <li><a href="UserManualActions#wiki-1UserManualActionsHelloWorld">A Hello World Example</a></li>

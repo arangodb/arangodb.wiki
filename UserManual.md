@@ -266,6 +266,11 @@
 
 
 
+<ul><li><a href="UserManualFoxx">Foxx</a> </li>
+</ul>
+
+
+
 <ul><li><a href="Transactions">Transactions</a>
 <ul><li><a href="Transactions#wiki-1TransactionsIntroduction">Introduction </a></li>
 <li><a href="Transactions#wiki-1TransactionsInvocation">Transaction invocation </a></li>
