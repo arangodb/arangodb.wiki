@@ -24,7 +24,13 @@
 
 This is an introduction to ArangoDB's Http interface for indexes in general. There are special sections for various index types.
 
- <tt>Index</tt>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. 
+ <tt>Index</tt>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. This index cannot be dropped or changed.
+
+Edge collections will also have an automatically created edges index, which cannot be modified.
+
+Most user-land indexes can be created by defining the names of the attributes which should be indexed. Some index types allow indexing just one attribute (e.g. fulltext index) whereas other index types allow indexing multiple attributes.
+
+Indexing system attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, and <tt>_to</tt> is not supported by any index type. Manually creating an index that relies on any of these attributes is unsupported. 
 
 
 
@@ -125,6 +131,8 @@ The type of the index to be created must specified in the <tt>type</tt> attribut
 See <a href="IndexCapHttp">Accessing Cap Constraints via Http</a>, <a href="IndexGeoHttp">Accessing Geo Indexes via Http</a>, <a href="IndexHashHttp">Accessing Hash Indexes via Http</a>, <a href="IndexFulltextHttp">Accessing Fulltext Indexes via Http</a>, and <a href="IndexSkiplistHttp">Accessing Skip-List Indexes via Http</a> for details.
 
 Most indexes (a notable exception being the cap constraint) require the list of attributes to be indexed in the <tt>fields</tt> attribute of the index details. Depending on the index type, a single attribute or multiple attributes may be indexed.
+
+Indexing system attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, and <tt>_to</tt> is not supported by any index type. Manually creating an index that relies on any of these attributes is unsupported.
 
 Some indexes can be created as unique or non-unique variants. Uniqueness can be controlled for most indexes by specifying the <tt>unique</tt> in the index details. Setting it to <tt>true</tt> will create a unique index. Setting it to <tt>false</tt> or omitting the <tt>unique</tt> attribute will create a non-unique index.
 

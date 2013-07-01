@@ -39,7 +39,13 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 </ul>
 
 
- <tt>Index</tt>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. 
+ <tt>Index</tt>: Indexes are used to allow fast access to documents. For each collection there is always the primary index which is a hash index for the document key. This index cannot be dropped or changed.
+
+Edge collections will also have an automatically created edges index, which cannot be modified.
+
+Most user-land indexes can be created by defining the names of the attributes which should be indexed. Some index types allow indexing just one attribute (e.g. fulltext index) whereas other index types allow indexing multiple attributes.
+
+Indexing system attributes such as <tt>_id</tt>, <tt>_key</tt>, <tt>_from</tt>, and <tt>_to</tt> is not supported by any index type. Manually creating an index that relies on any of these attributes is unsupported. 
 
 
 
@@ -71,7 +77,7 @@ This is an introduction to ArangoDB's interface for indexs in general. There are
 
 ## Address and ETag of an Index 
 
-All indexs in ArangoDB have an index handle. This handle uniquely defines an index and is managed by ArangoDB. The interface allows you to access the indexs of a collection as:
+All indexes in ArangoDB have an index handle. This handle uniquely defines an index and is managed by ArangoDB. The interface allows you to access the indexs of a collection as:
 
 db. <tt>collection</tt>.index( <tt>index-handle</tt>)
 
