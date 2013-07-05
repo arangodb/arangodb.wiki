@@ -113,7 +113,7 @@ If you want to update or delete a document, then you can use the <tt>If-Match</t
 
 
 
-document-handle (string,required)
+document-handle (string,required) The Handle of the Document.
 
 
 
@@ -139,24 +139,28 @@ Use a document handle:
 
 
 
-    unix> curl --dump - http://localhost:8529/_api/document/products/25510311
+    unix> curl --dump - http://localhost:8529/_api/document/products/30201572
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "25510311"
+    etag: "30201572"
     
     { 
-      "hallo" : "world", 
-      "_id" : "products/25510311", 
-      "_rev" : "25510311", 
-      "_key" : "25510311" 
+      "hello" : "world", 
+      "_id" : "products/30201572", 
+      "_rev" : "30201572", 
+      "_key" : "30201572" 
     }
     
  Use a document handle and an etag:
 
 
 
-    unix> curl --header 'if-none-match: "35013031"' --dump - http://localhost:8529/_api/document/products/35013031
+    unix> curl --header 'If-None-Match:"31512292"' --dump - http://localhost:8529/_api/document/products/31512292
+    
+    HTTP/1.1 304 Not Modified
+    content-type: text/plain; charset=utf-8
+    etag: "31512292"
     
  Unknown document handle:
 
@@ -180,6 +184,8 @@ Use a document handle:
 
 <a name="1RestDocumentCreate"></a>
  <tt>POST /_api/document</tt> - creates a document
+
+document (json,required) A JSON representation of document.
 
 
 
@@ -227,14 +233,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    etag: "19939751"
-    location: /_api/document/products/19939751
+    etag: "25089764"
+    location: /_api/document/products/25089764
     
     { 
       "error" : false, 
-      "_id" : "products/19939751", 
-      "_rev" : "19939751", 
-      "_key" : "19939751" 
+      "_id" : "products/25089764", 
+      "_rev" : "25089764", 
+      "_key" : "25089764" 
     }
     
  Create a document in a collection named <tt>products</tt> with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>.
@@ -246,14 +252,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "22561191"
-    location: /_api/document/products/22561191
+    etag: "26466020"
+    location: /_api/document/products/26466020
     
     { 
       "error" : false, 
-      "_id" : "products/22561191", 
-      "_rev" : "22561191", 
-      "_key" : "22561191" 
+      "_id" : "products/26466020", 
+      "_rev" : "26466020", 
+      "_key" : "26466020" 
     }
     
  Create a document in a collection with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>, but using the <tt>waitForSync</tt> URL parameter.
@@ -265,14 +271,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    etag: "21184935"
-    location: /_api/document/products/21184935
+    etag: "27580132"
+    location: /_api/document/products/27580132
     
     { 
       "error" : false, 
-      "_id" : "products/21184935", 
-      "_rev" : "21184935", 
-      "_key" : "21184935" 
+      "_id" : "products/27580132", 
+      "_rev" : "27580132", 
+      "_key" : "27580132" 
     }
     
  Create a document in a new, named collection
@@ -284,14 +290,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "30097831"
-    location: /_api/document/products/30097831
+    etag: "28825316"
+    location: /_api/document/products/28825316
     
     { 
       "error" : false, 
-      "_id" : "products/30097831", 
-      "_rev" : "30097831", 
-      "_key" : "30097831" 
+      "_id" : "products/28825316", 
+      "_rev" : "28825316", 
+      "_key" : "28825316" 
     }
     
  Unknown collection name:
@@ -337,7 +343,19 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
 
 
 
-document-handle (string,required)
+document-handle (string,required) The Handle of the Document.
+
+
+
+waitForSync (boolean,optional) Wait until document has been sync to disk.
+
+rev (string,optional) You can conditionally replace a document based on a target revision id by using the <tt>rev</tt> URL parameter.
+
+policy (string,optional) To control the update behavior in case there is a revision mismatch, you can use the <tt>policy</tt> parameter. This is the same as when replacing documents (see replacing documents for more details).
+
+
+
+If-Match (string,optional) You can conditionally replace a document based on a target revision id by using the <tt>if-match</tt> HTTP header.
 
  Completely updates (i.e. replaces) the document identified by <tt>document-handle</tt>. If the document exists and can be updated, then a <tt>HTTP 201</tt> is returned and the "ETag" header field contains the new revision of the document.
 
@@ -350,20 +368,28 @@ The body of the response contains a JSON object with the information about the h
 If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
 
 There are two ways for specifying the targeted document revision id for conditional replacements (i.e. replacements that will only be executed if the revision id found in the database matches the document revision id specified in the request):
-<ul><li>specifying the target revision in the <tt>rev</tt> URL parameter</li>
+<ul><li>specifying the target revision in the <tt>rev</tt> URL query parameter</li>
 <li>specifying the target revision in the <tt>if-match</tt> HTTP header</li>
 </ul>
 
 
 Specifying a target revision is optional, however, if done, only one of the described mechanisms must be used (either the <tt>rev</tt> URL parameter or the <tt>if-match</tt> HTTP header). Regardless which mechanism is used, the parameter needs to contain the target document revision id as returned in the <tt>_rev</tt> attribute of a document or by an HTTP <tt>etag</tt> header.
 
-For example, to conditionally replace a document based on a specific revision id, you the following request:  <tt>PUT /_api/document/<tt>document-handle</tt>?rev=<tt>etag</tt></tt>
+For example, to conditionally replace a document based on a specific revision id, you the following request:
 
-If a target revision id is provided in the request (e.g. via the <tt>etag</tt> value in the <tt>rev</tt> URL parameter above), ArangoDB will check that the revision id of the document found in the database is equal to the target revision id provided in the request. If there is a mismatch between the revision id, then by default a <tt>HTTP 412</tt> conflict is returned and no replacement is performed.
 
-The conditional update behavior can be overriden with the <tt>policy</tt> URL parameter:
+<ul><li>PUT /_api/document/<tt>document-handle</tt>?rev=<tt>etag</tt></li>
+</ul>
 
- <tt>PUT /_api/document/<tt>document-handle</tt>?policy=<tt>policy</tt></tt>
+
+If a target revision id is provided in the request (e.g. via the <tt>etag</tt> value in the <tt>rev</tt> URL query parameter above), ArangoDB will check that the revision id of the document found in the database is equal to the target revision id provided in the request. If there is a mismatch between the revision id, then by default a <tt>HTTP 412</tt> conflict is returned and no replacement is performed.
+
+The conditional update behavior can be overriden with the <tt>policy</tt> URL query parameter:
+
+
+<ul><li>PUT /_api/document/<tt>document-handle</tt>?policy=<tt>policy</tt></li>
+</ul>
+
 
 If <tt>policy</tt> is set to <tt>error</tt>, then the behavior is as before: replacements will fail if the revision id found in the database does not match the target revision id specified in the request.
 
@@ -387,36 +413,96 @@ Using document handle:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/33440167
-    {}
+    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/36034276
+    {"Hello": "you"}
+    
+    HTTP/1.1 202 Accepted
+    content-type: application/json; charset=utf-8
+    etag: "36361956"
+    location: /_api/document/products/36034276
+    
+    { 
+      "error" : false, 
+      "_id" : "products/36034276", 
+      "_rev" : "36361956", 
+      "_key" : "36034276" 
+    }
     
  Unknown document handle:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/36454823
+    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/37541604
     {}
+    
+    HTTP/1.1 404 Not Found
+    content-type: application/json; charset=utf-8
+    
+    { 
+      "error" : true, 
+      "errorMessage" : "document /_api/document/products/37541604 not found", 
+      "code" : 404, 
+      "errorNum" : 1202 
+    }
     
  Produce a revision conflict:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/28524967
-    {}
+    unix> curl -X PUT --header 'If-Match:"39376612"' --data @- --dump - http://localhost:8529/_api/document/products/38917860
+    {"other":"content"}
+    
+    HTTP/1.1 412 Precondition Failed
+    content-type: application/json; charset=utf-8
+    
+    { 
+      "error" : true, 
+      "code" : 412, 
+      "errorNum" : 1200, 
+      "errorMessage" : "precondition failed", 
+      "_id" : "products/38917860", 
+      "_rev" : "38917860", 
+      "_key" : "38917860" 
+    }
     
  Last write wins:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/23937447
+    unix> curl -X PUT --header 'If-Match:"41080548"' --data @- --dump - http://localhost:8529/_api/document/products/40752868?policy=last
     {}
+    
+    HTTP/1.1 202 Accepted
+    content-type: application/json; charset=utf-8
+    etag: "41277156"
+    location: /_api/document/products/40752868
+    
+    { 
+      "error" : false, 
+      "_id" : "products/40752868", 
+      "_rev" : "41277156", 
+      "_key" : "40752868" 
+    }
     
  Alternative to header field:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/26952103
-    {}
+    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/42456804?rev=42784484
+    {"other":"content"}
+    
+    HTTP/1.1 412 Precondition Failed
+    content-type: application/json; charset=utf-8
+    
+    { 
+      "error" : true, 
+      "code" : 412, 
+      "errorNum" : 1200, 
+      "errorMessage" : "precondition failed", 
+      "_id" : "products/42456804", 
+      "_rev" : "42456804", 
+      "_key" : "42456804" 
+    }
     
  
 
@@ -427,11 +513,25 @@ Using document handle:
 
 
 
-document-handle (string,required)
+document-handle (string,required) The Handle of the Document.
+
+
+
+keepNull (string,optional) If the intention is to delete existing attributes with the patch command, the URL query parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>.
+
+waitForSync (boolean,optional) Wait until document has been sync to disk.
+
+rev (string,optional) You can conditionally patch a document based on a target revision id by using the <tt>rev</tt> URL parameter.
+
+policy (string,optional) To control the update behavior in case there is a revision mismatch, you can use the <tt>policy</tt> parameter.
+
+
+
+If-Match (string,optional) You can conditionally delete a document based on a target revision id by using the <tt>if-match</tt> HTTP header.
 
  Partially updates the document identified by <tt>document-handle</tt>. The body of the request must contain a JSON document with the attributes to patch (the patch document). All attributes from the patch document will be added to the existing document if they do not yet exist, and overwritten in the existing document if they do exist there.
 
-Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default. If the intention is to delete existing attributes with the patch command, the URL parameter <tt>keepNull</tt> can be used with a value of <tt>false</tt>. This will modify the behavior of the patch command to remove any attributes from the existing document that are contained in the patch document with an attribute value of <tt>null</tt>.
+Setting an attribute value to <tt>null</tt> in the patch document will cause a value of <tt>null</tt> be saved for the attribute by default.
 
 Optionally, the URL parameter <tt>waitForSync</tt> can be used to force synchronisation of the document update operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
@@ -455,75 +555,95 @@ You can conditionally update a document based on a target revision id by using e
 
 
 
+patches an existing document with new content.
 
 
-    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681
-    { "hello": "world" }
+
+    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44160740
+    {"hello":"world"}
+    
+    HTTP/1.1 202 Accepted
+    content-type: application/json; charset=utf-8
+    etag: "44488420"
+    location: /_api/document/products/44160740
+    
+    { 
+      "error" : false, 
+      "_id" : "products/44160740", 
+      "_rev" : "44488420", 
+      "_key" : "44160740" 
+    }
+    
+    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44160740
+    {"numbers":{"one":1,"two":2,"three":3,"empty":null}}
+    
+    HTTP/1.1 202 Accepted
+    content-type: application/json; charset=utf-8
+    etag: "45012708"
+    location: /_api/document/products/44160740
+    
+    { 
+      "error" : false, 
+      "_id" : "products/44160740", 
+      "_rev" : "45012708", 
+      "_key" : "44160740" 
+    }
+    
+    unix> curl --dump - http://localhost:8529/_api/document/products/44160740
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: "45012708"
     
-    {
-      "_rev": "11916057",
-      "_id": "73482/7229681",
-      "error": false
+    { 
+      "one" : "world", 
+      "hello" : "world", 
+      "numbers" : { 
+        "empty" : null, 
+        "one" : 1, 
+        "two" : 2, 
+        "three" : 3 
+      }, 
+      "_id" : "products/44160740", 
+      "_rev" : "45012708", 
+      "_key" : "44160740" 
     }
     
-    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681
-    { "numbers": { "one": 1, "two": 2, "three": 3, "empty": null } }
+    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44160740?keepNull=false
+    {"hello":null,"numbers":{"four":4}}
+    
+    HTTP/1.1 202 Accepted
+    content-type: application/json; charset=utf-8
+    etag: "45405924"
+    location: /_api/document/products/44160740
+    
+    { 
+      "error" : false, 
+      "_id" : "products/44160740", 
+      "_rev" : "45405924", 
+      "_key" : "44160740" 
+    }
+    
+    unix> curl --dump - http://localhost:8529/_api/document/products/44160740
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
+    etag: "45405924"
     
-    {
-      "_rev": "12309273",
-      "_id": "73482/7229681",
-      "error": false
+    { 
+      "one" : "world", 
+      "numbers" : { 
+        "empty" : null, 
+        "one" : 1, 
+        "two" : 2, 
+        "three" : 3, 
+        "four" : 4 
+      }, 
+      "_id" : "products/44160740", 
+      "_rev" : "45405924", 
+      "_key" : "44160740" 
     }
     
-    > curl -X GET --dump - http://localhost:8529/_api/document/73482/7229681
-    { "numbers": { "one": 1, "two": 2, "three": 3, "empty": null } }
-    
-    HTTP/1.1 200 OK
-    content-type: application/json; charset=utf-8
-    
-    {
-      "hello": "world",
-      "numbers": {
-        "empty": null,
-        "one": 1,
-        "two": 2,
-        "three": 3
-      },
-      "_rev": "12309273",
-      "_id": "73482/7229681"
-    }
-    
-    > curl --data @- -X PATCH --dump - http://localhost:8529/_api/document/73482/7229681?keepNull=false
-    { "hello": null, "numbers": { "four": 4 } }
-    
-    {
-      "_rev": "12571417",
-      "_id": "73482/7229681",
-      "error": false
-    }
-    
-    > curl -X GET --dump - http://localhost:8529/_api/document/73482/7229681
-    
-    HTTP/1.1 200 OK
-    content-type: application/json; charset=utf-8
-    
-    {
-      "numbers": {
-        "empty": null,
-        "one": 1,
-        "two": 2,
-        "three": 3,
-        "four": 4,
-      },
-      "_rev": "12571417",
-      "_id": "73482/7229681"
-    }
  
 
 
@@ -533,17 +653,23 @@ You can conditionally update a document based on a target revision id by using e
 
 
 
-document-handle (string,required)
+document-handle (string,required) Deletes the document identified by <tt>document-handle</tt>.
 
- Deletes the document identified by <tt>document-handle</tt>. If the document exists and could be deleted, then a <tt>HTTP 200</tt> is returned.
 
-The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <tt>document-handle</tt> of the updated document, the attribute <tt>_rev</tt> contains the known document revision.
 
-If the document does not exist, then a <tt>HTTP 404</tt> is returned and the body of the response contains an error document.
+rev (string,optional) You can conditionally delete a document based on a target revision id by using the <tt>rev</tt> URL parameter.
 
-You can conditionally delete a document based on a target revision id by using either the <tt>rev</tt> URL parameter or the <tt>if-match</tt> HTTP header. To control the update behavior in case there is a revision mismatch, you can use the <tt>policy</tt> parameter. This is the same as when replacing documents (see replacing documents for more details).
+policy (string,optional) To control the update behavior in case there is a revision mismatch, you can use the <tt>policy</tt> parameter. This is the same as when replacing documents (see replacing documents for more details).
 
-Optionally, the URL parameter <tt>waitForSync</tt> can be used to force synchronisation of the document deletion operation to disk even in case that the <tt>waitForSync</tt> flag had been disabled for the entire collection. Thus, the <tt>waitForSync</tt> URL parameter can be used to force synchronisation of just specific operations. To use this, set the <tt>waitForSync</tt> parameter to <tt>true</tt>. If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
+waitForSync (boolean,optional) Wait until document has been sync to disk.
+
+
+
+If-Match (string,optional) You can conditionally delete a document based on a target revision id by using the <tt>if-match</tt> HTTP header.
+
+ The body of the response contains a JSON object with the information about the handle and the revision. The attribute <tt>_id</tt> contains the known <tt>document-handle</tt> of the updated document, the attribute <tt>_rev</tt> contains the known document revision.
+
+If the <tt>waitForSync</tt> parameter is not specified or set to <tt>false</tt>, then the collection's default <tt>waitForSync</tt> behavior is applied. The <tt>waitForSync</tt> URL parameter cannot be used to disable synchronisation for collections that have a default <tt>waitForSync</tt> value of <tt>true</tt>.
 
 
 
@@ -561,49 +687,53 @@ Using document handle:
 
 
 
-    > curl -X DELETE --dump - http://localhost:8529/_api/document/73482/30967598
+    unix> curl -X DELETE --dump - http://localhost:8529/_api/document/products/46716644
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
     
-    {
-      "_rev": "30967598",
-      "_id": "73482/30967598",
-      "error": false
+    { 
+      "error" : false, 
+      "_id" : "products/46716644", 
+      "_rev" : "46716644", 
+      "_key" : "46716644" 
     }
+    
+ Unknown document handle:
 
 
-Unknown document handle:
 
-
-
-    > curl -X DELETE --dump - http://localhost:8529/_api/document/73482/234567
+    unix> curl -X DELETE --dump - http://localhost:8529/_api/document/products/48092900
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
     
-    {
-      "errorMessage": "document /_api/document/73482/234567 not found",
-      "errorNum": 1202,
-      "code": 404,
-      "error": true
+    { 
+      "error" : true, 
+      "errorMessage" : "document /_api/document/products/48092900 not found", 
+      "code" : 404, 
+      "errorNum" : 1202 
     }
+    
+ Revision conflict:
 
 
-Revision conflict:
 
-
-
-    > curl -X DELETE '-H if-match: "31098669"' --dump - http://localhost:8529/_api/document/73482/31098670
+    unix> curl -X DELETE --header 'If-Match:"49862372"' --dump - http://localhost:8529/_api/document/products/49534692
     
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
     
-    {
-      "_rev": "31098670",
-      "_id": "73482/31098670",
-      "error": true
+    { 
+      "error" : true, 
+      "code" : 412, 
+      "errorNum" : 1200, 
+      "errorMessage" : "precondition failed", 
+      "_id" : "products/49534692", 
+      "_rev" : "49534692", 
+      "_key" : "49534692" 
     }
+    
  
 
 
@@ -613,7 +743,17 @@ Revision conflict:
 
 
 
-document-handle (string,required)
+document-handle (string,required) The Handle of the Document.
+
+
+
+rev (string,optional) You can conditionally delete a document based on a target revision id by using the <tt>rev</tt> URL parameter.
+
+policy (string,optional) To control the update behavior in case there is a revision mismatch, you can use the <tt>policy</tt> parameter. This is the same as when replacing documents (see replacing documents for more details).
+
+
+
+If-Match (string,optional) You can conditionally get a document based on a target revision id by using the <tt>if-match</tt> HTTP header.
 
  Like <tt>GET</tt>, but only returns the header fields and not the body. You can use this call to get the current revision of a document or check if the document was deleted.
 
@@ -631,11 +771,11 @@ document-handle (string,required)
 
 
 
-    unix> curl -X HEAD --dump - http://localhost:8529/_api/document/products/38158759
+    unix> curl -X HEAD --dump - http://localhost:8529/_api/document/products/34723556
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "38158759"
+    etag: "34723556"
     
  
 
@@ -648,11 +788,19 @@ reads all documents from collection
 
 
 
-collection (string,required)
+collection (string,required) The Id of the collection.
 
  Returns a list of all URI for all documents from the collection identified by <tt>collection</tt>.
 
 
+
+ All went good.
+
+ The collection does not exist.
+
+
+
+Returns a collection.
 
 
 
@@ -663,10 +811,26 @@ collection (string,required)
     
     { 
       "documents" : [ 
-        "/_api/document/products/32194983", 
-        "/_api/document/products/31474087", 
-        "/_api/document/products/31932839" 
+        "/_api/document/products/33216228", 
+        "/_api/document/products/33478372", 
+        "/_api/document/products/32888548" 
       ] 
+    }
+    
+ Collection does not exist.
+
+
+
+    unix> curl --dump - http://localhost:8529/_api/document/?collection=doesnotexist
+    
+    HTTP/1.1 404 Not Found
+    content-type: application/json; charset=utf-8
+    
+    { 
+      "error" : true, 
+      "errorMessage" : "collection /_api/collection/doesnotexist not found", 
+      "code" : 404, 
+      "errorNum" : 1203 
     }
     
  

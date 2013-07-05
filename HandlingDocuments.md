@@ -62,7 +62,7 @@ For example:
         "programming" 
       ], 
       "_id" : "demo/schlonz", 
-      "_rev" : "14041511", 
+      "_rev" : "20109028", 
       "_key" : "schlonz" 
     }
  All documents contain special attributes: the document handle in <tt>_id</tt>, the document's unique key in <tt>_key</tt> and and the etag aka document revision in <tt>_rev</tt>. The value of the <tt>_key</tt> attribute can be specified by the user when creating a document. <tt>_id</tt> and <tt>_key</tt> values are immutable once the document has been created. The <tt>_rev</tt> value is maintained by ArangoDB autonomously.
