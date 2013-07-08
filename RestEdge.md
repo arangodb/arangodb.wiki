@@ -8,6 +8,7 @@
 <ul><li><a href="RestEdge#wiki-1RestEdgeRead">GET /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeCreate">POST /_api/edge?collection=collection-name&from=from-handle&to=to-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /_api/edge/document-handle</a></li>
+<li><a href="RestEdge#wiki-1RestEdgeUpdate">PATCH /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeEdges">GET /_api/edges/collection-name?vertex=vertex-handle&directory=direction</a> </li>
@@ -25,7 +26,7 @@ ArangoDB offers also some graph functionality. A graph consists of nodes, edges 
 A graph data model always consists of two collections: the relations between the nodes in the graphs are stored in an "edges collection", the nodes in the graph are stored in documents in regular collections.
 
 Example:
-<ul><li>the "edge" collection stores the information that a company's reception is sub-unit to the services unit and the services unit is sub-unit to the CEO. You would express this relationship with the <tt>_from</tt> and <tt>_to</tt> property</li>
+<ul><li>the "edge" collection stores the information that a company's reception is sub-unit to the services unit and the services unit is sub-unit to the CEO. You would express this relationship with the <tt>to</tt> and <tt>_to</tt> attributes.</li>
 <li>the "normal" collection stores all the properties about the reception, e.g. that 20 people are working there and the room number etc.</li>
 <li><tt>_from</tt> is the document handle of the linked vertex (incoming relation),</li>
 <li><tt>_to</tt> is the document handle of the linked vertex (outgoing relation).</li>
@@ -133,6 +134,13 @@ Read an edge:
  <tt>PUT /_api/edge</tt> - updates an edge
 
  <tt>PUT /_api/edge/<tt>document-handle</tt> </tt>
+
+See <a href="RestDocument">REST Interface for Documents</a> for details.
+
+<a name="1RestEdgePatch"></a>
+ <tt>PATCH /_api/edge</tt> - partially updates an edge
+
+ <tt>PATCH /_api/edge/<tt>document-handle</tt> </tt>
 
 See <a href="RestDocument">REST Interface for Documents</a> for details.
 

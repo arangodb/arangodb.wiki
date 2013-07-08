@@ -29,6 +29,7 @@
 <ul><li><a href="RestEdge#wiki-1RestEdgeRead">GET /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeCreate">POST /_api/edge?collection=collection-name&from=from-handle&to=to-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeUpdate">PUT /_api/edge/document-handle</a></li>
+<li><a href="RestEdge#wiki-1RestEdgeUpdate">PATCH /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeDelete">DELETE /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeHead">HEAD /_api/edge/document-handle</a></li>
 <li><a href="RestEdge#wiki-1RestEdgeEdges">GET /_api/edges/collection-name?vertex=vertex-handle&directory=direction</a> </li>
