@@ -13,11 +13,10 @@
 </li>
 <li><a href="HttpCollection#wiki-1HttpCollectionReading">Getting Information about a Collection </a>
 <ul><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/properties</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/count</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/figures</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/revision</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadProperties">GET /_api/collection/collection-name/properties</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadCount">GET /_api/collection/collection-name/count</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadFigures">GET /_api/collection/collection-name/figures</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadRevision">GET /_api/collection/collection-name/revision</a></li>
 <li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a></li>
 </ul>
 </li>
@@ -308,6 +307,295 @@ collection-name (string,required)
 ### Getting Information about a Collection 
 
 <a name="1HttpCollectionRead"></a>
+ <tt>GET /_api/collection/{collection-name}</tt> - reads a collection
+
+
+
+collection-name (string,required)
+
+ The result is an object describing the collection with the following attributes:
+
+
+<ul><li><tt>id</tt>: The identifier of the collection.</li>
+</ul>
+
+
+
+<ul><li><tt>name</tt>: The name of the collection.</li>
+</ul>
+
+
+
+<ul><li><tt>status</tt>: The status of the collection as number.
+<ul><li>1: new born collection</li>
+<li>2: unloaded</li>
+<li>3: loaded</li>
+<li>4: in the process of being unloaded</li>
+<li>5: deleted</li>
+</ul>
+</li>
+</ul>
+
+
+Every other status indicates a corrupted collection.
+
+
+<ul><li><tt>type</tt>: The type of the collection as number.
+<ul><li>2: document collection (normal case)</li>
+<li>3: edges collection</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned. 
+
+
+
+<a name="1HttpCollectionReadProperties"></a>
+ <tt>GET /_api/collection/{collection-name}/properties</tt> - reads a collection with properties
+
+
+
+collection-name (string,required)
+
+ In addition to the above, the result will always contain the <tt>waitForSync</tt>, <tt>journalSize</tt>, and <tt>isVolatile</tt> properties. This is achieved by forcing a load of the underlying collection.
+
+
+<ul><li><tt>waitForSync</tt>: If <tt>true</tt> then creating or changing a document will wait until the data has been synchronised to disk.</li>
+</ul>
+
+
+
+<ul><li><tt>journalSize</tt>: The maximal size of a journal / datafile.</li>
+</ul>
+
+
+
+<ul><li><tt>isVolatile</tt>: If <tt>true</tt> then the collection data will be kept in memory only and ArangoDB will not write or sync the data to disk.</li>
+</ul>
+
+
+
+
+ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned.
+
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+
+
+Using an identifier:
+
+
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "id": 73482,
+      "status": 3,
+      "type": 2,
+      "error": false
+    }
+
+
+Using a name:
+
+
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection/UnitTestsCollectionBasics
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "id": 73482,
+      "status": 3,
+      "type": 2,
+      "error": false
+    }
+ 
+
+
+
+<a name="1HttpCollectionReadCount"></a>
+ <tt>GET /_api/collection/{collection-name}/count</tt> - reads a collection with count
+
+
+
+collection-name (string,required)
+
+ In addition to the above, the result also contains the number of documents. Note that this will always load the collection into memory.
+
+
+<ul><li><tt>count</tt>: The number of documents inside the collection.</li>
+</ul>
+
+
+
+
+ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned.
+
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+
+
+Using an identifier and requesting the number of documents:
+
+
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/count
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "waitForSync": true,
+      "isVolatile": false,
+      "id": 73482,
+      "journalSize": 33554432,
+      "count": 0,
+      "status": 3,
+      "type": 2,
+      "error": false
+    }
+ 
+
+
+
+<a name="1HttpCollectionReadFigures"></a>
+ <tt>GET /_api/collection/{collection-name}/figures</tt> - reads a collection with stats
+
+
+
+collection-name (string,required)
+
+ In addition to the above, the result also contains the number of documents and additional statistical information about the collection. Note that this will always load the collection into memory.
+
+
+<ul><li><tt>count</tt>: The number of documents inside the collection.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.alive.count</tt>: The number of living documents.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.alive.size</tt>: The total size in bytes used by all living documents.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.dead.count</tt>: The number of dead documents.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.dead.size</tt>: The total size in bytes used by all dead documents.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.dead.deletion</tt>: The total number of deletion markers.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.datafiles.count</tt>: The number of active datafiles.</li>
+<li><tt>figures.datafiles.fileSize</tt>: The total filesize of datafiles.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.journals.count</tt>: The number of journal files.</li>
+<li><tt>figures.journals.fileSize</tt>: The total filesize of journal files.</li>
+</ul>
+
+
+
+<ul><li><tt>figures.shapes.count</tt>: The total number of shapes used in the collection (this includes shapes that are not in use anymore)</li>
+</ul>
+
+
+
+<ul><li><tt>figures.attributes.count</tt>: The total number of attributes used in the collection (this includes attributes that are not in use anymore)</li>
+</ul>
+
+
+
+<ul><li><tt>journalSize</tt>: The maximal size of the journal in bytes.</li>
+</ul>
+
+
+Note: the filesizes of shapes and compactor files are not reported.
+
+
+
+ If the <tt>collection-name</tt> is missing, then a <tt>HTTP 400</tt> is returned.
+
+ If the <tt>collection-name</tt> is unknown, then a <tt>HTTP 404</tt> is returned.
+
+
+
+Using an identifier and requesting the figures of the collection:
+
+
+
+    > curl -X GET --dump - http://localhost:8529/_api/collection/73482/figures
+    
+    HTTP/1.1 200 OK
+    content-type: application/json
+    
+    {
+      "name": "UnitTestsCollectionBasics",
+      "code": 200,
+      "figures": {
+        "datafiles": {
+          "count": 0,
+          "fileSize": 0
+        },
+        "journals": {
+          "count": 0,
+          "fileSize": 33554432 
+        },
+        "alive": {
+          "size": 0,
+          "count": 0
+        },
+        "dead": {
+          "size": 2384,
+          "count": 149
+        },
+        "shapes": {
+          "count": 59
+        },
+      },
+      "waitForSync": true,
+      "isVolatile": false,
+      "id": 73482,
+      "journalSize": 134217728,
+      "count": 0,
+      "status": 3,
+      "type": 2,
+      "error": false
+    }
+ 
+
+
+
+<a name="1HttpCollectionReadRevision"></a>
  <tt>GET /_api/collection/{collection-name}/revision</tt> -  reads a collection with revision id 
 
 

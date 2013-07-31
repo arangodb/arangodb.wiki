@@ -117,11 +117,10 @@
 </li>
 <li><a href="HttpCollection#wiki-1HttpCollectionReading">Getting Information about a Collection </a>
 <ul><li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/properties</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/count</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/figures</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name/revision</a></li>
-<li><a href="HttpCollection#wiki-1HttpCollectionRead">GET /_api/collection/collection-name</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadProperties">GET /_api/collection/collection-name/properties</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadCount">GET /_api/collection/collection-name/count</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadFigures">GET /_api/collection/collection-name/figures</a></li>
+<li><a href="HttpCollection#wiki-1HttpCollectionReadRevision">GET /_api/collection/collection-name/revision</a></li>
 <li><a href="HttpCollection#wiki-1HttpCollectionReadAll">GET /_api/collection/</a></li>
 </ul>
 </li>

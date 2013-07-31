@@ -139,28 +139,28 @@ Use a document handle:
 
 
 
-    unix> curl --dump - http://localhost:8529/_api/document/products/30201572
+    unix> curl --dump - http://localhost:8529/_api/document/products/30210080
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "30201572"
+    etag: "30210080"
     
     { 
       "hello" : "world", 
-      "_id" : "products/30201572", 
-      "_rev" : "30201572", 
-      "_key" : "30201572" 
+      "_id" : "products/30210080", 
+      "_rev" : "30210080", 
+      "_key" : "30210080" 
     }
     
  Use a document handle and an etag:
 
 
 
-    unix> curl --header 'If-None-Match:"31512292"' --dump - http://localhost:8529/_api/document/products/31512292
+    unix> curl --header 'If-None-Match:"31520800"' --dump - http://localhost:8529/_api/document/products/31520800
     
     HTTP/1.1 304 Not Modified
     content-type: text/plain; charset=utf-8
-    etag: "31512292"
+    etag: "31520800"
     
  Unknown document handle:
 
@@ -233,14 +233,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    etag: "25089764"
-    location: /_api/document/products/25089764
+    etag: "25032736"
+    location: /_api/document/products/25032736
     
     { 
       "error" : false, 
-      "_id" : "products/25089764", 
-      "_rev" : "25089764", 
-      "_key" : "25089764" 
+      "_id" : "products/25032736", 
+      "_rev" : "25032736", 
+      "_key" : "25032736" 
     }
     
  Create a document in a collection named <tt>products</tt> with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>.
@@ -252,14 +252,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "26466020"
-    location: /_api/document/products/26466020
+    etag: "26474528"
+    location: /_api/document/products/26474528
     
     { 
       "error" : false, 
-      "_id" : "products/26466020", 
-      "_rev" : "26466020", 
-      "_key" : "26466020" 
+      "_id" : "products/26474528", 
+      "_rev" : "26474528", 
+      "_key" : "26474528" 
     }
     
  Create a document in a collection with a collection-level <tt>waitForSync</tt> value of <tt>false</tt>, but using the <tt>waitForSync</tt> URL parameter.
@@ -271,14 +271,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 201 Created
     content-type: application/json; charset=utf-8
-    etag: "27580132"
-    location: /_api/document/products/27580132
+    etag: "27719712"
+    location: /_api/document/products/27719712
     
     { 
       "error" : false, 
-      "_id" : "products/27580132", 
-      "_rev" : "27580132", 
-      "_key" : "27580132" 
+      "_id" : "products/27719712", 
+      "_rev" : "27719712", 
+      "_key" : "27719712" 
     }
     
  Create a document in a new, named collection
@@ -290,14 +290,14 @@ Create a document given a collection named <tt>products</tt>. Note that the revi
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "28825316"
-    location: /_api/document/products/28825316
+    etag: "28833824"
+    location: /_api/document/products/28833824
     
     { 
       "error" : false, 
-      "_id" : "products/28825316", 
-      "_rev" : "28825316", 
-      "_key" : "28825316" 
+      "_id" : "products/28833824", 
+      "_rev" : "28833824", 
+      "_key" : "28833824" 
     }
     
  Unknown collection name:
@@ -413,26 +413,26 @@ Using document handle:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/36034276
+    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/36042784
     {"Hello": "you"}
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "36361956"
-    location: /_api/document/products/36034276
+    etag: "36370464"
+    location: /_api/document/products/36042784
     
     { 
       "error" : false, 
-      "_id" : "products/36034276", 
-      "_rev" : "36361956", 
-      "_key" : "36034276" 
+      "_id" : "products/36042784", 
+      "_rev" : "36370464", 
+      "_key" : "36042784" 
     }
     
  Unknown document handle:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/37541604
+    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/37550112
     {}
     
     HTTP/1.1 404 Not Found
@@ -440,7 +440,7 @@ Using document handle:
     
     { 
       "error" : true, 
-      "errorMessage" : "document /_api/document/products/37541604 not found", 
+      "errorMessage" : "document /_api/document/products/37550112 not found", 
       "code" : 404, 
       "errorNum" : 1202 
     }
@@ -449,7 +449,7 @@ Using document handle:
 
 
 
-    unix> curl -X PUT --header 'If-Match:"39376612"' --data @- --dump - http://localhost:8529/_api/document/products/38917860
+    unix> curl -X PUT --header 'If-Match:"39385120"' --data @- --dump - http://localhost:8529/_api/document/products/39057440
     {"other":"content"}
     
     HTTP/1.1 412 Precondition Failed
@@ -460,35 +460,35 @@ Using document handle:
       "code" : 412, 
       "errorNum" : 1200, 
       "errorMessage" : "precondition failed", 
-      "_id" : "products/38917860", 
-      "_rev" : "38917860", 
-      "_key" : "38917860" 
+      "_id" : "products/39057440", 
+      "_rev" : "39057440", 
+      "_key" : "39057440" 
     }
     
  Last write wins:
 
 
 
-    unix> curl -X PUT --header 'If-Match:"41080548"' --data @- --dump - http://localhost:8529/_api/document/products/40752868?policy=last
+    unix> curl -X PUT --header 'If-Match:"41089056"' --data @- --dump - http://localhost:8529/_api/document/products/40761376?policy=last
     {}
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "41277156"
-    location: /_api/document/products/40752868
+    etag: "41285664"
+    location: /_api/document/products/40761376
     
     { 
       "error" : false, 
-      "_id" : "products/40752868", 
-      "_rev" : "41277156", 
-      "_key" : "40752868" 
+      "_id" : "products/40761376", 
+      "_rev" : "41285664", 
+      "_key" : "40761376" 
     }
     
  Alternative to header field:
 
 
 
-    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/42456804?rev=42784484
+    unix> curl -X PUT --data @- --dump - http://localhost:8529/_api/document/products/42465312?rev=42792992
     {"other":"content"}
     
     HTTP/1.1 412 Precondition Failed
@@ -499,9 +499,9 @@ Using document handle:
       "code" : 412, 
       "errorNum" : 1200, 
       "errorMessage" : "precondition failed", 
-      "_id" : "products/42456804", 
-      "_rev" : "42456804", 
-      "_key" : "42456804" 
+      "_id" : "products/42465312", 
+      "_rev" : "42465312", 
+      "_key" : "42465312" 
     }
     
  
@@ -559,41 +559,41 @@ patches an existing document with new content.
 
 
 
-    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44160740
+    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44038176
     {"hello":"world"}
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "44488420"
-    location: /_api/document/products/44160740
+    etag: "44496928"
+    location: /_api/document/products/44038176
     
     { 
       "error" : false, 
-      "_id" : "products/44160740", 
-      "_rev" : "44488420", 
-      "_key" : "44160740" 
+      "_id" : "products/44038176", 
+      "_rev" : "44496928", 
+      "_key" : "44038176" 
     }
     
-    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44160740
+    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44038176
     {"numbers":{"one":1,"two":2,"three":3,"empty":null}}
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "45012708"
-    location: /_api/document/products/44160740
+    etag: "45021216"
+    location: /_api/document/products/44038176
     
     { 
       "error" : false, 
-      "_id" : "products/44160740", 
-      "_rev" : "45012708", 
-      "_key" : "44160740" 
+      "_id" : "products/44038176", 
+      "_rev" : "45021216", 
+      "_key" : "44038176" 
     }
     
-    unix> curl --dump - http://localhost:8529/_api/document/products/44160740
+    unix> curl --dump - http://localhost:8529/_api/document/products/44038176
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "45012708"
+    etag: "45021216"
     
     { 
       "one" : "world", 
@@ -604,31 +604,31 @@ patches an existing document with new content.
         "two" : 2, 
         "three" : 3 
       }, 
-      "_id" : "products/44160740", 
-      "_rev" : "45012708", 
-      "_key" : "44160740" 
+      "_id" : "products/44038176", 
+      "_rev" : "45021216", 
+      "_key" : "44038176" 
     }
     
-    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44160740?keepNull=false
+    unix> curl -X PATCH --data @- --dump - http://localhost:8529/_api/document/products/44038176?keepNull=false
     {"hello":null,"numbers":{"four":4}}
     
     HTTP/1.1 202 Accepted
     content-type: application/json; charset=utf-8
-    etag: "45405924"
-    location: /_api/document/products/44160740
+    etag: "45414432"
+    location: /_api/document/products/44038176
     
     { 
       "error" : false, 
-      "_id" : "products/44160740", 
-      "_rev" : "45405924", 
-      "_key" : "44160740" 
+      "_id" : "products/44038176", 
+      "_rev" : "45414432", 
+      "_key" : "44038176" 
     }
     
-    unix> curl --dump - http://localhost:8529/_api/document/products/44160740
+    unix> curl --dump - http://localhost:8529/_api/document/products/44038176
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "45405924"
+    etag: "45414432"
     
     { 
       "one" : "world", 
@@ -639,9 +639,9 @@ patches an existing document with new content.
         "three" : 3, 
         "four" : 4 
       }, 
-      "_id" : "products/44160740", 
-      "_rev" : "45405924", 
-      "_key" : "44160740" 
+      "_id" : "products/44038176", 
+      "_rev" : "45414432", 
+      "_key" : "44038176" 
     }
     
  
@@ -687,30 +687,30 @@ Using document handle:
 
 
 
-    unix> curl -X DELETE --dump - http://localhost:8529/_api/document/products/46716644
+    unix> curl -X DELETE --dump - http://localhost:8529/_api/document/products/46725152
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
     
     { 
       "error" : false, 
-      "_id" : "products/46716644", 
-      "_rev" : "46716644", 
-      "_key" : "46716644" 
+      "_id" : "products/46725152", 
+      "_rev" : "46725152", 
+      "_key" : "46725152" 
     }
     
  Unknown document handle:
 
 
 
-    unix> curl -X DELETE --dump - http://localhost:8529/_api/document/products/48092900
+    unix> curl -X DELETE --dump - http://localhost:8529/_api/document/products/48101408
     
     HTTP/1.1 404 Not Found
     content-type: application/json; charset=utf-8
     
     { 
       "error" : true, 
-      "errorMessage" : "document /_api/document/products/48092900 not found", 
+      "errorMessage" : "document /_api/document/products/48101408 not found", 
       "code" : 404, 
       "errorNum" : 1202 
     }
@@ -719,7 +719,7 @@ Using document handle:
 
 
 
-    unix> curl -X DELETE --header 'If-Match:"49862372"' --dump - http://localhost:8529/_api/document/products/49534692
+    unix> curl -X DELETE --header 'If-Match:"49870880"' --dump - http://localhost:8529/_api/document/products/49543200
     
     HTTP/1.1 412 Precondition Failed
     content-type: application/json; charset=utf-8
@@ -729,9 +729,9 @@ Using document handle:
       "code" : 412, 
       "errorNum" : 1200, 
       "errorMessage" : "precondition failed", 
-      "_id" : "products/49534692", 
-      "_rev" : "49534692", 
-      "_key" : "49534692" 
+      "_id" : "products/49543200", 
+      "_rev" : "49543200", 
+      "_key" : "49543200" 
     }
     
  
@@ -771,11 +771,11 @@ If-Match (string,optional) You can conditionally get a document based on a targe
 
 
 
-    unix> curl -X HEAD --dump - http://localhost:8529/_api/document/products/34723556
+    unix> curl -X HEAD --dump - http://localhost:8529/_api/document/products/34732064
     
     HTTP/1.1 200 OK
     content-type: application/json; charset=utf-8
-    etag: "34723556"
+    etag: "34732064"
     
  
 
@@ -811,9 +811,9 @@ Returns a collection.
     
     { 
       "documents" : [ 
-        "/_api/document/products/33216228", 
-        "/_api/document/products/33478372", 
-        "/_api/document/products/32888548" 
+        "/_api/document/products/33486880", 
+        "/_api/document/products/33224736", 
+        "/_api/document/products/32897056" 
       ] 
     }
     
