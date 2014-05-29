@@ -7,12 +7,12 @@ ArangoDB is a universal open-source database with a flexible data model for docu
 
 The ArangoDB package consists of a server, a separate shell, which allows you to administrate the server, and a set of client API (or sometimes called drivers) for various languages including the Big-P (PHP, Python, Perl) and Ruby.
 
-Please contact <a href="http://www.arangodb.org/connect">us</a> if you have any questions.
+Please contact <a href="http://www.arangodb.org/community">us</a> if you have any questions.
 
 ## API aka Drivers 
 
-Though ArangoDB is yet a young project, a couple of people started to add APIs for different programming languages/frameworks. See <a href="http://www.arangodb.org/api">http://www.arangodb.org/api</a>.
+Though ArangoDB is yet a young project, a couple of people started to add APIs for different programming languages/frameworks. See <a href="http://www.arangodb.org/drivers">http://www.arangodb.org/drivers</a>.
 
 ## Stay in Contact 
 
-Frank is twittering for the project on Twitter using <a href="http://www.twitter.com/fceller">@fceller</a>. We've also a "generic" twitter account mainly for announcements called <a href="http://www.twitter.com/arangodb">@arangodb</a> You can also subscribe to a low traffic announcement list on the <a href="http://www.arangodb.org/connect">connect page</a>. 
+Frank is twittering for the project on Twitter using <a href="http://www.twitter.com/fceller">@fceller</a>. We've also a "generic" twitter account mainly for announcements called <a href="http://www.twitter.com/arangodb">@arangodb</a> You can also subscribe to a low traffic announcement list on the <a href="http://www.arangodb.org/community">connect page</a>. 
