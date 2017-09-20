@@ -7,7 +7,7 @@ ArangoDB is a universal open-source database with a flexible data model for docu
 
 The ArangoDB package consists of a server and a separate shell, which allows you to administrate the server. ArangoDB contains RESTfull client API (or sometimes called drivers) for various languages including the Big-P (PHP, Python, Perl) and Javascript / NodeJS.
 
-Please contact <a href="https://www.arangodb.com/contact/">us</a> if you have any questions.
+Please <a href="https://www.arangodb.com/contact/">contact us</a> if you have any questions.
 
 ## API wrappers aka Drivers 
 
